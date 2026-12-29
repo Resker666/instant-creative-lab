@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#13172e">
+<title>群岛回声 · 红帆号电台</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<main>
+<header>
+ <h1><svg viewBox="0 0 28 26" aria-hidden="true"><path fill="#f45242" d="M13 3v16H3v-2h2v-3h2v-3h2V8h2V5h2z"/><path fill="#ffcc6a" d="M14 1h2v2h7v2h-7v14h-2zM17 8h2v3h2v3h2v3h2v2h-8zM1 20h26v2h-3v2H5v-2H1z"/></svg>群岛回声</h1>
+ <div id="clock"></div>
+ <div class="tools">
+ <span id="team"></span>
+ <span id="power"></span>
+ <button id="book"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M2 1h12v14H2V1zm2 1v12h1V2zm3 3v1h5V5zm0 3v1h4V8z"/></svg>风声簿</button>
+ <button id="help" aria-label="玩法与设置">?</button>
+ </div>
+</header>
+<section id="chart" aria-label="航路图，选择岛民查看来信">
+ <canvas id="sea" width="560" height="240" aria-label="红帆号停在四岛之间"></canvas>
+ <div id="names"></div>
+</section>
+<section id="desk" aria-live="polite" aria-atomic="true"></section>
+</main>
+<dialog id="panel" aria-labelledby="panelTitle">
+ <div class="bar"><h2 id="panelTitle"></h2><button id="close" aria-label="关闭">×</button></div>
+ <div id="sheet"></div>
+</dialog>
+<script>
+'use strict';
+__CODE__
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+{
+  "decisionSequences": 64,
+  "broadcastSetsPerSequence": 22,
+  "distinctPlans": 1408,
+  "scoreAgreement": "All plans tested with immediate and dawn broadcasts. Same final scores and crew.",
+  "histogramKey": "Index = number of volunteers (0 to 4). Each sequence counts once except exactlyTwo and allPlans.",
+  "counts": {
+    "witnessOnly": [
+      2,
+      12,
+      24,
+      20,
+      6
+    ],
+    "allRoutesFull": [
+      0,
+      4,
+      15,
+      34,
+      11
+    ],
+    "noBroadcast": [
+      18,
+      28,
+      16,
+      2,
+      0
+    ],
+    "firstTwo": [
+      5,
+      22,
+      27,
+      10,
+      0
+    ],
+    "bestWithHindsight": [
+      0,
+      5,
+      26,
+      29,
+      4
+    ],
+    "exactlyTwo": [
+      84,
+      320,
+      398,
+      153,
+      5
+    ],
+    "allPlans": [
+      168,
+      499,
+      547,
+      189,
+      5
+    ]
+  },
+  "twoBroadcastsVsNone": {
+    "more": 485,
+    "equal": 449,
+    "fewer": 26
+  },
+  "unavoidableLosses": 31,
+  "exampleKey": "Choices and night numbers start at 1. Ties favour the first best set in the enumeration.",
+  "example": {
+    "choices": [
+      2,
+      1,
+      2,
+      1,
+      1,
+      2
+    ],
+    "broadcastNights": [
+      1,
+      3
+    ],
+    "noBroadcast": {
+      "scores": [
+        -1,
+        2,
+        -1,
+        1
+      ],
+      "crew": [
+        "麦穗"
+      ],
+      "ending": "两个人的航线"
+    },
+    "witnessOnly": {
+      "scores": [
+        -1,
+        3,
+        2,
+        1
+      ],
+      "crew": [
+        "麦穗",
+        "林泉"
+      ],
+      "ending": "分守两岸"
+    },
+    "allRoutesFull": {
+      "scores": [
+        2,
+        4,
+        4,
+        3
+      ],
+      "crew": [
+        "阿沫",
+        "麦穗",
+        "林泉",
+        "云锦"
+      ],
+      "ending": "四岛同航"
+    },
+    "withBroadcast": {
+      "scores": [
+        2,
+        4,
+        2,
+        3
+      ],
+      "crew": [
+        "阿沫",
+        "麦穗",
+        "林泉",
+        "云锦"
+      ],
+      "ending": "四岛同航"
+    }
+  },
+  "firstWinWithoutBroadcast": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    2
+  ]
+}

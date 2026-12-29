@@ -9,11 +9,13 @@
 
 ## 海岸作品集
 
-[下载仓库](https://github.com/Resker666/instant-creative-lab/archive/refs/heads/main.zip) 并解压，双击 [index.html](index.html) 可离线体验十轮作品。第十轮《灯下之约》把红帆号交回你手里。四位岛民记得你在哪一晚答应过什么，也会在你忙不过来时主动帮忙。单独下载 [pact.html](studies/10-pact/pact.html) 即可用新版浏览器打开。
+[下载仓库](https://github.com/Resker666/instant-creative-lab/archive/refs/heads/main.zip) 并解压，双击 [index.html](index.html) 可离线体验十一轮作品。第十一轮《群岛回声》里，一句话从两条航路传到对岸。你只有两次机会广播原文，能让几位岛民愿意同行？单独下载 [echo.html](studies/11-echo/echo.html) 即可用新版浏览器打开。
 
-[第一轮 · 五项基线](REVIEW.md)　[第二轮 · 三秒潮汐](studies/02-tide/README.md)　[第三轮 · 雾港引航](studies/03-fog-port/README.md)　[第四轮 · 归航灯塔](studies/04-beacon/README.md)　[第五轮 · 海风来信](studies/05-red-scarf/README.md)　[第六轮 · 雾中回信](studies/06-reply/README.md)　[第七轮 · 候潮岛](studies/07-watch/README.md)　[第八轮 · 群岛夜邮](studies/08-passage/README.md)　[第九轮 · 潮汐商会](studies/09-trade/README.md)　[第十轮 · 灯下之约](studies/10-pact/README.md)
+[第一轮 · 五项基线](REVIEW.md)　[第二轮 · 三秒潮汐](studies/02-tide/README.md)　[第三轮 · 雾港引航](studies/03-fog-port/README.md)　[第四轮 · 归航灯塔](studies/04-beacon/README.md)　[第五轮 · 海风来信](studies/05-red-scarf/README.md)　[第六轮 · 雾中回信](studies/06-reply/README.md)　[第七轮 · 候潮岛](studies/07-watch/README.md)　[第八轮 · 群岛夜邮](studies/08-passage/README.md)　[第九轮 · 潮汐商会](studies/09-trade/README.md)　[第十轮 · 灯下之约](studies/10-pact/README.md)　[第十一轮 · 群岛回声](studies/11-echo/README.md)
 
-[![灯下之约，阿沫在日落前请你给候潮岛送一罐灯油](studies/10-pact/poster.png)](studies/10-pact/README.md)
+[![群岛回声，四座岛在灯塔和风车之间传递消息](studies/11-echo/poster.png)](studies/11-echo/README.md)
+
+[第十一轮玩法与传话实验](studies/11-echo/README.md) · [1,408 种组合的对照结果](studies/11-echo/checks.json) · [第十一轮独立试验单](studies/11-echo/TRIAL.md)
 
 [第十轮玩法与记忆实验](studies/10-pact/README.md) · [记忆对照与路线测试](studies/10-pact/checks.json) · [第十轮独立试验单](studies/10-pact/TRIAL.md)
 
