@@ -1,0 +1,1126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#221b31">
+<title>灯塔传书 · 四岛交班记</title>
+<style>:root{--ink:#241c32;--gold:#ffd27a;--paper:#fff2ce;--cream:#fff5d6;--rust:#9f3c26;--ocean:#176464;--aqua:#92e1c9;--serif:"Noto Serif CJK SC","Songti SC","SimSun",serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#151527;color:var(--cream);font:16px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1560px;margin:auto;background:#241d34;box-shadow:0 0 48px #110f1d}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:900 24px/1.38 var(--serif);letter-spacing:.05em}
+canvas{display:block;image-rendering:pixelated}
+header,nav,h1,button,.toolbar,.name,.message,.row,.actions,footer,.bar,.menu,.details,.who,.badge,.stats,.score,.inline{display:flex;align-items:center}
+header,.row,footer,.bar,.details,.score{justify-content:space-between}
+button{border:1px solid #806078;border-radius:6px;color:var(--cream);font:inherit;font-size:15px;line-height:1.4;font-weight:650;background:#44354c;cursor:pointer;justify-content:center;gap:7px;padding:8px 14px;min-height:39px;box-shadow:inset 0 2px #fff1c611,0 3px #180f22}
+button:focus-visible,input:focus-visible{outline:3px solid #ef9241;outline-offset:3px}
+button:not(:disabled):active{translate:0 2px}button:disabled{cursor:default;opacity:.52}
+@media(hover:hover){button:not(:disabled):hover{filter:brightness(1.12)}.paperBtn:not(:disabled):hover,.flat:not(:disabled):hover{color:var(--rust);filter:none}}
+svg{width:1.2em;height:1.2em;display:block;flex-shrink:0}
+header{height:67px;padding:0 3.3%;border-bottom:2px solid #70444a;background:linear-gradient(#2c223d,#211b30)}
+h1{gap:13px;font-size:clamp(23px,2.1vw,33px);letter-spacing:.11em;white-space:nowrap}
+h1 svg{width:1.3em;shape-rendering:crispEdges}
+nav{gap:10px}nav button{border:none;background:none;box-shadow:none;padding:0;gap:9px;color:#d5bfd0;white-space:nowrap;font-size:15px}
+nav i{width:11px;height:11px;background:#453750;transform:rotate(45deg);border:1.5px solid #926f88;display:block}
+nav span{width:clamp(12px,2.3vw,39px);height:2px;background:#65445e}
+nav button:disabled{opacity:.77}
+nav .active{color:var(--gold)}nav .active i{background:#ffca64;box-shadow:0 0 9px #ed903b,0 0 0 2px var(--ink),0 0 0 3px #febb67}
+nav .sent i{background:var(--aqua);border-color:#689c93}
+.toolbar{gap:12px}.toolbar svg{color:#ffce77}
+#help,#close{font:bold 21px Georgia;padding:0;width:38px}
+#room{position:relative;aspect-ratio:680/194;overflow:hidden;background:#261831}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+.name{position:absolute;bottom:5%;transform:translateX(-50%);background:#251932f5;border:1px solid #d18a58;border-radius:5px;box-shadow:0 0 0 2px #241625,0 4px 7px #120e2670;padding:6px 17px;gap:10px;color:#fff2cb;font-weight:750;letter-spacing:.07em;white-space:nowrap}
+#left{left:27.6%}#right{left:72.35%;border-color:#7bb8a5}
+.name small{font-size:13px;color:var(--gold);font-weight:500;padding-right:10px;border-right:1px solid #946367}#right small{color:var(--aqua);border-color:#52746f}
+#board{padding:19px 4.2% 25px;background:linear-gradient(116deg,#322337,#262039 50%,#1b2239);border-top:3px solid #ba7952;box-shadow:inset 0 3px #46283e}
+.message{gap:16px;min-height:43px;margin-bottom:16px;font-size:clamp(16px,1.32vw,21px)}
+.badge{background:#472d40;border:1px solid #94534c;border-radius:4px;color:#ffcc79;font-weight:700;white-space:nowrap;padding:5px 11px;font-size:15px;gap:8px}
+.message p{line-height:1.55;text-wrap:pretty}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.5vw,23px)}
+article,dialog{color:#422e2a;background:radial-gradient(ellipse at 65% 15%,#fff9df88,transparent 65%),linear-gradient(112deg,#f3daa5,var(--paper) 24%,#ffedc5 78%,#efd29c);border:2px solid #bb8555;border-radius:9px;box-shadow:0 0 0 2px #180f20,0 5px #160f23,inset 0 0 0 3px #ffedc38c;color-scheme:light}
+article{padding:17px clamp(12px,1.4vw,21px) 16px;min-width:0;position:relative}
+article.wood{border-color:#f9a455;box-shadow:0 0 0 2px #9b4929,0 5px #160f23}
+article.leaf{border-color:#64ccad;box-shadow:0 0 0 2px #32776f,0 5px #160f23}
+.who{gap:16px}
+.who canvas{width:clamp(63px,6vw,94px);border-radius:4px;box-shadow:0 0 0 2px #744638}
+.who>div{flex:1}
+.cardTitle{font-size:clamp(21px,1.8vw,29px)}
+.signal{color:#745640;gap:5px;font-size:14px;font-weight:600;white-space:nowrap}
+.signal svg{font-size:14px}
+.steady{color:var(--ocean)}.drift{color:var(--rust)}
+.who p{font-size:15px;margin-top:4px}.who strong{margin-left:6px}
+.details{gap:7px;margin:10px 0 12px;padding-bottom:7px;border-bottom:1px dashed #be9a63;font-size:14px;color:#6b4a35}
+.flat{box-shadow:none;border:none;padding:0;min-height:30px;background:none;color:var(--ocean);white-space:nowrap;font-size:14px}
+.actions{gap:11px}
+.actions button,.paperBtn{background:#fffae6;border:1px solid #b68d60;box-shadow:0 2px #b88154;color:#6d3b25}
+.actions button{flex:1;min-height:43px;padding:8px 4px;font-size:16px}
+.actions button+button{color:var(--ocean);border-color:#6c9b81;box-shadow:0 2px #66927d;background:#f1f4d8}
+.actions button[aria-pressed=true]{background:#974729;border-color:#70361d;box-shadow:0 2px #61291a;color:#fff6d7}
+.actions button+button[aria-pressed=true]{background:#1f726d;border-color:#124e4e;box-shadow:0 2px #134e4e;color:#fff9da}
+footer{gap:15px;margin-top:22px}
+.menu{flex-wrap:wrap;gap:12px}
+#hint{color:#e7d9c1;font-size:15px}#hint b{color:var(--gold)}
+.gold{background:linear-gradient(#ffdb88,#ffad50);border:1px solid #ffe598;color:#47222b;box-shadow:inset 0 -4px #ce7232,inset 0 2px #fff2b4,0 4px #160f24;padding:11px 22px;min-height:49px;min-width:174px;font-size:17px}
+.gold:disabled{opacity:.64}
+.outline{background:transparent;box-shadow:none;color:inherit}
+footer .outline{border:1px solid #806778}
+footer button{min-height:45px}
+.note{font-size:14px;color:#745643}
+.score{display:flex;align-items:center;justify-content:space-between;font-size:15px;min-height:43px}
+.score strong{color:var(--rust)}
+.leaf .score strong{color:var(--ocean)}
+@media(max-height:800px) and (min-width:1030px){
+ #room{max-height:max(320px,100svh - 446px)}#scene{object-fit:cover;object-position:50% 43%}
+ header{height:61px}#board{padding-block:15px 20px}.message{margin-bottom:12px}footer{margin-top:18px}
+}
+
+dialog{width:min(640px,96vw);max-width:96vw;max-height:92svh;padding:0;overscroll-behavior:contain;scrollbar-color:#b8885d #f9e9be}
+dialog::backdrop{background:#100e23b8}
+body:has(dialog[open]){overflow:hidden}
+.bar{position:sticky;top:0;background:#35253d;color:var(--cream);padding:11px 23px;z-index:1;border-bottom:3px solid #b88154}
+#sheet{padding:21px 25px 25px;line-height:1.7}
+#sheet>p+p,#sheet>div+p,#sheet>.menu,#sheet>.paperBtn,form p{margin-top:12px}
+#sheet h3{margin:19px 0 6px;font-size:19px}
+#sheet .row{flex-wrap:wrap;gap:6px}#sheet b{color:var(--rust)}
+#sheet .flat{margin:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px auto;text-align:center;font-variant-numeric:tabular-nums}
+th,td{padding:5px 3px;border-bottom:1px solid #cda26877}
+th{background:#deb57877;color:#673622}tbody tr:nth-child(even){background:#fff9de80}
+.stats{background:#37293f;color:var(--cream);border-radius:6px;padding:11px 0;font-size:14px;margin-top:12px}
+.stats div{flex:auto;text-align:center;border-right:1px solid #967278}
+.stats div:last-child{border:none}
+.stats strong{display:block;color:var(--gold);font-size:23px}
+.stats.alt{background:#27625e;margin-top:8px}
+.stats.alt strong{color:#fff6d1;font-size:18px}
+label{display:flex;align-items:center;gap:9px;margin:9px 0}
+input{accent-color:var(--ocean);font:inherit;border:1px solid #976139;background:#fff9e5;padding:6px 10px;border-radius:4px}
+input[type=checkbox]{width:20px;height:20px}
+form .menu{margin-top:20px}
+@media(max-width:1050px){
+ header{padding:0 2.6%}nav{gap:8px}nav button{gap:7px;font-size:14px}
+ #board{padding:15px 2.6% 20px}
+ .who{gap:10px}.who p,.signal,.details{font-size:13px}.who canvas{width:55px}
+ .signal{gap:3px}.actions{gap:7px}.actions button{gap:4px;font-size:14px}
+ .name{font-size:14px;padding:4px 10px}
+ .score{font-size:13px}.score .flat{font-size:13px}
+}
+@media(max-width:845px){
+ header{height:auto;padding:11px 4% 4px;flex-wrap:wrap;gap:6px}
+ nav{order:3;width:100%;justify-content:space-between}nav span{flex:1}
+ .toolbar{gap:8px}#log{padding:6px 10px}
+ .name{font-size:13px;gap:6px;padding:3px 8px}.name small{font-size:11px;padding-right:5px}
+ #room{aspect-ratio:2.75}#scene{width:127.5%;left:-13.75%}
+ #left{left:21.5%}#right{left:78.5%}
+ #board{padding:16px 4% 22px}.message{font-size:15px;gap:10px}
+ .badge{font-size:14px}.cards{grid-template-columns:1fr}
+ article{display:grid;grid-template-columns:1fr min(38%,215px);padding:13px 15px;column-gap:18px;align-items:center}
+ .actions,.score{grid-column:2;grid-row:1/3;flex-direction:column;align-items:stretch}
+ .actions button{font-size:16px}.details{margin:7px 0 0;border:0;padding:0}
+ .who canvas{width:68px}.who{gap:16px}.who p,.details,.signal,.score,.score .flat{font-size:14px}
+ .score{border:none;margin:0;padding:0;text-align:center}.score .flat{min-height:42px}
+ footer{flex-direction:column;gap:10px;margin-top:18px}
+}
+@media(max-width:590px){
+ nav{gap:7px}nav button{gap:6px;font-size:13px}nav i{width:8px;height:8px}nav span{min-width:0;width:0}
+ .toolbar button{font-size:14px;min-height:35px}#help{width:35px}
+ #room{aspect-ratio:2.38}#scene{width:147.3%;left:-23.65%}
+ #left{left:17%}#right{left:83%}
+ #board{padding-top:12px}.message{display:block;margin-bottom:13px;font-size:14px}
+ .badge{display:inline-flex;vertical-align:middle;font-size:13px;padding:2px 6px;margin-right:6px;gap:4px}
+ .message p{display:inline;line-height:1.85}
+ article{display:block;padding:12px 14px 13px}
+ .who{gap:13px}.who canvas{width:63px}.who p{margin-top:1px}
+ .details{margin:6px 0;border-bottom:1px dashed #be9a63;padding-bottom:3px}
+ .actions,.score{flex-direction:row}.score{align-items:center}.actions button{min-height:40px;padding:6px 3px;font-size:15px}
+ .flat{min-height:32px}.score .flat{min-height:34px}
+ #hint{font-size:14px;text-align:center}.menu{gap:10px}footer .menu{width:100%}footer .gold{flex:1}
+ #sheet{padding:14px 12px 18px;font-size:14px}
+ .bar{padding:8px 13px}h2{font-size:20px}
+ table{font-size:13px}th,td{padding:6px 1px}#sheet .flat{font-size:13px}
+ .stats strong{font-size:17px}.stats.alt strong{font-size:15px}
+ .stats,.note{font-size:13px}.menu button{padding:8px 12px;min-width:0;font-size:14px}
+}
+@media(max-width:370px){
+ .name{padding:2px 5px}.who,.toolbar,nav{gap:5px}
+ .who canvas{width:54px}.who p,.signal,.details,.score,.score .flat{font-size:13px}
+ .cardTitle{font-size:18px}.details{gap:4px}
+ h1{font-size:21px;gap:6px}nav button{font-size:12px}
+ #board{padding-inline:3.4%}article{padding-inline:10px}
+ table{font-size:12px}#sheet{padding:13px 9px}.stats strong{font-size:15px}
+}
+
+#sheet .day{min-height:29px;min-width:41px;text-decoration:underline;text-underline-offset:3px}
+#sheet .day b{color:inherit}
+tr:has(.day) td{padding-block:2px}
+@media(max-width:590px){#sheet .day{min-height:34px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <h1><svg aria-hidden="true" viewBox="0 0 36 30"><path d="M1 6h14v2h6V6h14v21H21v2h-6v-2H1z" fill="#d66f37"/>
+ <path d="M3 3h9v2h4v2h1v18h-4v-2H3zM33 3h-9v2h-4v2h-1v18h4v-2h10z" fill="#ffda82"/>
+ <path fill="#fff5cf" d="M3 3h7v17H3zm21 2h6v15h-6z"/></svg>灯塔传书</h1>
+ <nav id="stages" aria-label="四岛交班进度"></nav>
+ <div class="toolbar"><button id="log">传承簿</button><button id="help" aria-label="玩法说明">?</button></div>
+</header>
+<div id="room">
+ <canvas id="scene" width="680" height="194" aria-label="师徒在灯塔书房整理海上手记"></canvas>
+ <div id="left" class="name"></div><div id="right" class="name"></div>
+</div>
+<section id="board"></section>
+</main>
+<dialog id="dialog" aria-labelledby="title">
+ <div class="bar"><h2 id="title"></h2><button class="outline" id="close" aria-label="关闭">×</button></div>
+ <div id="sheet"></div>
+</dialog>
+<script>
+'use strict';
+// Small integer rasterizer for original pixel art. One grid cell is one source pixel.
+let ctx,randomState=7;
+const TAU=2*Math.PI,atTime=(t,n)=>Math.sin(t*n);
+function rnd(){randomState=(Math.imul(1664525,randomState)+1013904223)>>>0;return randomState/4294967296}
+const pick=a=>a[Math.floor(rnd()*a.length)];
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function dot(x,y,col,w=1){rect(x,y,w,w,col)}
+function line(x,y,u,v,col,w=1){
+ const n=Math.max(1,Math.abs(u-x),Math.abs(v-y));
+ for(let j=0;j<=n;j++)dot(x+(u-x)*j/n,y+(v-y)*j/n,col,w);
+}
+function poly(pts,col){
+ const ys=pts.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys);
+ for(let y=lo;y<hi;y++){
+   const xs=[];
+   for(let i=0;i<pts.length;i++){
+     const [x1,y1]=pts[i],[x2,y2]=pts[(i+1)%pts.length];
+     if((y1>y)!==(y2>y))xs.push(Math.round(x1+(x2-x1)*(y-y1)/(y2-y1)));
+   }
+   xs.sort((a,b)=>a-b);
+   for(let j=0;j<xs.length;j+=2)rect(xs[j],y,xs[j+1]-xs[j],1,col);
+ }
+}
+function oval(x,y,rx,ry,col){
+ for(let i=-ry;i<=ry;i++){
+   const dx=Math.round(rx*Math.sqrt(1-(i/(ry+.35))**2));
+   rect(x-dx,y+i,2*dx+1,1,col);
+ }
+}
+function placeAt(x,y,fn,flip=false){
+ ctx.save();ctx.translate(Math.round(x),Math.round(y));if(flip)ctx.scale(-1,1);fn();ctx.restore();
+}
+function halo(x,y,r,color){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r);
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');rect(x-r,y-r,r*2,r*2,g);
+}
+function stripe(y1,y2,colors,w=500){
+ const g=ctx.createLinearGradient(0,y1,0,y2);
+ colors.forEach((s,i)=>g.addColorStop(i/(colors.length-1),s));rect(0,y1,w,y2-y1,g);
+}
+function surface(w,h){
+ const a=document.createElement('canvas');
+ a.width=w;a.height=h;return a;
+}
+function useCanvas(a){
+ ctx=a.getContext('2d');ctx.imageSmoothingEnabled=false;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,a.width,a.height);
+}
+const dark='#301f38',shine='#fff1b5';
+const palettes=[
+ {hair:'#6d322f',gloss:'#b65436',shade:'#442235',coat:'#ee8926',coatHi:'#ffc64b',coatLo:'#b54c28',trim:'#db3e25',skin:'#ffbb82'},
+ {hair:'#a44624',gloss:'#ef913f',shade:'#652e28',coat:'#6d8883',coatHi:'#abc09a',coatLo:'#3a555d',trim:'#ac3828',skin:'#f9af70'},
+ {hair:'#333450',gloss:'#5a6380',shade:'#221e38',coat:'#216379',coatHi:'#47a394',coatLo:'#193954',trim:'#e69c36',skin:'#ffbc8d'},
+ {hair:'#44283d',gloss:'#865065',shade:'#281e35',coat:'#9e4061',coatHi:'#d4676c',coatLo:'#562c50',trim:'#F3B553',skin:'#db8b60'}
+];
+function gem(x,y,col){
+ poly([[x,y-5],[x+2,y-1],[x+5,y],[x+1,y+2],[x,y+5],[x-2,y+1],[x-5,y]],dark);
+ poly([[x,y-4],[x+1,y-1],[x+4,y],[x+1,y+1],[x,y+4],[x-1,y+1],[x-4,y],[x-1,y-1]],col);dot(x,y,'#ffffdc');
+}
+function hairLock(x,y,w,h,p){
+ oval(x,y,w,h,dark);oval(x,y,w-1,h-2,p.shade);
+ oval(x-1,y-1,w-2,h-3,p.hair);
+ line(x-w+2,y-1,x-w+3,y-3,p.gloss,2);rect(x-w+4,y-4,3,2,p.gloss);
+}
+function beanie(){
+ oval(55,30,34,26,dark);
+ oval(54,30,32,24,'#b34b28');oval(51,28,29,22,'#f38c21');
+ oval(49,25,25,19,'#ffb42c');
+ poly([[20,30],[26,17],[38,9],[51,7],[38,13],[29,23],[27,31]],'#ffe170');
+ for(let i=-3;i<=3;i++){
+   line(52+i*5,12+Math.abs(i)*2,52+i*9,32,'#ce6621',1);
+   line(52+i*5-1,12+Math.abs(i)*2,52+i*9-1,32,'#ffe277');
+ }
+ oval(48,6,9,6,dark);oval(48,6,7,5,'#df7629');oval(46,4,5,3,'#ffcf49');rect(43,2,5,2,shine);
+ poly([[18,32],[23,27],[48,23],[72,25],[88,32],[91,47],[86,49],[65,43],[36,43],[19,50],[16,47]],dark);
+ poly([[20,33],[24,29],[48,25],[71,27],[86,33],[89,46],[65,41],[35,41],[19,47]],'#e47b23');
+ poly([[20,33],[24,29],[48,25],[66,27],[73,32],[73,41],[54,39],[35,40],[19,46]],'#ffbf34');
+ for(let i=0;i<16;i++){
+   const x=21+i*4,y=Math.round(27+.008*(x-49)**2);
+   rect(x,y,2,10,i<12?'#f09a23':'#ba522c');rect(x+2,y,1,9,i<12?'#ffe164':'#ffae30');
+ }
+ line(23,29,46,25,shine);line(46,25,59,26,'#ffe073');
+ // Little enamel fish pin.
+ oval(73,35,8,5,dark);oval(73,35,6,3,'#fff4ca');dot(70,34,dark,2);
+ poly([[77,35],[84,30],[84,41]],dark);poly([[78,35],[83,32],[83,39]],'#f28555');
+}
+function cap(i,p){
+ if(!i)return beanie();
+ if(i===1){
+   for(let j=0;j<5;j++){
+     const x=25+j*14,y=23-Math.round(9*Math.sin(j*.77));
+     oval(x,y,13,11,dark);oval(x,y,11,9,'#dfaf7d');
+   }
+   for(let j=0;j<5;j++){
+     const x=25+j*14,y=21-Math.round(9*Math.sin(j*.77));
+     oval(x,y,11,8,'#ffe5ac');oval(x-2,y-2,7,5,'#fff8db');
+   }
+   poly([[20,24],[54,18],[85,23],[85,34],[51,29],[20,36]],dark);
+   poly([[22,25],[54,20],[83,24],[83,32],[51,27],[22,34]],'#ffeabd');
+   for(let j=0;j<7;j++)hairLock(26+j*9,35+Math.round(Math.cos(j)*3),8,9,p);
+   hairLock(34,44,7,8,p);hairLock(73,43,8,9,p);
+ }else if(i===2){
+   poly([[14,44],[19,18],[24,24],[37,9],[50,11],[56,2],[73,12],[81,10],[95,40],[81,56],[76,39],[67,50],[65,33],[46,50],[51,34],[28,50]],dark);
+   poly([[17,42],[21,23],[25,28],[39,12],[54,14],[57,6],[71,16],[80,13],[91,40],[82,51],[76,32],[69,45],[66,29],[50,45],[54,30],[26,48]],p.hair);
+   poly([[19,37],[25,27],[41,14],[48,16],[32,28],[41,26],[29,35]],p.gloss);
+   for(let j=0;j<4;j++)rect(44+5*j,19+j%2*2,3,3,p.gloss);
+   gem(79,34,'#ffca5b');gem(84,26,'#fff6b5');
+ }else{
+   oval(75,18,16,15,dark);oval(75,18,14,12,p.hair);oval(72,14,9,7,p.gloss);
+   poly([[17,39],[26,18],[45,9],[65,10],[84,22],[92,41],[76,32],[42,26]],dark);
+   poly([[19,37],[28,19],[45,11],[66,12],[83,23],[90,39],[75,30],[42,24]],'#1b817e');
+   line(26,25,49,13,'#8ed3ae',2);line(49,13,67,15,'#72c9a9',2);
+   poly([[17,54],[19,37],[35,24],[60,20],[81,31],[86,56],[68,40],[60,34],[44,44],[29,47],[21,57]],p.shade);
+   poly([[18,50],[23,36],[37,25],[57,23],[48,34],[30,43]],p.hair);
+   line(28,36,46,26,p.gloss,3);line(68,30,80,42,p.gloss,2);
+   for(let j=0;j<3;j++)gem(77+j*4,23+j*5,'#ffbd5f');
+ }
+}
+function eye(x,y,i,blink,expression){
+ placeAt(x,y,()=>{
+   const smile=expression==='happy',sad=expression==='sad';
+   line(-5,sad?-5:-7,4,sad?-9:-7,'#693033',2);
+   if(blink||smile){
+     line(-5,4,-2,smile?1:4,dark,2);rect(-1,smile?1:4,4,2,dark);line(2,smile?1:4,5,4,dark,2);
+   }else{
+     oval(0,3,5,6,ivorySkin(i));rect(-4,-2,8,11,dark);rect(-5,-1,10,7,dark);
+     rect(-6,-3,11,2,dark);rect(-2,5,5,3,['#994535','#677539','#33628a','#93574b'][i]);
+     dot(-3,-1,'#ffffff',3);dot(2,4,'#fffbe0',1);
+   }
+   rect(-7,11,12,3,i===3?'#bc5549':'#f27558');
+   if(i===1)for(let a=0;a<3;a++)dot(-5+4*a,10+a%2*3,'#a74a2d');
+   if(i===2){
+     line(-10,-6,9,-6,dark,2);line(-10,-6,-9,7,dark,2);line(-9,7,-5,11,dark,2);
+     rect(-4,11,10,2,dark);line(6,11,10,7,dark,2);rect(10,-6,2,14,dark);
+     line(5,-4,8,-1,'#fff4cf');
+   }
+ });
+}
+function ivorySkin(i){return i===3?'#ffc792':'#fff0cf'}
+function portrait(a,i,t=0,expression='calm'){
+ useCanvas(a);const p=palettes[i],blink=(t+i*.67)%4.37<.125&&t>.16;
+ randomState=27+i;
+ // Hood, collar and shoulders.
+ oval(54,51,39,39,dark);oval(54,52,37,36,p.shade);
+ for(let j=0;j<4;j++){
+   hairLock(23-(j%2)*3,49+8*j,9,13,p);hairLock(86+j%2*4,49+8*j,10,14,p);
+ }
+ poly([[6,136],[10,111],[17,98],[39,88],[72,88],[94,99],[102,110],[108,136]],dark);
+ poly([[9,136],[13,112],[18,101],[38,91],[74,91],[93,102],[99,112],[105,136]],p.coatLo);
+ poly([[10,136],[14,111],[20,101],[41,93],[74,94],[92,104],[94,136]],p.coat);
+ poly([[10,136],[14,111],[20,101],[39,94],[23,108],[18,136]],p.coatHi);
+ line(25,121,23,135,p.coatLo,2);line(86,119,89,135,dark,2);
+ rect(53,104,4,32,dark);rect(54,108,1,28,'#ffe281');
+ if(i===1){
+   for(let x of [27,78])rect(x,98,7,38,'#ffe4b2');
+   rect(27,114,57,22,'#fff1c5');line(27,115,83,115,'#e5ac6a',2);
+   for(let x of [31,78])dot(x,113,dark,3);
+ }else{
+   for(let j=0;j<2;j++){dot(60,118+j*11,dark,5);dot(61,118+j*11,'#ffd574',3)}
+   rect(70,119,14,3,p.coatLo);rect(71,118,12,2,p.coatHi);
+ }
+ // Scarf with folded tip.
+ poly([[32,87],[78,86],[85,99],[68,108],[82,134],[65,137],[51,111],[28,100]],dark);
+ poly([[34,87],[76,86],[82,97],[65,106],[78,131],[66,134],[53,109],[30,99]],p.trim);
+ line(38,96,62,104,'#ffad5d',2);line(64,122,71,119,'#ffe98c',2);
+ // Face and ears.
+ for(let x of [24,84]){oval(x,64,7,8,dark);oval(x,64,5,6,'#d97853');oval(x,64,3,4,'#9e493e')}
+ oval(54,60,31,31,dark);oval(54,60,29,29,'#ce6046');oval(52,60,27,27,p.skin);
+ oval(49,61,22,23,i===3?'#eea36e':'#ffcb90');
+ for(let j=0;j<2;j++)eye(41+26*j,57,i,blink,expression);
+ if(i===2)rect(52,57,6,2,dark);
+ rect(52,68,3,2,'#cd664a');dot(52,67,ivorySkin(i),2);
+ const smile=expression==='happy',sad=expression==='sad';
+ if(smile){oval(54,76,6,4,dark);rect(50,74,9,2,'#fff8db');rect(51,78,7,2,'#e4685b')}
+ else if(sad){rect(50,76,9,2,'#743138');dot(49,77,dark,2)}
+ else{rect(50,77,9,2,'#833537');dot(48,76,dark,2);dot(59,76,dark,2)}
+ if(i===0||i===3){
+   for(const x of [23,84]){
+     for(let n=0;n<(i===0?5:2);n++)hairLock(x+n%2*3-1,75+n*8,7,7,p);
+     if(i===0){rect(x-5,110,11,4,p.trim);oval(x,119,5,6,dark);oval(x,119,4,5,p.hair)}
+     else {line(x,70,x,77,'#ffcf73');gem(x,80,'#65d9bb')}
+   }
+ }
+ if(i===0){
+   poly([[19,56],[20,29],[83,28],[88,59],[75,50],[66,41],[64,52],[56,45],[42,51],[43,45],[31,55],[26,73]],p.shade);
+   poly([[25,53],[30,34],[65,34],[52,43],[45,47],[47,41],[34,51]],p.hair);
+   rect(33,44,5,2,p.gloss);
+ }
+ cap(i,p);
+ if(i===2)gem(36,109,'#ffe48c');
+ if(i===3)for(let x=20;x<88;x+=10)gem(x,130,'#ffb564');
+}
+function cloud(x,y,size,shade,mid,glow){
+ placeAt(x,y,()=>{
+   for(let j=0;j<8;j++){
+     const u=Math.floor((j-4)*size*.49),r=Math.round((.4+.4*rnd())*size),h=Math.round((.09+(.45-Math.abs(j-4)*.09)*rnd())*size);
+     oval(u,-h,r,h+1,glow);oval(u,-h-2,r,h+1,mid);
+     if(h>4)oval(u,-h-4,r-3,h,shade);
+   }
+   for(let j=0;j<12;j++)rect((rnd()-.5)*size*5,rnd()*7,size*rnd(),1,mid);
+ });
+}
+function ridge(base,high,tone){
+ let z=0;
+ for(let x=0;x<500;x++){
+   z=z*.91+(rnd()-.5)*2;
+   const h=high*(.7+.21*Math.sin(x*.044+base)+.18*Math.sin(x*.158+high)+.08*Math.sin(x*.278));
+   const top=Math.round(base-h+z);
+   rect(x,top,1,139-top,tone);
+ }
+}
+function shoreTree(x,y,h){
+ const size=Math.floor(h*.22);rect(x-1,y-h,2,h,'#372638');
+ for(let j=0;j<3;j++){
+   const w=Math.max(2,Math.floor(size*(1-j*.22))),top=y-h+Math.floor((2-j)*h*.24);
+   poly([[x,top],[x+w,top+Math.floor(h*.45)],[x-w,top+Math.floor(h*.45)]],'#253042');
+   poly([[x,top],[x+w,top+Math.floor(h*.45)],[x+1,top+Math.floor(h*.37)]],'#5a3e4b');
+ }
+}
+function hut(x,y,roof){
+ placeAt(x,y,()=>{
+   rect(-10,-11,21,12,'#b56d51');rect(4,-11,7,12,'#ffbb77');
+   rect(-12,-12,24,3,'#45223c');rect(-9,-15,20,3,roof);
+   rect(-6,-18,14,3,roof);rect(-6,-20,13,2,'#ff9e51');rect(-7,-21,3,6,dark);
+   poly([[4,-10],[8,-17],[12,-10]],'#ffbb77');
+   for(let u of [-7,0,7]){rect(u,-8,3,6,dark);rect(u,-7,2,3,shine)}
+   rect(-10,0,22,2,dark);
+ });
+}
+function tower(){
+ placeAt(88,124,()=>{
+   poly([[-12,0],[-7,-55],[7,-55],[12,0]],'#47253e');
+   for(let i=0;i<5;i++){
+     const y=-i*10-4,r=10-i;
+     rect(-r,y-10,r*2,11,i%2?'#8b2a38':'#ce886f');
+     rect(-r+5,y-10,r,11,i%2?'#cf3e2e':'#ffdaa0');
+     rect(r-3,y-10,4,11,i%2?'#ff7441':'#fff5b4');
+     if(i%2===0)rect(1,y-7,2,4,dark);
+   }
+   rect(-2,-12,5,9,dark);rect(-11,-56,23,4,dark);rect(-10,-57,21,1,'#ff9963');
+   for(let i=-10;i<=10;i+=4)rect(i,-61,1,5,dark);
+   rect(-10,-61,21,1,dark);rect(-6,-69,13,13,dark);
+   rect(-5,-68,11,10,'#ffa33f');rect(-3,-68,7,10,'#fff79f');
+   rect(-8,-70,17,2,dark);poly([[-8,-70],[0,-78],[9,-70]],'#952737');
+   line(1,-77,9,-70,'#ffac65');rect(0,-81,1,5,dark);
+   dot(0,-82,'#ffd778',2);
+   for(const a of [-3,4])rect(a,-69,1,12,'#8e5639');
+   halo(1,-63,18,'#ffb74398');
+ });
+}
+
+function sailboat(x,y,color){
+ placeAt(x,y,()=>{
+   line(-19,-1,16,-1,dark,2);
+   rect(-16,1,28,3,dark);rect(-12,4,20,1,dark);rect(-15,0,29,1,'#ffab58');
+   rect(-3,-35,1,34,dark);
+   poly([[-4,-30],[-4,-6],[-16,-4]],color);poly([[-1,-29],[15,-6],[-1,-5]],'#ffdb99');
+   poly([[-1,-28],[12,-6],[7,-6]],'#ed8b5c');
+   line(-3,-35,-11,-33,color,2);line(-3,-33,-8,-31,color,1);
+ });
+}
+
+// All four villages run independent timelines on one calendar. A plan
+// lists the tide assigned to wood, loose paper and a fresh start, in order.
+const ports=[
+ {island:'候潮岛',master:'阿沫',pupil:'潮生',last:30,
+   line:'我记了三十天的潮水。只能带走两页，哪一页值得刻进木头里？'},
+ {island:'风车屿',master:'麦穗',pupil:'小满',last:36,
+   line:'风车年年转，麦子却不一定年年熟。留一本能改的笔记给小满吧。'},
+ {island:'松针岛',master:'林泉',pupil:'北辰',last:42,
+   line:'明天洋流就要转向了。看看浮标，猜猜哪条水路会变？'},
+ {island:'白帆港',master:'云锦',pupil:'南星',last:48,
+   line:'改道后的六天，我把新收成也写进去了。南星，你会信哪一页？'}
+];
+const tides=['涨潮','退潮','平潮'],jobs=['出海撒网','浅滩拾贝','山田采收'];
+const short=['撒网','拾贝','采收'],roles=['木牌','活页','留白'];
+const methods=['按师傅的首选照办','继承估计，边试边改','从头摸索'];
+const ABC=[0,1,2],FOUR=[0,1,2,3],SHIFT=43,TERM=36;
+const plans=ABC.flatMap(a=>ABC.filter(b=>a!==b).map(b=>[a,b,3-a-b]));
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const validSeed=x=>Number.isInteger(x)&&x>=1&&x<=9999;
+const validPlan=x=>Number.isInteger(x)&&x>=0&&x<plans.length;
+const bestIndex=xs=>ABC.reduce((a,b)=>xs[b]>xs[a]?b:a,0);
+function randAt(seed,day,channel){
+ let n=(Math.imul(seed,64187)+Math.imul(day,39119)+Math.imul(channel,725149))>>>0;
+ n=Math.imul(n^(n>>>16),0x7feb352d);
+ n=Math.imul(n^(n>>>15),0x846ca68b);
+ return ((n^(n>>>16))>>>0)/4294967296;
+}
+function tideOn(seed,d){
+ // Each three-day block visits all tides once, in a shuffled order.
+ return plans[Math.floor(randAt(seed,Math.floor((d-1)/3),1)*6)][(d-1)%3];
+}
+function changed(seed,i,t){
+ return randAt(seed,i,40+t)<.48;
+}
+function signal(seed,i,t){
+ const visible=randAt(seed,i,45+t);
+ return visible<.2?0:(changed(seed,i,t)===(visible<.84)?2:1);
+}
+const clues=['雾中难辨','浮标平稳','浮标偏移'];
+function catchOn(seed,i,d,t,k,turn){
+ const peak=(t+Math.floor(3*randAt(seed,i,32+t))+Number(turn&&d>=SHIFT&&changed(seed,i,t)))%3;
+ const normal=k===peak?8:k===(peak+1)%3?5:3;
+ const noise=Math.floor(5*randAt(seed,d,8+i*3+k))-2;
+ const sea=Math.floor(4*randAt(seed,d,4))-2;
+ return Math.max(0,normal+noise+sea);
+}
+// Each estimate is a weighted mean with a single neutral observation.
+// Learners receive this evidence, never the seed or unobserved outcomes.
+const empty=()=>({mean:5.5,weight:1,count:0});
+const explore=v=>2.8/Math.sqrt(v.weight);
+function select(page){
+ return bestIndex(page.map(v=>v.mean+explore(v)));
+}
+function learn(page,k,qty){
+ const item=page[k];
+ item.mean+=(qty-item.mean)/(item.weight+1);
+ item.weight++;item.count++;
+}
+function founder(seed,i,turn=true){
+ const book=ABC.map(()=>ABC.map(empty)),notes=[[],[],[]];
+ for(let d=1;d<=ports[i].last;d++){
+   const t=tideOn(seed,d),page=book[t],k=select(page);
+   const qty=catchOn(seed,i,d,t,k,turn);
+   learn(page,k,qty);
+   notes[t].push({day:d,k,qty});
+ }
+ return book.map((page,t)=>({
+   t,values:page,notes:notes[t],favorite:bestIndex(page.map(v=>v.count?v.mean:-Infinity)),
+   signal:turn?signal(seed,i,t):1
+ }));
+}
+function inherit(note,kind){
+ if(kind===2)return ABC.map(empty);
+ return note.values.map(e=>({mean:e.mean,weight:Math.min(3,e.weight),count:0}));
+}
+function voyage(seed,i,notes,policy,turn=true){
+ const pages=notes.map((v,t)=>inherit(v,policy[t]));
+ const events=[];
+ let stock=0;
+ for(let n=1;n<=TERM;n++){
+   const d=n+ports[i].last,t=tideOn(seed,d),kind=policy[t],page=pages[t];
+   const k=kind===0?notes[t].favorite:select(page);
+   const prior=page[k].mean,weight=page[k].weight;
+   const qty=catchOn(seed,i,d,t,k,turn),start=stock;
+   const served=Math.min(6,qty+start);
+   stock=Math.min(3,qty+start-served);
+   if(kind!==0)learn(page,k,qty);
+   events.push({day:d,t,kind,k,qty,start,served,stock,lost:6-served,discard:qty+start-served-stock,
+     prior,weight,after:page[k].mean});
+ }
+ const results=ABC.map(t=>{
+   const list=events.filter(e=>e.t===t),favorite=notes[t].favorite;
+   return {t,kind:policy[t],favorite,
+    final:policy[t]===0?favorite:bestIndex(pages[t].map(e=>e.mean)),
+    firstOther:list.find(e=>e.k!==favorite)?.day??null,
+    lost:sum(list.map(e=>e.lost)),harvest:sum(list.map(e=>e.qty)),
+    changed:turn&&changed(seed,i,t)
+   };
+ });
+ return {policy,events,results,harvest:sum(results.map(e=>e.harvest)),lost:sum(results.map(e=>e.lost))};
+}
+function district(seed,i,turn=true){
+ const notes=founder(seed,i,turn);
+ const options=plans.map(p=>voyage(seed,i,notes,ABC.map(t=>p.indexOf(t)),turn));
+ const controls=ABC.map(k=>voyage(seed,i,notes,[k,k,k],turn));
+ const best=options.reduce((k,v,j)=>v.lost<options[k].lost?j:k,0);
+ return {i,notes,options,controls,best};
+}
+function experiment(seed,turn=true){
+ if(!validSeed(seed))return null;
+ return FOUR.map(i=>district(seed,i,turn));
+}
+function compareAll(world,choices){
+ if(!Array.isArray(choices)||choices.length!==4||!FOUR.every(i=>validPlan(choices[i])))return null;
+ const lost=sum(world.map((a,i)=>a.options[choices[i]].lost));
+ const controls=ABC.map(k=>sum(world.map(a=>a.controls[k].lost)));
+ let distribution=[0];
+ for(const a of world)distribution=distribution.flatMap(total=>a.options.map(o=>total+o.lost));
+ const better=distribution.filter(n=>n<lost).length,tied=distribution.filter(n=>n===lost).length;
+ return {lost,controls,best:Math.min(...distribution),worst:Math.max(...distribution),
+   rank:better+1,tied,all:distribution.length,better,mean:sum(distribution)/distribution.length};
+}
+
+// Lighthouse reading room. The people, sea, lamp and book have separate layers.
+const WIDTH=680,HEIGHT=194;
+const faces=new Map(),rooms=new Map();
+const younger=[
+ {hair:'#1f5361',gloss:'#38858a',shade:'#243046',coat:'#287b88',coatHi:'#5cc6b2',coatLo:'#1f485d',trim:'#c94c35',skin:'#ffc680'},
+ {hair:'#873434',gloss:'#b25442',shade:'#4b2938',coat:'#65925d',coatHi:'#b3cf6b',coatLo:'#335352',trim:'#e98a32',skin:'#ffbb83'},
+ {hair:'#44305e',gloss:'#71548b',shade:'#271f40',coat:'#90496b',coatHi:'#db6777',coatLo:'#592e56',trim:'#eaa843',skin:'#ffbb82'},
+ {hair:'#b7462d',gloss:'#de6737',shade:'#642538',coat:'#415f8d',coatHi:'#6a9ecc',coatLo:'#2a3762',trim:'#df8037',skin:'#ffa274'}
+];
+function crewFace(i,young,blink=false,smile=false){
+ const key=[i,young,blink,smile].join('/');
+ if(faces.has(key))return faces.get(key);
+ const a=surface(110,136),j=young?[2,3,0,1][i]:i,original=palettes[j];
+ palettes[j]=young?younger[i]:{...original,hair:'#958089',gloss:'#dfc7b4',shade:'#594353'};
+ portrait(a,j,blink?4.41-j*.67:1,smile?'happy':'calm');
+ palettes[j]=original;
+ if(!young){
+   for(const x of [28,73]){
+     line(x,69,x+5,70,'#b85648');line(x+1,72,x+5,73,'#d7795b');
+   }
+   rect(51,84,7,1,'#e0885a');
+ }else if(i===0){
+   // A sailor's cap with a little enamel anchor.
+   poly([[13,31],[10,15],[19,7],[41,2],[76,2],[95,9],[98,20],[89,32],[69,24],[45,26],[28,32]],dark);
+   poly([[14,27],[12,16],[21,9],[39,5],[73,4],[92,11],[96,18],[87,28],[71,20],[41,23],[28,29]],'#e5ac6a');
+   poly([[16,23],[14,15],[32,8],[72,5],[89,11],[92,17],[61,15],[31,18]],'#fff4cd');
+   poly([[15,25],[35,18],[67,15],[92,19],[89,27],[66,22],[41,24],[19,32]],'#18364b');
+   line(21,28,40,22,'#6aa5a1',2);
+   oval(57,16,10,10,dark);oval(57,16,8,8,'#247775');
+   oval(57,11,2,2,'#ffcf63');line(57,14,57,22,'#ffdb68',2);
+   line(51,17,57,22,'#ffce54',2);line(63,17,57,22,'#ffce54',2);rect(53,15,10,2,'#fff4a4');
+ }else if(i===1){
+   for(let k=0;k<4;k++)gem(22+k*6,26-k*3,'#fff29f');
+ }else if(i===2){
+   for(let k=0;k<2;k++){
+     oval(40+26*k,32,12,11,dark);oval(40+26*k,32,10,9,'#a55a38');
+     oval(40+26*k,32,8,7,'#42748b');line(35+26*k,32,40+26*k,27,'#b6f3df',2);
+   }
+ }else{
+   poly([[19,30],[27,23],[54,21],[84,25],[87,35],[53,29],[19,37]],'#247486');
+   gem(66,26,'#ffca56');
+ }
+ faces.set(key,a);return a;
+}
+function sea(i){
+ randomState=136;
+ const sky=[
+ ['#292658','#644883','#ee7776','#ffb459','#ffd68c'],
+ ['#284567','#41759e','#dda286','#ffc270','#fff0bb'],
+ ['#111535','#293f74','#647aa1','#ff9977','#ffc877'],
+ ['#182353','#713e7a','#de5268','#ff8661','#ffb95b']
+ ][i];
+ stripe(0,91,sky,WIDTH);
+ for(let j=0;j<65;j++)dot(105+rnd()*470,rnd()*50,pick(['#ffed98','#b3cddd','#ebeafe']));
+ for(const [x,y,s] of [[174,37,36],[490,52,47],[258,52,18],[360,23,12],[413,50,20]]){
+   cloud(x,y,s,'#665078','#ac5a77','#ffa678');
+ }
+ const bx=335,by=57;
+ halo(bx,by,55,'#ffae6499');oval(bx,by,19,19,'#ffba70');oval(bx,by-1,18,18,'#fff9bd');
+ for(let j=0;j<66;j++)rect(95+490*rnd(),51+rnd()*28,rnd()*33,1,pick(['#ffad6155','#ffd39095']));
+ for(let j=0;j<3;j++){
+   let rough=0;
+   for(let x=95;x<580;x++){
+     rough=rough*.87+rnd()*1.5-.75;
+     const top=Math.round(79+4*j+Math.sin(x*.1+j)*4+Math.cos(x*.031)*7+rough);
+     rect(x,top,1,98-top,['#b44f63','#794265','#443558'][j]);
+   }
+ }
+ stripe(91,162,['#ea8360','#a4586c','#474469','#19394d'],WIDTH);
+ for(let j=0;j<1150;j++){
+   const x=114+450*rnd(),y=91+65*rnd();
+   rect(x,y,1+9*rnd(),1,pick(['#2d355880','#ed929375','#62aab780']));
+ }
+ for(let j=0;j<195;j++){
+   const z=rnd()*61;
+   rect(bx+(rnd()-.53)*(23+z*.81),91+z,2+rnd()*8,1,pick(['#ffbe68','#ff9670','#ffe273']));
+ }
+ // Island below the lighthouse.
+ poly([[341,108],[370,91],[400,87],[414,90],[447,78],[491,109]],'#362849');
+ for(let u=0;u<14;u++)shoreTree(418+rnd()*36,97,14+rnd()*25);
+ placeAt(322,12,()=>{ctx.scale(.72,.72);tower()});
+ for(const x of [363,407,428])placeAt(x,100,()=>{ctx.scale(.72,.72);hut(0,0,'#c95137')});
+ for(let k=0;k<13;k++)rect(351+rnd()*86,104+rnd()*5,3+rnd()*9,1,'#503554');
+}
+function library(x,y,count){
+ for(let j=0;j<count;j++){
+   const w=5+Math.floor(7*rnd()),h=19+Math.floor(22*rnd());
+   const col=pick(['#773a40','#863244','#256462','#6c484d','#35476b','#a4572c']);
+   rect(x,y-h,w,h,dark);rect(x+1,y-h+1,w-2,h-1,col);
+   rect(x+1,y-h+4,w-2,1,'#e89b55');rect(x+2,y-4,w-3,1,'#cd8542');
+   rect(x+2,y-h+7,1,h*.54,'#ffca7355');x+=w;
+ }
+}
+function beam(x,y,w,h){
+ rect(x,y,w,h,'#201832');rect(x+2,y+2,w-4,h-4,'#713332');
+ rect(x+3,y+3,w-7,h-7,'#472639');rect(x+3,y+2,w-5,1,'#b86539');
+ rect(x+w-3,y+3,2,h-7,'#8e4937');
+}
+function room(i){
+ if(rooms.has(i))return rooms.get(i);
+ const a=surface(WIDTH,HEIGHT);useCanvas(a);sea(i);
+ randomState=555;
+ for(const flip of [false,true])placeAt(flip?680:0,0,()=>{
+   rect(0,0,127,160,'#261b33');
+   for(let j=0;j<4;j++){
+     const y=31+j*43;
+     library(-2,y,14);beam(-6,y,126,8);
+   }
+   beam(111,-3,17,172);
+   beam(230,-2,11,163);beam(125,120,112,9);
+   beam(-1,-2,257,12);
+   for(let j=0;j<6;j++){
+     const x=130+Math.floor(rnd()*96);
+     for(let k=0;k<7;k++)oval(x+4*Math.sin(k*3),k*5+j,4,3,k%2?'#53754a':'#275048');
+   }
+   // Fabric curtains.
+   poly([[121,0],[220,0],[203,23],[185,43],[148,65],[125,131]],'#411f3d');
+   poly([[122,0],[207,0],[180,35],[146,58],[126,118]],'#722b46');
+   poly([[128,0],[192,0],[156,24],[140,51],[130,87]],'#9b3447');
+   line(131,86,148,56,'#fe9f4f',2);line(148,56,190,25,'#dd7743',2);
+   rect(119,80,19,4,'#efa750');rect(121,84,16,3,'#c37142');
+   for(let n=0;n<4;n++)line(123+n*4,90,122+n*4,140,'#aa4448',3);
+ },flip);
+ beam(205,-6,278,12);beam(92,145,501,16);
+ for(const x of [253,444]){rect(x,0,2,16,dark);gem(x,18,'#ffd047')}
+ rooms.set(i,a);return a;
+}
+function lantern(x,y,t){
+ placeAt(x,y,()=>{
+   line(0,-67,0,-24,dark,2);oval(0,-22,5,7,'#bd7042');oval(0,-22,3,5,dark);
+   poly([[-19,-12],[0,-24],[19,-12],[14,-7],[12,18],[-12,18],[-14,-8]],dark);
+   poly([[-15,-13],[-1,-21],[14,-13]],'#c7723d');rect(-11,-9,23,24,'#e4792f');
+   rect(-7,-8,15,22,'#ffba3e');rect(-5,-7,10,20,'#fff1a3');
+   rect(-15,-12,31,3,'#814335');rect(-14,15,29,4,'#6c3035');rect(-15,19,32,3,dark);
+   for(const j of [-10,8])rect(j,-10,2,26,'#784035');
+   halo(0,2,50+Math.sin(t*2)*3,'#ff982686');halo(0,1,28,'#ffce5581');
+ });
+}
+function bookStack(x,y){
+ for(let j=0;j<4;j++){
+   const a=x+j%2*7,b=y-j*10;
+   rect(a,b,65,11,dark);rect(a+2,b+1,60,8,['#8e3e42','#285254','#b46b37','#9b3835'][j]);
+   rect(a+8,b+3,52,4,j%2?'#daa765':'#ffc97b');
+   for(const u of [4,53,58])rect(a+u,b+1,2,8,'#c88a4d');
+ }
+}
+function ledger(){
+ oval(339,180,84,9,'#3b1b2c');
+ for(let f of [false,true])placeAt(340,175,()=>{
+   poly([[0,9],[71,5],[58,-18],[0,-17]],dark);
+   poly([[0,6],[68,2],[56,-17],[0,-16]],'#b95333');
+   poly([[0,4],[61,0],[52,-15],[0,-14]],'#e49f50');
+   poly([[0,1],[16,-4],[58,-3],[49,-22],[20,-23],[0,-18]],'#ffdd86');
+   poly([[1,1],[6,-3],[18,-4],[38,-6],[48,-21],[20,-22],[1,-18]],'#fff7c3');
+   for(let n=0;n<4;n++)line(7,-14+3*n,24+Math.sin(n*3)*10,-17+3*n,'#b87353');
+   rect(32,-17,8,6,'#d77840');rect(34,-16,4,3,'#fbb45b');
+ },f);
+ line(340,175,347,191,'#b42332',4);
+}
+function cat(x,y,t){
+ placeAt(x,y,()=>{
+   oval(4,15,37,7,'#331e32');oval(6,0,33,18,dark);oval(7,0,30,16,'#da6e34');
+   for(let i=0;i<4;i++)rect(5+7*i,-13+i%2*3,3,9,'#8a3430');
+   poly([[-31,7],[-33,-23],[-22,-17],[-9,-16],[1,-24],[2,8]],dark);
+   poly([[-29,2],[-30,-20],[-22,-13],[-9,-13],[-1,-20],[0,5]],'#fc9c4f');
+   oval(-15,1,17,13,'#ffb056');oval(-16,6,11,7,'#ffdfaa');
+   for(const u of [-26,-11]){rect(u,0,6,2,dark);dot(u+3,2,dark)}
+   rect(-18,4,4,2,'#782536');
+   oval(9,12,26,6,'#f29c4a');oval(-15,11+Math.sin(t)*2,10,5,'#ffdb92');
+ });
+}
+function drawStudy(canvas,i,t,done=false){
+ const back=room(i);
+ const lhs=crewFace(i,false,t%4<.14,done),rhs=crewFace(i,true,(t+.95)%4.4<.14,done);
+ useCanvas(canvas);ctx.drawImage(back,0,0);
+ randomState=472;
+ for(let j=0;j<83;j++){
+   const x=243+195*rnd(),y=110+34*rnd();
+   if(Math.sin(t*2+j)>.3)rect(x+Math.sin(t+j)*3,y,2+rnd()*5,1,Math.abs(x-335)<24?'#ffebac':'#f49080');
+ }
+ for(let j=0;j<32;j++){
+   const x=244+190*rnd(),y=12+32*rnd();
+   if(Math.cos(j+t*1.7)>.66){rect(x,y-1,1,3,shine);rect(x-1,y,3,1,shine)}
+ }
+ sailboat(308+9*Math.sin(.29*t),128+Math.cos(2*t),'#ed4e33');
+ const y=56+12*Math.sin(t*.8);
+ poly([[386,56],[294,y-6],[294,y+12]],'#ffdc8626');
+ halo(386,56,16,'#ffc6559a');
+ lantern(84,64,t);lantern(596,64,t+.4);
+ for(const [x,pic,k] of [[188,lhs,0],[492,rhs,1]]){
+   const dy=Math.round(Math.sin(t*2+k)*1.2);
+   oval(x,137,65,32,'#301c3188');ctx.drawImage(pic,x-55,21+dy);
+ }
+ rect(0,154,WIDTH,40,'#341d31');
+ for(let j=0;j<4;j++){
+   rect(0,156+j*10,WIDTH,9,j%2?'#91452e':'#713239');
+   for(let n=0;n<160;n++)rect(rnd()*WIDTH,156+j*10+rnd()*7,6+rnd()*39,1,pick(['#5f2e3455','#c0754055']));
+ }
+ bookStack(14,162);bookStack(594,160);cat(555,159,t);
+ ledger();halo(340,165,66,'#ffb63a48');
+ placeAt(260,164,()=>{
+   rect(-8,-13,16,14,dark);rect(-5,-11,10,7,'#396077');rect(-7,-15,14,3,'#ffbd56');
+   line(3,-9,20,-44,'#fff0b4',2);
+   for(let j=0;j<13;j++)line(9+j,-21-j*2,17+j,-25-j*2,'#ffe399',2);
+ });
+ for(let j=0;j<27;j++){
+   const s=(j/27+t*.15)%1;
+   const x=340+Math.sin(j*68+t)*(58-19*s),y=161-s*46;
+   if(Math.sin(t*2+j)>.2)dot(x,y,shine);
+ }
+}
+
+// Three little landscape engravings for the tidal logbooks.
+function engraving(canvas,k){
+ useCanvas(canvas);randomState=29+k;
+ const paper=['#8acbc4','#feb69a','#d6d570'][k];
+ rect(0,0,72,52,paper);oval(50,14,8,8,'#fff1b5');
+ for(let j=0;j<26;j++)rect(rnd()*71,rnd()*19,1+rnd()*16,1,'#fff0cf92');
+ poly([[0,16],[15,9],[25,20],[38,15],[50,22],[72,12],[72,37],[0,34]],['#478589','#a86256','#769053'][k]);
+ if(k<2){
+   stripe(22,52,['#327792','#55b8b6','#a4debc'],72);
+   for(let j=0;j<48;j++)rect(rnd()*72,22+rnd()*30,rnd()*11,1,pick(['#73dabc','#fff9bcaa','#327f87']));
+   if(!k)sailboat(32,39,'#de4a2a');
+   else{
+     poly([[0,45],[72,23],[72,52],[0,52]],'#fff5ad');
+     poly([[0,49],[72,28],[72,52],[0,52]],'#f6bd6c');
+     for(const [x,y,s] of [[31,43,1.1],[50,35,.78],[59,46,.63]]){
+       placeAt(x,y,()=>{
+         ctx.scale(s,s);oval(0,1,11,3,'#bd6339');
+         poly([[-12,-8],[-6,-15],[6,-15],[12,-8],[3,2],[-3,2]],'#893a45');
+         poly([[-10,-8],[-6,-13],[6,-13],[10,-8],[2,0],[-2,0]],'#f58066');
+         for(let j=-2;j<3;j++)line(0,0,j*4,-12+Math.abs(j)*2,'#fff0cf');
+       });
+     }
+   }
+ }else{
+   rect(0,23,72,29,'#b67838');
+   for(let row=0;row<6;row++){
+     for(let n=0;n<12;n++){
+       const x=n*6+row%2*2,y=28+row*5+Math.round(Math.sin(n*.34)*4);
+       line(x,y,x-1,y-7,'#874023');oval(x,y-6,2,4,pick(['#f8ae36','#ffdc5d','#e38b2a']));dot(x,y-8,'#fff4aa',2);
+     }
+   }
+   hut(14,24,'#bb4631');
+ }
+}
+
+const $=id=>document.getElementById(id),panel=$('dialog'),KEY='tide-legacy-1';
+const glyphs={
+ book:'M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15',
+ wood:'M3 4h18v16H3zM6 8h12M6 12h8M6 16h6',
+ leaf:'M3 21l5-1L21 7l-4-4L4 16zM14 6l4 4M4 16l4 4',
+ fog:'M4 6h14M2 10h12m3 0h5M6 14h16M3 18h13',
+ flag:'M5 21V3l14 4-14 5',
+ arrow:'M3 12h17M14 5l7 7-7 7',
+ moon:'M17 4a9 9 0 1 0 3 14A10 10 0 0 1 17 4z',
+ tick:'M3 13l6 6L21 5'
+};
+const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${glyphs[k]}" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/></svg>`;
+const button=(id,label,cls='paperBtn')=>`<button id="${id}" class="${cls}">${label}</button>`;
+const fresh=(seed=52,turn=true)=>({seed,turn,i:0,choices:[],slots:[-1,-1],reading:false});
+function restore(s){
+ if(!s||!validSeed(s.seed)||typeof s.turn!=='boolean'||!FOUR.includes(s.i)||
+    !Array.isArray(s.choices)||s.choices.length>4||!s.choices.every(validPlan)||
+    s.i>s.choices.length||typeof s.reading!=='boolean'||(s.reading&&!validPlan(s.choices[s.i]))||
+    !Array.isArray(s.slots)||s.slots.length!==2||!s.slots.every(k=>[-1,0,1,2].includes(k))||
+    (s.slots[0]>=0&&s.slots[0]===s.slots[1]))return null;
+ const {seed,turn,i,choices,slots,reading}=s;
+ return {seed,turn,i,choices,slots,reading};
+}
+let state=fresh(),world,saved=false,clock=1.3,frame=0;
+try{state=restore(JSON.parse(localStorage.getItem(KEY)))||state}catch{}
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(state));saved=true}catch{saved=false}
+}
+const planIndex=()=>plans.findIndex(p=>p[0]===state.slots[0]&&p[1]===state.slots[1]);
+const roleClass=k=>['wood','leaf','blank'][k]||'';
+const real=(i=state.i)=>world[i].options[state.choices[i]];
+const amounts=note=>note.notes.filter(n=>n.k===note.favorite).map(n=>n.qty);
+const fixed=n=>n.toFixed(1);
+function switchIsland(i,reading=true){
+ if(!FOUR.includes(i)||i>state.choices.length)return;
+ state.i=i;const k=state.choices[i];
+ state.reading=reading&&validPlan(k);
+ state.slots=validPlan(k)?plans[k].slice(0,2):[-1,-1];
+ render();window.scrollTo(0,0);
+}
+function stamp(t,slot){
+ const v=state.slots;
+ if(v[slot]===t)v[slot]=-1;
+ else{if(v[1-slot]===t)v[1-slot]=-1;v[slot]=t}
+ drawBoard();save();
+}
+function describeSignal(note){
+ return `<span class="inline signal ${['','steady','drift'][note.signal]}">${icon(note.signal?'flag':'fog')}${clues[note.signal]}</span>`;
+}
+function selectCard(n){
+ const k=state.slots.indexOf(n.t),a=amounts(n);
+ return `<article class="${roleClass(k)}">
+  <div class="who"><canvas data-job="${n.favorite}" width="72" height="52"></canvas>
+   <div><div class="row"><h3 class="cardTitle">${tides[n.t]}</h3>${describeSignal(n)}</div>
+   <p>师傅首选<strong>${jobs[n.favorite]}</strong></p></div>
+  </div>
+  <div class="details"><span>试过 ${a.length} 次 · 均收 ${fixed(sum(a)/a.length)} 份</span>${button('note'+n.t,'翻原页 ›','flat')}</div>
+  <div class="actions">${['刻木牌','抄活页'].map((label,j)=>`<button id="assign${n.t}-${j}" aria-pressed="${k===j}">${icon(k===j?'tick':roleClass(j))}${label}</button>`).join('')}</div>
+ </article>`;
+}
+function reviewCard(n){
+ const v=real().results[n.t],k=v.kind;
+ const verdict=k===0?'按木牌照办了 12 次':v.firstOther?'第 '+v.firstOther+' 天首次没用旧法':'十二次都选了师傅的做法';
+ return `<article class="${roleClass(k)}">
+   <div class="who"><canvas data-job="${v.final}" width="72" height="52"></canvas>
+    <div><div class="row"><h3 class="cardTitle">${tides[n.t]} · ${roles[k]}</h3></div>
+    <p>${n.favorite===v.final?'仍首选':'从'+short[n.favorite]+'到'}<strong>${short[v.final]}</strong></p></div></div>
+   <div class="details"><span>${verdict}</span>${button('note'+n.t,'翻原页 ›','flat')}</div>
+   <div class="score"><span>${v.changed?'水路改变':'水路未变'} · 缺 <strong>${v.lost}</strong> 份</span>${button('trace'+n.t,'看 12 次记录 ›','flat')}</div>
+ </article>`;
+}
+function drawBoard(){
+ const {i,reading}=state,n=ports[i],w=world[i],id=planIndex(),finish=i===3;
+ let line=n.line,hint,tools;
+ if(!state.turn&&i>=2)line=i===2?'今年潮路平稳。哪些经验可以放心刻成木牌？':'南星接手时海况如旧。留一页让他亲自去试吧。';
+ if(reading){
+   const run=real(),first=run.results.find(v=>v.kind===1);
+   line='师傅，'+tides[first.t]+'那页我'+(first.favorite!==first.final?'改过了。现在我更想去'+short[first.final]+'。':'也试过了。我和你一样，最信'+short[first.final]+'。');
+   hint=`接班 36 天　共收 <b>${run.harvest}</b> 份　缺粮 <b>${run.lost}</b> 份`;
+   tools=button('rewrite','重新交班','outline')+button('forward',(finish?'查看四岛结局':'下一座岛')+icon('arrow'),'gold');
+ }else{
+   hint=id<0?'选一页<b>刻木牌</b>照办，另一页<b>抄活页</b>可修改。剩下一页从头学。':
+    `木牌 · <b>${tides[plans[id][0]]}</b>　活页 · <b>${tides[plans[id][1]]}</b>　留白 · <b>${tides[plans[id][2]]}</b>`;
+   tools=`<button id="send" class="gold" ${id<0?'disabled':''}>交给${n.pupil} ${icon('arrow')}</button>`;
+ }
+ $('board').innerHTML=`<div class="message"><span class="badge">${icon(reading?'book':'moon')}${reading?n.pupil+'的回信':'第 '+n.last+' 天 · '+n.master}</span>
+  <p>${line}</p></div>
+  <div class="cards">${w.notes.map(reading?reviewCard:selectCard).join('')}</div>
+  <footer><div id="hint" aria-live="polite">${hint}</div><div class="menu">${tools}</div></footer>`;
+ for(const canvas of document.querySelectorAll('[data-job]'))engraving(canvas,+canvas.dataset.job);
+ for(const t of ABC){
+   $('note'+t).onclick=()=>original(i,t);
+   if(reading)$('trace'+t).onclick=()=>trace(i,t);
+   else for(const k of [0,1])$('assign'+t+'-'+k).onclick=()=>{stamp(t,k);$('assign'+t+'-'+k).focus({preventScroll:true})};
+ }
+ if(reading){
+   $('rewrite').onclick=()=>switchIsland(i,false);
+   $('forward').onclick=()=>finish?ending():switchIsland(i+1);
+ }else $('send').onclick=()=>{
+   if(id<0)return;
+   state.choices[i]=id;state.reading=true;render();window.scrollTo(0,0);
+ };
+}
+function render(){
+ const {i,reading,choices}=state,n=ports[i];
+ $('stages').innerHTML=ports.map((p,k)=>`<button id="port${k}" class="${k===i?'active':k<choices.length?'sent':''}" ${k>choices.length?'disabled':''}><i></i>${p.island}</button>`).join('<span></span>');
+ for(const k of FOUR)$('port'+k).onclick=()=>{if(k!==i)switchIsland(k)};
+ $('left').innerHTML='<small>师傅</small>'+n.master;
+ $('right').innerHTML='<small>接班人</small>'+n.pupil;
+ drawStudy($('scene'),i,clock,reading);drawBoard();save();
+}
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+function animate(now){
+ if(!document.hidden&&!panel.open&&!still.matches&&now-frame>60){
+   frame=now;clock=1.3+now/1000;drawStudy($('scene'),state.i,clock,state.reading);
+ }
+ requestAnimationFrame(animate);
+}
+
+function show(title,html){
+ $('title').textContent=title;
+ $('sheet').innerHTML=html;
+ if(!panel.open)panel.showModal();
+ panel.scrollTop=0;$('close').focus({preventScroll:true});
+}
+$('close').onclick=()=>panel.close();
+panel.onclick=e=>{
+ if(e.target!==panel)return;
+ const r=panel.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close();
+};
+const calendar=()=>`日历 ${state.seed} · ${state.turn?'第 43 天洋流改道':'水路不变'}`;
+const table=(head,rows)=>`<table><thead><tr>${head.map(h=>'<th>'+h+'</th>').join('')}</tr></thead>
+ <tbody>${rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table>`;
+const dayLabel=d=>state.turn&&d>=SHIFT?`<b class="drift">${d}*</b>`:d;
+function original(i,t){
+ const n=world[i].notes[t],p=ports[i];
+ show(p.master+'的原页 · '+tides[t],`
+  <div class="row"><b>${p.island} · 共 ${n.notes.length} 次</b>${describeSignal(n)}</div>
+  ${table(['做法','次数','实收均值','估计'],n.values.map((v,k)=>{
+    const qty=n.notes.filter(x=>x.k===k).map(x=>x.qty);
+    return [jobs[k]+(k===n.favorite?' ✓':''),v.count,qty.length?fixed(sum(qty)/qty.length):'—',fixed(v.mean)];
+  }))}
+  <p class="note">✓ 是试过的做法中估计最高的一项。每项先按收获 5.5 份记一笔，再同实际收成一起取平均。浮标提示改道的影响，偶尔会报错。</p>
+  <h3>逐日笔记</h3>
+  ${table(['第几天','做法','收成'],n.notes.map(x=>[dayLabel(x.day),jobs[x.k],x.qty+' 份']))}
+  ${state.turn&&p.last>=SHIFT?'<p class="note">* 洋流改道后才记下的收成。</p>':''}
+  ${state.reading?button('toTrace','读'+p.pupil+'的记录 '+icon('arrow')):''}`);
+ if(state.reading)$('toTrace').onclick=()=>trace(i,t);
+}
+function trace(i,t){
+ const run=real(i),v=run.results[t],p=ports[i];
+ const days=run.events.filter(x=>x.t===t);
+ const rows=days.map(x=>[button('day'+x.day,dayLabel(x.day),'flat day'),
+  (x.day===v.firstOther?'◇ ':'')+short[x.k],x.qty,x.stock,x.lost||'–',
+  v.kind===0?'固定':fixed(x.prior)+' → '+fixed(x.after)]);
+ show(p.pupil+'的记录 · '+tides[t],`
+  <div class="row"><b>${roles[v.kind]} · ${methods[v.kind]}</b>${describeSignal(world[i].notes[t])}</div>
+  <p>${v.changed?'这条水路在第 43 天变了。':'这条水路一直没变。'}师傅首选${short[v.favorite]}，期末首选${short[v.final]}。这 12 天共收 <b>${v.harvest}</b> 份，缺 <b>${v.lost}</b> 份。</p>
+  ${table(['点日期','做法','收','存','缺','本次估计'],rows)}
+  <p class="note">${state.turn?'* 第 43 天起的记录。':''}${v.firstOther?'◇ 首次没用旧法。':''}存粮由三种潮位共用。点击日期，可查当时的打分和换一种传法的结果。</p>
+  ${button('toNote','翻看'+p.master+'的原页')}`);
+ $('toNote').onclick=()=>original(i,t);
+ for(const e of days)$('day'+e.day).onclick=()=>explain(i,t,e.day);
+}
+function explain(i,t,day){
+ const a=world[i],run=real(i),n=a.notes[t],page=inherit(n,run.policy[t]);
+ const e=run.events.find(v=>v.day===day);
+ if(e.kind!==0){
+   for(const v of run.events){
+     if(v.day===day)break;
+     if(v.t===t)learn(page,v.k,v.qty);
+   }
+ }
+ const locked=e.kind===0,fmt=x=>x.toFixed(2);
+ const rows=page.map((v,k)=>{
+   const bonus=explore(v);
+   return [short[k]+(k===e.k?' ✓':''),fmt(v.mean),locked?'—':v.weight,
+           locked?'—':fmt(bonus),locked?'—':fmt(v.mean+bonus)];
+ });
+ const contrasts=a.controls.map((c,k)=>{
+   const test=c.events.find(v=>v.day===day);
+   return [roles[k]+(k===e.kind?' ✓':''),short[test.k],test.qty,c.results[t].harvest];
+ });
+ const leader=bestIndex(page.map(v=>v.mean));
+ let reason=locked?'木牌刻着师傅的首选，不再重新打分。':
+   '探索分为 2.8 除以权重的平方根。总分取估计加探索分，按未舍入的数值选择最高项。';
+ if(!locked&&leader!==e.k)reason+=short[leader]+'的估计虽高，'+short[e.k]+'因为试得少，总分占优。';
+ show('第 '+day+' 天 · '+tides[t]+'决策',`
+ <p>${ports[i].pupil}拿着${roles[e.kind]}，选了<b>${jobs[e.k]}</b>，当天收获 <b>${e.qty} 份</b>。</p>
+ <h3>出发前知道什么</h3>
+ ${table(['做法','估计','权重','探索分','总分'],rows)}
+ <p class="note">${reason}</p>
+ <h3>如果交班时换一种传法</h3>
+ ${table(['本页','当天做法','当天收成','12 次共收'],contrasts)}
+ <p class="note">每种传法都从接班第一天重新学起。这里仅比较${tides[t]}的收成，不计另外两页和粮仓。✓ 为本次实际选择。</p>
+ ${button('backTrace','‹ 回到 12 次记录')}`);
+ $('backTrace').onclick=()=>{trace(i,t);$('day'+day).focus()};
+}
+$('help').onclick=()=>show('怎样交班',`
+ <p>四位师傅分别在第 30、36、42、48 天退休。每人留下涨潮、退潮、平潮三页记录。给每位接班人分配一块木牌、一张活页，剩下一页自动留白。</p>
+ ${table(['留给后人','接班后怎么做'],roles.map((role,k)=>[role,methods[k]]))}
+ <p>点同一按钮可以撤销。翻原页能看到师傅试过什么。木牌会锁定首选，活页会带走三项估计，每项最多带 3 笔的权重。留白只带走每项 5.5 份的初始猜测。</p>
+ <h3>浮标能信吗？</h3>
+ <p>${state.turn?'第 43 天部分水路会改变。浮标偏移意味着这页旧经验可能过时。每五个信号约有一个被雾挡住，看得清的约有八成可靠。':'这次水路保持不变，浮标都很平稳。'}每天的天气仍会影响收成。</p>
+ <h3>缺粮越少越好</h3>
+ <p>每位新人独立过 36 天。每天要吃 6 份，余粮最多存 3 份。遇到活页或留白，新人偏爱估计高、试得少的做法，吃完才修正估计。四岛不共用粮仓。</p>
+ <p>读完回信可以重新交班。四岛完成后，打开传承簿能对照所有传法、保存纪念画，也能换日历重玩。</p>`);
+function logBook(){
+ const complete=state.choices.length===4;
+ show('传承簿',`<p>${calendar()}</p>
+  ${table(['岛屿','交班','缺粮','回信'],ports.map((p,i)=>[
+   p.island,p.master+' → '+p.pupil,real(i)?real(i).lost+' 份':'—',
+   real(i)?button('visit'+i,'查看 ›','flat'):'待交班']))}
+  <p class="note">${saved?'已在本浏览器自动保存。':'浏览器未允许存档，关闭后进度会丢失。'}回到别的岛前请先交班，未交出的改动不会保留。</p>
+  <div class="menu">${complete?button('result','查看四岛结局','gold'):''}${button('reset','重玩或换日历')}</div>`);
+ state.choices.forEach((_,i)=>$('visit'+i).onclick=()=>{panel.close();switchIsland(i)});
+ if(complete)$('result').onclick=ending;
+ $('reset').onclick=()=>{
+   show('换一本日历',`<form id="restart">
+     <label>日历编号（1 至 9999）<input type="number" id="seed" required min="1" max="9999" value="${state.seed}"></label>
+     <label><input id="turn" type="checkbox" ${state.turn?'checked':''}> 第 43 天洋流改道</label>
+     <p>相同编号会重现相同的潮汐与天气。重新开始会覆盖这次交班的进度。</p>
+     <div class="menu">${button('confirm','确认重新开始','gold')}<button type="button" class="paperBtn" id="cancel">取消</button></div>
+    </form>`);
+   $('cancel').onclick=logBook;
+   $('restart').onsubmit=e=>{
+     e.preventDefault();const seed=$('seed').valueAsNumber;
+     if(!validSeed(seed))return;
+     state=fresh(seed,$('turn').checked);world=experiment(state.seed,state.turn);
+     panel.close();render();window.scrollTo(0,0);
+   };
+ };
+}
+$('log').innerHTML=icon('book')+'传承簿';
+$('log').onclick=logBook;
+
+
+const planText=id=>plans[id].map((t,k)=>roles[k]+' · '+tides[t]).join('　');
+function download(blob,ext){
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='灯塔传书-'+state.seed+(state.turn?'-改道':'-平稳')+'.'+ext;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function postcard(stats){
+ const card=surface(1360,1060),hero=surface(WIDTH,HEIGHT),c=card.getContext('2d');
+ c.imageSmoothingEnabled=false;drawStudy(hero,0,1.3,true);
+ c.fillStyle='#211c32';c.fillRect(0,0,1360,1060);
+ c.drawImage(hero,0,0,1360,388);
+ const write=(s,x,y,size,ink='#fff1cf',weight=600)=>{
+   c.fillStyle=ink;c.font=weight+' '+size+'px system-ui, sans-serif';c.fillText(s,x,y);
+ };
+ write('灯塔传书',62,461,48,'#ffda85',850);
+ write(calendar(),310,457,26);
+ write('缺粮 '+stats.lost+' 份   ·   第 '+stats.rank+' / '+stats.all+' 名',850,457,30,'#9ae2cc');
+ ports.forEach((p,i)=>{
+   const y=497+119*i;
+   c.fillStyle='#f8e6bd';c.fillRect(62,y,1236,108);
+   c.fillStyle='#9c573d';c.fillRect(62,y,8,108);
+   c.drawImage(crewFace(i,true,false,true),88,y+6,80,99);
+   write(p.island,197,y+47,30,'#422839',800);
+   write(p.master+' → '+p.pupil,198,y+83,22,'#754831');
+   plans[state.choices[i]].forEach((t,k)=>{
+     write(roles[k]+' · '+tides[t],404+k*224,y+47,26,['#903923','#176464','#5d4965'][k]);
+     const v=real(i).results[t];
+     write(short[v.favorite]+' → '+short[v.final],404+k*224,y+83,21,'#71452e');
+   });
+   write('缺 '+real(i).lost+' 份',1112,y+69,30,'#8d3d29',800);
+ });
+ write('四岛交班记    /    每岛 36 天    ·    合计需求 864 份',64,1021,24);
+ write('INSTANT  CREATIVE  LAB    /    14',945,1021,20,'#e0ac80');
+ card.toBlob(blob=>{if(blob)download(blob,'png')});
+}
+function ending(){
+ const stats=compareAll(world,state.choices);
+ if(!stats)return;
+ const alt=experiment(state.seed,!state.turn),other=compareAll(alt,state.choices);
+ show('四岛回信 · '+(stats.rank===1?'本局最优':'交班结算'),`
+ <div class="row"><b>${calendar()}</b><span>四岛共需 864 份</span></div>
+ <div class="stats">
+  <div>合计缺粮<strong>${stats.lost} 份</strong></div>
+  <div>传法排名<strong>${stats.rank} / ${stats.all}</strong></div>
+  <div>最少缺粮<strong>${stats.best} 份</strong></div>
+ </div>
+ <p class="note">含你在内，共 ${stats.tied} 种传法同分。全部传法平均缺 ${fixed(stats.mean)} 份，最多缺 ${stats.worst} 份。</p>
+ ${table(['回到岛上','你的缺粮','最少','本岛最佳传法之一'],ports.map((p,i)=>{
+   const v=world[i];
+   return [button('again'+i,p.island+' ›','flat'),real(i).lost,v.options[v.best].lost,
+   '木'+tides[plans[v.best][0]]+' · 活'+tides[plans[v.best][1]]];
+ }))}
+ <p class="note">木代表木牌，活代表活页，剩下一页留白。点击岛名可以重试。</p>
+ <h3>如果四岛都只用一种办法</h3>
+ <div class="stats alt">${roles.map((role,k)=>`<div>全用${role}<strong>缺 ${stats.controls[k]} 份</strong></div>`).join('')}</div>
+ <p class="note">以上三种假设不限材料，不参加排名。保留你选的潮位分配，换成<b>${state.turn?'水路不变':'第 43 天改道'}</b>，合计缺 <b>${other.lost}</b> 份。师傅的经历也会随海况重算。</p>
+ <div class="menu">${button('image','保存纪念画','gold')}${button('data','导出记录 JSON')}${button('book','传承簿')}</div>`);
+ for(const i of FOUR)$('again'+i).onclick=()=>{panel.close();switchIsland(i,false)};
+ $('book').onclick=logBook;
+ $('image').onclick=()=>postcard(stats);
+ $('data').onclick=()=>{
+   const data={version:1,calendar:calendar(),seed:state.seed,turn:state.turn,
+     choices:state.choices,tides,jobs,roles,plans,clues,stats,oppositeRegime:other,
+     islands:world.map((v,i)=>({master:ports[i].master,pupil:ports[i].pupil,island:ports[i].island,
+       notes:v.notes,selection:planText(state.choices[i]),report:real(i),lossByPlan:v.options.map(x=>x.lost)}))};
+   download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'json');
+ };
+}
+world=experiment(state.seed,state.turn);
+render();requestAnimationFrame(animate);
+document.body.dataset.ready='yes';
+
+</script>
+</body>
+</html>

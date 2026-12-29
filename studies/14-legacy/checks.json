@@ -1,0 +1,159 @@
+{
+  "seeds": [
+    701,
+    828
+  ],
+  "calendars": 128,
+  "masters": 39936,
+  "days": 331776,
+  "changedPages": 731,
+  "reported": 1231,
+  "accurate": 990,
+  "ranked": 331776,
+  "stable": {
+    "means": {
+      "wood": 2.523,
+      "paper": 4.016,
+      "blank": 48.594,
+      "uniform": 14.191,
+      "signalPaper": 14.191,
+      "signalBlank": 14.191,
+      "oracle": 6.766,
+      "worst": 22.727
+    },
+    "woodVsPaper": {
+      "less": 57,
+      "equal": 65,
+      "more": 6
+    },
+    "paperVsBlank": {
+      "less": 128,
+      "equal": 0,
+      "more": 0
+    },
+    "signalPaperVsUniform": {
+      "less": 0,
+      "equal": 128,
+      "more": 0
+    },
+    "signalBlankVsUniform": {
+      "less": 0,
+      "equal": 128,
+      "more": 0
+    },
+    "signalPaperVsSignalBlank": {
+      "less": 0,
+      "equal": 128,
+      "more": 0
+    }
+  },
+  "shifted": {
+    "means": {
+      "wood": 156.5,
+      "paper": 48.398,
+      "blank": 58.586,
+      "uniform": 78.555,
+      "signalPaper": 64.702,
+      "signalBlank": 58.104,
+      "oracle": 34.492,
+      "worst": 132.352
+    },
+    "woodVsPaper": {
+      "less": 0,
+      "equal": 0,
+      "more": 128
+    },
+    "paperVsBlank": {
+      "less": 86,
+      "equal": 3,
+      "more": 39
+    },
+    "signalPaperVsUniform": {
+      "less": 108,
+      "equal": 2,
+      "more": 18
+    },
+    "signalBlankVsUniform": {
+      "less": 117,
+      "equal": 1,
+      "more": 10
+    },
+    "signalPaperVsSignalBlank": {
+      "less": 28,
+      "equal": 5,
+      "more": 95
+    }
+  },
+  "example52": {
+    "best": [
+      3,
+      4,
+      0,
+      2
+    ],
+    "shifted": {
+      "lost": 13,
+      "controls": [
+        128,
+        30,
+        34
+      ],
+      "best": 13,
+      "worst": 117,
+      "rank": 1,
+      "tied": 1,
+      "all": 1296,
+      "better": 0,
+      "mean": 53.5
+    },
+    "stableSameChoices": {
+      "lost": 1,
+      "controls": [
+        0,
+        4,
+        22
+      ],
+      "best": 0,
+      "worst": 16,
+      "rank": 49,
+      "tied": 192,
+      "all": 1296,
+      "better": 48,
+      "mean": 5.833333333333333
+    },
+    "losses": [
+      [
+        15,
+        29,
+        5,
+        3,
+        23,
+        9
+      ],
+      [
+        13,
+        4,
+        29,
+        12,
+        0,
+        1
+      ],
+      [
+        6,
+        11,
+        21,
+        31,
+        21,
+        17
+      ],
+      [
+        8,
+        6,
+        4,
+        5,
+        20,
+        28
+      ]
+    ]
+  }
+}
