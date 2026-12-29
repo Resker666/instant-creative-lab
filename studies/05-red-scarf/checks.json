@@ -1,0 +1,153 @@
+{
+  "hz": 240,
+  "samplesPerCondition": 1921,
+  "FPS": 24,
+  "TOTAL": 192,
+  "steps": 8,
+  "groups": 44,
+  "triangles": 18956,
+  "loose": {
+    "maxStanceRangeMM": 140.174124,
+    "meanStanceRangeMM": 96.243333,
+    "maxTargetOffsetMM": 87.312864,
+    "groundMisses": 0,
+    "minBootHeightMM": 0,
+    "peakBootClearanceMM": 142.770143,
+    "maxLegLengthErrorM": 3.885780586188048e-16,
+    "maxRibbonLengthErrorM": 4.579669976578771e-16,
+    "stances": [
+      {
+        "foot": "R",
+        "start": 0.625,
+        "end": 0.65,
+        "rangeMM": 0.327718
+      },
+      {
+        "foot": "L",
+        "start": 0.625,
+        "end": 1.208333,
+        "rangeMM": 140.174124
+      },
+      {
+        "foot": "R",
+        "start": 1.158333,
+        "end": 1.766667,
+        "rangeMM": 134.884954
+      },
+      {
+        "foot": "L",
+        "start": 1.720833,
+        "end": 2.329167,
+        "rangeMM": 118.073171
+      },
+      {
+        "foot": "R",
+        "start": 2.279167,
+        "end": 2.8875,
+        "rangeMM": 119.864966
+      },
+      {
+        "foot": "L",
+        "start": 2.8375,
+        "end": 3.45,
+        "rangeMM": 119.868552
+      },
+      {
+        "foot": "R",
+        "start": 3.4,
+        "end": 4.008333,
+        "rangeMM": 119.868552
+      },
+      {
+        "foot": "L",
+        "start": 3.958333,
+        "end": 4.566667,
+        "rangeMM": 110.577725
+      },
+      {
+        "foot": "R",
+        "start": 4.520833,
+        "end": 5.104167,
+        "rangeMM": 98.657508
+      },
+      {
+        "foot": "L",
+        "start": 5.079167,
+        "end": 5.104167,
+        "rangeMM": 0.136064
+      }
+    ]
+  },
+  "locked": {
+    "maxStanceRangeMM": 0,
+    "meanStanceRangeMM": 0,
+    "maxTargetOffsetMM": 0,
+    "groundMisses": 0,
+    "minBootHeightMM": 0,
+    "peakBootClearanceMM": 142.770143,
+    "maxLegLengthErrorM": 3.885780586188048e-16,
+    "maxRibbonLengthErrorM": 4.579669976578771e-16,
+    "stances": [
+      {
+        "foot": "R",
+        "start": 0.625,
+        "end": 0.65,
+        "rangeMM": 0
+      },
+      {
+        "foot": "L",
+        "start": 0.625,
+        "end": 1.208333,
+        "rangeMM": 0
+      },
+      {
+        "foot": "R",
+        "start": 1.158333,
+        "end": 1.766667,
+        "rangeMM": 0
+      },
+      {
+        "foot": "L",
+        "start": 1.720833,
+        "end": 2.329167,
+        "rangeMM": 0
+      },
+      {
+        "foot": "R",
+        "start": 2.279167,
+        "end": 2.8875,
+        "rangeMM": 0
+      },
+      {
+        "foot": "L",
+        "start": 2.8375,
+        "end": 3.45,
+        "rangeMM": 0
+      },
+      {
+        "foot": "R",
+        "start": 3.4,
+        "end": 4.008333,
+        "rangeMM": 0
+      },
+      {
+        "foot": "L",
+        "start": 3.958333,
+        "end": 4.566667,
+        "rangeMM": 0
+      },
+      {
+        "foot": "R",
+        "start": 4.520833,
+        "end": 5.104167,
+        "rangeMM": 0
+      },
+      {
+        "foot": "L",
+        "start": 5.079167,
+        "end": 5.104167,
+        "rangeMM": 0
+      }
+    ]
+  }
+}

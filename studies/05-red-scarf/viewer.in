@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海风来信 · Instant Creative Lab 05</title>
+<style>
+:root{color-scheme:light;--paper:#faf6ed;--ink:#162f42;--muted:#536777;--line:#dcd6ca;--red:#bd442b;--teal:#186566}
+*{box-sizing:border-box}
+body{margin:0 auto;background:var(--paper);color:var(--ink);max-width:1420px;width:92%;font:15px/1.65 system-ui,"PingFang SC",sans-serif;padding:clamp(18px,4vh,44px) 0}
+header,footer,.row,.brand,.transport,.modes,label,.readout{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:1px solid var(--line);padding-bottom:16px;margin-bottom:clamp(20px,4vh,44px);font-weight:650;letter-spacing:.08em}
+.brand svg{width:39px;height:33px}.tag,output,time,.cap{font:600 13px/1.6 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.tag,.cap{color:var(--red);letter-spacing:.1em}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(295px,26vw,372px);gap:clamp(28px,4vw,70px);align-items:center}
+.player{min-width:0}.stage{border-radius:12px;overflow:hidden;position:relative;background:#293c53;aspect-ratio:4/3;isolation:isolate}
+canvas,.message{position:absolute;inset:0;width:100%;height:100%}#canvas{cursor:grab;touch-action:none}#canvas:active{cursor:grabbing}
+#guide{pointer-events:none}.message{display:grid;place-items:center;padding:24px;color:#fff7ed;pointer-events:none;text-align:center}[hidden]{display:none!important}
+button,input{font:inherit;color:inherit;accent-color:var(--red);cursor:pointer;margin:0}button{font-size:14px;font-weight:650;line-height:1.4;border:1px solid var(--line);padding:10px 14px;border-radius:8px;background:transparent}
+button:hover{background:#eee7d9}button:focus-visible,input:focus-visible{outline:3px solid #dc7e42;outline-offset:3px}
+.transport{padding:14px 0 0}.transport button{padding:7px 9px;height:40px;min-width:40px;display:flex;align-items:center;justify-content:center;gap:5px}
+#play{background:var(--ink);color:white;min-width:98px;border:0}#play:hover{background:#32516a}
+.transport svg{width:17px;height:17px;fill:currentColor}.transport input{min-width:30px;flex:1}
+input[type=range]{height:25px}time{white-space:nowrap;color:var(--muted)}#clock{color:var(--ink)}
+h1{font:700 clamp(36px,3.6vw,58px)/1.28 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.08em;margin:4px 0 10px}
+p{color:var(--muted);margin:0}.sub{margin-bottom:23px;font-size:15px}.modes{border-radius:10px;background:#ece7dd;gap:2px;padding:4px}
+.modes button{flex:1;border:0;padding:9px 0}.modes button[aria-pressed=true]{background:#fffdf9;box-shadow:0 2px 6px #263e5115}
+.readout{font-size:13px;margin:14px 0 10px}.readout span{flex:1;text-align:center;font-weight:600;border-radius:6px;padding:6px;background:#eee9dd;color:#64717a}
+.readout [data-down=yes]{background:#daebe5;color:var(--teal)}.readout strong{font-weight:600;width:38%}
+.settings{border-block:1px solid var(--line);padding:10px 0}label{font-weight:600;min-height:43px;cursor:pointer}
+input[role=switch]{appearance:none;width:40px;height:24px;background:#cec9bf;border-radius:20px;padding:3px}
+input[role=switch]::after{content:"";display:block;width:18px;height:18px;background:white;border-radius:50%;box-shadow:0 1px 4px #0002}
+input[role=switch]:checked{background:var(--teal)}input[role=switch]:checked::after{transform:translateX(16px)}
+#wind{min-width:48px;flex:1;margin:0 10px}output{color:var(--muted);min-width:39px;text-align:right}
+#inspect{padding:3px 0;border:0;border-radius:0;color:var(--teal);font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.note{font-size:13px;min-height:56px;padding-top:12px}.actions{margin-top:14px}.actions button{flex:1;border-color:#b5b5aa}.actions button:last-child{color:var(--red);border-color:#d7937e}
+footer{border-top:1px solid var(--line);margin-top:clamp(24px,4vh,46px);padding-top:16px;color:var(--muted);font-size:13px}
+@media(max-width:900px){body{max-width:680px}main{grid-template-columns:1fr;gap:22px}h1{font-size:36px}.sub{margin-bottom:14px}.note{min-height:0}footer{align-items:start;flex-direction:column;gap:4px}}
+@media(max-width:550px){.transport{gap:6px}.transport button{min-width:32px;padding:5px}#play{min-width:77px}.transport svg{width:14px}.duration{display:none}header{font-size:12px;letter-spacing:.02em;margin-bottom:16px;padding-bottom:12px}.brand{gap:6px}.brand svg{width:32px}.tag{font-size:12px}.cap{font-size:12px}time{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 44 36" fill="none" aria-hidden="true"><circle fill="#e36d43" cx="22" cy="17" r="13"/><path fill="#faf6ed" d="M2 19Q10 15 18 19T34 19L42 18V36H2Z"/><path d="M3 22Q9 18 16 22T29 22T41 22M3 29Q9 25 16 29T29 29T41 29" stroke="#163349" stroke-width="3" stroke-linecap="round"/></svg>INSTANT CREATIVE LAB</div><span class="tag">海岸实验 / 05</span></header>
+<main>
+<div class="player">
+ <div class="stage">
+  <canvas id="canvas" width="960" height="720" aria-label="一位戴红围巾的旅人沿栈桥行走，向灯塔举灯。拖动画面可绕角色旋转。"></canvas>
+  <canvas id="guide" width="960" height="720" aria-hidden="true"></canvas>
+  <div class="message" id="message" role="status">正在点亮灯塔…</div>
+ </div>
+ <div class="transport">
+  <button type="button" id="play"><svg viewBox="0 0 20 20"><path id="playIcon" d="M4 2L18 10L4 18Z"/></svg><span id="playText">播放全片</span></button>
+  <button id="prev" aria-label="上一帧" title="上一帧"><svg viewBox="0 0 20 20"><path d="M3 3H5V17H3ZM17 3V17L6 10Z"/></svg></button>
+  <button id="next" aria-label="下一帧" title="下一帧"><svg viewBox="0 0 20 20"><path d="M17 3H15V17H17ZM3 3V17L14 10Z"/></svg></button>
+  <input id="seek" type="range" min="0" max="191" value="57" aria-label="逐帧定位">
+  <time><span id="clock"></span><span class="duration"> / 8.00 s</span></time>
+ </div>
+</div>
+<aside>
+ <span class="cap">角色动画 &nbsp; / &nbsp; 24 FPS</span>
+ <h1>海风来信</h1>
+ <p class="sub">旅人沿着栈桥走了八步，停下脚步。远处的灯塔亮着，她也举起了手里的灯。</p>
+ <div class="modes" role="group" aria-label="取景">
+  <button id="coastView" aria-pressed="true">黄昏海岛</button><button id="figure" aria-pressed="false">单看角色</button>
+ </div>
+ <div class="readout"><strong id="phase"></strong><span id="L"></span><span id="R"></span></div>
+ <div class="settings">
+  <label>显示骨骼<input id="skeleton" type="checkbox" role="switch"></label>
+  <label>锁定落脚点<input id="lock" type="checkbox" role="switch" checked></label>
+  <label for="wind">海风强度<input id="wind" type="range" min="0" max="150" value="100" step="5"><output id="windValue">100%</output></label>
+ </div>
+ <p class="note" id="note">拖动画面转动视角。试着打开骨骼，逐帧观察靴底与木板的接触。</p>
+ <button id="inspect">跳到 4.83 秒，查看右脚滑动 →</button>
+ <div class="row actions"><button id="reset">复位视角</button><button id="save">保存画面 ↓</button></div>
+</aside>
+</main>
+<footer><span>沿用第四轮的海岛和灯塔，人物、动作与海面由代码实时绘制。</span><span>空格 播放或暂停 &nbsp; · &nbsp; ← → 逐帧</span></footer>
+<script>
+'use strict';
+__CODE__
+</script>
+</body>
+</html>

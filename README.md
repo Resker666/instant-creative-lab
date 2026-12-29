@@ -7,6 +7,16 @@
 > 当前进度 · 2026-12-29  
 > 本文附有一份只依赖 Python 标准库的基线脚本，已在 Python 3.12.16 下运行。它验证了五项技术步骤。**尚未在共享额度归零的 Instant 会话中完成独立试验**，暂时无法判断 Instant 的首轮成功率、修改成本和作品质量。
 
+## 海岸作品集
+
+[下载仓库](https://github.com/Resker666/instant-creative-lab/archive/refs/heads/main.zip) 并解压，双击 [index.html](index.html) 可离线体验五轮作品。第五轮的旅人从第一张插画里走了出来，在第四轮的海岛前停步举灯。
+
+[第一轮 · 五项基线](REVIEW.md)　[第二轮 · 三秒潮汐](studies/02-tide/README.md)　[第三轮 · 雾港引航](studies/03-fog-port/README.md)　[第四轮 · 归航灯塔](studies/04-beacon/README.md)　[第五轮 · 海风来信](studies/05-red-scarf/README.md)
+
+[![海风来信，戴红围巾的旅人提着灯走上栈桥](studies/05-red-scarf/poster.png)](studies/05-red-scarf/README.md)
+
+[观看八秒短片](studies/05-red-scarf/walk.mp4) · [下载角色动画 GLB](studies/05-red-scarf/traveller.glb) · [查看独立试验单](studies/05-red-scarf/TRIAL.md)
+
 ## 1. 实验边界
 
 按 OpenAI 当前[共享用量说明](https://help.openai.com/en/articles/20001733-bringing-chat-and-work-together-in-chatgpt)，Instant 文本聊天不占共享额度，仍受防滥用措施约束。即便从 Instant 开始，切换到更高推理级别或调用 [ChatGPT Images](https://help.openai.com/en/articles/11084440-images-in-chatgpt) 仍可能消耗共享额度。Plus 分批启用共享用量，以账户的「设置 → 用量」和实际限制提示为准。
