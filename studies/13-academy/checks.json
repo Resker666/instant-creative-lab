@@ -1,0 +1,144 @@
+{
+  "first": 501,
+  "last": 628,
+  "calendars": 128,
+  "decisionCount": 122880,
+  "identicalRuns": 512,
+  "foodNeededPerMode": 184320,
+  "combined": {
+    "tradition": {
+      "harvest": 156820,
+      "lost": 38281,
+      "gifts": 7380,
+      "cited": 0,
+      "switched": 0,
+      "tenDayHarvest": [
+        25904,
+        25995,
+        25756,
+        25987,
+        26741,
+        26437
+      ]
+    },
+    "personal": {
+      "harvest": 206264,
+      "lost": 7196,
+      "gifts": 5290,
+      "cited": 0,
+      "switched": 0,
+      "tenDayHarvest": [
+        31818,
+        35206,
+        36932,
+        28142,
+        36334,
+        37832
+      ]
+    },
+    "exchange": {
+      "harvest": 204695,
+      "lost": 7692,
+      "gifts": 5293,
+      "cited": 29184,
+      "switched": 5253,
+      "tenDayHarvest": [
+        32005,
+        34476,
+        36181,
+        28422,
+        36277,
+        37334
+      ]
+    },
+    "rememberHelp": {
+      "harvest": 204472,
+      "lost": 7821,
+      "gifts": 5317,
+      "cited": 29184,
+      "switched": 5118,
+      "tenDayHarvest": [
+        32035,
+        34451,
+        36172,
+        28248,
+        36264,
+        37302
+      ]
+    }
+  },
+  "meanDailyHarvestByIslandInTenDayBlocks": {
+    "tradition": [
+      5.059,
+      5.077,
+      5.03,
+      5.076,
+      5.223,
+      5.163
+    ],
+    "personal": [
+      6.214,
+      6.876,
+      7.213,
+      5.496,
+      7.096,
+      7.389
+    ],
+    "exchange": [
+      6.251,
+      6.734,
+      7.067,
+      5.551,
+      7.085,
+      7.292
+    ],
+    "rememberHelp": [
+      6.257,
+      6.729,
+      7.065,
+      5.517,
+      7.083,
+      7.286
+    ]
+  },
+  "lostVs": {
+    "personalVsTradition": {
+      "less": 125,
+      "equal": 1,
+      "more": 2
+    },
+    "exchangeVsPersonal": {
+      "less": 52,
+      "equal": 4,
+      "more": 72
+    },
+    "rememberVsExchange": {
+      "less": 54,
+      "equal": 17,
+      "more": 57
+    }
+  },
+  "memoryRedirects": 5198,
+  "example": {
+    "seed": 8,
+    "day": 8,
+    "person": 0,
+    "original": {
+      "harvest": 1624,
+      "lost": 81,
+      "gifts": 33,
+      "cited": 228,
+      "switched": 28,
+      "instructions": 0
+    },
+    "directed": {
+      "harvest": 1627,
+      "lost": 68,
+      "gifts": 37,
+      "cited": 228,
+      "switched": 26,
+      "instructions": 1
+    },
+    "nextDifference": 10
+  }
+}

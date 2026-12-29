@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142f3c">
+<title>潮汐学堂 · 群岛的六十天</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<main>
+<header>
+ <h1><svg aria-hidden="true" viewBox="0 0 36 32"><path fill="#ffbe5f" d="M16 3h2v19H4v-3h3v-3h3v-4h3V8h3zM20 3h10v3H20z"/><path fill="#ff7052" d="M20 9h2v3h3v4h3v3h3v3H20z"/><path fill="#fff5c7" d="M1 23h34v2h-4v2h-4v2H9v-2H5v-2H1z"/></svg>潮汐学堂</h1>
+ <div id="clock"></div>
+ <nav><button id="compare"><i data-i="chart"></i>学习对照</button>
+ <button id="new"><i data-i="reset"></i>新开局</button><button id="help" aria-label="玩法与规则">?</button></nav>
+</header>
+<section id="game">
+ <div id="view">
+  <canvas id="harbor" width="480" height="272" aria-label="岛民在码头记录今天的收成"></canvas>
+  <span id="location"></span>
+ </div>
+ <div id="students" aria-label="切换岛民"></div>
+ <div id="control">
+  <div class="row tools">
+   <button id="play" class="gold"></button>
+   <button id="step" title="往后一天" aria-label="往后一天"><i data-i="step"></i></button>
+   <div class="speeds"><button id="x1">1×</button><button id="x4">4×</button><button id="x12">12×</button></div>
+  </div>
+  <div id="track">
+   <label for="day"><b>第 1 天</b><span>洋流改道</span><b>第 60 天</b></label>
+   <input type="range" min="1" max="60" value="8" id="day" aria-label="选择回看日期">
+  </div>
+ </div>
+ <aside>
+  <div class="row top"><h2><i data-i="book"></i>今日手记</h2><button class="link" id="memory">翻看往事 ›</button></div>
+  <article id="entry"></article>
+  <div class="row subtitle"><b id="rankTitle">分工前的评分</b><button class="link" id="why">怎么算的？</button></div>
+  <div id="ratings"></div>
+  <div id="balance"></div>
+  <button class="teal" id="teach"></button>
+ </aside>
+</section>
+</main>
+<dialog aria-labelledby="title" id="panel">
+ <div class="row top sticky"><h2 id="title"></h2><button id="close" class="link" aria-label="关闭">×</button></div>
+ <section id="sheet"></section>
+</dialog>
+<script>
+'use strict';
+__CODE__
+</script>
+</body>
+</html>

@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#142f3c">
+<title>潮汐学堂 · 群岛的六十天</title>
+<style>:root{--ink:#142f3c;--title:#183a43;--dark:#0e2432;--cream:#fff3cc;--page:#fff5da;--aqua:#85ddd0;--gold:#ffce72;--teal:#146965;--rust:#ab432b;--line:#d7c49a;--body:#233e42;--mute:#506463;--serif:"Noto Serif CJK SC","Songti SC","SimSun",serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0e212d;color:var(--cream);font:16px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1540px;margin:0 auto;box-shadow:0 15px 60px #0a1f2d}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:900;letter-spacing:.05em;line-height:1.4}
+.row,header,h1,h2,button,nav,#clock,#clock span,.student,.speeds,#control,.chapter,.pair,.menu,.journey,.focus,.bars,.balance,.summary{display:flex;align-items:center}
+.row,header,#control{justify-content:space-between}
+canvas,svg{display:block}canvas{image-rendering:pixelated}svg{width:1.22em;height:1.22em;flex-shrink:0}
+header{background:#172f3d;padding:0 2.6%;height:76px;border-bottom:2px solid #355260}
+h1{font-size:clamp(25px,2.18vw,35px);gap:13px;letter-spacing:.13em}
+h1 svg{width:1.3em;height:1.3em;shape-rendering:crispEdges}
+nav,#clock{gap:12px}
+button{font:inherit;font-weight:650;font-size:15px;line-height:1.4;justify-content:center;gap:8px;color:var(--cream);background:#254554;border:1px solid #54707a;box-shadow:inset 0 2px #ffffff0d,0 3px #081e2a;cursor:pointer;min-height:39px;padding:8px 14px;border-radius:6px}
+button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #fb9241;outline-offset:2px}button:not(:disabled):active{translate:0 2px}
+@media(hover:hover){button:not(:disabled):hover{filter:brightness(1.14)}.sheetBtn:hover,.link:hover{color:var(--rust)}}
+nav svg{color:var(--gold)}
+#help{font:700 21px serif;padding:0;width:38px}
+#clock{font-size:18px;font-weight:bold;gap:19px}
+#clock span{font-size:16px;gap:8px;border-left:1px solid #526a76;padding-left:18px;color:var(--aqua)}
+#clock strong{font:bold 23px Georgia;color:var(--gold)}
+#game{display:grid;grid-template-columns:minmax(0,1fr) clamp(352px,32%,465px);background:var(--ink)}
+#view{position:relative;aspect-ratio:480/272;overflow:hidden;width:100%;max-height:max(34vw,calc(100svh - 302px))}
+#harbor{width:100%;height:100%;position:absolute;inset:0}
+#location{position:absolute;bottom:5%;left:3%;background:#0a2836e8;display:flex;align-items:center;gap:10px;border:1px solid #f4dfa899;border-radius:5px;padding:7px 13px;font-weight:600;font-size:15px;letter-spacing:.05em}
+#location svg{color:var(--gold)}
+#location small{padding-left:10px;border-left:1px solid #c6cebc73;color:#fff2c8;font-weight:500}
+#students{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:18px 3%;background:linear-gradient(#1b3d4d,#173543);border-top:3px solid #b08051}
+.student{position:relative;padding:8px;justify-content:flex-start;gap:12px;text-align:left;border:1px solid #547680;background:#214756}
+.student[aria-pressed=true]{border-color:var(--gold);background:#45544a;box-shadow:0 0 0 2px var(--gold),inset 0 2px #fff1b714,0 5px #091b27}
+.student[aria-pressed=true]:before{content:"";position:absolute;top:-19px;left:calc(50% - 7px);border:8px solid transparent;border-top-color:var(--gold)}
+.face{width:clamp(48px,4.55vw,71px);aspect-ratio:1;border-radius:4px;box-shadow:0 0 0 2px #152c37}
+.student b{display:block;font-size:clamp(16px,1.3vw,20px)}
+.student small{display:block;font-weight:500;color:#c4dfd8;font-size:14px;margin-top:4px;white-space:nowrap}
+.student[aria-pressed=true] b,.student[aria-pressed=true] small{color:#ffe2a0}
+#control{gap:5%;padding:19px 3% 24px;border-top:1px solid #375665;background:#142e3c}
+.tools{gap:9px}
+.gold,.teal{font-size:17px;min-height:47px;border-radius:6px;padding:10px 16px;font-weight:bold}
+.gold{background:linear-gradient(#ffdb8b,#ffb754);color:#3d2d23;border:1px solid #ffdf8d;box-shadow:inset 0 -3px #d9893a,0 3px #091f2a}
+#step{min-height:46px;padding:9px 12px}
+.speeds{background:#0c2532;border-radius:7px;padding:4px}
+.speeds button{color:#b3cdd0;padding:6px 11px;background:transparent;box-shadow:none;border:none}
+.speeds [aria-pressed=true]{color:#fff4d2;background:#35636f}
+#track{flex:1}#track label{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#c6d8d4}
+#track label span{color:#ffcf7d}#track label b{font-weight:500}
+#day{display:block;appearance:none;width:100%;margin:0;height:28px;cursor:pointer;background:none}
+#day::-webkit-slider-runnable-track{height:7px;background:linear-gradient(90deg,#73c9bc var(--pc),#395b6a var(--pc));border-radius:4px}
+#day::-webkit-slider-thumb{appearance:none;width:17px;height:17px;border:3px solid #fff2c7;border-radius:50%;background:#eda343;margin-top:-5px;box-shadow:0 1px 3px #153441}
+#day::-moz-range-track{height:7px;background:#579e9e}
+#day::-moz-range-thumb{background:#ffd576;border:2px solid #fff0cd}
+aside,dialog{background:linear-gradient(110deg,#ffedc593,transparent 20%),var(--page);color:var(--body);color-scheme:light}
+aside{grid-column:2;grid-row:1/4;display:flex;flex-direction:column;justify-content:space-between;gap:14px;min-width:0;border-left:4px solid #9e714b;box-shadow:inset 5px 0 #e1c78891;padding:clamp(20px,2.15vw,36px)}
+h2{color:var(--title);font-size:clamp(21px,1.65vw,27px);gap:9px}
+h2 svg{color:var(--teal)}
+.top{padding-bottom:15px;border-bottom:2px solid var(--line)}
+.link{border:0;color:var(--teal);background:transparent;box-shadow:none;padding:0;min-height:30px;font-weight:700;font-size:14px}
+.chapter{gap:15px;margin-bottom:15px}
+.chapter .face{width:74px;box-shadow:0 0 0 2px #a47049}
+.chapter h3{font-size:23px;margin-bottom:3px}
+.chapter small{font-size:14px;color:var(--mute)}
+#entry p{font-size:clamp(16px,1.28vw,20px);line-height:1.85;text-wrap:pretty}
+#entry em{color:#aa4326;font-style:normal;font-weight:bold}
+#entry button{margin-top:7px;text-align:left;justify-content:flex-start}
+.subtitle{border-top:1px dashed #c3aa76;padding-top:13px}
+.subtitle b{font-size:16px}
+#ratings{display:grid;gap:8px}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:12px;font-size:15px;line-height:1.4;padding:5px 0}
+.bars b{font:bold 18px/1.2 Georgia,serif}
+.bars span:first-child{font-weight:600}
+.bar{height:10px;border-radius:3px;background:#e8dbb8;overflow:hidden}
+.bar i{height:100%;display:block;background:#99b7a8;border-radius:3px}
+.bars.chosen{color:#a34121}.chosen .bar i{background:#e38741}
+.balance{border-radius:8px;background:#f1e3bf;padding:13px 7px;text-align:center;gap:4px}
+.balance>span{flex:1;font-size:13px;color:#4b605a}
+.balance b{display:block;color:var(--ink);font:bold 23px/1.25 Georgia,serif}
+.balance b.red,.red{color:var(--rust)}
+.balance>span+span{border-left:1px solid #d0bb8b}
+.teal{background:#196b66;color:#fff9d9;border:1px solid #0f4c4e;box-shadow:inset 0 2px #63a791,0 3px #0d4242;min-height:51px}
+#teach{width:100%}
+
+dialog{border:2px solid var(--line);padding:0;width:min(94vw,660px);max-height:89svh;box-shadow:0 0 0 4px #5d412e,0 12px 50px #06161997;border-radius:10px;overscroll-behavior:contain}
+dialog::backdrop{background:#061926a8}body:has(dialog[open]){overflow:hidden}
+.sticky{padding:14px 24px;position:sticky;top:0;background:#f3e6c5;z-index:1}
+#close{font:26px Georgia;width:34px}
+#sheet{padding:18px 24px 25px}
+#sheet h3{margin:14px 0 8px;font-size:18px}
+#sheet p{margin:10px 0;line-height:1.68}
+#sheet em{font-style:normal;color:var(--rust);font-weight:bold}
+.note,.journey small,.way small{font-size:14px;color:var(--mute);font-weight:400}
+.sheetBtn,.journey{background:#fffbed;color:var(--ink);border:1px solid #c2a97a;box-shadow:0 2px #dcc393}
+.journey,.choice,.way{width:100%;text-align:left;margin:11px 0;padding:12px 15px;justify-content:space-between}
+.journey span{flex:1;padding:0 7px}.journey small,.way small{display:block;margin-top:4px}
+.way{display:block}
+.sheetBtn[aria-pressed=true]{background:#d9ebd9;border-color:#327369;box-shadow:0 2px #7ca890}
+.menu,.pair{gap:10px;flex-wrap:wrap}
+.menu{margin:14px 0;gap:14px}
+.menu .face{width:35px}.pair{font-size:14px}
+.paper{background:#f3e6c5;padding:14px 18px;border-left:4px solid #268579}
+#seed{font:600 18px monospace;max-width:103px;color:var(--title);border:1px solid #ba996c;background:#fffbed;padding:8px 10px;border-radius:5px}
+table{border-collapse:collapse;text-align:center;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin:12px 0}
+th,td{padding:9px 3px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}th{color:var(--teal)}
+.period td:nth-child(5){border-left:2px solid #c0864b}
+@media(min-width:1540px){#view{max-height:609px}}
+@media(max-width:1220px){
+ aside{padding:20px;gap:11px}
+ .student{gap:7px;padding:6px}.student small{font-size:13px}
+ #students{gap:9px;padding:16px 2%}#control{padding:16px 2%;gap:3%}
+ .chapter .face{width:62px}.speeds button{padding:5px 8px}
+ .face{width:45px}.tools{gap:6px}
+ .chapter{margin-bottom:10px}#entry p{line-height:1.6}
+ .balance{padding:10px 5px}
+ #ratings{gap:4px}
+}
+@media(max-width:1070px) and (min-width:901px){
+ #game{grid-template-columns:minmax(0,1fr) 325px}
+ #view{min-height:358px;aspect-ratio:auto;height:100%}
+ .student{flex-direction:column;gap:5px;text-align:center}
+ .student b{font-size:15px}.student small{margin-top:0}
+ #control{flex-direction:column;justify-content:center;gap:11px}
+ #track{width:94%;flex:none}#students{align-items:stretch}
+}
+@media(max-width:900px){
+ header{height:65px;padding:0 3%}nav{gap:7px}nav button{padding:7px 10px;font-size:14px}
+ #clock{gap:10px;font-size:16px}#clock span{padding-left:10px;font-size:15px}
+ #game{display:flex;flex-direction:column}
+ #view{max-height:none}
+ #students{padding-inline:3%}
+ #control{padding:13px 4%}
+ aside{border-left:0;border-top:3px solid #c1955c;box-shadow:none;display:grid;grid-template-columns:1fr 1fr;gap:15px 24px;padding:23px 5%}
+ .top{grid-column:1/-1}#entry{grid-column:1;grid-row:2/5}
+ .subtitle{grid-column:2;grid-row:2;border:none;padding:0}
+ #ratings{grid-column:2;grid-row:3}#balance{grid-column:2;grid-row:4}#teach{grid-column:1/-1}
+}
+@media(max-width:680px){
+ h1{font-size:21px;gap:7px;letter-spacing:.06em}
+ nav [data-i]{display:none}
+ header{flex-wrap:wrap;height:auto;gap:6px;padding:10px 4%}
+ #clock{order:3;width:100%;justify-content:center}
+ #clock strong{font-size:19px}nav button{min-height:33px;padding:6px 8px;font-size:13px}#help{width:33px}
+ #view{aspect-ratio:1.62}#location{font-size:12px;bottom:4%;left:2%;padding:4px 8px;gap:4px}
+ #location small{display:none}
+ .student{flex-direction:column;gap:4px;text-align:center;padding:6px 2px}
+ .student b{font-size:14px}.student small{font-size:12px;margin-top:0}
+ #students{gap:7px;padding:13px 3%}.face{width:39px}
+ .student[aria-pressed=true]:before{top:-13px;border-width:6px}
+ #control{gap:7px;padding:9px 5% 8px;flex-wrap:wrap;justify-content:center}
+ #track{flex-basis:100%}#track label{font-size:12px}
+ #step,.gold{min-height:37px;padding:6px 12px;font-size:15px}
+ .speeds button{min-height:30px;padding:4px 10px}
+ aside{display:flex;gap:12px;padding:18px 5% 28px}
+ .top{padding-bottom:10px}.chapter h3{font-size:20px}.chapter .face{width:55px}
+ .subtitle{border-top:1px solid var(--line);padding-top:8px}
+ .bars{padding:3px 0}#entry button{margin-top:3px}
+ #sheet{padding:13px 14px;font-size:15px}.sticky{padding:12px 15px}.sticky h2{font-size:19px}
+ td,th{font-size:12px;padding:8px 1px}.journey{font-size:14px;padding:9px}.menu{gap:10px}
+ .journey small,.note{font-size:13px}
+}
+@media(max-width:380px){
+ h1{font-size:18px}nav{gap:4px}nav button{font-size:12px;padding-inline:6px}
+ .student small{font-size:11px}.face{width:33px}
+ .pair{font-size:13px}.menu .face{display:none}
+ td,th{font-size:11px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <h1><svg aria-hidden="true" viewBox="0 0 36 32"><path fill="#ffbe5f" d="M16 3h2v19H4v-3h3v-3h3v-4h3V8h3zM20 3h10v3H20z"/><path fill="#ff7052" d="M20 9h2v3h3v4h3v3h3v3H20z"/><path fill="#fff5c7" d="M1 23h34v2h-4v2h-4v2H9v-2H5v-2H1z"/></svg>潮汐学堂</h1>
+ <div id="clock"></div>
+ <nav><button id="compare"><i data-i="chart"></i>学习对照</button>
+ <button id="new"><i data-i="reset"></i>新开局</button><button id="help" aria-label="玩法与规则">?</button></nav>
+</header>
+<section id="game">
+ <div id="view">
+  <canvas id="harbor" width="480" height="272" aria-label="岛民在码头记录今天的收成"></canvas>
+  <span id="location"></span>
+ </div>
+ <div id="students" aria-label="切换岛民"></div>
+ <div id="control">
+  <div class="row tools">
+   <button id="play" class="gold"></button>
+   <button id="step" title="往后一天" aria-label="往后一天"><i data-i="step"></i></button>
+   <div class="speeds"><button id="x1">1×</button><button id="x4">4×</button><button id="x12">12×</button></div>
+  </div>
+  <div id="track">
+   <label for="day"><b>第 1 天</b><span>洋流改道</span><b>第 60 天</b></label>
+   <input type="range" min="1" max="60" value="8" id="day" aria-label="选择回看日期">
+  </div>
+ </div>
+ <aside>
+  <div class="row top"><h2><i data-i="book"></i>今日手记</h2><button class="link" id="memory">翻看往事 ›</button></div>
+  <article id="entry"></article>
+  <div class="row subtitle"><b id="rankTitle">分工前的评分</b><button class="link" id="why">怎么算的？</button></div>
+  <div id="ratings"></div>
+  <div id="balance"></div>
+  <button class="teal" id="teach"></button>
+ </aside>
+</section>
+</main>
+<dialog aria-labelledby="title" id="panel">
+ <div class="row top sticky"><h2 id="title"></h2><button id="close" class="link" aria-label="关闭">×</button></div>
+ <section id="sheet"></section>
+</dialog>
+<script>
+'use strict';
+// Small integer rasterizer for original pixel art. One grid cell is one source pixel.
+let ctx,randomState=7;
+const TAU=2*Math.PI,atTime=(t,n)=>Math.sin(t*n);
+function rnd(){randomState=(Math.imul(1664525,randomState)+1013904223)>>>0;return randomState/4294967296}
+const pick=a=>a[Math.floor(rnd()*a.length)];
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function dot(x,y,col,w=1){rect(x,y,w,w,col)}
+function line(x,y,u,v,col,w=1){
+ const n=Math.max(1,Math.abs(u-x),Math.abs(v-y));
+ for(let j=0;j<=n;j++)dot(x+(u-x)*j/n,y+(v-y)*j/n,col,w);
+}
+function poly(pts,col){
+ const ys=pts.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys);
+ for(let y=lo;y<hi;y++){
+   const xs=[];
+   for(let i=0;i<pts.length;i++){
+     const [x1,y1]=pts[i],[x2,y2]=pts[(i+1)%pts.length];
+     if((y1>y)!==(y2>y))xs.push(Math.round(x1+(x2-x1)*(y-y1)/(y2-y1)));
+   }
+   xs.sort((a,b)=>a-b);
+   for(let j=0;j<xs.length;j+=2)rect(xs[j],y,xs[j+1]-xs[j],1,col);
+ }
+}
+function oval(x,y,rx,ry,col){
+ for(let i=-ry;i<=ry;i++){
+   const dx=Math.round(rx*Math.sqrt(1-(i/(ry+.35))**2));
+   rect(x-dx,y+i,2*dx+1,1,col);
+ }
+}
+function placeAt(x,y,fn,flip=false){
+ ctx.save();ctx.translate(Math.round(x),Math.round(y));if(flip)ctx.scale(-1,1);fn();ctx.restore();
+}
+function halo(x,y,r,color){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r);
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');rect(x-r,y-r,r*2,r*2,g);
+}
+function stripe(y1,y2,colors,w=500){
+ const g=ctx.createLinearGradient(0,y1,0,y2);
+ colors.forEach((s,i)=>g.addColorStop(i/(colors.length-1),s));rect(0,y1,w,y2-y1,g);
+}
+function surface(w,h){
+ const a=document.createElement('canvas');
+ a.width=w;a.height=h;return a;
+}
+function useCanvas(a){
+ ctx=a.getContext('2d');ctx.imageSmoothingEnabled=false;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,a.width,a.height);
+}
+const dark='#301f38',shine='#fff1b5';
+const palettes=[
+ {hair:'#6d322f',gloss:'#b65436',shade:'#442235',coat:'#ee8926',coatHi:'#ffc64b',coatLo:'#b54c28',trim:'#db3e25',skin:'#ffbb82'},
+ {hair:'#a44624',gloss:'#ef913f',shade:'#652e28',coat:'#6d8883',coatHi:'#abc09a',coatLo:'#3a555d',trim:'#ac3828',skin:'#f9af70'},
+ {hair:'#333450',gloss:'#5a6380',shade:'#221e38',coat:'#216379',coatHi:'#47a394',coatLo:'#193954',trim:'#e69c36',skin:'#ffbc8d'},
+ {hair:'#44283d',gloss:'#865065',shade:'#281e35',coat:'#9e4061',coatHi:'#d4676c',coatLo:'#562c50',trim:'#F3B553',skin:'#db8b60'}
+];
+function gem(x,y,col){
+ poly([[x,y-5],[x+2,y-1],[x+5,y],[x+1,y+2],[x,y+5],[x-2,y+1],[x-5,y]],dark);
+ poly([[x,y-4],[x+1,y-1],[x+4,y],[x+1,y+1],[x,y+4],[x-1,y+1],[x-4,y],[x-1,y-1]],col);dot(x,y,'#ffffdc');
+}
+function hairLock(x,y,w,h,p){
+ oval(x,y,w,h,dark);oval(x,y,w-1,h-2,p.shade);
+ oval(x-1,y-1,w-2,h-3,p.hair);
+ line(x-w+2,y-1,x-w+3,y-3,p.gloss,2);rect(x-w+4,y-4,3,2,p.gloss);
+}
+function beanie(){
+ oval(55,30,34,26,dark);
+ oval(54,30,32,24,'#b34b28');oval(51,28,29,22,'#f38c21');
+ oval(49,25,25,19,'#ffb42c');
+ poly([[20,30],[26,17],[38,9],[51,7],[38,13],[29,23],[27,31]],'#ffe170');
+ for(let i=-3;i<=3;i++){
+   line(52+i*5,12+Math.abs(i)*2,52+i*9,32,'#ce6621',1);
+   line(52+i*5-1,12+Math.abs(i)*2,52+i*9-1,32,'#ffe277');
+ }
+ oval(48,6,9,6,dark);oval(48,6,7,5,'#df7629');oval(46,4,5,3,'#ffcf49');rect(43,2,5,2,shine);
+ poly([[18,32],[23,27],[48,23],[72,25],[88,32],[91,47],[86,49],[65,43],[36,43],[19,50],[16,47]],dark);
+ poly([[20,33],[24,29],[48,25],[71,27],[86,33],[89,46],[65,41],[35,41],[19,47]],'#e47b23');
+ poly([[20,33],[24,29],[48,25],[66,27],[73,32],[73,41],[54,39],[35,40],[19,46]],'#ffbf34');
+ for(let i=0;i<16;i++){
+   const x=21+i*4,y=Math.round(27+.008*(x-49)**2);
+   rect(x,y,2,10,i<12?'#f09a23':'#ba522c');rect(x+2,y,1,9,i<12?'#ffe164':'#ffae30');
+ }
+ line(23,29,46,25,shine);line(46,25,59,26,'#ffe073');
+ // Little enamel fish pin.
+ oval(73,35,8,5,dark);oval(73,35,6,3,'#fff4ca');dot(70,34,dark,2);
+ poly([[77,35],[84,30],[84,41]],dark);poly([[78,35],[83,32],[83,39]],'#f28555');
+}
+function cap(i,p){
+ if(!i)return beanie();
+ if(i===1){
+   for(let j=0;j<5;j++){
+     const x=25+j*14,y=23-Math.round(9*Math.sin(j*.77));
+     oval(x,y,13,11,dark);oval(x,y,11,9,'#dfaf7d');
+   }
+   for(let j=0;j<5;j++){
+     const x=25+j*14,y=21-Math.round(9*Math.sin(j*.77));
+     oval(x,y,11,8,'#ffe5ac');oval(x-2,y-2,7,5,'#fff8db');
+   }
+   poly([[20,24],[54,18],[85,23],[85,34],[51,29],[20,36]],dark);
+   poly([[22,25],[54,20],[83,24],[83,32],[51,27],[22,34]],'#ffeabd');
+   for(let j=0;j<7;j++)hairLock(26+j*9,35+Math.round(Math.cos(j)*3),8,9,p);
+   hairLock(34,44,7,8,p);hairLock(73,43,8,9,p);
+ }else if(i===2){
+   poly([[14,44],[19,18],[24,24],[37,9],[50,11],[56,2],[73,12],[81,10],[95,40],[81,56],[76,39],[67,50],[65,33],[46,50],[51,34],[28,50]],dark);
+   poly([[17,42],[21,23],[25,28],[39,12],[54,14],[57,6],[71,16],[80,13],[91,40],[82,51],[76,32],[69,45],[66,29],[50,45],[54,30],[26,48]],p.hair);
+   poly([[19,37],[25,27],[41,14],[48,16],[32,28],[41,26],[29,35]],p.gloss);
+   for(let j=0;j<4;j++)rect(44+5*j,19+j%2*2,3,3,p.gloss);
+   gem(79,34,'#ffca5b');gem(84,26,'#fff6b5');
+ }else{
+   oval(75,18,16,15,dark);oval(75,18,14,12,p.hair);oval(72,14,9,7,p.gloss);
+   poly([[17,39],[26,18],[45,9],[65,10],[84,22],[92,41],[76,32],[42,26]],dark);
+   poly([[19,37],[28,19],[45,11],[66,12],[83,23],[90,39],[75,30],[42,24]],'#1b817e');
+   line(26,25,49,13,'#8ed3ae',2);line(49,13,67,15,'#72c9a9',2);
+   poly([[17,54],[19,37],[35,24],[60,20],[81,31],[86,56],[68,40],[60,34],[44,44],[29,47],[21,57]],p.shade);
+   poly([[18,50],[23,36],[37,25],[57,23],[48,34],[30,43]],p.hair);
+   line(28,36,46,26,p.gloss,3);line(68,30,80,42,p.gloss,2);
+   for(let j=0;j<3;j++)gem(77+j*4,23+j*5,'#ffbd5f');
+ }
+}
+function eye(x,y,i,blink,expression){
+ placeAt(x,y,()=>{
+   const smile=expression==='happy',sad=expression==='sad';
+   line(-5,sad?-5:-7,4,sad?-9:-7,'#693033',2);
+   if(blink||smile){
+     line(-5,4,-2,smile?1:4,dark,2);rect(-1,smile?1:4,4,2,dark);line(2,smile?1:4,5,4,dark,2);
+   }else{
+     oval(0,3,5,6,ivorySkin(i));rect(-4,-2,8,11,dark);rect(-5,-1,10,7,dark);
+     rect(-6,-3,11,2,dark);rect(-2,5,5,3,['#994535','#677539','#33628a','#93574b'][i]);
+     dot(-3,-1,'#ffffff',3);dot(2,4,'#fffbe0',1);
+   }
+   rect(-7,11,12,3,i===3?'#bc5549':'#f27558');
+   if(i===1)for(let a=0;a<3;a++)dot(-5+4*a,10+a%2*3,'#a74a2d');
+   if(i===2){
+     line(-10,-6,9,-6,dark,2);line(-10,-6,-9,7,dark,2);line(-9,7,-5,11,dark,2);
+     rect(-4,11,10,2,dark);line(6,11,10,7,dark,2);rect(10,-6,2,14,dark);
+     line(5,-4,8,-1,'#fff4cf');
+   }
+ });
+}
+function ivorySkin(i){return i===3?'#ffc792':'#fff0cf'}
+function portrait(a,i,t=0,expression='calm'){
+ useCanvas(a);const p=palettes[i],blink=(t+i*.67)%4.37<.125&&t>.16;
+ randomState=27+i;
+ // Hood, collar and shoulders.
+ oval(54,51,39,39,dark);oval(54,52,37,36,p.shade);
+ for(let j=0;j<4;j++){
+   hairLock(23-(j%2)*3,49+8*j,9,13,p);hairLock(86+j%2*4,49+8*j,10,14,p);
+ }
+ poly([[6,136],[10,111],[17,98],[39,88],[72,88],[94,99],[102,110],[108,136]],dark);
+ poly([[9,136],[13,112],[18,101],[38,91],[74,91],[93,102],[99,112],[105,136]],p.coatLo);
+ poly([[10,136],[14,111],[20,101],[41,93],[74,94],[92,104],[94,136]],p.coat);
+ poly([[10,136],[14,111],[20,101],[39,94],[23,108],[18,136]],p.coatHi);
+ line(25,121,23,135,p.coatLo,2);line(86,119,89,135,dark,2);
+ rect(53,104,4,32,dark);rect(54,108,1,28,'#ffe281');
+ if(i===1){
+   for(let x of [27,78])rect(x,98,7,38,'#ffe4b2');
+   rect(27,114,57,22,'#fff1c5');line(27,115,83,115,'#e5ac6a',2);
+   for(let x of [31,78])dot(x,113,dark,3);
+ }else{
+   for(let j=0;j<2;j++){dot(60,118+j*11,dark,5);dot(61,118+j*11,'#ffd574',3)}
+   rect(70,119,14,3,p.coatLo);rect(71,118,12,2,p.coatHi);
+ }
+ // Scarf with folded tip.
+ poly([[32,87],[78,86],[85,99],[68,108],[82,134],[65,137],[51,111],[28,100]],dark);
+ poly([[34,87],[76,86],[82,97],[65,106],[78,131],[66,134],[53,109],[30,99]],p.trim);
+ line(38,96,62,104,'#ffad5d',2);line(64,122,71,119,'#ffe98c',2);
+ // Face and ears.
+ for(let x of [24,84]){oval(x,64,7,8,dark);oval(x,64,5,6,'#d97853');oval(x,64,3,4,'#9e493e')}
+ oval(54,60,31,31,dark);oval(54,60,29,29,'#ce6046');oval(52,60,27,27,p.skin);
+ oval(49,61,22,23,i===3?'#eea36e':'#ffcb90');
+ for(let j=0;j<2;j++)eye(41+26*j,57,i,blink,expression);
+ if(i===2)rect(52,57,6,2,dark);
+ rect(52,68,3,2,'#cd664a');dot(52,67,ivorySkin(i),2);
+ const smile=expression==='happy',sad=expression==='sad';
+ if(smile){oval(54,76,6,4,dark);rect(50,74,9,2,'#fff8db');rect(51,78,7,2,'#e4685b')}
+ else if(sad){rect(50,76,9,2,'#743138');dot(49,77,dark,2)}
+ else{rect(50,77,9,2,'#833537');dot(48,76,dark,2);dot(59,76,dark,2)}
+ if(i===0||i===3){
+   for(const x of [23,84]){
+     for(let n=0;n<(i===0?5:2);n++)hairLock(x+n%2*3-1,75+n*8,7,7,p);
+     if(i===0){rect(x-5,110,11,4,p.trim);oval(x,119,5,6,dark);oval(x,119,4,5,p.hair)}
+     else {line(x,70,x,77,'#ffcf73');gem(x,80,'#65d9bb')}
+   }
+ }
+ if(i===0){
+   poly([[19,56],[20,29],[83,28],[88,59],[75,50],[66,41],[64,52],[56,45],[42,51],[43,45],[31,55],[26,73]],p.shade);
+   poly([[25,53],[30,34],[65,34],[52,43],[45,47],[47,41],[34,51]],p.hair);
+   rect(33,44,5,2,p.gloss);
+ }
+ cap(i,p);
+ if(i===2)gem(36,109,'#ffe48c');
+ if(i===3)for(let x=20;x<88;x+=10)gem(x,130,'#ffb564');
+}
+function cloud(x,y,size,shade,mid,glow){
+ placeAt(x,y,()=>{
+   for(let j=0;j<8;j++){
+     const u=Math.floor((j-4)*size*.49),r=Math.round((.4+.4*rnd())*size),h=Math.round((.09+(.45-Math.abs(j-4)*.09)*rnd())*size);
+     oval(u,-h,r,h+1,glow);oval(u,-h-2,r,h+1,mid);
+     if(h>4)oval(u,-h-4,r-3,h,shade);
+   }
+   for(let j=0;j<12;j++)rect((rnd()-.5)*size*5,rnd()*7,size*rnd(),1,mid);
+ });
+}
+function ridge(base,high,tone){
+ let z=0;
+ for(let x=0;x<500;x++){
+   z=z*.91+(rnd()-.5)*2;
+   const h=high*(.7+.21*Math.sin(x*.044+base)+.18*Math.sin(x*.158+high)+.08*Math.sin(x*.278));
+   const top=Math.round(base-h+z);
+   rect(x,top,1,139-top,tone);
+ }
+}
+function shoreTree(x,y,h){
+ const size=Math.floor(h*.22);rect(x-1,y-h,2,h,'#372638');
+ for(let j=0;j<3;j++){
+   const w=Math.max(2,Math.floor(size*(1-j*.22))),top=y-h+Math.floor((2-j)*h*.24);
+   poly([[x,top],[x+w,top+Math.floor(h*.45)],[x-w,top+Math.floor(h*.45)]],'#253042');
+   poly([[x,top],[x+w,top+Math.floor(h*.45)],[x+1,top+Math.floor(h*.37)]],'#5a3e4b');
+ }
+}
+function hut(x,y,roof){
+ placeAt(x,y,()=>{
+   rect(-10,-11,21,12,'#b56d51');rect(4,-11,7,12,'#ffbb77');
+   rect(-12,-12,24,3,'#45223c');rect(-9,-15,20,3,roof);
+   rect(-6,-18,14,3,roof);rect(-6,-20,13,2,'#ff9e51');rect(-7,-21,3,6,dark);
+   poly([[4,-10],[8,-17],[12,-10]],'#ffbb77');
+   for(let u of [-7,0,7]){rect(u,-8,3,6,dark);rect(u,-7,2,3,shine)}
+   rect(-10,0,22,2,dark);
+ });
+}
+function tower(){
+ placeAt(88,124,()=>{
+   poly([[-12,0],[-7,-55],[7,-55],[12,0]],'#47253e');
+   for(let i=0;i<5;i++){
+     const y=-i*10-4,r=10-i;
+     rect(-r,y-10,r*2,11,i%2?'#8b2a38':'#ce886f');
+     rect(-r+5,y-10,r,11,i%2?'#cf3e2e':'#ffdaa0');
+     rect(r-3,y-10,4,11,i%2?'#ff7441':'#fff5b4');
+     if(i%2===0)rect(1,y-7,2,4,dark);
+   }
+   rect(-2,-12,5,9,dark);rect(-11,-56,23,4,dark);rect(-10,-57,21,1,'#ff9963');
+   for(let i=-10;i<=10;i+=4)rect(i,-61,1,5,dark);
+   rect(-10,-61,21,1,dark);rect(-6,-69,13,13,dark);
+   rect(-5,-68,11,10,'#ffa33f');rect(-3,-68,7,10,'#fff79f');
+   rect(-8,-70,17,2,dark);poly([[-8,-70],[0,-78],[9,-70]],'#952737');
+   line(1,-77,9,-70,'#ffac65');rect(0,-81,1,5,dark);
+   dot(0,-82,'#ffd778',2);
+   for(const a of [-3,4])rect(a,-69,1,12,'#8e5639');
+   halo(1,-63,18,'#ffb74398');
+ });
+}
+
+function sailboat(x,y,color){
+ placeAt(x,y,()=>{
+   line(-19,-1,16,-1,dark,2);
+   rect(-16,1,28,3,dark);rect(-12,4,20,1,dark);rect(-15,0,29,1,'#ffab58');
+   rect(-3,-35,1,34,dark);
+   poly([[-4,-30],[-4,-6],[-16,-4]],color);poly([[-1,-29],[15,-6],[-1,-5]],'#ffdb99');
+   poly([[-1,-28],[12,-6],[7,-6]],'#ed8b5c');
+   line(-3,-35,-11,-33,color,2);line(-3,-33,-8,-31,color,1);
+ });
+}
+
+// Four independent learners see the current tide and past receipts only.
+const crew=[
+ {name:'阿沫',port:'候潮岛',gift:0,trait:'熟悉海上的风浪'},
+ {name:'麦穗',port:'风车屿',gift:2,trait:'熟悉山田的土壤'},
+ {name:'林泉',port:'松针岛',gift:1,trait:'擅长找浅滩的贝床'},
+ {name:'云锦',port:'白帆港',gift:0,trait:'擅长辨认鱼群'}
+];
+const tides=['涨潮','退潮','平潮'],skills=['出海撒网','浅滩拾贝','山田采收'];
+const styles=['沿用旧法','自己摸索','交换手记','记得援手'];
+const explanations=[
+ '涨潮撒网，退潮拾贝，平潮采收。收成不改变下一次选择。',
+ '只用自己的收成更新估计，也会试试不常做的事。',
+ '再参考邻岛在相同潮位下最近一次的高产记录。',
+ '同样交换手记，挑选记录时会优先考虑曾给自己送粮的伙伴。'
+];
+const COUNT=60,SHIFT=31,NEED=6,CAP=3,PEOPLE=[0,1,2,3],ACTIONS=[0,1,2];
+const nameOf=i=>crew[i].name,placeOf=i=>crew[i].port;
+const sumOf=arr=>arr.reduce((v,x)=>v+x,0);
+const fmt=x=>x.toFixed(2);
+const mentorScore=(note,favors)=>note.harvest+Math.min(4,favors)*.85;
+function sample(seed,day,column){
+ let x=(Math.imul(seed,974331)+Math.imul(day,8191)+Math.imul(column,33863))>>>0;
+ x=Math.imul(x^(x>>>16),0x7feb352d);
+ x=Math.imul(x^(x>>>15),0x846ca68b);
+ return ((x^(x>>>16))>>>0)/4294967296;
+}
+const tideAt=(seed,day)=>Math.floor(sample(seed,day,0)*3);
+function harvestAt(seed,day,i,k){
+ // Potential outcomes are fixed for every (date,island,method), even if not observed.
+ const t=tideAt(seed,day),a=(t+Math.floor(sample(seed,0,30)*3)+(day>=SHIFT?1:0))%3;
+ const regional=sample(seed,0,40+i)<.28?(a+1)%3:a;
+ const mean=(k===regional?8:k===(regional+1)%3?5:3)+(crew[i].gift===k?1:0);
+ const shared=Math.floor(sample(seed,day,1)*4)-2;
+ const local=Math.floor(sample(seed,day,2+i*3+k)*5)-2;
+ return Math.max(0,mean+shared+local);
+}
+function fresh(i){
+ return {i,stock:1,lost:0,received:[0,0,0,0],
+   book:ACTIONS.map(()=>ACTIONS.map(()=>({mean:5.5,count:0,last:0}))),
+   notes:[null,null,null]};
+}
+function consult(all,i,t,mode){
+ if(mode<2)return null;
+ const seen=[];
+ for(const j of PEOPLE){
+   if(i===j)continue;
+   const note=all[j].notes[t];
+   if(!note)continue;
+   const help=all[i].received[j];
+   seen.push({...note,help,priority:mentorScore(note,mode===3?help:0)});
+ }
+ return seen.sort((a,b)=>b.priority-a.priority||a.i-b.i)[0]||null;
+}
+function decide(all,i,day,tide,mode,order=-1){
+ const person=all[i],hint=consult(all,i,tide,mode);
+ const ratings=person.book[tide].map((m,k)=>{
+   const peer=hint?.action===k?.46*(hint.harvest-m.mean)/Math.sqrt(1+.4*m.count):0;
+   const explore=(m.count?1.15/Math.sqrt(m.count):2.7)+Math.min(1.8,(day-m.last)*.065);
+   const prior=crew[i].gift===k?.28:0;
+   const score=m.mean+explore+prior+peer;
+   return {...m,peer,explore,prior,score};
+ });
+ const best=key=>ACTIONS.reduce((a,b)=>key(ratings[b])>key(ratings[a])?b:a,0);
+ const solo=best(r=>r.mean+r.explore+r.prior);
+ const model=mode===0?tide:best(r=>r.score);
+ const action=order<0?model:order;
+ return {i,day,tide,mode,ratings,hint,solo,model,action,order,start:person.stock};
+}
+function run(seed,mode=3,orders=[]){
+ if(!Number.isInteger(seed)||seed<1||seed>9999||![0,1,2,3].includes(mode)||
+   !Array.isArray(orders)||orders.length>COUNT)return null;
+ for(const day of orders)if(!Array.isArray(day)||day.length!==4||!PEOPLE.every(i=>[-1,0,1,2].includes(day[i])))return null;
+ const all=PEOPLE.map(fresh),timeline=[];
+ for(let day=1;day<=COUNT;day++){
+   const tide=tideAt(seed,day);
+   // Freeze all decisions before revealing anyone's harvest.
+   const records=all.map((p,i)=>decide(all,i,day,tide,mode,orders[day-1]?.[i]??-1));
+   for(const r of records){
+     const {i,action}=r,p=all[i],m=p.book[tide][action];
+     r.harvest=harvestAt(seed,day,i,action);
+     p.stock+=r.harvest;
+     if(mode>0){
+       m.mean+=((m.count===0?.68:.38)*(r.harvest-m.mean));
+       m.count++;m.last=day;
+     }
+     r.after=m.mean;r.attempts=m.count;
+     p.notes[tide]={day,i,action,harvest:r.harvest};
+     r.gave=[];r.got=[];
+   }
+   // All four modes use exactly the same emergency transfer rule.
+   const byStock=all.slice().sort((a,b)=>a.stock-b.stock||(a.i+day)%4-(b.i+day)%4);
+   for(const giver of byStock.slice().reverse()){
+     let budget=Math.min(2,giver.stock-NEED-1);
+     for(const target of byStock){
+       const qty=Math.min(budget,NEED-target.stock);
+       if(qty<=0)continue;
+       budget-=qty;giver.stock-=qty;target.stock+=qty;target.received[giver.i]+=qty;
+       records[giver.i].gave.push({i:target.i,qty});records[target.i].got.push({i:giver.i,qty});
+     }
+   }
+   for(const r of records){
+     const p=all[r.i];
+     r.fed=Math.min(NEED,p.stock);p.stock-=r.fed;
+     r.loss=NEED-r.fed;p.lost+=r.loss;r.lost=p.lost;
+     r.spoiled=Math.max(0,p.stock-CAP);p.stock-=r.spoiled;
+     r.stock=p.stock;r.received=p.received.slice();
+     r.book=p.book.map(row=>row.map(m=>({...m})));
+   }
+   timeline.push({day,tide,records});
+ }
+ return timeline;
+}
+const blank=()=>Array.from({length:COUNT},()=>[-1,-1,-1,-1]);
+function summary(timeline,lo=1,hi=COUNT){
+ const rows=timeline.slice(lo-1,hi).flatMap(d=>d.records);
+ return {
+  harvest:sumOf(rows.map(r=>r.harvest)),lost:sumOf(rows.map(r=>r.loss)),
+  gifts:sumOf(rows.map(r=>sumOf(r.gave.map(g=>g.qty)))),
+  cited:rows.filter(r=>r.hint).length,
+  switched:rows.filter(r=>r.hint&&r.model!==r.solo&&r.order<0).length,
+  instructions:rows.filter(r=>r.order>=0).length
+ };
+}
+
+// Hand-placed scenery, drawn directly into an integer pixel grid.
+const W=480,H=272;
+const skyCache=new Map();
+function pines(x,y,h){
+ rect(x-1,y-h,2,h,'#392f3c');
+ for(let n=0;n<4;n++){
+   const z=y-h+n*.18*h,a=Math.round(h*(.115+.024*n));
+   poly([[x,z],[x+a,z+h*.34],[x-1,z+h*.30],[x-a,z+h*.35]],'#144654');
+   poly([[x,z],[x,z+h*.27],[x-a,z+h*.35]],'#23735c');
+   line(x,z,x-a,z+h*.34,'#8fae62');
+ }
+}
+function headland(x,y,rx,ry){
+ const height=[];let rock;
+ for(let j=-rx;j<rx;j++){
+   const h=Math.max(0,(1-(j/rx)**2)*(.83+.09*Math.sin(j*.29)+.07*Math.cos(j*.13)));
+   const k=Math.round(h*ry);
+   height.push(k);
+   if(!rock||rnd()<.11)rock=pick(['#476677','#507185','#3c5f79','#668084']);
+   rect(x+j,y-k,1,k,rock);
+   if(k>8)rect(x+j,y-k+8+rnd()*8,1,k*.32,'#aabb9644');
+   rect(x+j,y-k,1,Math.min(k,6+7*rnd()),'#466f5a');
+   rect(x+j,y-k-2,1,3,pick(['#819952','#aabd58','#e0d06e']));
+   if(j%4===0)rect(x+j,y,3,2,'#b39468');
+ }
+ for(let j=0;j<rx*.37;j++){
+   const k=Math.floor(rnd()*rx*1.9);
+   pines(x+k-rx,y-height[k]+2,5+Math.floor(rnd()*15));
+ }
+}
+function blossom(x,y,r,late){
+ const col=late?['#773c47','#b94733','#fc7d35','#ffad45','#ffdc7d']:
+  ['#92475f','#c8566e','#f88588','#ffad99','#ffd9b1'];
+ for(let j=0;j<33;j++){
+   const a=rnd()*TAU,b=Math.sqrt(rnd())*r,u=x+Math.cos(a)*b,v=y+Math.sin(a)*b*.66,w=(.13+rnd()*.24)*r;
+   oval(u,v,w,w*.78,col[0]);oval(u+1,v-2,w*.96,w*.72,col[1]);
+   oval(u+2,v-4,w*.9,w*.69,col[2]);oval(u+4,v-6,w*.72,w*.52,col[3]);
+   for(let n=0;n<8;n++)rect(u+(rnd()-.2)*w,v-rnd()*w,w*rnd()*.42,2,pick(col.slice(2)));
+ }
+}
+function rippleRidge(y,amplitude,tone){
+ let z=0;
+ for(let x=0;x<W;x++){
+   z=z*.86+(rnd()-.5)*1.5;
+   const h=Math.round((.55+.27*Math.cos(.038*x+y)+.14*Math.cos(.091*x+y)+.09*Math.cos(.22*x))*amplitude+z);
+   rect(x,y-h,1,h+4,tone);
+ }
+}
+function windhouse(){
+ poly([[59,122],[66,68],[90,68],[100,122]],'#4f3144');
+ poly([[61,120],[68,70],[89,70],[98,120]],'#b8734d');
+ poly([[72,120],[73,72],[89,72],[97,120]],'#ffcd82');
+ poly([[83,120],[82,72],[89,72],[96,120]],'#ffecac');
+ poly([[59,73],[77,45],[99,73]],'#572e42');
+ poly([[63,71],[78,46],[96,71]],'#c84631');
+ poly([[79,46],[96,71],[84,71]],'#ffa040');
+ rect(74,105,8,16,dark);rect(86,90,5,8,dark);
+}
+function lensHouse(){
+ rect(48,87,61,32,dark);rect(50,88,57,28,'#d88852');
+ rect(78,89,29,27,'#ffda8b');
+ for(let j=0;j<5;j++)rect(54+j*10,95,5,13,dark);
+ oval(78,88,33,6,dark);
+ for(let k=0;k<29;k++){
+   const r=Math.sqrt(29*29-k*k);
+   rect(78-r,86-k,2*r,1,'#203f58');
+   rect(74-r*.52,86-k,r*1.42,1,'#277787');
+   rect(78+r*.31,86-k,r*.52,1,'#64a99b');
+ }
+ line(82,76,124,47,dark,12);line(84,76,124,48,'#3e657a',7);
+ line(116,44,125,56,'#f69b43',4);line(93,63,100,73,'#ffd478',3);
+}
+function shoreVillage(i){
+ headland(72,140,113,29);
+ for(let j=0;j<12;j++)pines(8+rnd()*48,121,16+rnd()*34);
+ for(let j=0;j<6;j++)if(j<2||j>3)hut(24+j*22,126+Math.sin(j)*3,j%2?'#237f85':'#b8352c');
+ if(i===0)tower();
+ if(i===1)windhouse();
+ if(i===2)lensHouse();
+ if(i===3){
+   for(let j=0;j<3;j++){
+     placeAt(51+j*33,119+j*3,()=>{
+       line(0,0,0,-60,dark,2);
+       poly([[2,-54],[23,-8],[2,-9]],'#ffda80');
+       poly([[-2,-53],[-26,-12],[-3,-8]],'#fff4c7');
+       line(-2,-60,-16,-59,'#e8522c',3);line(-20,-19,-3,-18,'#327c8b',3);
+     });
+   }
+ }
+ hut(119,130,'#a83131');hut(151,128,'#ca4c32');
+ for(let j=0;j<14;j++)rect(32+rnd()*124,137+rnd()*3,5+rnd()*9,1,'#f3cb86');
+}
+function harbour(i,tide,late){
+ randomState=1239+i*47;
+ const y=late?83:77;
+ stripe(0,131,late?['#285783','#997499','#ff9570','#ffce78','#ffe39a']:
+  ['#2a78b3','#57b7d7','#89dcdf','#ffeeae','#ffd488'],W);
+ const colors=late?['#ffe4a4','#fb9b6e','#c56869']:['#fff7c7','#fbd79e','#adb6bd'];
+ cloud(63,58,33,...colors);cloud(421,61,48,...colors);cloud(206,43,14,...colors);
+ cloud(156,86,29,...colors);cloud(367,99,17,...colors);
+ for(let j=0;j<42;j++)rect(rnd()*W,65+rnd()*49,8+rnd()*62,1,pick(['#ffeed886','#ffefad6e','#fffbdf5c']));
+ halo(288,y,72,'#fff8acdb');oval(288,y,23,23,'#ffdf86');oval(288,y,21,21,'#fffadc');
+ rippleRidge(125,31,late?'#b67076':'#8cb8b2');rippleRidge(129,20,late?'#79597b':'#4f8c9b');
+ stripe(128,H,late?['#ae7583','#5c7392','#2d657f','#16546b']:
+   ['#45a4b1','#188bad','#1bafbe','#259999','#125867'],W);
+ for(let n=0;n<2050;n++){
+   const u=rnd()*W,v=128+rnd()*122;
+   rect(u,v,rnd()*20+1,1,pick(['#16456c46','#77f7e854','#16477566','#75ecd052']));
+ }
+ for(let j=0;j<605;j++){
+   const v=rnd()*105;
+   rect(288+(rnd()+rnd()-1)*(26+.55*v),128+v,2+rnd()*13,1,
+     pick(v<18?['#fffbd1','#ffe9a3','#ffb764']:['#f8faac96','#f5bb7077','#fffbc477']));
+ }
+ headland(473,141,118,47);
+ for(let n=0;n<13;n++)pines(435+rnd()*59,110,21+rnd()*59);
+ shoreVillage(i);
+ for(let n=0;n<58;n++){
+   const left=rnd()<.63;
+   rect(left?rnd()*171:370+rnd()*106,140+rnd()*8,4+rnd()*16,1,pick(['#f2e197','#f6ffdc','#378488']));
+ }
+ // Beach and the tide line.
+ const retreat=[17,0,8][tide];
+ for(let u=0;u<350;u++){
+   const b=177+u*.31+Math.sin(u*.044)*8+retreat;
+   rect(u,b,1,101,'#fff4be');rect(u,b+3,1,101,'#efa961');rect(u,b+7,1,101,'#ffd384');
+   if(rnd()<.45)dot(u,b+8+rnd()*9,'#df9856',2);
+ }
+ for(let j=0;j<9;j++){
+   const a=rnd()*140,b=196+retreat+a*.28+rnd()*8;
+   oval(a,b,6,2,'#d89753');rect(a,b-2,4,2,'#fff1ad');
+ }
+}
+function pier(){
+ for(const x of [179,222,274,331,372,425]){
+   rect(x-4,215,10,59,dark);rect(x-2,216,6,56,'#7a4337');rect(x-1,216,2,56,'#bf7351');
+ }
+ rect(142,219,338,11,dark);rect(143,220,337,4,'#a95337');rect(151,221,329,1,'#f3a15b');
+ rect(142,208,338,12,'#482a35');
+ for(let j=0;j<24;j++){
+   const x=143+j*15;
+   rect(x,209,14,10,pick(['#de8049','#f2924d','#d07440']));line(x,209,x+13,209,'#ffd07e');
+   rect(x+2,212,7,1,'#ac5639');rect(x+6,215,7,1,'#ffb969');dot(x+2,217,dark);
+ }
+ for(const x of [148,210,331,412]){
+   rect(x-6,197,12,32,dark);rect(x-4,198,8,30,'#894334');rect(x-2,199,3,29,'#bf7040');
+   oval(x,197,6,3,dark);oval(x,196,5,2,'#ec9c51');rect(x-6,203,12,2,'#ffe6a0');
+ }
+}
+function bank(left,late){
+ for(let u=0;u<130;u++){
+   const x=left?u:W-1-u;
+   const y=left?154+u*.95:152+.92*u;
+   const v=y+Math.cos(u*.13)*6+Math.sin(u*.08)*8;
+   rect(x,v,1,H,'#243d44');rect(x,v-4,1,4+rnd()*10,'#427245');
+   rect(x,v-6,1,5,pick(['#b1bc43','#7ca742','#b3d055']));
+   if(rnd()<.45)rect(x,v-7-rnd()*6,1,6,'#8fa532');
+ }
+ for(let j=0;j<25;j++){
+   const u=rnd()*138,x=left?u:W-1-u,v=176+u*.85+rnd()*42;
+   oval(x,v,9+rnd()*16,8+rnd()*11,'#123940');
+   oval(x+2,v-4,9,8,'#215b44');
+   for(let n=0;n<22;n++){
+     const a=x+(rnd()-.5)*24,b=v-12+rnd()*13;
+     rect(a,b,3,2,pick(['#78a638','#8cac39','#34643b','#358148']));
+     if(n%4===0)rect(a,b-2,2,3,pick(['#fff8ae','#ff974d','#ffc353','#ff7d62']));
+   }
+ }
+}
+function canopy(late){
+ poly([[0,200],[16,184],[20,119],[45,68],[86,39],[136,21],[84,30],[50,48],[65,14],[41,32],[27,68],[17,82],[0,31]],'#35253a');
+ line(19,154,17,104,'#733e3a',4);line(18,105,45,61,'#985240',4);
+ line(43,60,92,31,'#ac694b',2);line(40,61,50,30,'#b26542',2);
+ for(const [x,y,r] of [[14,43,42],[4,3,56],[57,17,39],[107,8,37],[152,3,25],[4,83,24],[475,25,45],[437,4,31]])blossom(x,y,r,late);
+}
+function sceneryLayer(i,tide,late){
+ const key=[i,tide,late].join('.');
+ if(!skyCache.has(key)){
+   const back=surface(W,H);useCanvas(back);harbour(i,tide,late);
+   const front=surface(W,H);useCanvas(front);pier();canopy(late);bank(true,late);bank(false,late);
+   skyCache.set(key,[back,front]);
+ }
+ return skyCache.get(key);
+}
+const faces=[];
+function face(i){
+ if(!faces[i]){
+   const a=surface(110,136);portrait(a,i,1);faces[i]=a;
+ }
+ return faces[i];
+}
+function observer(a,i,t){
+ const color=palettes[i];
+ oval(227,214,23,3,'#73333399');
+ const head=face(i);useMain(a);
+ const dy=Math.round(Math.sin(t*2.7));
+ placeAt(226,213,()=>{
+   for(const x of [-8,3]){
+     rect(x,-16,7,18,dark);rect(x+1,-15,5,11,'#34516a');
+     rect(x+1,-3,5,3,'#b96833');rect(x,-1,8,2,'#402237');
+   }
+   rect(-12,-26,25,16,dark);rect(-10,-20,21,8,color.coat);
+   ctx.drawImage(head,0,0,110,130,-21,-60+dy,43,50);
+   poly([[-16,-25],[0,-21],[16,-26],[16,-12],[0,-8],[-16,-12]],dark);
+   poly([[-14,-24],[-1,-20],[-1,-10],[-14,-14]],'#fff1bb');
+   poly([[1,-20],[14,-24],[14,-14],[1,-10]],'#ffc676');
+   line(-12,-20,-5,-18,'#b37b53');line(3,-17,12,-20,'#9e7048');
+   rect(-17,-19,5,6,dark);rect(12,-19,6,6,dark);
+   rect(-16,-19,4,4,'#ffba73');rect(13,-19,4,4,'#ffba73');
+ });
+}
+function useMain(a){ctx=a.getContext('2d');ctx.imageSmoothingEnabled=false}
+function cargo(action){
+ placeAt(273,211,()=>{
+   for(let j=0;j<4;j++){
+     const x=-17+j*9;
+     if(action===0){
+       oval(x,-13-j%2*3,6,8,dark);oval(x,-14-j%2*3,5,6,'#8bc9c4');
+       line(x,-9,x-3,-17,'#3b77a6',2);rect(x+1,-18-j%2*3,2,2,dark);
+     }else if(action===1){
+       oval(x,-15,7,7,dark);oval(x,-15,6,6,'#ffa585');
+       line(x,-11,x+3,-19,'#ffdc9d',2);line(x-2,-11,x-4,-18,'#fff5cf');
+     }else{
+       for(let k=0;k<3;k++)line(x,-8,x+4-k*4,-24-k*3,'#ffe348',3);
+       line(x,-12,x+3,-28,'#ae6c2a',1);
+     }
+   }
+   rect(-23,-14,45,16,dark);rect(-21,-12,41,12,'#bb6438');
+   for(let j=0;j<3;j++)rect(-21,-12+4*j,40,2,'#f4ad52');
+   for(let v of [-18,12]){rect(v,-13,4,14,'#733736');rect(v,-12,2,12,'#ffe9ac')}
+ });
+}
+function renderPort(canvas,i,r,t){
+ const late=r.day>=SHIFT,[bg,fg]=sceneryLayer(i,r.tide,late);
+ useCanvas(canvas);ctx.drawImage(bg,0,0);
+ randomState=237;
+ for(let j=0;j<180;j++){
+   const x=21+436*rnd(),y=132+82*rnd();
+   if(y<149&&(x<185||x>350)||x<160&&y>176+x*.3)continue;
+   const g=Math.sin(t*2.1+j);
+   if(g>0)rect(x+5*Math.sin(t+j),y,g*11+1,1,Math.abs(x-288)<48?'#ffefb0':'#90ece3b2');
+   if(g>.98&&j%2)rect(x+4+5*Math.sin(t+j),y-2,1,5,shine);
+ }
+ for(let j=0;j<6;j++){
+   const x=161+Math.sin(.21*t+j*.27)*40+j*9,y=68+14*Math.cos(.71*t+j*1.4);
+   const a=1+3*Math.sin(4*t+j);
+   line(x-4,y+a,x-2,y-2,'#283450');line(x-2,y-2,x,y,'#283450');line(x,y,x+2,y-2,'#283450');line(x+2,y-2,x+4,y+a,'#283450');
+ }
+ if(i===1)for(let j=0;j<4;j++){
+   const ang=t*.4+j*Math.PI/2;
+   line(78,69,78+36*Math.cos(ang),69+36*Math.sin(ang),'#623640',3);
+   line(78+13*Math.cos(ang),69+13*Math.sin(ang),78+35*Math.cos(ang),69+35*Math.sin(ang),'#ffe7b3',5);
+   oval(78,69,4,4,dark);
+ }
+ if(i===0)halo(89,61,17+6*Math.sin(2*t),'#ff9b4780');
+ const x=353+Math.sin(t*.23)*30,y=173+Math.round(Math.sin(t*2)*2);
+ for(let k=0;k<10;k++)rect(x-16+Math.sin(k+t)*6,y+8+k*2,29-k*2,1,'#ad554956');
+ placeAt(x,y,()=>{ctx.scale(1.4,1.4);sailboat(0,0,'#ee4426')});
+ sailboat(152+12*Math.sin(t*.2),158+Math.cos(t*1.8),'#ffa82c');
+ ctx.drawImage(fg,0,0);
+ observer(canvas,i,t);cargo(r.action);
+ for(let n=0;n<19;n++){
+   const f=(t*13+n*33)%H,u=n*67%W+Math.sin(t+n)*16+f*.42;
+   rect(u,f,3,1,late?'#ffae39':'#ffb29d');dot(u+1,f+1,'#fff1c1');
+ }
+}
+
+const $=id=>document.getElementById(id),dlg=$('panel');
+const lines={
+ chart:'M3 3v18h18M7 16l4-6 4 3 6-9',
+ reset:'M3 3v7h7M3 10a9 9 0 1 1 2 8',
+ book:'M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15',
+ pin:'M12 22Q4 13 4 9a8 8 0 1 1 16 0q0 4-8 13M12 6a3 3 0 1 0 .01 0',
+ tide:'M2 6q3-4 7 0t7 0q3-3 6 0M2 12q3-4 7 0t7 0q3-3 6 0M2 18q3-4 7 0t7 0q3-3 6 0',
+ step:'M4 4l11 8-11 8z M19 4v16',
+ play:'M5 4l14 8-14 8z',pause:'M5 4h4v16H5zM15 4h4v16h-4z',
+ pen:'M3 21l5-1L21 7l-4-4L4 16zM14 6l4 4M4 16l4 4'
+};
+function icon(k){
+ return `<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${lines[k]}" fill="${['pause','play'].includes(k)?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+}
+document.querySelectorAll('[data-i]').forEach(a=>a.innerHTML=icon(a.dataset.i));
+const KEY='academy-v1';
+const short=['撒网','拾贝','采收'];
+const emptyState=()=>({seed:8,mode:3,day:8,selected:0,speed:1,orders:blank()});
+let state=emptyState(),log,standard,records,r,saved=true,playing=false,afterClose=false,time=1.25,span=0,last=0,frame=0;
+function reload(){
+ let input;
+ try{input=JSON.parse(localStorage.getItem(KEY))}catch{}
+ if(input&&Number.isInteger(input.day)&&input.day>=1&&input.day<=COUNT&&PEOPLE.includes(input.selected)&&
+   [1,4,12].includes(input.speed)&&input.orders?.length===COUNT&&run(input.seed,input.mode,input.orders)){
+   const {seed,mode,day,selected,speed,orders}=input;
+   state={seed,mode,day,selected,speed,orders};
+ }
+}
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(state));saved=true}catch{saved=false}
+}
+function compute(){
+ standard=styles.map((_,m)=>run(state.seed,m));
+ log=run(state.seed,state.mode,state.orders);
+}
+function avatar(i){
+ const b=surface(86,86),a=face(i);
+ useCanvas(b);rect(0,0,86,86,['#e8a249','#bd8264','#619e9b','#a47991'][i]);
+ ctx.drawImage(a,-12,-6);b.className='face';b.ariaHidden='true';return b;
+}
+const head=i=>`<span data-face="${i}"></span>`;
+function portraits(){
+ document.querySelectorAll('[data-face]').forEach(a=>a.replaceWith(avatar(+a.dataset.face)));
+}
+function quote(v){
+ const h=v.hint,k=skills[v.action],out=`今天<em>${k}</em>，收了 <em>${v.harvest} 份</em>。`;
+ if(v.order>=0)return `听了你的建议，我把人手派去<em>${k}</em>，收了 <em>${v.harvest} 份</em>。`+
+   (v.action!==v.model?'自己选的话，我会去'+short[v.model]+'。':'这和我原来的打算一样。');
+ if(!v.mode)return '我们一直按潮水安排人手。'+out;
+ if(h&&v.model!==v.solo){
+   return `我原想${short[v.solo]}。${nameOf(h.i)}上回${tides[v.tide]}${short[h.action]}，收了 ${h.harvest} 份。`+
+    (v.action===h.action?`我也试了<em>${k}</em>，收了 <em>${v.harvest} 份</em>。`:out);
+ }
+ if(!v.ratings[v.action].count)return `遇上${tides[v.tide]}，我还没试过${short[v.action]}。`+out;
+ if(h&&v.action!==h.action)return `${nameOf(h.i)}的${short[h.action]}记录我看过了。我还是想按自己的经验来。`+out;
+ return `${tides[v.tide]}时，我已经试了 ${v.ratings[v.action].count} 次${short[v.action]}。`+out;
+}
+function playback(){
+ $('play').innerHTML=icon(playing?'pause':'play')+(playing?'暂停':state.day===COUNT?'重播':'播放');
+ $('step').disabled=state.day===COUNT;
+ for(const n of [1,4,12])$('x'+n).setAttribute('aria-pressed',String(n===state.speed));
+}
+function render(){
+ const {day,selected:i,mode}=state;
+ if(day===COUNT)playing=false;
+ records=log[day-1].records;r=records[i];save();playback();
+ $('clock').innerHTML=`<b>第 <strong>${day}</strong> 天</b><span>${icon('tide')} ${tides[r.tide]}</span>`;
+ $('location').innerHTML=icon('pin')+placeOf(i)+'<small>'+(day>=SHIFT?'改道后':'改道前')+'</small>';
+ $('students').innerHTML=records.map(p=>`<button class="student" id="person${p.i}" aria-pressed="${i===p.i}">
+   ${head(p.i)}<span><b>${nameOf(p.i)}</b><small>${short[p.action]} · ${p.harvest} 份</small></span></button>`).join('');
+ for(const j of PEOPLE)$('person'+j).onclick=()=>{state.selected=j;render()};
+ $('entry').innerHTML=`<div class="chapter">${head(i)}<div><h3>${nameOf(i)}</h3><small>${placeOf(i)}　·　${styles[mode]}</small></div></div>
+ <p>${quote(r)}</p>${r.hint?`<button class="link" id="ref">读${nameOf(r.hint.i)}第 ${r.hint.day} 天的手记 ›</button>`:''}`;
+ if(r.hint)$('ref').onclick=()=>receipt(r.hint.day,r.hint.i);
+ $('rankTitle').textContent=mode===0?'旧法分工':tides[r.tide]+'时的分工评分';
+ $('ratings').innerHTML=r.ratings.map((v,k)=>{
+   const score=mode===0?+(k===r.model):v.score;
+   return `<div class="bars ${k===r.action?'chosen':''}"><span>${skills[k]}</span><span class="bar"><i style="width:${Math.min(100,score*(mode?7:100))}%"></i></span><b>${mode?fmt(score):k===r.model?'惯例':'—'}</b></div>`;
+ }).join('');
+ $('balance').innerHTML='<div class="balance">'+[['当日收成',r.harvest],['余粮',r.stock],['今日缺粮',r.loss],['累计缺粮',r.lost]].map(([s,n],k)=>
+   `<span><b class="${k>1&&n?'red':''}">${n}</b>${s}</span>`).join('')+'</div>';
+ $('teach').innerHTML=icon('pen')+(r.order>=0?'修改这次指导':'指导今天的分工');
+ $('day').value=day;$('day').style.setProperty('--pc',(day-1)/59*100+'%');
+ portraits();renderPort($('harbor'),i,r,time);
+}
+function jump(day,i=state.selected){
+ state.day=day;state.selected=i;playing=false;span=0;render();
+}
+function toggle(){
+ if(state.day===COUNT)jump(1);
+ playing=!playing;playback();
+}
+$('day').oninput=()=>jump(+$('day').value);
+$('day').onpointerdown=()=>{playing=false;playback()};
+$('step').onclick=()=>jump(Math.min(COUNT,state.day+1));
+$('play').onclick=toggle;
+for(const n of [1,4,12])$('x'+n).onclick=()=>{state.speed=n;playback();save()};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function tick(ms){
+ const dt=last?Math.min(.25,(ms-last)/1000):0;last=ms;
+ if(!document.hidden&&!dlg.open){
+   time+=dt;
+   if(playing){
+     span+=dt*state.speed;
+     if(span>=3){span-=3;state.day++;render()}
+   }
+   if(!reduced.matches&&ms-frame>55){renderPort($('harbor'),state.selected,r,time);frame=ms}
+ }
+ requestAnimationFrame(tick);
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden){afterClose=false;playing=false;playback()}
+});
+function openSheet(title,html){
+ if(!dlg.open){afterClose=playing;playing=false;playback()}
+ $('title').textContent=title;$('sheet').innerHTML=html;portraits();
+ if(!dlg.open)dlg.showModal();
+ $('close').focus({preventScroll:true});dlg.scrollTop=0;
+ for(const a of dlg.querySelectorAll('[data-jump]'))a.onclick=()=>{
+   afterClose=false;closeSheet();jump(+a.dataset.jump,+a.dataset.id);
+ };
+}
+function closeSheet(){
+ dlg.close();playing=afterClose&&state.day<COUNT;playback();
+}
+$('close').onclick=closeSheet;
+dlg.oncancel=e=>{e.preventDefault();closeSheet()};
+dlg.onclick=e=>{
+ const b=dlg.getBoundingClientRect();
+ if(e.target===dlg&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))closeSheet();
+};
+const linkTo=(day,i,label='回看当天')=>`<button class="link" data-jump="${day}" data-id="${i}">${label} ›</button>`;
+const amounts=a=>a.length?a.map(g=>nameOf(g.i)+' '+g.qty+' 份').join('、'):'无';
+function receipt(day,i){
+ const v=log[day-1].records[i],h=v.hint;
+ openSheet(nameOf(i)+' · 第 '+day+' 天',`<div class="chapter">${head(i)}<div><h3>${placeOf(i)} · ${tides[v.tide]}</h3><small>${styles[v.mode]}　${v.order>=0?'收到了指导':'自己决定'}</small></div></div>
+ <p class="paper">${quote(v)}</p>
+ <h3>收成怎样记进经验</h3>
+ <p>${v.mode?`${skills[v.action]}的收成估计从 ${fmt(v.ratings[v.action].mean)} 变为 <b>${fmt(v.after)}</b>。只更新这个潮位下亲手试过的做法。`:'沿用旧法，今天的收成不会改变习惯。'}</p>
+ <h3>今天的粮食去了哪里</h3>
+ <p>原有 ${v.start} 份，收获 ${v.harvest} 份。领用 ${v.fed} 份，缺 ${v.loss} 份，留下 ${v.stock} 份，变质 ${v.spoiled} 份。</p>
+ <p>收到　${amounts(v.got)}<br>送给　${amounts(v.gave)}</p>
+ ${h?`<p class="note">当天还参考了${nameOf(h.i)}第 ${h.day} 天的手记。</p>`:''}
+ <div class="menu">${linkTo(day,i,'切到这一天')}<button class="sheetBtn" id="older">翻阅往事</button></div>`);
+ $('older').onclick=()=>past(i,day);
+}
+function past(i,day){
+ const story=log.slice(0,day).map(d=>d.records[i]).reverse();
+ const m=story[0];
+ const events=story.map(v=>`<button class="journey" data-read="${v.day}"><b>第 ${v.day} 天</b><span>${tides[v.tide]} · ${short[v.action]}，收 ${v.harvest} 份
+  <small>${v.order!==-1?'听从指导':v.model!==v.solo&&v.hint?'读过'+nameOf(v.hint.i)+'的手记后改了主意':'自主决定'}${v.got.length?'　收到'+amounts(v.got):''}</small></span>›</button>`).join('');
+ openSheet(nameOf(i)+' · 往事簿',`<div class="note">截至第 ${day} 天，累计收到的援粮</div>
+ <div class="menu">${PEOPLE.filter(j=>j!==i).map(j=>`<span class="pair">${head(j)}${nameOf(j)} ${m.received[j]} 份</span>`).join('')}</div>
+ <h3>不同潮位下的收成估计</h3>
+ <table><thead><tr><th>估计 / 次数</th>${short.map(k=>'<th>'+k+'</th>').join('')}</tr></thead>
+ <tbody>${m.book.map((row,t)=>`<tr><th>${tides[t]}</th>${row.map(q=>`<td>${q.count?fmt(q.mean)+' / '+q.count:'—'}</td>`).join('')}</tr>`).join('')}</tbody></table>
+ <p class="note">横线表示没有更新过估计。点下方的日期查看当天收支和分工。</p>${events}`);
+ for(const a of dlg.querySelectorAll('[data-read]'))a.onclick=()=>receipt(+a.dataset.read,i);
+}
+$('memory').onclick=()=>past(state.selected,state.day);
+function explain(){
+ const h=r.hint;
+ const influence=h?`${nameOf(h.i)}在第 ${h.day} 天${short[h.action]}收了 ${h.harvest} 份。${r.mode===3?'在此之前，对方累计送来 '+h.help+' 份粮，手记优先分为 '+fmt(h.priority)+'。':''}`:'本次没有参考别人的手记。';
+ const verdict=r.mode===0?'旧法只按潮位分工。':r.model===r.solo?'对照个人评分，原本的首选没有改变。':
+   '若只看自己就会选'+short[r.solo]+'，加上手记后会选'+short[r.model]+'。';
+ openSheet('为什么选了'+short[r.action]+'？',`<p class="paper">${verdict}${r.order>=0?'今天由你指定了'+short[r.order]+'。':''}</p>
+  <p>${influence}</p>${r.mode?`<table><thead><tr><th>分工前</th>${short.map(k=>'<th>'+k+'</th>').join('')}</tr></thead>
+   <tbody>${[['收成估计','mean'],['探索加分','explore'],['特长加分','prior'],['手记影响','peer'],['总分','score']].map(([label,k])=>
+   `<tr><th>${label}</th>${r.ratings.map(m=>'<td>'+fmt(m[k])+'</td>').join('')}</tr>`).join('')}</tbody></table>
+   <p class="note">在相同潮位下，经验少或很久没试的做法有探索加分。${nameOf(r.i)}${crew[r.i].trait}。手记只改变本次评分，亲手试过才会更新收成估计。总分使用未四舍五入的值。</p>`:''}
+  <p>今天实际收获 <b>${r.harvest} 份</b>。${r.mode?'这项估计由 '+fmt(r.ratings[r.action].mean)+' 更新为 '+fmt(r.after)+'。':''}</p>
+  <button class="sheetBtn" id="receipt">查看今天的收支</button>`);
+ $('receipt').onclick=()=>receipt(r.day,r.i);
+}
+function teach(){
+ const {i,day}=r;
+ openSheet('指导'+nameOf(i)+' · 第 '+day+' 天',`<p>${tides[r.tide]}时，${nameOf(i)}自己会选 <b>${skills[r.model]}</b>。这次你想让大家试什么？</p>
+ <p class="note">只改这座岛今天的分工，保留其余指导。会从今天重新推演到第 60 天，天气和各地的收成条件保持不变。</p>
+ ${[...ACTIONS,-1].map(k=>`<button class="sheetBtn choice" id="do${k<0?'Auto':k}" aria-pressed="${r.order===k}">${k===-1?'让'+nameOf(i)+'自己选':skills[k]}<span>${r.order===k?'当前':k===r.model?'自主首选':'›'}</span></button>`).join('')}`);
+ for(const k of [...ACTIONS,-1])$('do'+(k<0?'Auto':k)).onclick=()=>{
+   const prev=log,was=r,old=summary(log);
+   state.orders[day-1][i]=k;compute();afterClose=false;jump(day,i);
+   const delta=summary(log).lost-old.lost;
+   const changed=log.find(d=>d.day>day&&d.records.some((p,j)=>p.action!==prev[d.day-1].records[j].action));
+   const message=changed?'第 '+changed.day+' 天首次出现后续分工差异。':'之后其他日期的分工相同。';
+   openSheet('分工已重算',`<p>${nameOf(i)}第 ${day} 天，${short[was.action]}收 ${was.harvest} 份 → ${short[r.action]}收 ${r.harvest} 份。</p>
+   <p class="paper">相比改动前，四岛 60 天的缺粮总数${delta?(delta>0?'增加 ':'减少 ')+Math.abs(delta)+' 份':'没有变化'}。${message}</p>
+   <p class="note">今天的实际收成会影响余粮和援助。学习模式还会把它记进下一次决定。</p>
+   <div class="menu"><button class="sheetBtn" id="revise">再试一次</button>${changed?linkTo(changed.day,changed.records.find(v=>v.action!==prev[changed.day-1].records[v.i].action).i,'查看第 '+changed.day+' 天'):''}</div>`);
+   $('revise').onclick=teach;
+ };
+}
+function compare(){
+ const rows=[['本局',log],...styles.map((s,i)=>[s,standard[i]])];
+ const scores=rows.map(([s,h])=>[s,summary(h)]);
+ const g=standard[state.mode],delta=scores[0][1].lost-summary(g).lost;
+ const blocks=rows.map(([s,h],i)=>{
+   const points=Array.from({length:6},(_,k)=>summary(h,k*10+1,k*10+10).harvest/40);
+   return `<tr><th>${s}</th>${points.map(n=>`<td style="background:rgba(27,147,117,${Math.max(0,(n-3)*.084)})">${n.toFixed(1)}</td>`).join('')}</tr>`;
+ }).join('');
+ const edits=log.flatMap(d=>d.records.filter(p=>p.order>=0));
+ openSheet('六十天学习对照',`<p class="paper">日历 ${state.seed} · ${styles[state.mode]}。你指导了 ${edits.length} 次。比同模式无人指导时，四岛总缺粮${delta?(delta>0?'多 ':'少 ')+Math.abs(delta)+' 份':'相同'}。</p>
+ <h3>每 10 天，平均每岛每天收几份粮</h3>
+ <table class="period"><thead><tr><th>截至第</th>${[10,20,30,40,50,60].map(d=>'<th>'+d+'</th>').join('')}</tr></thead>
+ <tbody>${blocks}</tbody></table>
+ <p class="note">第 31 天洋流改道。格子越深，平均收成越多。完整推演包含尚未播放的日期。</p>
+ <h3>四岛合计</h3>
+ <table><thead><tr><th>方式</th><th>收成</th><th>缺粮</th><th>援粮</th><th>读手记</th><th>改主意</th></tr></thead>
+ <tbody>${scores.map(([s,z])=>`<tr><th>${s}</th><td>${z.harvest}</td><td>${z.lost}</td><td>${z.gifts}</td><td>${z.cited}</td><td>${z.switched}</td></tr>`).join('')}</tbody></table>
+ <p class="note">末四行均无人指导，初始条件相同。“改主意”只计当天参考同伴后改变了自主首选并实际执行的次数。收成、缺粮和援粮都按份计。</p>
+ ${edits.length?'<h3>我的指导</h3>'+edits.map(v=>linkTo(v.day,v.i,'第 '+v.day+' 天 · '+nameOf(v.i)+' · '+short[v.action])).join(''):''}
+ <div class="menu"><button class="sheetBtn" id="export">导出全部记录</button>${linkTo(31,state.selected,'回到洋流改道')}</div>
+ <p class="note">${saved?'会在当前浏览器保存进度。':'浏览器未允许本地存档，刷新将丢失进度。'}</p>`);
+ $('export').onclick=()=>{
+   const file={version:1,state,tides,skills,styles,crew,timeline:log,comparison:standard.map((h,j)=>({style:styles[j],total:summary(h),days:h.map(d=>d.records.map(p=>({action:p.action,harvest:p.harvest,loss:p.loss})))}))};
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(file)],{type:'application/json'}));
+   a.download='潮汐学堂-'+state.seed+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ };
+}
+function newGame(){
+ let preset=state.mode;
+ openSheet('新开局',`<div class="menu"><label for="seed">潮汐日历</label><input id="seed" type="number" min="1" max="9999" value="${state.seed}" required><button class="sheetBtn" id="random">换一个</button></div>
+  <p>选一种学习方式，让四位岛民从第 1 天重新开始。</p>
+  ${styles.map((s,j)=>`<button id="mode${j}" class="sheetBtn way" aria-pressed="${j===preset}"><b>${s}</b><small>${explanations[j]}</small></button>`).join('')}
+  <p class="note">确认后覆盖本局进度和所有指导。日历编号 1 至 9999，相同编号复现相同的收成条件。</p>
+  <button id="begin" class="teal">确认重开</button>`);
+ $('random').onclick=()=>$('seed').value=1+Math.floor(Math.random()*9999);
+ for(const n of PEOPLE)$('mode'+n).onclick=()=>{
+   preset=n;for(const j of PEOPLE)$('mode'+j).setAttribute('aria-pressed',String(j===n));
+ };
+ $('begin').onclick=()=>{
+   if(!$('seed').reportValidity())return;
+   state={...emptyState(),seed:+$('seed').value,mode:preset};
+   afterClose=false;closeSheet();compute();jump(1,0);
+ };
+}
+function help(){
+ openSheet('潮汐学堂 · 玩法',`<p><b>四岛每天各需 6 份粮，试试让六十天里的缺粮更少。</b> 首次打开停在日历 8 的第 8 天。点播放看岛民自己学习，拖动日期随时回看。第 31 天洋流改变，原来高产的做法可能失效。</p>
+ <h3>他们怎么学？</h3><p>每座岛看当天潮位，只能试一种做法。实际收成会修正对这种做法的估计。除了经验，岛民也会考虑特长、探索机会和同伴的手记。点「怎么算的」查评分。</p>
+ <h3>帮助与信任</h3><p>四岛做完决定才知道今天的收成。富余的岛留够今天所需和一份备用，最多送两份给缺粮的邻居。开饭后最多存三份。记得援手的岛民在挑选手记时会给帮助过自己的伙伴加分。</p>
+ <h3>亲自试一次</h3><p>点人物切换岛屿。选「指导今天的分工」改一次选择，或选「让他自己选」撤销。接下来会按新经历重算。学习对照会显示同一天气下四种无人指导的结果。</p>
+ <p class="note">数字 1 至 4 切换人物，左右键翻天，Esc 关闭弹窗。${saved?'进度自动保存在本浏览器。':'浏览器不允许存档，刷新将丢失进度。'}关闭标签页或切到后台后，时间不会继续走。</p>`);
+}
+$('compare').onclick=compare;$('teach').onclick=teach;$('why').onclick=explain;
+$('new').onclick=newGame;$('help').onclick=help;
+document.addEventListener('keydown',e=>{
+ if(dlg.open||e.target.matches('input')||e.altKey||e.metaKey||e.ctrlKey)return;
+ if(['1','2','3','4'].includes(e.key)){state.selected=+e.key-1;render()}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+   e.preventDefault();jump(Math.max(1,Math.min(COUNT,state.day+(e.key==='ArrowRight'?1:-1))));
+ }
+});
+reload();compute();render();requestAnimationFrame(tick);document.body.dataset.ready='yes';
+
+</script>
+</body>
+</html>
