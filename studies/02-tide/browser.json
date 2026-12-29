@@ -1,0 +1,103 @@
+{
+  "chromium": "156.0.8078.79",
+  "steps": [
+    0,
+    0.0003,
+    0.2
+  ],
+  "canvas": [
+    {
+      "width": 360,
+      "distinct": 45,
+      "avg_changed_pixels": 0,
+      "avg_pixels_delta_gt_8": 0,
+      "max_channel_delta": 0
+    },
+    {
+      "width": 360,
+      "distinct": 90,
+      "avg_changed_pixels": 98.88,
+      "avg_pixels_delta_gt_8": 0.33,
+      "max_channel_delta": 13
+    },
+    {
+      "width": 360,
+      "distinct": 90,
+      "avg_changed_pixels": 1610.13,
+      "avg_pixels_delta_gt_8": 1148.64,
+      "max_channel_delta": 214
+    },
+    {
+      "width": 180,
+      "distinct": 45,
+      "avg_changed_pixels": 0,
+      "avg_pixels_delta_gt_8": 0,
+      "max_channel_delta": 0
+    },
+    {
+      "width": 180,
+      "distinct": 88,
+      "avg_changed_pixels": 27.09,
+      "avg_pixels_delta_gt_8": 0.07,
+      "max_channel_delta": 12
+    },
+    {
+      "width": 180,
+      "distinct": 90,
+      "avg_changed_pixels": 602.33,
+      "avg_pixels_delta_gt_8": 381.18,
+      "max_channel_delta": 214
+    },
+    {
+      "width": 90,
+      "distinct": 45,
+      "avg_changed_pixels": 0,
+      "avg_pixels_delta_gt_8": 0,
+      "max_channel_delta": 0
+    },
+    {
+      "width": 90,
+      "distinct": 84,
+      "avg_changed_pixels": 7.28,
+      "avg_pixels_delta_gt_8": 0,
+      "max_channel_delta": 8
+    },
+    {
+      "width": 90,
+      "distinct": 90,
+      "avg_changed_pixels": 291.8,
+      "avg_pixels_delta_gt_8": 138.67,
+      "max_channel_delta": 144
+    }
+  ],
+  "runs": [
+    {
+      "step": 0,
+      "shown": 447,
+      "missing": [
+        11,
+        73,
+        74
+      ],
+      "elapsed_ms": 15016
+    },
+    {
+      "step": 0.2,
+      "shown": 450,
+      "missing": [],
+      "elapsed_ms": 15016
+    },
+    {
+      "step": 0.2,
+      "shown": 450,
+      "missing": [],
+      "elapsed_ms": 15016.1
+    },
+    {
+      "step": 0,
+      "shown": 450,
+      "missing": [],
+      "elapsed_ms": 15016.03
+    }
+  ]
+}
