@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#143448">
+<title>群岛夜邮 · 黄昏海岸</title>
+<style>
+:root{--ink:#102f42;--pale:#fff6df;--mint:#82e1ca;--yellow:#ffcf66;--glass:#0a2942df;--pad:clamp(14px,2.1vw,34px);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#163f55;color:var(--pale);font:15px/1.55 system-ui,"PingFang SC","Microsoft Yahei",sans-serif;overflow:hidden;user-select:none}
+button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit;border:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;padding:0;border-radius:10px}
+button:active{transform:scale(.972)}
+button:focus-visible{outline:3px solid white;outline-offset:3px}
+@media(hover:hover){button:hover{filter:brightness(1.17)}}
+svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+[hidden]{display:none!important}
+#ocean,#spray,#hud,#veil,#loader{position:fixed;inset:0;height:100%;width:100%}
+#ocean{cursor:grab;touch-action:none}
+#ocean:active{cursor:grabbing}
+#spray,#hud{pointer-events:none}
+#hud{background:linear-gradient(180deg,#14273931,transparent 18%,transparent 69%,#02283f70);font-variant-numeric:tabular-nums}
+#hud button{pointer-events:auto}
+.glass{background:var(--glass);box-shadow:0 5px 21px #00243c26,inset 0 0 0 1px #fcf4dd33}
+#post{position:absolute;top:var(--pad);left:var(--pad);display:flex;flex-direction:column;align-items:stretch;border-radius:15px;gap:7px;padding:12px 16px;min-width:178px}
+h1{font:800 23px/1.3 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:.128em;margin:0}
+.title,.row,#tools,#sky,#status{display:flex;align-items:center}
+.title{gap:12px}
+.title svg{width:29px;height:29px;color:var(--yellow)}
+#status{justify-content:space-between;border-top:1px solid #ffffff35;padding-top:7px;gap:12px;font-size:13px}
+#letters{font-weight:700;color:var(--yellow)}
+#rescue{color:#d2e5e8}
+#rescue.emergency{color:#ffaf8b}
+#tools{position:absolute;right:var(--pad);top:var(--pad);gap:9px}
+#tools button,#sky{height:44px;border-radius:50%;width:44px}
+#sky{width:auto;gap:8px;padding:0 16px;font-weight:600;letter-spacing:.03em;font-size:14px;border-radius:24px}
+#sky svg{color:var(--yellow)}
+#weather{padding-left:10px;border-left:1px solid #ffffff47}
+#pin{position:absolute;translate:-50% -100%;background:var(--glass);border-radius:22px;font-weight:600;padding:7px 15px;font-size:14px;white-space:nowrap;box-shadow:0 2px 10px #112d4144}
+#pin::after{content:"";position:absolute;top:100%;background:var(--yellow);width:2px;height:14px}
+#pin::before{content:"";position:absolute;top:calc(100% + 10px);width:9px;height:9px;transform:rotate(45deg);background:var(--yellow);border:2px solid #263947;border-radius:2px}
+#pin span,#pin svg{color:var(--yellow)}
+#pin svg{width:17px;height:17px}
+#speed{position:absolute;bottom:calc(var(--pad) + 9px);left:calc(var(--pad) + 6px);text-shadow:0 1px 5px #0a2a40;line-height:1.27;font-weight:600}
+#speed b{font:600 40px/1.2 system-ui;letter-spacing:-.03em}
+#speed small{font-size:13px;margin-left:7px}
+#bearing{border-top:1px solid #fffcde82;margin-top:6px;padding-top:7px;font:600 15px system-ui;display:flex;align-items:center;gap:7px}
+#bearing svg{width:18px;color:var(--yellow)}
+#compass{position:absolute;right:var(--pad);bottom:var(--pad);width:clamp(120px,12vw,171px);border-radius:100%;aspect-ratio:1;padding:0;box-shadow:0 5px 18px #02243a44}
+#radar{width:100%;height:100%}
+#actions{position:absolute;bottom:var(--pad);left:50%;translate:-50%;text-align:center;white-space:nowrap}
+#actions .row{justify-content:center;gap:10px}
+.primary,.secondary{padding:12px 21px;min-height:48px;font-weight:700;letter-spacing:.035em}
+.primary{background:var(--yellow);color:#112c3c;box-shadow:0 3px 0 #ba742e,0 6px 16px #09233c35}
+.secondary{background:#ffffff0c;border:1px solid #f8f0df54}
+#action{font-size:17px;min-width:198px;border-radius:26px}
+#action svg{width:21px}
+#mapOpen{border-radius:24px;padding:0 19px;min-height:50px;font-weight:600}
+#keys{font-size:13px;letter-spacing:.026em;margin-top:15px;text-shadow:0 1px 4px #031d32;font-weight:500}
+#keys span{padding:0 8px;opacity:.65}
+#toast{background:var(--glass);max-width:85vw;width:max-content;padding:9px 18px;border-radius:13px;position:absolute;top:19%;left:50%;translate:-50%;text-align:center}
+#touch{display:none}
+#veil,#loader{display:flex;align-items:center;justify-content:center;background:#061f34a8;padding:12px}
+#loader{background:#102f42;font-size:20px;letter-spacing:.08em}
+#box{background:linear-gradient(145deg,#183f52,#09283f);border:1px solid #ffe5ad59;border-radius:21px;box-shadow:0 24px 80px #04203777;padding:clamp(21px,3vw,34px);width:min(450px,96vw);max-height:96%;overflow:auto;position:relative}
+#box.wide{width:min(798px,96vw)}
+#close{position:absolute;top:16px;right:16px;width:36px;height:36px;background:#ffffff16;font-size:25px;line-height:1}
+h2{font-size:24px;font-family:"Noto Serif CJK SC",serif;margin:5px 30px 12px 0;letter-spacing:.063em}
+h3{font-size:16px;color:var(--yellow);margin:12px 0 6px}
+#content p{line-height:1.8;margin:9px 0;color:#e5ece8}
+#content .row{gap:10px;flex-wrap:wrap;margin-top:18px}
+#content .row button{flex:auto}
+.label{color:var(--yellow);font-size:12px;font-weight:700;letter-spacing:.18em}
+#content small{color:#b9d0d9;display:block;line-height:1.73;margin-top:10px}
+#atlas{display:grid;grid-template-columns:minmax(0,1fr) 214px;gap:20px}
+#chart{display:block;width:100%;max-height:67vh;aspect-ratio:1;cursor:crosshair;touch-action:manipulation;border-radius:12px}
+#routes button{justify-content:space-between;display:flex;width:100%;padding:9px 11px;border:1px solid #c6deda41;margin-bottom:6px;background:#ffffff08}
+#routes button.sos{background:#7b3941}
+#routes span{color:var(--yellow);font-size:13px}
+#content .note{color:var(--yellow);font-weight:600}
+#log{padding:0;list-style:none;margin:14px 0}
+#log li{padding:7px 0;border-bottom:1px solid #fff2e62c}
+time{color:var(--mint);font-family:monospace;font-size:15px;margin-right:17px}
+#lane{height:20px;background:#c4674d;position:relative;margin:20px 0;border-radius:5px}
+#lane::before{content:"";position:absolute;inset:0 33.8%;background:var(--mint)}
+#cursor{position:absolute;top:-6px;bottom:-6px;width:5px;translate:-50%;background:white;box-shadow:0 0 4px #102a43;border-radius:4px}
+#touch button{width:50px;height:50px;border-radius:50%;pointer-events:auto;background:var(--glass);border:1px solid #f2eedb72;touch-action:none;font-size:23px}
+#touch button.active{background:var(--yellow);color:var(--ink)}
+@media(max-width:740px),(pointer:coarse){
+ #touch{display:flex;justify-content:space-between;position:absolute;bottom:85px;left:var(--pad);right:var(--pad)}
+ #touch div{display:flex;gap:8px}
+ #keys{display:none}
+ #speed{bottom:154px;font-size:12px;left:var(--pad)}
+ #speed b{font-size:28px}
+ #bearing{font-size:12px;margin:2px 0;padding-top:3px}
+ #compass{width:96px;bottom:150px}
+ #mapOpen{min-height:46px;padding:0 15px}
+ #action{min-width:176px;min-height:46px;font-size:15px;padding:10px 15px}
+}
+@media(max-width:650px){
+ #post{padding:9px 12px;gap:4px;min-width:133px}
+ h1{font-size:18px}
+ .title{gap:6px}
+ .title svg{width:23px;height:23px}
+ #status{font-size:11px;padding-top:4px;gap:8px}
+ #tools{gap:6px}
+ #tools button{width:38px;height:38px}
+ #sky{position:absolute;top:46px;right:0;height:31px;font-size:12px;padding:0 10px;gap:4px}
+ #sky svg{width:16px}
+ #weather{padding-left:5px;white-space:nowrap}
+ #pin{padding:6px 10px;font-size:12px;gap:5px}
+ #atlas{grid-template-columns:1fr;gap:10px}
+ #routes{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ #routes button{font-size:13px;gap:4px;margin:0;padding:8px}
+ #routes span{font-size:11px}
+ #box{padding:19px}
+ #chart{max-height:none}
+ #content p{font-size:14px}
+}
+@media(max-height:540px){
+ #keys{display:none}
+ #post{padding:7px 13px;gap:2px;min-width:145px}
+ h1{font-size:17px}
+ #status{padding-top:3px;font-size:11px}
+ #touch{bottom:14px}
+ #speed{bottom:72px}
+ #compass{bottom:74px;width:83px}
+ #action,#mapOpen{font-size:14px;min-height:41px;min-width:auto;padding:9px 13px}
+ #chart{max-height:none}
+}
+</style>
+</head>
+<body>
+<svg hidden aria-hidden="true">
+ <symbol id="mail" viewBox="0 0 24 24"><path d="M2 7h16v12H2zM2 7l8 6 8-6M13 4h9m-2 6h2m-2 4h1"/></symbol>
+ <symbol id="map" viewBox="0 0 24 24"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15"/></symbol>
+ <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+ <symbol id="moon" viewBox="0 0 24 24"><path d="M20 16A9 9 0 0 1 8 4a9 9 0 1 0 12 12Z"/></symbol>
+ <symbol id="nav" viewBox="0 0 24 24"><path d="m12 2 8 19-8-4-8 4z" fill="currentColor" stroke-width="1"/></symbol>
+ <symbol id="comp" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m17 7-3 7-7 3 3-7z"/></symbol>
+ <symbol id="stop" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M12 8v13M7 11h10M3 15q1 6 9 6t9-6m-18 0 3 2m15-2-3 2"/></symbol>
+ <symbol id="off" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></symbol>
+ <symbol id="on" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+ <symbol id="ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5"/><path d="m5 5 3.5 3.5m7 7L19 19M5 19l3.5-3.5m7-7L19 5"/></symbol>
+</svg>
+<canvas id="ocean" aria-label="三维海面，拖动环顾，双击回正"></canvas>
+<canvas id="spray"></canvas>
+<main id="hud">
+ <button id="post" class="glass" title="航海日志"><span class="title"><svg><use href="#mail"/></svg><h1>群岛夜邮</h1></span>
+ <span id="status"><span id="letters">家书 0 / 3</span><span id="rescue">等待出航</span></span></button>
+ <div id="tools">
+  <div id="sky" class="glass"><svg><use id="phase" href="#sun"/></svg><span id="time"></span><span id="weather"></span></div>
+  <button class="glass" id="sound" title="环境声" aria-label="环境声" aria-pressed="false"><svg><use href="#off"/></svg></button>
+  <button class="glass" id="help" title="帮助与暂停" aria-label="帮助与暂停"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.3q-2 1.2-2 2.2m0 3v.2" stroke-width="2"/></svg></button>
+ </div>
+ <button id="pin" hidden></button>
+ <div id="speed"><b id="velocity">0.0</b><small>节</small><div id="bearing"><svg><use href="#nav"/></svg><span></span></div></div>
+ <button id="compass" aria-label="展开海图"><canvas id="radar" width="384" height="384"></canvas></button>
+ <div id="touch"><div><button data-key="a" aria-label="左转">←</button><button data-key="d" aria-label="右转">→</button></div><div><button data-key="s" aria-label="倒车">↓</button><button data-key="w" aria-label="前进">↑</button></div></div>
+ <div id="actions"><div class="row"><button id="action" class="primary"></button><button id="mapOpen" class="glass"><svg><use href="#map"/></svg>海图</button></div>
+ <div id="keys">W S 加减速<span>·</span>A D 转舵<span>·</span>空格 停船<span>·</span>M 海图</div></div>
+ <div role="status" id="toast" hidden></div>
+</main>
+<div id="veil" hidden><section id="box" role="dialog" aria-modal="true" aria-labelledby="heading">
+ <button id="close" aria-label="关闭">×</button><div id="content"></div></section></div>
+<div id="loader" role="status">正在装载邮袋…</div>
+<script>
+'use strict';
+__CODE__
+</script>
+</body>
+</html>

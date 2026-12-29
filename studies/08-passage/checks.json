@@ -1,0 +1,62 @@
+{
+  "tight": {
+    "runs": 90,
+    "completed": 82,
+    "stopped": 8,
+    "timedOut": 0,
+    "legs": 429,
+    "ticks": 412520,
+    "bumps": 8,
+    "affected": 8,
+    "minSpareMetres": 0,
+    "meanSeconds": 78.94,
+    "meanMetres": 521.19,
+    "shortest": 67.58,
+    "longest": 91.48
+  },
+  "tightCorrected": {
+    "runs": 90,
+    "completed": 90,
+    "stopped": 0,
+    "timedOut": 0,
+    "legs": 450,
+    "ticks": 428192,
+    "bumps": 0,
+    "affected": 0,
+    "minSpareMetres": 0.268,
+    "meanSeconds": 79.29,
+    "meanMetres": 522.44,
+    "shortest": 67.53,
+    "longest": 91.03
+  },
+  "wide": {
+    "runs": 90,
+    "completed": 87,
+    "stopped": 3,
+    "timedOut": 0,
+    "legs": 439,
+    "ticks": 431466,
+    "bumps": 3,
+    "affected": 3,
+    "minSpareMetres": 0.001,
+    "meanSeconds": 81.31,
+    "meanMetres": 528.3,
+    "shortest": 68.63,
+    "longest": 95.28
+  },
+  "released": {
+    "runs": 90,
+    "completed": 90,
+    "stopped": 0,
+    "timedOut": 0,
+    "legs": 450,
+    "ticks": 439655,
+    "bumps": 0,
+    "affected": 0,
+    "minSpareMetres": 1.508,
+    "meanSeconds": 81.42,
+    "meanMetres": 529.04,
+    "shortest": 68.57,
+    "longest": 94.83
+  }
+}

@@ -9,11 +9,13 @@
 
 ## 海岸作品集
 
-[下载仓库](https://github.com/Resker666/instant-creative-lab/archive/refs/heads/main.zip) 并解压，双击 [index.html](index.html) 可离线体验七轮作品。第七轮《候潮岛》把第六轮的故事交给玩家。单独下载 [watch.html](studies/07-watch/watch.html)，在支持 WebGL 2 的新版浏览器中打开，就能上岛值夜。
+[下载仓库](https://github.com/Resker666/instant-creative-lab/archive/refs/heads/main.zip) 并解压，双击 [index.html](index.html) 可离线体验八轮作品。第八轮《群岛夜邮》从候潮岛启航，沿途送信、避礁、救人。也可单独下载 [passage.html](studies/08-passage/passage.html)，用支持 WebGL 2 和 DecompressionStream 的新版浏览器打开。
 
-[第一轮 · 五项基线](REVIEW.md)　[第二轮 · 三秒潮汐](studies/02-tide/README.md)　[第三轮 · 雾港引航](studies/03-fog-port/README.md)　[第四轮 · 归航灯塔](studies/04-beacon/README.md)　[第五轮 · 海风来信](studies/05-red-scarf/README.md)　[第六轮 · 雾中回信](studies/06-reply/README.md)　[第七轮 · 候潮岛](studies/07-watch/README.md)
+[第一轮 · 五项基线](REVIEW.md)　[第二轮 · 三秒潮汐](studies/02-tide/README.md)　[第三轮 · 雾港引航](studies/03-fog-port/README.md)　[第四轮 · 归航灯塔](studies/04-beacon/README.md)　[第五轮 · 海风来信](studies/05-red-scarf/README.md)　[第六轮 · 雾中回信](studies/06-reply/README.md)　[第七轮 · 候潮岛](studies/07-watch/README.md)　[第八轮 · 群岛夜邮](studies/08-passage/README.md)
 
-[![候潮岛开场，旅人站在通向灯塔的栈桥上](studies/07-watch/poster.png)](studies/07-watch/README.md)
+[![群岛夜邮开场，旅人和三封家书在候潮岛码头准备启航](studies/08-passage/poster.png)](studies/08-passage/README.md)
+
+[第八轮玩法与领航实验](studies/08-passage/README.md) · [四组航行数据](studies/08-passage/checks.json) · [第八轮独立试验单](studies/08-passage/TRIAL.md)
 
 [第七轮游戏与玩法](studies/07-watch/README.md) · [路线和结局测试](studies/07-watch/checks.json) · [第七轮独立试验单](studies/07-watch/TRIAL.md)
 
