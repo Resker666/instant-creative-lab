@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3443">
+<title>潮汐商会 · 黄昏海岸</title>
+<style>
+__STYLE__
+</style>
+</head>
+<body>
+<svg aria-hidden="true" id="symbols">
+ <symbol id="logo" viewBox="0 0 48 48"><path d="M22 3v29H4Q16 23 22 3Zm4 5q12 7 17 23H26Z" stroke="none" fill="currentColor"/><path d="M5 36h37l-7 6H12Z" fill="currentColor" stroke="none"/><path d="M3 44q6 3 11 0 5 3 10 0 6 3 11 0 5 3 10 0"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M6 3h14v18H6a2 2 0 0 1-2-2V5q0-2 2-2ZM7 3v18M11 8h5m-5 4h3"/></symbol>
+ <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+ <symbol id="moon" viewBox="0 0 24 24"><path d="M20 16A9 9 0 0 1 8 4a9 9 0 1 0 12 12Z"/></symbol>
+ <symbol id="rain" viewBox="0 0 24 24"><path d="M5 15a4 4 0 0 1 0-8 6 6 0 0 1 11 1 4 4 0 0 1 2 7Zm2 3-1 3m6-3-1 3m6-3-1 3"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z" fill="currentColor"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+ <symbol id="chart" viewBox="0 0 24 24"><path d="M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zm6-2v15m6-12v15"/></symbol>
+ <symbol id="anchor" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><path d="M12 8v13M7 11h10M3 15q1 6 9 6t9-6m-18 0 3 2m15-2-3 2"/></symbol>
+ <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+ <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m17 7-3 7-7 3 3-7z"/></symbol>
+ <symbol id="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#f5ac34" stroke="#ce7817"/><circle cx="12" cy="12" r="7.5" stroke="#ffe397"/><path d="m12 6 4 6-4 6-4-6z" fill="#fff0a7" stroke="none"/></symbol>
+ <symbol id="good0" viewBox="0 0 40 40"><path d="m30 18 9-9v21l-9-7Q17 36 2 20 15 5 30 18" fill="#38849b"/><path d="M4 21q15 5 26 0Q18 33 4 21" fill="#94e1d4"/><path d="M12 13q5-4 12-4l3 7z" fill="#206682"/><circle cx="11" cy="18" r="2.1" fill="#fff8dc"/><path d="m20 18 5 4-7 1" fill="#205875"/></symbol>
+ <symbol id="good1" viewBox="0 0 40 40"><g transform="rotate(-28 20 20)"><rect x="2" y="10" width="36" height="21" rx="11" fill="#bf6524"/><rect x="2" y="8" width="36" height="20" rx="11" fill="#f1a436"/><path d="m10 10 5 7m4-8 4 7m4-6 3 6" fill="none" stroke="#fff1a0" stroke-width="3"/></g></symbol>
+ <symbol id="good2" viewBox="0 0 40 40"><g transform="rotate(-25 20 20)"><rect x="4" y="15" width="31" height="15" rx="5" fill="#a26132"/><circle cx="9" cy="23" r="7" fill="#ffd17c" stroke="#914720"/><rect x="10" y="6" width="27" height="14" rx="4" fill="#bd7641"/><circle cx="14" cy="13" r="7" fill="#ffc56d" stroke="#a5592a"/><circle cx="14" cy="13" r="3" fill="#d88837"/><path d="M25 6v15m5-16v14" stroke="#844624" stroke-width="2"/></g></symbol>
+ <symbol id="good3" viewBox="0 0 40 40"><path d="M4 16 22 6l15 12v10L17 36 4 26Z" fill="#79588e"/><path d="m4 16 18-11 15 12-20 9z" fill="#bf96c4"/><path d="M8 26v-5l9 7 18-8v6l-18 7z" fill="#fff4db"/><path d="m10 13 6-4 15 11v11l-5 2V23Z" fill="#ee8062"/></symbol>
+</svg>
+<header>
+ <div class="brand"><svg><use href="#logo"/></svg><h1>潮汐商会</h1></div>
+ <div class="when"><span id="weather"></span><span id="day"></span><b id="hour"></b></div>
+ <nav id="timebar" aria-label="模拟速度"><button id="freeze" title="暂停或继续（空格）" aria-label="暂停"></button><button data-rate="1">1×</button><button data-rate="3">3×</button><button data-rate="8">8×</button></nav>
+ <button id="bookBtn" aria-label="航运账本"><svg><use href="#book"/></svg><span>航运账本</span></button>
+ <button id="helpBtn" aria-label="帮助">?</button>
+</header>
+<main>
+ <div id="ocean">
+  <canvas id="sea" aria-label="群岛实景。选择岛屿或船只查看详情。"></canvas>
+  <div id="locations"></div>
+  <div id="notices" aria-live="polite" hidden></div>
+  <button id="overview" hidden><svg><use href="#chart"/></svg>全景</button>
+  <button id="feed" title="查看航运记录"></button>
+  <span id="hold" hidden>时间暂停</span>
+ </div>
+ <aside>
+  <section id="desk">
+   <div class="between"><h2>航运调度</h2><span id="wallet"></span></div>
+   <div id="flagship">
+    <div class="between"><b><svg><use href="#logo"/></svg>红帆号</b>
+     <button role="switch" aria-checked="false" id="auto">自动接单 <i></i></button></div>
+    <div id="mission"></div>
+    <div class="between" id="strategy" hidden><span>选单偏好</span><button id="urgent">缺货优先</button><button id="shortest">近程优先</button></div>
+   </div>
+   <div class="between ordersHead"><h3>港口委托</h3><span id="count"></span></div>
+   <div id="orders"></div>
+  </section>
+  <section id="detail" hidden></section>
+  <button id="stats" aria-label="查看供给对照"></button>
+ </aside>
+</main>
+<dialog id="sheet"><button id="cross" aria-label="关闭">×</button><div id="inside"></div></dialog>
+<script>
+'use strict';
+__CODE__
+</script>
+</body>
+</html>

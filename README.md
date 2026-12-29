@@ -9,11 +9,13 @@
 
 ## 海岸作品集
 
-[下载仓库](https://github.com/Resker666/instant-creative-lab/archive/refs/heads/main.zip) 并解压，双击 [index.html](index.html) 可离线体验八轮作品。第八轮《群岛夜邮》从候潮岛启航，沿途送信、避礁、救人。也可单独下载 [passage.html](studies/08-passage/passage.html)，用支持 WebGL 2 和 DecompressionStream 的新版浏览器打开。
+[下载仓库](https://github.com/Resker666/instant-creative-lab/archive/refs/heads/main.zip) 并解压，双击 [index.html](index.html) 可离线体验九轮作品。第九轮《潮汐商会》让四座岛自己生产、消耗和派船。也可单独下载 [trade.html](studies/09-trade/trade.html)，用新版浏览器打开，看看派出红帆号会给群岛带来什么变化。
 
-[第一轮 · 五项基线](REVIEW.md)　[第二轮 · 三秒潮汐](studies/02-tide/README.md)　[第三轮 · 雾港引航](studies/03-fog-port/README.md)　[第四轮 · 归航灯塔](studies/04-beacon/README.md)　[第五轮 · 海风来信](studies/05-red-scarf/README.md)　[第六轮 · 雾中回信](studies/06-reply/README.md)　[第七轮 · 候潮岛](studies/07-watch/README.md)　[第八轮 · 群岛夜邮](studies/08-passage/README.md)
+[第一轮 · 五项基线](REVIEW.md)　[第二轮 · 三秒潮汐](studies/02-tide/README.md)　[第三轮 · 雾港引航](studies/03-fog-port/README.md)　[第四轮 · 归航灯塔](studies/04-beacon/README.md)　[第五轮 · 海风来信](studies/05-red-scarf/README.md)　[第六轮 · 雾中回信](studies/06-reply/README.md)　[第七轮 · 候潮岛](studies/07-watch/README.md)　[第八轮 · 群岛夜邮](studies/08-passage/README.md)　[第九轮 · 潮汐商会](studies/09-trade/README.md)
 
-[![群岛夜邮开场，旅人和三封家书在候潮岛码头准备启航](studies/08-passage/poster.png)](studies/08-passage/README.md)
+[![潮汐商会，四座岛和三艘船的航运调度台](studies/09-trade/poster.png)](studies/09-trade/README.md)
+
+[第九轮玩法与供给实验](studies/09-trade/README.md) · [三组模拟数据](studies/09-trade/checks.json) · [第九轮独立试验单](studies/09-trade/TRIAL.md)
 
 [第八轮玩法与领航实验](studies/08-passage/README.md) · [四组航行数据](studies/08-passage/checks.json) · [第八轮独立试验单](studies/08-passage/TRIAL.md)
 

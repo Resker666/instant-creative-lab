@@ -1,0 +1,365 @@
+{
+  "scenarios": 48,
+  "days": 14,
+  "steps": 580608,
+  "passive": {
+    "requested": 18816,
+    "supplied": 16588,
+    "missing": 2228,
+    "voyages": [
+      0,
+      4191,
+      4135
+    ],
+    "boxes": [
+      0,
+      8382,
+      8270
+    ],
+    "perPortMiss": [
+      644,
+      537,
+      527,
+      520
+    ],
+    "fillPercent": 88.16
+  },
+  "assisted": {
+    "requested": 18816,
+    "supplied": 18714,
+    "missing": 102,
+    "voyages": [
+      3493,
+      2927,
+      2910
+    ],
+    "boxes": [
+      7607,
+      5854,
+      5820
+    ],
+    "perPortMiss": [
+      35,
+      28,
+      22,
+      17
+    ],
+    "fillPercent": 99.46
+  },
+  "nearby": {
+    "requested": 18816,
+    "supplied": 18697,
+    "missing": 119,
+    "voyages": [
+      3662,
+      2913,
+      2892
+    ],
+    "boxes": [
+      7637,
+      5826,
+      5784
+    ],
+    "perPortMiss": [
+      37,
+      36,
+      23,
+      23
+    ],
+    "fillPercent": 99.37
+  },
+  "urgencyBetter": 21,
+  "urgencyTied": 19,
+  "improved": 48,
+  "ties": 0,
+  "pairs": [
+    {
+      "seed": 101,
+      "idleMiss": 54,
+      "autoMiss": 0,
+      "shortMiss": 2
+    },
+    {
+      "seed": 102,
+      "idleMiss": 43,
+      "autoMiss": 1,
+      "shortMiss": 2
+    },
+    {
+      "seed": 103,
+      "idleMiss": 46,
+      "autoMiss": 1,
+      "shortMiss": 1
+    },
+    {
+      "seed": 104,
+      "idleMiss": 55,
+      "autoMiss": 0,
+      "shortMiss": 0
+    },
+    {
+      "seed": 105,
+      "idleMiss": 50,
+      "autoMiss": 0,
+      "shortMiss": 2
+    },
+    {
+      "seed": 106,
+      "idleMiss": 38,
+      "autoMiss": 0,
+      "shortMiss": 0
+    },
+    {
+      "seed": 107,
+      "idleMiss": 42,
+      "autoMiss": 5,
+      "shortMiss": 3
+    },
+    {
+      "seed": 108,
+      "idleMiss": 49,
+      "autoMiss": 2,
+      "shortMiss": 3
+    },
+    {
+      "seed": 109,
+      "idleMiss": 43,
+      "autoMiss": 3,
+      "shortMiss": 3
+    },
+    {
+      "seed": 110,
+      "idleMiss": 43,
+      "autoMiss": 3,
+      "shortMiss": 3
+    },
+    {
+      "seed": 111,
+      "idleMiss": 49,
+      "autoMiss": 3,
+      "shortMiss": 3
+    },
+    {
+      "seed": 112,
+      "idleMiss": 43,
+      "autoMiss": 1,
+      "shortMiss": 2
+    },
+    {
+      "seed": 113,
+      "idleMiss": 59,
+      "autoMiss": 2,
+      "shortMiss": 3
+    },
+    {
+      "seed": 114,
+      "idleMiss": 37,
+      "autoMiss": 2,
+      "shortMiss": 3
+    },
+    {
+      "seed": 115,
+      "idleMiss": 35,
+      "autoMiss": 1,
+      "shortMiss": 1
+    },
+    {
+      "seed": 116,
+      "idleMiss": 42,
+      "autoMiss": 0,
+      "shortMiss": 0
+    },
+    {
+      "seed": 117,
+      "idleMiss": 52,
+      "autoMiss": 1,
+      "shortMiss": 1
+    },
+    {
+      "seed": 118,
+      "idleMiss": 43,
+      "autoMiss": 0,
+      "shortMiss": 0
+    },
+    {
+      "seed": 119,
+      "idleMiss": 40,
+      "autoMiss": 3,
+      "shortMiss": 1
+    },
+    {
+      "seed": 120,
+      "idleMiss": 53,
+      "autoMiss": 4,
+      "shortMiss": 6
+    },
+    {
+      "seed": 121,
+      "idleMiss": 49,
+      "autoMiss": 1,
+      "shortMiss": 2
+    },
+    {
+      "seed": 122,
+      "idleMiss": 43,
+      "autoMiss": 3,
+      "shortMiss": 4
+    },
+    {
+      "seed": 123,
+      "idleMiss": 40,
+      "autoMiss": 2,
+      "shortMiss": 3
+    },
+    {
+      "seed": 124,
+      "idleMiss": 37,
+      "autoMiss": 2,
+      "shortMiss": 2
+    },
+    {
+      "seed": 125,
+      "idleMiss": 51,
+      "autoMiss": 2,
+      "shortMiss": 3
+    },
+    {
+      "seed": 126,
+      "idleMiss": 42,
+      "autoMiss": 3,
+      "shortMiss": 2
+    },
+    {
+      "seed": 127,
+      "idleMiss": 44,
+      "autoMiss": 2,
+      "shortMiss": 1
+    },
+    {
+      "seed": 128,
+      "idleMiss": 34,
+      "autoMiss": 1,
+      "shortMiss": 1
+    },
+    {
+      "seed": 129,
+      "idleMiss": 35,
+      "autoMiss": 2,
+      "shortMiss": 3
+    },
+    {
+      "seed": 130,
+      "idleMiss": 45,
+      "autoMiss": 3,
+      "shortMiss": 5
+    },
+    {
+      "seed": 131,
+      "idleMiss": 54,
+      "autoMiss": 7,
+      "shortMiss": 7
+    },
+    {
+      "seed": 132,
+      "idleMiss": 44,
+      "autoMiss": 1,
+      "shortMiss": 2
+    },
+    {
+      "seed": 133,
+      "idleMiss": 42,
+      "autoMiss": 1,
+      "shortMiss": 0
+    },
+    {
+      "seed": 134,
+      "idleMiss": 54,
+      "autoMiss": 4,
+      "shortMiss": 6
+    },
+    {
+      "seed": 135,
+      "idleMiss": 43,
+      "autoMiss": 1,
+      "shortMiss": 1
+    },
+    {
+      "seed": 136,
+      "idleMiss": 42,
+      "autoMiss": 2,
+      "shortMiss": 3
+    },
+    {
+      "seed": 137,
+      "idleMiss": 54,
+      "autoMiss": 0,
+      "shortMiss": 2
+    },
+    {
+      "seed": 138,
+      "idleMiss": 42,
+      "autoMiss": 2,
+      "shortMiss": 1
+    },
+    {
+      "seed": 139,
+      "idleMiss": 55,
+      "autoMiss": 4,
+      "shortMiss": 4
+    },
+    {
+      "seed": 140,
+      "idleMiss": 54,
+      "autoMiss": 5,
+      "shortMiss": 4
+    },
+    {
+      "seed": 141,
+      "idleMiss": 49,
+      "autoMiss": 2,
+      "shortMiss": 2
+    },
+    {
+      "seed": 142,
+      "idleMiss": 54,
+      "autoMiss": 3,
+      "shortMiss": 3
+    },
+    {
+      "seed": 143,
+      "idleMiss": 58,
+      "autoMiss": 3,
+      "shortMiss": 4
+    },
+    {
+      "seed": 144,
+      "idleMiss": 34,
+      "autoMiss": 2,
+      "shortMiss": 2
+    },
+    {
+      "seed": 145,
+      "idleMiss": 59,
+      "autoMiss": 2,
+      "shortMiss": 2
+    },
+    {
+      "seed": 146,
+      "idleMiss": 63,
+      "autoMiss": 3,
+      "shortMiss": 4
+    },
+    {
+      "seed": 147,
+      "idleMiss": 44,
+      "autoMiss": 4,
+      "shortMiss": 5
+    },
+    {
+      "seed": 148,
+      "idleMiss": 47,
+      "autoMiss": 3,
+      "shortMiss": 2
+    }
+  ]
+}
