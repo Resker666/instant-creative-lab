@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline';style-src 'unsafe-inline';img-src blob: data:;connect-src 'none';base-uri 'none'">
+<title>归航灯塔 · Instant Creative Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122843;--secondary:#586577;--paper:#f8f6ef;--edge:#d9d6ce;--accent:#ab442e}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(94%,1040px);margin:auto}
+header,footer,.row,.logo{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:22px 0 17px;border-bottom:1px solid var(--edge)}
+.logo{font-size:14px;font-weight:700}.tag,output{font:600 12px/1.4 ui-monospace,monospace;letter-spacing:.06em}
+article{display:grid;grid-template-columns:1.32fr 1fr;gap:clamp(32px,5vw,78px);align-items:center;margin:30px 0}
+figure{position:relative;background:#172b47;overflow:hidden;border-radius:7px;isolation:isolate;margin:0;aspect-ratio:4/5}
+canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none;outline-offset:-4px}
+canvas:active{cursor:grabbing}
+button,input{cursor:pointer;font:inherit;color:inherit;accent-color:var(--accent)}
+button{border-radius:6px;background:none;font-size:14px;min-height:43px;border:1px solid #b9bec4;padding:8px 12px;font-weight:600;touch-action:manipulation}
+button:hover{border-color:var(--ink);background:#1527430a}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #e28757}
+#maximize{color:white;border-color:#ffffff77;background:#11243c55;position:absolute;top:16px;right:16px;min-height:38px;padding:7px 9px;display:grid;place-content:center}
+#maximize svg{width:20px;stroke:currentColor;stroke-width:1.8;fill:none}
+figure.big{position:fixed;z-index:8;inset:0;width:100%;height:100%;aspect-ratio:auto;border-radius:0}
+#message{position:absolute;inset:10%;color:white;text-align:center;padding-top:30%;pointer-events:none}
+#overlay{position:absolute;bottom:12px;left:14px;font-size:12px;pointer-events:none;color:white;padding:4px 9px;background:#0f234675;border-radius:5px}
+h1{font:700 clamp(36px,4.4vw,52px)/1.3 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:.05em;margin:7px 0 10px}
+p{margin:0}#eyebrow{color:var(--accent)}
+.lead{font-size:16px;line-height:1.75}
+#variants{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:20px}
+#variants button{padding:9px 2px}
+#variants .full{grid-column:1/-1}
+button[aria-pressed=true],button[aria-pressed=true]:hover{color:white;border-color:var(--ink);background:var(--ink)}
+.explain{min-height:67px;padding:12px 0;font-size:13px;color:var(--secondary)}
+.stats{display:flex;gap:30px;padding:15px 0 17px;border-block:1px solid var(--edge);font-size:13px;color:var(--secondary)}
+.stat strong{display:block;color:var(--ink);font:600 19px/1.4 ui-monospace,monospace}
+.tools{margin:20px 0 14px}
+#zoom{width:100%;margin:10px 0 0}
+.buttons{gap:8px}.buttons button{flex:1;padding-inline:4px}
+.help,footer,details{font-size:13px;color:var(--secondary)}.help{margin-top:12px}
+details{padding:14px 0;border-top:1px solid var(--edge)}
+details p{max-width:65em;margin:8px 0}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+footer{border-top:1px solid var(--edge);padding:15px 0 26px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:760px){
+ main{width:min(93%,490px)}header{padding:12px 0}.logo{font-size:12px}.tag{font-size:10px}
+ article{display:flex;flex-direction:column;gap:14px;margin:16px 0}aside{display:contents}
+ .intro{order:-1;width:100%}h1{font-size:29px;margin:0 0 4px}.lead{font-size:14px}#eyebrow{display:none}
+ .panel{width:100%}figure{width:min(100%,47svh)}#variants{margin-top:0}.explain{min-height:0}.stats{gap:0;justify-content:space-between;padding:10px 0}.stat strong{font-size:17px}
+ #maximize{right:9px;top:9px}.tools{margin:10px 0}.buttons button{font-size:13px}
+}
+</style>
+<main>
+<header><div class="logo"><svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><circle cx="17" cy="10" r="9" fill="#e87350"/><path fill="#f8f6ef" d="M0 12h34v12H0z"/><path d="M0 13Q4 11 8 13T17 13T26 13T34 13M3 18Q7 16 11 18T20 18T29 18" fill="none" stroke="#152743" stroke-width="2"/></svg>Instant Creative Lab</div><span class="tag">04 &nbsp; / &nbsp; 海岸实验</span></header>
+<article>
+<figure>
+<canvas id="scene" tabindex="0" aria-label="可旋转的三维灯塔。拖动或按方向键旋转，滚轮或双指缩放。"></canvas>
+<button id="maximize" aria-label="展开画面" title="展开或收起画面"><svg viewBox="0 0 24 24"><path d="M3 10V3H10M14 3H21V10M21 14V21H14M10 21H3V14"/></svg></button>
+<span id="overlay">拖动旋转 · 双指或滚轮缩放</span>
+<div id="message" role="status">正在装配海岛…</div>
+</figure>
+<aside>
+<div class="intro"><div class="tag" id="eyebrow">LAST LIGHT &nbsp; / &nbsp; 04</div><h1>归航灯塔</h1>
+<p class="lead">从十二个顶点的方塔，到黄昏亮灯的海岛。转动画面，看看灯塔背后的松林和栈桥。</p></div>
+<div class="panel">
+<div id="variants" role="group" aria-label="场景">
+<button data-view="4" class="full" aria-pressed="true">海岛全景</button>
+<button data-view="0">原始方塔</button><button data-view="1">结构白模</button><button data-view="2">材质配色</button><button data-view="3">黄昏亮灯</button>
+</div>
+<p id="why" class="explain" aria-live="polite"></p>
+<div class="stats">
+<div class="stat"><strong id="solids"></strong>独立部件</div>
+<div class="stat"><strong id="verts"></strong>源模型顶点</div>
+<div class="stat"><strong id="tris"></strong>三角面</div>
+</div>
+<div class="tools"><div class="row"><label for="zoom">观察倍率</label><output id="mag">1.00 ×</output></div>
+<input type="range" min="70" max="215" value="100" id="zoom" aria-label="观察倍率"></div>
+<div class="row buttons">
+<button id="spin" aria-pressed="false">自动环绕</button><button id="home">复位</button><button id="save">保存画面 ↓</button></div>
+<p class="help">四种单塔视图共用视角和倍率。放大后按住 Shift 拖动，或用双指平移。双击画面复位。</p>
+</div>
+</aside>
+</article>
+<details><summary>如何比较四个版本</summary>
+<p>原始方塔保留原有比例，整体等比放大到和成品一样高。结构白模加入塔身、悬挑平台、围栏、窗框和灯室。前两种视图用同一套白色表面和光照。</p>
+<p>材质配色使用同一组几何和日光，仅改表面颜色。黄昏模式保留这些颜色，改变照明和背景。海岛全景另加周边环境。统计仅包含源模型，海面、天空和灯光效果由着色器绘制。</p>
+<p>这是一个离线 WebGL 2 查看器，使用程序生成的三维网格。Blender 文件读取同一组建模参数，渲染方式不同。此实验由 Codex 辅助完成。</p>
+</details>
+<footer><span>海岸建模研究 &nbsp; / &nbsp; 本地实时渲染</span><span class="tag">WEBGL 2 &nbsp; · &nbsp; OFFLINE</span></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const report=__COUNTS__;
+const canvas=$('scene');
+const info=[
+  '原始方塔等比例放大至 8.607 米，与下一个版本保持同一高度。',
+  '只看结构。留意塔顶的灯室、环形栏杆和悬挑支架如何改变轮廓。',
+  '保持结构和光照不变，给塔身加上红白条纹，再给护栏和屋顶着色。',
+  '保持结构和配色不变，调低环境亮度，点亮透镜、门窗与旋转光束。',
+  '海岛全景含灯塔、守塔屋、松林、栈桥与小船。点选四个单塔视图可比较建模步骤。'
+];
+const payload='__MESH__';
+const gl=canvas.getContext('webgl2',{antialias:true,alpha:false,preserveDrawingBuffer:true});
+const v3={
+ sub:(a,b)=>a.map((x,i)=>x-b[i]),dot:(a,b)=>a.reduce((t,x,i)=>t+x*b[i],0),
+ cross:([a,b,c],[d,e,f])=>[b*f-c*e,c*d-a*f,a*e-b*d],
+ unit:v=>{const n=Math.hypot(...v)||1;return v.map(x=>x/n)}
+};
+const common=`
+uniform vec3 eye,front,rightV,upV,sunD;
+uniform vec2 viewport;
+uniform float focal,t;
+uniform int stage;
+const vec3 lamp=vec3(-1.34,.42,9.56);
+vec4 project(vec3 q){
+  vec3 r=q-eye;float z=dot(r,front);
+  return vec4(focal*dot(r,rightV)*viewport.y/viewport.x,focal*dot(r,upV),1.005*z-.3,z);
+}
+vec3 lightSpace(vec3 p){
+  vec3 h=normalize(cross(vec3(0,0,1),sunD)),v=cross(sunD,h);
+  vec3 d=p-vec3(0.,0.,4.);
+  return vec3(dot(d,h),dot(d,v),-dot(d,sunD))*.087;
+}
+`;
+const modelV=`
+layout(location=0) in vec3 pos;layout(location=1) in vec3 normal;layout(location=2) in vec4 col;
+uniform int pass;
+out vec3 P,N;out vec4 K;
+void main(){
+  P=pos;N=normal;K=col;
+  gl_Position=pass==1?vec4(lightSpace(pos),1.):project(pos*vec3(1.,1.,pass==2?-1.:1.));
+}`;
+const modelF=`
+in vec3 P,N;in vec4 K;
+uniform int pass;
+uniform sampler2D depthMap;
+out vec4 color;
+float shade(){
+  vec3 uv=lightSpace(P+N*.016)*.5+.5;
+  float total=0.;
+  float bias=stage==0 ? .0045 : .0009;
+  for(int i=-1;i<=1;++i)for(int j=-1;j<=1;++j){
+    float z=texture(depthMap,uv.xy+vec2(float(i),float(j))/1536.).r;
+    total+=step(uv.z-bias,z);
+  }return total/9.;
+}
+void main(){
+  if(pass==1){color=vec4(1.);return;}
+  if(stage==4 && P.z<0.)discard;
+  bool dusk=stage>=3;
+  vec3 view=normalize(eye-P),n=normalize(N);
+  float directional=max(0.,dot(n,sunD))*shade();
+  float rim=max(0.,dot(n,normalize(vec3(.45,.8,.52))));
+  vec3 albedo=stage<2?vec3(.94,.922,.891):K.rgb;
+  vec3 light=dusk?vec3(.39,.445,.62):vec3(.56,.62,.71);
+  light+=.11*n.z;
+  light+=directional*(dusk?vec3(.81,.52,.24):vec3(.52,.48,.405));
+  light+=rim*(dusk?vec3(.32,.22,.21):vec3(.135,.15,.17));
+  vec3 rgb=albedo*light;
+  if(dusk){
+    vec3 d=lamp-P;
+    float fall=max(0.,dot(n,normalize(d)))/(.65+dot(d,d));
+    rgb+=vec3(.52,.23,.053)*fall;
+    float lum=K.a;
+    if(lum>0.)rgb=mix(rgb,vec3(1.,.58+.43*lum,.18+.54*lum),min(1.,.88+lum));
+    if(stage==4){
+      float wash=0.;
+      for(int i=0;i<2;i++){
+        vec3 w=vec3(i==0 ? .64 : 5.27,-4.91,1.96)-P;
+        wash+=max(0.,dot(n,normalize(w)))/(.48+dot(w,w));
+      }
+      rgb+=vec3(.55,.26,.01)*wash;
+    }
+  }
+  color=vec4(rgb,1.);
+}`;
+const quad=`
+out vec2 st;
+void main(){
+ vec2 p=vec2(float((gl_VertexID<<1)&2),float(gl_VertexID&2));st=p;gl_Position=vec4(p*2.-1.,0.,1.);
+}`;
+const worldF=`
+in vec2 st;
+uniform sampler2D reflection;
+out vec4 color;
+float hash(float n){return fract(sin(n*73.537)*9437.15);}
+float noise(float p){float f=fract(p);return mix(hash(floor(p)),hash(1.+floor(p)),smoothstep(0.,1.,f));}
+void main(){
+ vec2 uv=(st*2.-1.)*vec2(viewport.x/viewport.y,1.);
+ vec3 ray=normalize(front*focal+uv.x*rightV+uv.y*upV);
+ if(stage<4){
+   vec3 top=stage==3?vec3(.082,.12,.235):vec3(.59,.686,.75);
+   vec3 bot=stage==3?vec3(.38,.28,.405):vec3(.84,.824,.77);
+   vec3 rgb=mix(bot,top,smoothstep(0.,1.,st.y));
+   float d=length((st-vec2(.5,.144))*vec2(3.,16.));
+   color=vec4(rgb*(1.-.16*exp(-3.*d*d)),1.);return;
+ }
+ float a=ray.x+ray.y*.57;
+ float y=ray.z;
+ vec3 sun=normalize(vec3(-.225,1.,.069));
+ float sunDist=length(ray-sun);
+ vec3 rgb=mix(vec3(1.,.683,.455),vec3(.846,.413,.402),smoothstep(-.082,.095,y));
+ rgb=mix(rgb,vec3(.125,.164,.335),smoothstep(.06,.252,y));
+ rgb+=vec3(.16,.132,.055)*exp(-10.*sunDist);
+ rgb=mix(rgb,vec3(1.,.904,.667),1.-smoothstep(.046,.0477,sunDist));
+ for(int i=0;i<3;i++){
+   float k=float(i);
+   float h=-.063-.027*k+.026*noise(a*18.+2.5*k)+.034*noise(a*7.+7.*k)+.005*noise(a*90.);
+   if(y<h)rgb=mix(vec3(.62,.36,.427),vec3(.225,.224,.355),.5*k);
+ }
+ float seaEdge=-eye.z/86.;
+ if(y<seaEdge){
+   vec3 p=eye-ray*eye.z/y;
+   float d=length(p.xy-eye.xy);
+   float depth=smoothstep(.16,.78,-y);
+   float cycle=t*.3926990817;
+   float n=noise(p.y*5.+p.x*.92+.52*sin(cycle*3.))+.5*noise(p.y*8.-p.x*1.5+.47*cos(cycle*4.));
+   float wave=sin(14.*p.y+2.8*p.x+3.*n+cycle*4.)*.5+.5;
+   vec2 shift=vec2(n-.75,wave-.5)*(.011+.038*(1.-depth));
+   vec4 mirror=texture(reflection,clamp(st+shift,vec2(.001),vec2(.999)));
+   vec3 water=mix(vec3(.373,.346,.499),vec3(.095,.257,.345),smoothstep(.06,.35,-y));
+   water=mix(water,vec3(.04,.146,.242),depth);
+   water+=(n-.75)*vec3(.059,.082,.096)+pow(wave,9.)*.052;
+   float stripe=abs(ray.x-sun.x+.042*(n-.72));
+   float sparkle=smoothstep(.55,.94,ray.y)*smoothstep(.72,1.,wave)*exp(-20.*stripe)*(1.-smoothstep(.115,.62,-y));
+   water+=sparkle*vec3(.97,.52,.22);
+   float coast=length((p.xy-vec2(0.,.25))/vec2(6.8,4.035));
+   float foam=1.-smoothstep(.04,.21,abs(coast-1.04)+.065*(n-.65));
+   water=mix(water,vec3(.62,.828,.82),foam*(.082+.82*pow(wave,12.)));
+   rgb=mix(water,mirror.rgb*vec3(.65,.68,.81),mirror.a*(.52+.19*wave));
+   rgb=mix(rgb,vec3(.258,.293,.412),smoothstep(27.,83.,d)*.72);
+ }
+ color=vec4(rgb,1.);
+}`;
+const flareF=`
+in vec2 st;out vec4 color;
+void main(){
+ vec4 origin=project(lamp);
+ vec2 delta=(st-.5-.5*origin.xy/origin.w)*vec2(viewport.x/viewport.y,1.)*origin.w/focal*2.;
+ float radius=length(delta);
+ float theta=.2+t*.7853981634;
+ vec3 dir=vec3(cos(theta),sin(theta),0.);
+ vec2 u=vec2(dot(dir,rightV),dot(dir,upV));
+ float len=length(u);
+ u/=max(.0001,len);
+ float across=abs(dot(delta,vec2(u.y,-u.x)));
+ float along=dot(delta,u);
+ float cone=(1.-smoothstep(.6,1.,across/(.155+max(0.,along)*.118)))*smoothstep(.1,.65,along);
+ cone*=max(0.,1.-along/max(.01,10.5*len))*len;
+ float glow=.44*exp(-1.96*radius)+.49*exp(-4.5*radius);
+ color=vec4(vec3(1.,.675,.29)*(glow+.205*cone),1.);
+}`;
+function program(v,f){
+ const p=gl.createProgram();
+ for(const [type,src] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){
+   const sh=gl.createShader(type);
+   gl.shaderSource(sh,'#version 300 es\nprecision highp float;\nprecision highp int;\n'+common+src);
+   gl.compileShader(sh);
+   if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));
+   gl.attachShader(p,sh);
+ }
+ gl.linkProgram(p);
+ if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+ const uniforms={};
+ for(let j=0;j<gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);j++){
+   const {name}=gl.getActiveUniform(p,j);uniforms[name]=gl.getUniformLocation(p,name);
+ }
+ return {p,u:uniforms};
+}
+async function loadGeometry(){
+ const bytes=Uint8Array.from(atob(payload),c=>c.charCodeAt(0));
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate'));
+ const raw=new DataView(await new Response(stream).arrayBuffer());
+ const count=report.original.triangles+report.scene.triangles;
+ if(raw.byteLength!==22*count)throw Error('Incomplete model');
+ const buff=new Float32Array(count*30);
+ let ix=0;
+ for(let b=0;b<raw.byteLength;b+=22){
+   const v=[0,6,12].map(start=>[0,2,4].map(j=>raw.getInt16(b+start+j,true)/2000));
+   const n=v3.unit(v3.cross(v3.sub(v[1],v[0]),v3.sub(v[2],v[0])));
+   const color=[18,19,20,21].map(j=>raw.getUint8(b+j)/255);
+   for(const pos of v){buff.set([...pos,...n,...color],ix);ix+=10}
+ }
+ const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+ gl.bufferData(gl.ARRAY_BUFFER,buff,gl.STATIC_DRAW);
+ for(const [i,n,off] of [[0,3,0],[1,3,12],[2,4,24]]){
+   gl.vertexAttribPointer(i,n,gl.FLOAT,false,40,off);gl.enableVertexAttribArray(i);
+ }
+ gl.bindVertexArray(null);return vao;
+}
+function target(size,shadow){
+ const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);
+ const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,shadow?gl.NEAREST:gl.LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,shadow?gl.NEAREST:gl.LINEAR);
+ for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
+ if(shadow){
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,size,size,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
+   gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,tex,0);
+   gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);
+ }else{
+   gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,size,size,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+   gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
+   const r=gl.createRenderbuffer();gl.bindRenderbuffer(gl.RENDERBUFFER,r);
+   gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,size,size);
+   gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,r);
+ }
+ if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Render target unavailable');
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindTexture(gl.TEXTURE_2D,null);
+ return {tex,fb,size};
+}
+let mode=4,angle=.351,pitch=.21,scale=1,pan=0,spin=false,dirty=true,refresh=true,shadows=true;
+let model,background,flare,geometry,depth,reflection,time=0;
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+function invalidate(){dirty=true;refresh=true}
+function draw(){
+ const w=canvas.width,h=canvas.height,wide=mode===4;
+ const radius=(wide?26.65:15.2)/scale;
+ const mid=wide?[0,-.45,4.4+pan]:[-1.34,.42,6.95+pan];
+ const f=[-Math.sin(angle)*Math.cos(pitch),Math.cos(angle)*Math.cos(pitch),-Math.sin(pitch)];
+ const eye=mid.map((x,i)=>x-radius*f[i]);
+ const right=[Math.cos(angle),Math.sin(angle),0],up=v3.cross(right,f);
+ const key=v3.unit(mode>=3?[-.91,-.46,.56]:[-.76,-.55,1.11]);
+ const part=mode===0?report.original:wide?report.scene:report.tower;
+ const start=mode===0?0:report.original.triangles*3;
+ function use({p,u}){
+   gl.useProgram(p);
+   for(const [k,v] of Object.entries({eye,front:f,rightV:right,upV:up,sunD:key}))if(u[k])gl.uniform3fv(u[k],v);
+   if(u.viewport)gl.uniform2f(u.viewport,w,h);
+   if(u.focal)gl.uniform1f(u.focal,2.4167*Math.min(1,w/h/.8));
+   if(u.stage)gl.uniform1i(u.stage,mode);
+   if(u.t)gl.uniform1f(u.t,time);
+ }
+ function meshPass(pass,buffer){
+   gl.bindFramebuffer(gl.FRAMEBUFFER,buffer?.fb??null);
+   gl.viewport(0,0,buffer?.size??w,buffer?.size??h);
+   gl.enable(gl.DEPTH_TEST);
+   if(pass)gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   use(model);gl.uniform1i(model.u.pass,pass);
+   gl.activeTexture(gl.TEXTURE0);
+   gl.bindTexture(gl.TEXTURE_2D,pass===1?null:depth.tex);
+   gl.uniform1i(model.u.depthMap,0);
+   gl.bindVertexArray(geometry);gl.drawArrays(gl.TRIANGLES,start,part.triangles*3);gl.bindVertexArray(null);
+ }
+ if(shadows){meshPass(1,depth);shadows=false;}
+ if(refresh&&wide){meshPass(2,reflection);refresh=false;}
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.disable(gl.DEPTH_TEST);
+ use(background);gl.bindTexture(gl.TEXTURE_2D,reflection.tex);gl.uniform1i(background.u.reflection,0);gl.drawArrays(gl.TRIANGLES,0,3);
+ meshPass(0,null);
+ if(mode>=3){
+   gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);
+   use(flare);gl.drawArrays(gl.TRIANGLES,0,3);gl.disable(gl.BLEND);
+ }
+ dirty=false;
+}
+function view(k){
+ if((mode===4)!==(k===4))reset();
+ mode=k;shadows=true;
+ const part=mode===0?report.original:mode===4?report.scene:report.tower;
+ for(const [id,n] of [['solids',part.solids],['verts',part.vertices],['tris',part.triangles]])$(id).textContent=n.toLocaleString('en-US');
+ $('why').textContent=info[k];
+ document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.view===k));
+ invalidate();
+}
+function setSpin(on){
+ spin=on;$('spin').setAttribute('aria-pressed',spin);$('spin').textContent=spin?'停止环绕':'自动环绕';
+}
+function zoom(x){
+ scale=clamp(x,.7,2.15);
+ $('zoom').value=Math.round(scale*100);$('mag').textContent=scale.toFixed(2)+' ×';invalidate();
+}
+function reset(){angle=.351;pitch=.21;pan=0;zoom(1);setSpin(false)}
+function resize(){
+ const dpr=Math.min(devicePixelRatio,1.8,1100/Math.max(canvas.clientHeight,canvas.clientWidth));
+ canvas.width=Math.round(canvas.clientWidth*dpr);canvas.height=Math.round(canvas.clientHeight*dpr);invalidate();
+}
+function adjust(dx,dy,translate=false){
+ if(translate)pan=clamp(pan+dy*12/canvas.clientHeight/scale,-3.4,4);
+ else {angle-=dx*4.6/canvas.clientWidth;pitch=clamp(pitch+dy*3/canvas.clientHeight,.035,1.43)}
+ invalidate();
+}
+function expand(){
+ const big=document.querySelector('figure').classList.toggle('big');
+ document.body.style.overflow=big?'hidden':'';
+ $('maximize').setAttribute('aria-label',big?'收起画面':'展开画面');
+ resize();
+}
+function events(){
+ const pointers=new Map();
+ canvas.onpointerdown=e=>{
+   canvas.setPointerCapture(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY]);setSpin(false);$('overlay').hidden=true;
+ };
+ canvas.onpointermove=e=>{
+   if(!pointers.has(e.pointerId))return;
+   const old=pointers.get(e.pointerId),next=[e.clientX,e.clientY];
+   const dist=()=>Math.hypot(...v3.sub(...[...pointers.values()].slice(0,2)));
+   if(pointers.size===2){
+     const prev=dist();pointers.set(e.pointerId,next);
+     if(prev>5)zoom(scale*dist()/prev);
+     adjust(0,(next[1]-old[1])*.5,true);
+   }else{
+     pointers.set(e.pointerId,next);
+     adjust(next[0]-old[0],next[1]-old[1],e.shiftKey);
+   }
+ };
+ canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=e=>pointers.delete(e.pointerId);
+ canvas.ondblclick=reset;
+ canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(scale*Math.exp(-e.deltaY*.0012))},{passive:false});
+ canvas.onkeydown=e=>{
+   const delta={ArrowLeft:[15,0],ArrowRight:[-15,0],ArrowUp:[0,15],ArrowDown:[0,-15]}[e.key];
+   if(delta){e.preventDefault();setSpin(false);adjust(...delta,e.shiftKey)}
+ };
+ $('maximize').onclick=expand;
+ document.onkeydown=e=>{if(e.key==='Escape'&&document.querySelector('figure.big'))expand()};
+ $('zoom').oninput=e=>zoom(e.target.value/100);
+ $('spin').onclick=()=>setSpin(!spin);$('home').onclick=reset;
+ for(const b of document.querySelectorAll('[data-view]'))b.onclick=()=>view(+b.dataset.view);
+ $('save').onclick=()=>{
+   draw();
+   canvas.toBlob(blob=>{
+     const a=document.createElement('a'),url=URL.createObjectURL(blob);
+     a.href=url;a.download='beacon-'+mode+'-'+Date.now()+'.png';a.click();
+     setTimeout(()=>URL.revokeObjectURL(url),3500);
+   });
+ };
+ new ResizeObserver(resize).observe(canvas);
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();$('message').hidden=false;$('message').textContent='图形上下文已中断。请稍后重新打开。'});
+}
+let last=0;
+function step(now){
+ if(!document.hidden&&(dirty||now-last>=40&&(spin||(!reduced&&mode>=3)))){
+   const dt=Math.min(.12,(now-last)/1000);last=now;
+   if(spin){angle+=.21*dt;refresh=true}
+   if(!reduced)time+=dt;
+   draw();
+ }
+ requestAnimationFrame(step);
+}
+async function init(){
+ if(!gl||!window.DecompressionStream)throw Error('WebGL 2 or deflate unavailable');
+ geometry=await loadGeometry();
+ model=program(modelV,modelF);background=program(quad,worldF);flare=program(quad,flareF);
+ depth=target(1536,true);reflection=target(640,false);
+ gl.clearColor(0,0,0,0);
+ events();view(4);resize();draw();
+ if(gl.getError()!==gl.NO_ERROR)throw Error('WebGL draw failed');
+ $('message').hidden=true;document.body.dataset.ready='yes';requestAnimationFrame(step);
+}
+init().catch(e=>{console.error(e);$('message').textContent='无法启动三维视图。请使用支持 WebGL 2 和 DecompressionStream 的新版浏览器，或查看包内的 coast.png。'});
+</script></html>

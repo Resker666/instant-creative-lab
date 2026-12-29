@@ -1,0 +1,26 @@
+{
+  "original": {
+    "solids": 1,
+    "vertices": 12,
+    "faces": 10,
+    "triangles": 20
+  },
+  "tower": {
+    "solids": 200,
+    "vertices": 3692,
+    "faces": 2276,
+    "triangles": 6584
+  },
+  "island_and_boat": {
+    "solids": 568,
+    "vertices": 8141,
+    "faces": 5899,
+    "triangles": 14010
+  },
+  "scene": {
+    "solids": 768,
+    "vertices": 11833,
+    "faces": 8175,
+    "triangles": 20594
+  }
+}

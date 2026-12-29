@@ -1,0 +1,34 @@
+newmtl bead
+Kd 1.00000 0.84314 0.40784
+newmtl blue
+Kd 0.21176 0.36863 0.41961
+newmtl brass
+Kd 0.93725 0.70196 0.36471
+newmtl chalk
+Kd 1.00000 0.94510 0.83529
+newmtl copper
+Kd 0.68627 0.38431 0.31373
+newmtl ember
+Kd 1.00000 0.76078 0.45490
+newmtl gold
+Kd 1.00000 0.82745 0.45882
+newmtl iron
+Kd 0.20000 0.27451 0.34118
+newmtl lamp
+Kd 1.00000 0.94902 0.69412
+newmtl night
+Kd 0.13333 0.18824 0.25098
+newmtl ocean
+Kd 0.21176 0.47843 0.50196
+newmtl red
+Kd 0.81176 0.28627 0.21961
+newmtl shale
+Kd 0.31373 0.36078 0.42745
+newmtl shell
+Kd 0.90980 0.86275 0.79216
+newmtl stone
+Kd 0.73725 0.69804 0.63137
+newmtl vermilion
+Kd 0.93333 0.39216 0.25882
+newmtl wine
+Kd 0.55294 0.22353 0.20392
