@@ -9,11 +9,13 @@
 
 ## 海岸作品集
 
-[下载仓库](https://github.com/Resker666/instant-creative-lab/archive/refs/heads/main.zip) 并解压，双击 [index.html](index.html) 可离线体验六轮作品。第六轮《雾中回信》把第四轮的灯塔和第五轮的旅人放进一场海雨。想先自己猜剧情，可直接打开 [初看试映](studies/06-reply/screening.html)，保留同目录的两段 MP4。
+[下载仓库](https://github.com/Resker666/instant-creative-lab/archive/refs/heads/main.zip) 并解压，双击 [index.html](index.html) 可离线体验七轮作品。第七轮《候潮岛》把第六轮的故事交给玩家。单独下载 [watch.html](studies/07-watch/watch.html)，在支持 WebGL 2 的新版浏览器中打开，就能上岛值夜。
 
-[第一轮 · 五项基线](REVIEW.md)　[第二轮 · 三秒潮汐](studies/02-tide/README.md)　[第三轮 · 雾港引航](studies/03-fog-port/README.md)　[第四轮 · 归航灯塔](studies/04-beacon/README.md)　[第五轮 · 海风来信](studies/05-red-scarf/README.md)　[第六轮 · 雾中回信](studies/06-reply/README.md)
+[第一轮 · 五项基线](REVIEW.md)　[第二轮 · 三秒潮汐](studies/02-tide/README.md)　[第三轮 · 雾港引航](studies/03-fog-port/README.md)　[第四轮 · 归航灯塔](studies/04-beacon/README.md)　[第五轮 · 海风来信](studies/05-red-scarf/README.md)　[第六轮 · 雾中回信](studies/06-reply/README.md)　[第七轮 · 候潮岛](studies/07-watch/README.md)
 
-[![雾中回信，越过旅人的红围巾望见灯塔](studies/06-reply/poster.png)](studies/06-reply/README.md)
+[![候潮岛开场，旅人站在通向灯塔的栈桥上](studies/07-watch/poster.png)](studies/07-watch/README.md)
+
+[第七轮游戏与玩法](studies/07-watch/README.md) · [路线和结局测试](studies/07-watch/checks.json) · [第七轮独立试验单](studies/07-watch/TRIAL.md)
 
 [30 秒分镜短片](studies/06-reply/reply.mp4) · [连续跟拍版](studies/06-reply/follow.mp4) · [切换机位与逐帧检查](studies/06-reply/reply.html) · [第六轮独立试验单](studies/06-reply/TRIAL.md)
 

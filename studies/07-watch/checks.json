@@ -1,0 +1,12 @@
+{
+  "routes": 18,
+  "visits": 369,
+  "samples": 28967,
+  "manualSteps": 4800,
+  "combinations": 64,
+  "branches": {
+    "dawn": 64,
+    "home": 8,
+    "reunion": 1
+  }
+}
