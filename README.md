@@ -4,16 +4,18 @@
 
 第一轮研究五种作品。用同一片黄昏海岸做静态插画、循环动画、航道小游戏、声音驱动的海面和三维灯塔。共用题材便于观察同一个创意换一种表现方式后，哪些部分可以复用，哪些必须重做。
 
-> 当前进度 · 2026-12-29  
+> 当前进度 · 2026-12-30<br>
 > 本文附有一份只依赖 Python 标准库的基线脚本，已在 Python 3.12.16 下运行。它验证了五项技术步骤。**尚未在共享额度归零的 Instant 会话中完成独立试验**，暂时无法判断 Instant 的首轮成功率、修改成本和作品质量。
 
 ## 海岸作品集
 
-[下载仓库](https://github.com/Resker666/instant-creative-lab/archive/refs/heads/main.zip) 并解压，双击 [index.html](index.html) 可离线体验十一轮作品。第十一轮《群岛回声》里，一句话从两条航路传到对岸。你只有两次机会广播原文，能让几位岛民愿意同行？单独下载 [echo.html](studies/11-echo/echo.html) 即可用新版浏览器打开。
+[下载仓库](https://github.com/Resker666/instant-creative-lab/archive/refs/heads/main.zip) 并解压，双击 [index.html](index.html) 可离线体验十二轮作品。第十二轮《群岛春秋》让 24 户人家自己备粮、交易、建设和迁居。拖动时间轴，试试入冬前改变一次公约，谁还能留在家乡？下载 [seasons.html](studies/12-seasons/seasons.html) 即可单独用新版浏览器打开。
 
-[第一轮 · 五项基线](REVIEW.md)　[第二轮 · 三秒潮汐](studies/02-tide/README.md)　[第三轮 · 雾港引航](studies/03-fog-port/README.md)　[第四轮 · 归航灯塔](studies/04-beacon/README.md)　[第五轮 · 海风来信](studies/05-red-scarf/README.md)　[第六轮 · 雾中回信](studies/06-reply/README.md)　[第七轮 · 候潮岛](studies/07-watch/README.md)　[第八轮 · 群岛夜邮](studies/08-passage/README.md)　[第九轮 · 潮汐商会](studies/09-trade/README.md)　[第十轮 · 灯下之约](studies/10-pact/README.md)　[第十一轮 · 群岛回声](studies/11-echo/README.md)
+[第一轮 · 五项基线](REVIEW.md)　[第二轮 · 三秒潮汐](studies/02-tide/README.md)　[第三轮 · 雾港引航](studies/03-fog-port/README.md)　[第四轮 · 归航灯塔](studies/04-beacon/README.md)　[第五轮 · 海风来信](studies/05-red-scarf/README.md)　[第六轮 · 雾中回信](studies/06-reply/README.md)　[第七轮 · 候潮岛](studies/07-watch/README.md)　[第八轮 · 群岛夜邮](studies/08-passage/README.md)　[第九轮 · 潮汐商会](studies/09-trade/README.md)　[第十轮 · 灯下之约](studies/10-pact/README.md)　[第十一轮 · 群岛回声](studies/11-echo/README.md)　[第十二轮 · 群岛春秋](studies/12-seasons/README.md)
 
-[![群岛回声，四座岛在灯塔和风车之间传递消息](studies/11-echo/poster.png)](studies/11-echo/README.md)
+[![群岛春秋，风车屿的粮船正在驶往松针岛和白帆港](studies/12-seasons/poster.png)](studies/12-seasons/README.md)
+
+[第十二轮玩法与自治实验](studies/12-seasons/README.md) · [128 份天气日历的对照结果](studies/12-seasons/checks.json) · [第十二轮独立试验单](studies/12-seasons/TRIAL.md)
 
 [第十一轮玩法与传话实验](studies/11-echo/README.md) · [1,408 种组合的对照结果](studies/11-echo/checks.json) · [第十一轮独立试验单](studies/11-echo/TRIAL.md)
 

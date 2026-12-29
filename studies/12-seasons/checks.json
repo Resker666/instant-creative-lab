@@ -1,0 +1,155 @@
+{
+  "seedRange": [
+    1201,
+    1328
+  ],
+  "calendars": 128,
+  "daysPerYear": 48,
+  "productionDaysVerified": 24576,
+  "households": 24,
+  "mealsNeededPerPolicy": 147456,
+  "scenarios": {
+    "market": "market only",
+    "aid": "market and emergency gifts",
+    "local": "no trade or gifts, migration allowed",
+    "winter": "market through day 36, then market with gifts"
+  },
+  "totals": {
+    "market": {
+      "lost": 3967,
+      "fed": 143489,
+      "moves": 509,
+      "builds": 2679,
+      "trades": 6428,
+      "gifts": 0,
+      "bids": 1289
+    },
+    "aid": {
+      "lost": 2991,
+      "fed": 144465,
+      "moves": 1,
+      "builds": 2665,
+      "trades": 6176,
+      "gifts": 2188,
+      "bids": 1255
+    },
+    "local": {
+      "lost": 5885,
+      "fed": 141571,
+      "moves": 740,
+      "builds": 2474,
+      "trades": 0,
+      "gifts": 0,
+      "bids": 0
+    },
+    "winter": {
+      "lost": 3049,
+      "fed": 144407,
+      "moves": 8,
+      "builds": 2658,
+      "trades": 6161,
+      "gifts": 2122,
+      "bids": 1259
+    }
+  },
+  "lostVsMarket": {
+    "aid": {
+      "fewer": 104,
+      "equal": 8,
+      "more": 16
+    },
+    "local": {
+      "fewer": 4,
+      "equal": 1,
+      "more": 123
+    },
+    "winter": {
+      "fewer": 102,
+      "equal": 9,
+      "more": 17
+    }
+  },
+  "aidExamples": {
+    "more": {
+      "seed": 1201,
+      "market": 35,
+      "aid": 36
+    },
+    "fewer": {
+      "seed": 1202,
+      "market": 19,
+      "aid": 12
+    },
+    "equal": {
+      "seed": 1211,
+      "market": 44,
+      "aid": 44
+    }
+  },
+  "illustrativeCalendar190": {
+    "market": {
+      "day": 48,
+      "fed": 1132,
+      "lost": 20,
+      "builds": 21,
+      "moves": 3,
+      "trades": 54,
+      "gifts": 0,
+      "bids": 10,
+      "homes": [
+        9,
+        6,
+        3,
+        6
+      ]
+    },
+    "aid": {
+      "day": 48,
+      "fed": 1152,
+      "lost": 0,
+      "builds": 20,
+      "moves": 0,
+      "trades": 51,
+      "gifts": 25,
+      "bids": 10,
+      "homes": [
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "local": {
+      "day": 48,
+      "fed": 1119,
+      "lost": 33,
+      "builds": 20,
+      "moves": 6,
+      "trades": 0,
+      "gifts": 0,
+      "bids": 0,
+      "homes": [
+        10,
+        8,
+        3,
+        3
+      ]
+    },
+    "winter": {
+      "day": 48,
+      "fed": 1152,
+      "lost": 0,
+      "builds": 20,
+      "moves": 0,
+      "trades": 51,
+      "gifts": 25,
+      "bids": 10,
+      "homes": [
+        6,
+        6,
+        6,
+        6
+      ]
+    }
+  }
+}

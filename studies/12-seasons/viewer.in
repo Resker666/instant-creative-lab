@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#153f45">
+<title>群岛春秋 · 四岛自治实验</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<main>
+<header>
+ <h1><svg viewBox="0 0 56 54" aria-hidden="true">
+  <path fill="#ffc65b" d="M27 2v37H4Q19 25 27 2"/>
+  <path fill="#ff7546" d="M30 11Q36 24 53 39H29zM29 3l17 3-17 5z"/>
+  <path fill="#fff4cf" d="M1 41h54l-10 7H9z"/><path d="M9 51h34" stroke="#7adac7" stroke-width="2.5"/>
+ </svg>群岛春秋</h1>
+ <div id="calendar"></div>
+ <nav>
+  <button id="yearbook"><span data-icon="book"></span>年鉴对照</button>
+  <button id="setup"><span data-icon="reset"></span>新开局</button>
+  <button id="help" aria-label="玩法说明">?</button>
+ </nav>
+</header>
+<div id="board">
+ <section id="chart" aria-label="四岛居民和今天的货船">
+  <canvas id="sea" width="1800" height="1290" aria-label="四季群岛海图"></canvas>
+  <div id="labels"></div>
+ </section>
+ <aside>
+  <div class="heading"><h2>群岛概况</h2><span id="serial"></span></div>
+  <div id="overview"></div>
+  <div id="ledger"></div>
+  <div class="heading"><h2>岛上新鲜事</h2><button id="allNews" class="plain">全部记录 ›</button></div>
+  <div id="news"></div>
+  <button id="pact"><span data-icon="seal"></span><span>群岛公约<strong id="policy"></strong></span><b>更改 ›</b></button>
+ </aside>
+</div>
+<footer>
+ <div id="buttons">
+  <button id="play"></button>
+  <button id="step" aria-label="前进一天" title="前进一天"><span data-icon="step"></span></button>
+  <div class="speeds"><button id="x1">1×</button><button id="x3">3×</button><button id="x8">8×</button></div>
+ </div>
+ <div id="track">
+  <label for="day" id="position"></label>
+  <div class="range"><input type="range" min="0" max="48" value="3" id="day" aria-label="回看或推演到指定日期">
+   <div class="quarters"><span>春</span><span>夏</span><span>秋</span><span>冬</span></div>
+  </div>
+ </div>
+ <button id="finish">推演到年末 <span data-icon="skip"></span></button>
+</footer>
+</main>
+<dialog id="panel" aria-labelledby="title">
+ <div class="heading bar"><h2 id="title"></h2><button class="plain" id="close" aria-label="关闭">×</button></div>
+ <div id="sheet"></div>
+</dialog>
+<script>
+'use strict';
+__CODE__
+</script>
+</body>
+</html>
