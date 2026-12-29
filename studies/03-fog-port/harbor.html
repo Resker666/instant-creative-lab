@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; connect-src 'none'">
+<title>雾港引航 · Instant Creative Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142844;--faint:#546477;--paper:#f8f6ef;--line:#d7d6ca;--red:#ad442b;--blue:#256466}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(93%,1090px);margin:auto}
+header,.row,footer,.mark{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header{padding:22px 0 18px;border-bottom:1px solid var(--line)}
+.mark{font-size:14px;font-weight:700}
+.small{font:600 12px/1.45 ui-monospace,monospace;letter-spacing:.08em}
+article{display:grid;grid-template-columns:1.56fr 1fr;gap:clamp(32px,5vw,72px);margin:34px 0;align-items:center}
+.scene{position:relative;border-radius:7px;overflow:hidden;isolation:isolate;background:#17263e;color:#fff9df;user-select:none}
+#ocean{display:block;width:100%;height:auto}
+.hud{position:absolute;top:4.1%;left:5%;right:5%;display:flex;justify-content:space-between;align-items:center;color:#fff6dd;font:600 14px ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#progress{display:flex;gap:5px;align-items:center}
+#progress i{background:#e3ebed45;width:16px;height:5px;border-radius:2px}
+#progress i.on{background:#ffe0a6}
+#progress i.pass{background:#96e5d2}
+#progress i.miss{background:#ff7b5d}
+#progress.long i{width:7px}
+.labels{position:absolute;bottom:4.3%;left:5.1%;right:5.1%;display:flex;color:#c3e4ec;justify-content:space-between;font-weight:600;font-size:14px}
+.labels span{width:31.6%;text-align:center;border:1.5px solid transparent;border-radius:5px;padding:5px 0}
+.labels .here{background:#12334c;color:#ffedbc;border-color:#f2d89d}
+.labels .danger{background:#b74032;color:white}
+.labels .danger:before{content:"✕  "}
+#curtain{position:absolute;inset:0;display:grid;place-content:center;text-align:center;background:#0d203f8c;backdrop-filter:blur(4px);padding:10%}
+#curtain b{font:700 clamp(25px,4vw,46px) "Noto Serif CJK SC","Songti SC",serif;letter-spacing:.06em;color:#fff5dc}
+#curtain p{font-size:15px;margin:8px 0;color:#fff}
+h1{font:700 clamp(34px,4.6vw,56px)/1.3 "Noto Serif CJK SC","Songti SC",serif;letter-spacing:.05em;margin:8px 0 14px}
+.kicker{color:var(--red)}
+p,h2{margin:0}
+.lead{font-size:16px;line-height:1.85;margin-bottom:22px}
+button{font:inherit;background:none;color:inherit;font-weight:600;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border:1px solid #b6bcc2;border-radius:7px;min-height:44px;user-select:none}
+button:disabled{cursor:default}
+button:focus-visible,summary:focus-visible{outline:3px solid #ef805e;outline-offset:3px}
+button:hover:enabled{border-color:var(--ink);background:#13284108}
+.options{display:flex;border-bottom:1px solid var(--line);gap:26px;margin-bottom:19px}
+.options button{border:0;color:var(--faint);font-size:15px;border-radius:0;position:relative;padding:0 2px 7px}
+.options button[aria-pressed=true]{color:var(--ink)}
+.options button[aria-pressed=true]::after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;background:var(--red)}
+.status{padding:0 0 16px;min-height:94px}
+#signal{font-size:19px;line-height:1.6;font-weight:700}
+#signal.danger{color:var(--red)}
+#timer{font-size:14px;color:var(--faint)}
+#meter{margin:8px 0;height:4px;background:#dfdfd6;border-radius:2px;overflow:hidden}
+#bar{height:100%;transform:scaleX(1);transform-origin:left;background:#3d807a}
+#bar.alert{background:#df6245}
+.note,details,footer{font-size:13px;color:var(--faint);line-height:1.75}
+#buttons{gap:12px}
+#buttons button{flex:1;height:60px;font-size:16px;display:flex;gap:14px;align-items:center;justify-content:center;touch-action:manipulation}
+#buttons button:disabled{color:#697789;border-color:#d0d3d2}
+#buttons button.pressed{color:#fff;background:var(--blue)}
+#buttons svg{width:24px;stroke:currentColor;stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.primary:hover:enabled{background:#294567}
+.action{margin-top:12px}
+#go{flex:1;font-size:16px;height:52px}
+#restart{padding:0 16px;height:52px}
+#keys{margin-top:14px;min-height:21px}
+#save{padding:5px 10px;font-size:13px;min-height:36px;flex-shrink:0}
+#archive{margin-top:14px}
+#summary{margin:10px 0 6px}
+table{font-size:13px;text-align:left;border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:6px 2px;border-bottom:1px solid var(--line)}
+details{padding:14px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+details p{max-width:66em;margin-top:8px}
+footer{flex-wrap:wrap;border-top:1px solid var(--line);padding:15px 0 26px}
+[hidden]{display:none!important}
+@media(max-width:800px){
+ main{width:min(94%,480px)}
+ header{padding:12px 0}
+ .mark{font-size:12px}.small{font-size:10px}
+ article{display:flex;flex-direction:column;gap:12px;margin:15px 0 21px}
+ aside,.heading{display:contents}
+ h1{order:-4;font-size:30px;width:100%;margin:0;line-height:1.1}
+ .kicker{display:none}
+ .lead{order:-2;font-size:14px;margin:0;width:100%;line-height:1.6}
+ .options{order:-3;position:relative;align-self:flex-end;gap:14px;height:35px;margin:-45px 0 0}
+ .options button{font-size:13px;min-height:35px;padding-bottom:4px}
+ .scene{width:min(100%,55svh)}
+ .panel{width:100%}
+ .hud,.labels{font-size:12px}
+ .labels span{padding:2px 0}
+ #buttons button{height:51px}
+ .action{margin-top:9px}
+ #go,#restart{height:46px}
+ .status{min-height:0;padding-bottom:10px}
+ #signal{font-size:17px}
+ #keys{margin-top:8px}
+ #meter{margin:5px 0}
+ body.active header,body.active .lead,body.active h1,body.active .options,body.active #archive,body.active #keys{display:none}
+ body.active article{margin-top:9px}
+ body.active .scene{width:min(100%,63svh)}
+}
+@media(max-width:365px){h1{font-size:25px}.options{gap:10px;margin-top:-42px}.hud,.labels{font-size:11px}.options button{font-size:12px}.note{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.foam{display:none}}
+</style>
+<main>
+<header><div class="mark"><svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><circle cx="17" cy="10" r="9" fill="#e87350"/><path fill="#f8f6ef" d="M0 12h34v12H0z"/><path d="M0 13Q4 11 8 13T17 13T26 13T34 13M3 18Q7 16 11 18T20 18T29 18" fill="none" stroke="#152743" stroke-width="2"/></svg>Instant Creative Lab</div><span class="small">03 &nbsp; / &nbsp; 海岸实验</span></header>
+<article>
+<div class="scene" aria-label="黄昏港湾，三条航道，红色航道有暗礁">
+<svg xmlns="http://www.w3.org/2000/svg" id="ocean" viewBox="0 0 720 700" aria-hidden="true">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#172541"/><stop offset=".34" stop-color="#685069"/><stop offset=".74" stop-color="#e98270"/><stop offset="1" stop-color="#ffca8a"/></linearGradient>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#ec9477"/><stop offset=".14" stop-color="#756983"/><stop offset=".45" stop-color="#305675"/><stop offset="1" stop-color="#0c2841"/></linearGradient>
+ <linearGradient id="light"><stop stop-color="#fff6b2" stop-opacity=".66"/><stop offset="1" stop-color="#fff6b2" stop-opacity="0"/></linearGradient>
+ <linearGradient id="warningFill" x2="0" y2="1"><stop stop-color="#ff6041" stop-opacity=".05"/><stop offset=".7" stop-color="#ef5032" stop-opacity=".4"/><stop offset="1" stop-color="#ef5032" stop-opacity=".15"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#ffffac" stop-opacity=".45"/><stop offset="1" stop-color="#ffc387" stop-opacity="0"/></radialGradient>
+ <g id="tree"><path d="M0 0L-6 0L-2-6H-5L-1-13H-3L0-21L3-13H1L5-6H2L6 0Z"/></g>
+ <g id="pine"><use href="#tree" transform="scale(.7)"/><use href="#tree" transform="translate(9 -1) scale(1.25)"/><use href="#tree" transform="translate(18 2) scale(.9)"/><use href="#tree" x="25"/></g>
+ <g id="house"><path d="M0 0V-11L9-17L18-11V0Z" fill="#403653"/><path d="M-2-10L9-18L21-10H16L9-15L2-10Z" fill="#2a2d46"/><path fill="#ffcc89" d="M4-8H7V-4H4ZM10-8H13V-4H10Z"/></g>
+ <g id="buoy"><ellipse cy="8" rx="17" ry="3" fill="#b8e5de" opacity=".4"/><path d="M-8 1H8L5 9H-5Z" fill="#112a42"/><path d="M-6 1L-3-6H3L6 1Z" fill="#df5e47"/><path d="M0-5V-13" stroke="#14243f" stroke-width="2"/><circle cy="-14" r="3" fill="#ffe9a9"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H720V268H0Z"/>
+<g id="stars" fill="#fff6d4"></g>
+<circle cx="425" cy="183" r="148" fill="url(#glow)"/>
+<circle cx="425" cy="183" r="63" fill="#ffe0a6"/>
+<path fill="#ffd9a4" opacity=".34" d="M67 153L188 144L220 147L293 144L239 150L205 152L156 157ZM478 132L564 121L586 123L698 113L627 125L561 130ZM345 193L451 189L569 192L480 194L411 197ZM35 168H176L109 172Z"/>
+<path fill="#a46572" d="M0 188L111 165L140 173L179 165L249 201L280 194L354 223L465 225L494 205L540 192L590 159L657 177L720 157V271H0Z"/>
+<path fill="#6d526e" d="M0 169L70 188L117 207L176 210L239 230L322 244L429 242L483 223L524 224L596 187L613 189L657 174L720 166V270H0Z"/>
+<g fill="#594964"><use href="#pine" x="550" y="223"/><use href="#pine" x="575" y="214"/><use href="#pine" x="612" y="205"/></g>
+<path fill="#51415f" d="M420 260L468 245L510 235L566 213L597 207L668 193L720 161V270Z"/>
+<g id="village"></g>
+<g fill="none" stroke="#332e49" stroke-linecap="round" stroke-width="2.7">
+<path d="M268 123Q279 123 284 132Q288 121 300 119M306 148Q312 148 316 154Q319 146 326 145M244 142Q249 141 254 146Q256 139 262 138"/>
+</g>
+<path d="M144 135L573 82V168L144 141Z" fill="url(#light)" opacity=".52"/>
+<g transform="translate(136 220)">
+<path d="M-19 0L-11-72H11L21 0Z" fill="#ffddad"/>
+<path d="M-11-72H11L21 0H2L-1-72Z" fill="#b58179"/>
+<path d="M-13-56H13L15-42H-15ZM-17-23H17L19-9H-19Z" fill="#b8433b"/>
+<path fill="#292e4a" d="M-18-74V-79H18V-74ZM-11-78V-95H11V-78ZM-15-95L0-108L15-95ZM-4-1V-14Q0-19 4-14V-1ZM-3-37H2V-30H-3Z"/>
+<path d="M-7-92H7V-82H-7Z" fill="#ffdc75"/><path d="M0-108V-119M-16-81V-88M16-81V-88M-17-88H17" stroke="#252c46" stroke-width="2"/>
+<circle cy="-87" r="32" fill="url(#glow)"/><circle cy="-87" r="4" fill="#fff5bf"/>
+</g>
+<path fill="#36334e" d="M0 190L45 195L68 208L118 210L165 218L195 234L252 242L264 263H0Z"/>
+<g fill="#2a304b"><use href="#pine" x="7" y="197"/><use href="#pine" x="41" y="202"/><use href="#pine" x="76" y="212"/></g>
+<path fill="#242b45" d="M0 231L62 232L94 244L174 241L229 253L303 261L359 264L495 262L601 230L688 211L720 201V275H0Z"/>
+<path fill="url(#sea)" d="M0 264H720V700H0Z"/>
+<g id="water"></g><g id="reflections" fill="#ffd18e"></g>
+<path d="M0 254L108 270L174 272L227 292L0 294ZM720 243L643 263L568 269L533 277L720 278Z" fill="#292e4d"/>
+<g fill="#f7d7b4" opacity=".32"><path d="M0 235Q250 263 398 247L235 267L0 261ZM420 241L720 233V255L549 257L400 257Z"/></g>
+<path fill="#16273f" d="M0 291L28 286L70 301L145 320L160 330L95 330L0 349ZM720 292L680 298L658 318L604 327L562 347L720 348Z"/>
+<g fill="#18283f"><use href="#pine" transform="translate(12 288) scale(2.6)"/><use href="#pine" transform="translate(67 307) scale(1.4)"/><use href="#pine" transform="translate(646 324) scale(2.35)"/></g>
+<g fill="none" stroke="#ffd295" stroke-width="2" opacity=".69"><path d="M0 351L106 334L164 333M720 351H557L599 345M31 365L94 357M596 362H637"/></g>
+<g id="warning" visibility="hidden">
+  <path id="zone" fill="url(#warningFill)" stroke="#ff8d6d" stroke-width="2"/>
+</g>
+<g fill="none" stroke="#efeed3" stroke-width="2.2" opacity=".65" stroke-dasharray="10 14"><path d="M337 304L226 640M383 304L494 640"/></g>
+<g id="buoys"></g>
+<g id="reef" visibility="hidden">
+ <ellipse cy="4" rx="67" ry="12" fill="#732e38" opacity=".64"/>
+ <path d="M-66 0L-49-15L-29-13L-16-39L8-47L29-18L46-22L66-2L33 7L-36 8Z" fill="#202337" stroke="#ffa176" stroke-width="3"/>
+ <path d="M-60 0L-34-9L-24-7L-13-30L8-47L-11-7L-5 5ZM42-20L30 1L55-3Z" fill="#764150"/>
+ <path d="M-74 0L-48 8L-24 7L-19 12L14 8L26 12L63 5L73-1" stroke="#ffd5aa" stroke-width="5" fill="none"/>
+ <path d="M0-124L34-63H-34Z" fill="#ca3d2a" stroke="#fff3c9" stroke-width="5" stroke-linejoin="round"/>
+ <path stroke-width="7" stroke-linecap="round" stroke="#ffffe0" d="M0-103V-86M0-76V-75"/>
+</g>
+<g id="vessel" transform="translate(360 536)">
+ <g class="foam" id="wake">
+ <path fill="#c6fff2" opacity=".3" d="M-37-22Q-42 22-83 103L-49 88L-25 111L-3 94L21 104L39 88L74 111Q53 65 38-22Z"/>
+ <path d="M-34-34Q-55 12-60 25L-55 23L-82 74L-71 70L-93 98M34-34Q55 12 60 25L55 23L82 74L71 70L93 98" fill="none" stroke="#c2ede5" opacity=".8" stroke-width="4"/>
+ <path d="M-25 17L-43 66L-36 62L-53 98M25 17L43 66L36 62L53 98M-7 47L-16 75M10 65L16 96" fill="none" stroke="#dbffeb" stroke-width="4" opacity=".64"/>
+ </g>
+ <g id="boat">
+ <ellipse cy="4" rx="56" ry="24" fill="#0c2033" opacity=".48"/>
+ <path d="M-50-45L-30 23Q0 34 30 23L50-45Z" fill="#142239"/>
+ <path d="M-49-42L-35 10Q0 21 35 10L49-42Z" fill="#e75d42"/>
+ <path d="M-49-39Q-40-79 0-103Q40-79 49-39L36-6Q0 8-36-6Z" fill="#85483b" stroke="#ffde9e" stroke-width="5"/>
+ <path d="M-27-43V-67L0-91L27-67V-43Z" fill="#f9bd75"/>
+ <path fill="#ffdda1" d="M-27-61H27L32-14Q0-8-32-14Z"/>
+ <path d="M-23-44H23V-27H-23Z" fill="#20455b"/><path d="M0-44V-27" stroke="#ffdfb0" stroke-width="4"/>
+ <path d="M-35-63L-21-80H21L35-63V-52H-35Z" fill="#af3e30"/><path d="M-35-63L-21-80H21L35-63Z" fill="#ff7752"/>
+ <path d="M0-69V-139" stroke="#1a243b" stroke-width="4"/>
+ <path d="M0-134Q-19-145-42-125L-27-126L-33-114Q-19-127 0-118Z" fill="#ff6644"/>
+ <circle cy="-137" r="4" fill="#ffe4a8"/>
+ <rect x="-13" y="-11" width="26" height="16" rx="4" fill="#25354c"/>
+ <path d="M-6-8H6" stroke="#ffda86" stroke-width="3"/>
+ </g>
+</g>
+</svg>
+<div class="hud"><span id="count">航段 01 / 04</span><div id="progress"></div></div>
+<div class="labels"><span>左道</span><span class="here">中道</span><span>右道</span></div>
+<div id="curtain" hidden><b id="headline"></b><p id="subtitle"></p></div>
+</div>
+<aside>
+<div class="heading">
+<div class="small kicker">FOG HARBOR &nbsp; / &nbsp; 03</div>
+<h1>雾港引航</h1>
+<p class="lead" id="lead">避开红色航道，穿过四段暗礁。预警亮起后可换一次航道，安全时停在原位即可。</p>
+</div>
+<div class="options" role="group" aria-label="玩法"><button id="classic" aria-pressed="true">四段航线</button><button id="study" aria-pressed="false">预警实验</button></div>
+<div class="panel">
+<div class="status">
+<div class="row"><h2 id="signal" aria-live="polite">等待出港</h2><span id="timer" class="small">1.35 s</span></div>
+<div id="meter"><div id="bar"></div></div>
+<p class="note" id="hint">船在中道。等暗礁出现，再决定要不要移动。</p>
+</div>
+<div id="buttons" class="row">
+<button id="left" disabled aria-label="向左换道"><svg viewBox="0 0 24 24"><path d="M20 12H4L11 5M4 12L11 19"/></svg>向左</button>
+<button id="right" disabled aria-label="向右换道">向右<svg viewBox="0 0 24 24"><path d="M4 12H20L13 5M20 12L13 19"/></svg></button>
+</div>
+<div class="row action"><button class="primary" id="go">开始引航</button><button id="restart" hidden>重新开始</button></div>
+<p class="note" id="keys">可用 ← → 或 A、D 换道，空格暂停。切到后台会自动暂停。</p>
+<div id="archive" hidden>
+<div id="summary"></div>
+<div class="row"><span class="note" id="records"></span><button id="save">保存记录 ↓</button></div>
+</div>
+</div>
+</aside>
+</article>
+<details><summary>两种玩法与实验记录</summary>
+<p>四段航线沿用《雾港引航》的固定路线。每段最多成功换道一次，船碰到暗礁就结束。按住按键不会连走，向边界外操作也不会占用换道机会。危险航道同时有三角警告和叉号标记。</p>
+<p>预警实验有 12 次独立试航。每次船回到指定起点，撞礁后仍会继续。两种预警长度分别为 650 和 1350 毫秒，起点与危险航道配对，次序随机。只在自己的航道有礁时移动。每次先显示出发位置，出现预警后才能行动。长预警会多显示 700 毫秒的远处暗礁，最后 650 毫秒的接近速度相同。</p>
+<p>结果按预警时长分组，分别统计需要移动时能否避开、原位安全时能否保持不动。用时从网页更新预警到第一次有效换道计算，包含显示和输入延迟。暂停过的试航会做标记。样本很小，请留意练习和疲劳的影响。</p>
+<p>所有数据仅在此页内存中。结束后可以保存本次打开页面以来的记录，包括中途重开的航次。刷新或关闭会清空。页面离线运行，无需账号、音频或联网。这是 Codex 协助编写的技术实验。</p>
+</details>
+<footer><span>黄昏海岸 &nbsp; / &nbsp; 雾港引航</span><span class="small">3 LANES &nbsp; · &nbsp; 4 LEGS</span></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const fixed=[1,0,2,1], short=650, long=1350;
+const lanes=['左道','中道','右道'], centers=[150,360,570];
+const labels=[...document.querySelectorAll('.labels span')];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let seed=937;
+function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+function node(group,name,attrs){
+  const shape=document.createElementNS('http://www.w3.org/2000/svg',name);
+  for(const [k,v] of Object.entries(attrs))shape.setAttribute(k,v);
+  $(group).append(shape);return shape;
+}
+for(let i=0;i<65;i++)node('stars','circle',{cx:rand()*720,cy:rand()*145,r:.45+rand()*1.1,opacity:rand()*.75});
+for(let i=0;i<10;i++)node('village','use',{href:'#house',transform:'translate('+(466+18*i)+' '+(247-4.3*i+rand()*6)+') scale('+(.58+rand()*.51)+')'});
+for(let i=0;i<290;i++){
+  const y=265+rand()**1.5*400;
+  node('water','ellipse',{cx:rand()*720,cy:y,rx:rand()*24+3,ry:.55+(y-260)/460,fill:rand()>.5?'#ffd7a0':'#8ccbcc',opacity:.06+rand()*.21});
+}
+const glints=Array.from({length:23},(_,i)=>node('reflections','ellipse',{cx:425,cy:267+i*5.3,rx:Math.max(7,51-i*1.9+rand()*14),ry:1+rand()*1.1,opacity:.78-i*.024}));
+for(let i=0;i<4;i++)for(const side of [-1,1]){
+  const dist=[1,.69,.42,.24][i];
+  node('buoys','use',{href:'#buoy',transform:'translate('+(360+side*(72+236*dist))+' '+(277+dist*266)+') scale('+(.4+dist*.9)+')'});
+}
+const shuffle=a=>{
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(crypto.getRandomValues(new Uint32Array(1))[0]/4294967296*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+};
+function makeTrials(){
+  const dir=shuffle([1,2])[0];
+  const pairs=[0,1,2].flatMap(start=>[start,(start+dir)%3].map(hazard=>({start,hazard})));
+  return shuffle(pairs.flatMap(p=>[short,long].map(ms=>({...p,ms}))));
+}
+function attempt(lane,dir,moved){
+  const next=lane+dir;
+  return !moved && Math.abs(dir)===1 && next>=0 && next<=2?next:lane;
+}
+let mode='classic',state='ready',paused=false,idx=0,lane=1,seq=[],round,run,stageAt=0,pauseAt=0;
+let target=360,visual=360,previous=0,lastAnim=-1,flashUntil=0;
+const logs=[];
+function lanesUI(){
+  const hazard=state==='warn'?round.hazard:-1;
+  labels.forEach((e,i)=>e.className=(i===lane?'here ':'')+(i===hazard?'danger':''));
+  target=centers[lane];
+  for(const id of ['warning','reef'])$(id).setAttribute('visibility',hazard===-1?'hidden':'visible');
+  if(hazard!==-1){
+    const x=centers[hazard],left=x-100,right=x+100;
+    const at=(xx,y)=>360+(xx-360)*(y-235)/301;
+    $('zone').setAttribute('d','M'+at(left,310)+' 310 L'+at(right,310)+' 310 L'+at(right,632)+' 632 L'+at(left,632)+' 632 Z');
+  }
+}
+function active(){return ['sail','warn','clear'].includes(state)}
+function overlay(title='',line=''){
+  $('curtain').hidden=!title;
+  $('headline').textContent=title;$('subtitle').textContent=line;
+}
+function controls(){
+  const live=active();
+  document.body.classList.toggle('active',live);
+  $('go').textContent=live?(paused?'继续引航':'暂停'):(state==='ready'?(mode==='classic'?'开始引航':'开始 12 次试航'):'再来一次');
+  $('restart').hidden=!live;
+  $('classic').disabled=$('study').disabled=live;
+  const enabled=state==='warn'&&!paused&&round.move===0;
+  $('left').disabled=$('right').disabled=!enabled;
+  $('archive').hidden=live||!logs.length;
+}
+function progress(){
+  const count=mode==='classic'?4:12;
+  $('count').textContent=(mode==='classic'?'航段 ':'试航 ')+String(Math.min(count,idx+1)).padStart(2,'0')+' / '+String(count).padStart(2,'0');
+  const track=$('progress');track.replaceChildren();track.className=count>4?'long':'';
+  for(let i=0;i<count;i++){
+    const dot=document.createElement('i'),r=run?.rounds[i];
+    dot.className=r?(r.safe?'pass':'miss'):(i===idx?'on':'');
+    track.append(dot);
+  }
+}
+function info(title,hint,red=false){
+  $('signal').textContent=title;
+  $('signal').classList.toggle('danger',red);
+  $('hint').textContent=hint;
+  $('bar').classList.toggle('alert',red);
+}
+function meter(value,label){
+  $('bar').style.transform='scaleX('+Math.max(0,Math.min(1,value))+')';
+  $('timer').textContent=label;
+}
+function setup(which){
+  if(active())return;
+  mode=which;state='ready';idx=0;lane=1;visual=360;run=null;
+  $('classic').setAttribute('aria-pressed',mode==='classic');
+  $('study').setAttribute('aria-pressed',mode==='study');
+  $('lead').textContent=mode==='classic'?'避开红色航道，穿过四段暗礁。预警亮起后可换一次航道，安全时停在原位即可。':'12 次独立试航。只有自己的航道有暗礁时才换道。比较两种预警时长下的反应。';
+  if(mode==='classic'){
+    info('等待出港','船在中道。等暗礁出现，再决定要不要移动。');meter(1,'1.35 s');
+  }else{
+    info('准备试航','起点每轮重置，撞礁后继续。两种时长各六次。');meter(1,'12 次');
+  }
+  $('summary').replaceChildren();
+  overlay();lanesUI();progress();controls();
+}
+function begin(now){
+  state='sail';stageAt=now;
+  if(mode==='study'){lane=seq[idx].start;visual=centers[lane]}
+  round={start:lane,hazard:seq[idx].hazard,ms:seq[idx].ms,move:0,rt:null,paused:false,edge:0};
+  info('正在驶入'+lanes[lane],'等三角警告出现后再行动。');
+  meter(0,'准备');
+  lanesUI();progress();controls();
+}
+function saveRun(reason){
+  run.result=reason;
+  run.ended=new Date().toISOString();
+  logs.push(run);
+  $('records').textContent='本页已记录 '+logs.length+' 次航行';
+}
+function start(now=performance.now()){
+  if(active())saveRun('restart');
+  paused=false;idx=0;lane=1;visual=360;
+  seq=mode==='classic'?fixed.map(hazard=>({hazard,ms:long})):makeTrials();
+  run={mode,started:new Date().toISOString(),rounds:[],viewport:[innerWidth,innerHeight]};
+  $('summary').replaceChildren();
+  overlay();begin(now);
+  if(matchMedia('(max-width:800px)').matches)window.scrollTo(0,0);
+}
+function warn(now){
+  state='warn';stageAt=now;
+  info(lanes[round.hazard]+'有礁','船在'+lanes[lane]+'，本段可换一次航道。',true);
+  lanesUI();controls();updateWarning(0);
+}
+function updateWarning(elapsed){
+  const ratio=Math.min(1,elapsed/round.ms);
+  const approach=mode==='classic'?ratio:Math.max(0,1-(round.ms-elapsed)/short);
+  const f=.24+.74*approach;
+  const x=360+(centers[round.hazard]-360)*f;
+  $('reef').setAttribute('transform','translate('+x+' '+(246+293*f)+') scale('+(.53+.47*f)+')');
+  meter((round.ms-elapsed)/long,((round.ms-elapsed)/1000).toFixed(2)+' s');
+}
+function move(dir,source){
+  const now=performance.now();
+  if(state!=='warn'||paused||round.move!==0)return;
+  if(now-stageAt>=round.ms){settle(now);return}
+  const next=attempt(lane,dir,false);
+  if(next===lane){
+    round.edge++;$('hint').textContent='已到航道边缘，仍可向另一侧换道。';return;
+  }
+  lane=next;
+  round.move=dir;round.input=source;round.rt=Math.round(now-stageAt);
+  lanesUI();controls();
+  $('hint').textContent='已移至'+lanes[lane]+'，等待本段结束。';
+  $(dir<0?'left':'right').classList.add('pressed');flashUntil=now+170;
+}
+function settle(now){
+  if(state!=='warn')return;
+  const safe=lane!==round.hazard;
+  Object.assign(round,{safe,end:lane,actualMs:Math.round(now-stageAt)});
+  run.rounds.push(round);
+  visual=target;
+  state='clear';stageAt=now;
+  if(mode==='classic'&&!safe){end(false);return}
+  if(idx===seq.length-1){end(true);return}
+  const needs=round.start===round.hazard;
+  const message=safe?(needs?'成功避礁':round.move?'换道后安全':'保持航道'):'触礁';
+  info(message,mode==='classic'?'前方还有 '+(seq.length-idx-1)+' 段航线。':(needs?'这一轮需要换道。':'这一轮停在原位就安全。'),!safe);
+  meter(1,round.rt===null?'未移动':round.rt+' ms');
+  lanesUI();progress();controls();
+}
+function summarize(rows){
+  return [short,long].map(ms=>{
+    const group=rows.filter(r=>r.ms===ms&&!r.paused);
+    const risk=group.filter(r=>r.start===r.hazard);
+    const safe=group.filter(r=>r.start!==r.hazard);
+    const times=risk.filter(r=>r.safe&&r.rt!==null).map(r=>r.rt).sort((a,b)=>a-b);
+    const n=times.length;
+    return {ms,dodged:risk.filter(r=>r.safe).length,risk:risk.length,stayed:safe.filter(r=>!r.move).length,clear:safe.length,
+      median:n?Math.round((times[Math.floor((n-1)/2)]+times[Math.floor(n/2)])/2):null};
+  });
+}
+function end(success){
+  state='done';saveRun(success?'complete':'collision');
+  const passed=run.rounds.filter(r=>r.safe).length;
+  if(mode==='classic'){
+    overlay(success?'平安抵港':'触礁了',success?'四段航线全部通过':'第 '+(idx+1)+' 段，'+lanes[lane]+'遇到暗礁');
+    info(success?'抵达灯塔':'本段未通过','安全通过 '+passed+' 段。可以再试一次，或切换到预警实验。',!success);
+    meter(passed/4,passed+' / 4');
+  }else{
+    run.summary=summarize(run.rounds);
+    const valid=run.rounds.filter(r=>!r.paused).length;
+    const correct=run.rounds.filter(r=>(r.start===r.hazard?r.safe:!r.move)&&!r.paused).length;
+    overlay('试航完成','按要求操作 '+correct+' / '+valid+' 次');
+    info('预警实验结果','仅统计未暂停的试航。用时取成功避礁的中位数。');
+    meter(correct/Math.max(1,valid),correct+' / '+valid);
+    const table=document.createElement('table');
+    table.innerHTML='<thead><tr><th>预警</th><th>需要时避开</th><th>安全时不动</th><th>用时</th></tr></thead><tbody></tbody>';
+    for(const item of run.summary){
+      const tr=table.tBodies[0].insertRow();
+      for(const text of [item.ms+' ms',item.dodged+' / '+item.risk,item.stayed+' / '+item.clear,item.median===null?'—':item.median+' ms'])tr.insertCell().textContent=text;
+    }
+    $('summary').replaceChildren(table);
+  }
+  lanesUI();progress();controls();
+  if(matchMedia('(max-width:800px)').matches)$('archive').scrollIntoView({block:'nearest'});
+}
+function togglePause(){
+  if(!active())return;
+  const now=performance.now();
+  if(paused){
+    stageAt+=now-pauseAt;paused=false;overlay();
+  }else{
+    paused=true;pauseAt=now;
+    if(state!=='clear')round.paused=true;
+    overlay('航行暂停','继续后从当前航段恢复');
+  }
+  controls();
+}
+function action(){if(active())togglePause();else start()}
+function tick(){
+  const now=performance.now(),dt=Math.min(80,now-previous);
+  previous=now;
+  if(!paused){
+    const t=now-stageAt;
+    if(state==='sail'&&t>=850)warn(now);
+    else if(state==='warn'){
+      if(t>=round.ms)settle(now);else updateWarning(t);
+    }else if(state==='clear'&&t>=530){idx++;begin(now)}
+    if(flashUntil&&now>=flashUntil){
+      flashUntil=0;
+      for(const b of ['left','right'])$(b).classList.remove('pressed');
+    }
+    const delta=target-visual;
+    visual=reduced||Math.abs(delta)<.1?target:visual+delta*(1-Math.exp(-dt/48));
+    const lean=reduced?0:Math.max(-15,Math.min(15,delta*.14));
+    $('vessel').setAttribute('transform','translate('+visual.toFixed(2)+' 536)');
+    const bob=reduced?0:Math.sin(now*.0025)*2;
+    $('boat').setAttribute('transform','translate(0 '+bob+') rotate('+lean+')');
+    if(!reduced && now-lastAnim>32){
+      lastAnim=now;
+      glints.forEach((e,i)=>e.setAttribute('cx',(425+i*.63*Math.sin(now*Math.PI/1500+.2*i)).toFixed(2)));
+      $('wake').setAttribute('opacity',(.73+.17*Math.sin(now*.008)).toFixed(2));
+    }
+  }
+  requestAnimationFrame(tick);
+}
+$('go').onclick=action;
+$('classic').onclick=()=>setup('classic');
+$('study').onclick=()=>setup('study');
+$('restart').onclick=()=>start();
+for(const [key,dir] of [['left',-1],['right',1]]){
+  const b=$(key);
+  b.onpointerdown=e=>{if(e.isPrimary&&e.button===0)move(dir,e.pointerType)};
+  b.onclick=e=>{if(e.detail===0)move(dir,'button')};
+}
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey)return;
+  if(e.code==='Space'&&active()){e.preventDefault();if(!e.repeat)togglePause();return}
+  const dir=({KeyA:-1,ArrowLeft:-1,KeyD:1,ArrowRight:1})[e.code];
+  if(dir&&active()){
+    e.preventDefault();if(!e.repeat)move(dir,'keyboard');
+  }
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&active()&&!paused)togglePause()});
+$('save').onclick=()=>{
+  const blob=new Blob([JSON.stringify({version:1,unit:'ms',logs},null,2)],{type:'application/json'});
+  const u=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=u;a.download='fog-port-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1500);
+};
+setup('classic');requestAnimationFrame(tick);
+</script>
+</html>

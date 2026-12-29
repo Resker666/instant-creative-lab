@@ -1,0 +1,148 @@
+{
+  "chromium": "156.0.8078.79",
+  "classic": {
+    "baseline_cases_matched": 81,
+    "eliminated_rounds_1_to_4": [
+      27,
+      18,
+      18,
+      6
+    ],
+    "wins": 12
+  },
+  "scripted_delay_ms": {
+    "500": [
+      {
+        "ms": 650,
+        "dodged": 3,
+        "risk": 3,
+        "stayed": 3,
+        "clear": 3,
+        "median": 500
+      },
+      {
+        "ms": 1350,
+        "dodged": 3,
+        "risk": 3,
+        "stayed": 3,
+        "clear": 3,
+        "median": 500
+      }
+    ],
+    "649": [
+      {
+        "ms": 650,
+        "dodged": 3,
+        "risk": 3,
+        "stayed": 3,
+        "clear": 3,
+        "median": 649
+      },
+      {
+        "ms": 1350,
+        "dodged": 3,
+        "risk": 3,
+        "stayed": 3,
+        "clear": 3,
+        "median": 649
+      }
+    ],
+    "650": [
+      {
+        "ms": 650,
+        "dodged": 0,
+        "risk": 3,
+        "stayed": 3,
+        "clear": 3,
+        "median": null
+      },
+      {
+        "ms": 1350,
+        "dodged": 3,
+        "risk": 3,
+        "stayed": 3,
+        "clear": 3,
+        "median": 650
+      }
+    ],
+    "800": [
+      {
+        "ms": 650,
+        "dodged": 0,
+        "risk": 3,
+        "stayed": 3,
+        "clear": 3,
+        "median": null
+      },
+      {
+        "ms": 1350,
+        "dodged": 3,
+        "risk": 3,
+        "stayed": 3,
+        "clear": 3,
+        "median": 800
+      }
+    ],
+    "1349": [
+      {
+        "ms": 650,
+        "dodged": 0,
+        "risk": 3,
+        "stayed": 3,
+        "clear": 3,
+        "median": null
+      },
+      {
+        "ms": 1350,
+        "dodged": 3,
+        "risk": 3,
+        "stayed": 3,
+        "clear": 3,
+        "median": 1349
+      }
+    ],
+    "1350": [
+      {
+        "ms": 650,
+        "dodged": 0,
+        "risk": 3,
+        "stayed": 3,
+        "clear": 3,
+        "median": null
+      },
+      {
+        "ms": 1350,
+        "dodged": 0,
+        "risk": 3,
+        "stayed": 3,
+        "clear": 3,
+        "median": null
+      }
+    ]
+  },
+  "live": {
+    "input": "automated browser only, not participant data",
+    "keyboard_and_touch": "pass",
+    "inactivity": "first collision",
+    "background": "simulated visibilitychange paused",
+    "study_rounds": 12,
+    "actual_ms": {
+      "650": [
+        650,
+        660,
+        665,
+        665,
+        665,
+        666
+      ],
+      "1350": [
+        1350,
+        1350,
+        1351,
+        1351,
+        1366,
+        1373
+      ]
+    }
+  }
+}
