@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#322137">
+<title>灯下之约 · 黄昏海岸</title>
+<style>
+__STYLE__
+</style>
+</head>
+<body>
+<svg id="icons" aria-hidden="true">
+ <symbol id="light" viewBox="0 0 32 38"><path fill="#f9b446" d="M10 0h12v3H10zM5 5h22v4H5zM4 11h24v15H4zM1 14h30v9H1zM6 28h20v3H6zm8 4h4v6h-4z"/><path fill="#ee6243" d="M4 11h6v15H4zm18 0h6v15h-6zM1 14h4v9H1zm26 0h4v9h-4z"/><path fill="#ffef94" d="M12 11h8v15h-8z"/></symbol>
+ <symbol id="diary" viewBox="0 0 24 24"><path fill="currentColor" d="M3 3h16v2H5v14h14v2H3zm16 2h2v14h-2zM7 4h2v16H7zm4 4h6v2h-6zm0 4h4v2h-4z"/></symbol>
+ <symbol id="boat" viewBox="0 0 24 24"><path fill="currentColor" d="M1 16h22v2h-2v2h-2v2H5v-2H3v-2H1zm9-15h2v14h-2zM8 5v9H2v-2h2V9h2V6h2zm6-2h2v2h2v3h2v3h2v3h-8z"/></symbol>
+ <symbol id="envelope" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M1 5h22v15H1zM3 8v10h18V8l-9 6zM5 7l7 5 7-5z"/></symbol>
+ <symbol id="heart" viewBox="0 0 20 20"><path fill="currentColor" d="M2 3h6v2h4V3h6v2h2v6h-2v2h-2v2h-2v2h-2v2H8v-2H6v-2H4v-2H2v-2H0V5h2z"/></symbol>
+ <symbol id="go" viewBox="0 0 16 16"><path fill="currentColor" d="M4 1h3v2h2v2h2v2h2v2h-2v2H9v2H7v2H4v-3h2v-2h2V6H6V4H4z"/></symbol>
+</svg>
+<main>
+ <div id="stage">
+  <canvas id="harbor" width="500" height="240" aria-label="候潮岛码头，日落后红帆号准备启航"></canvas>
+  <canvas id="portrait" width="110" height="136" aria-hidden="true"></canvas>
+  <div id="visitors" role="group" aria-label="选择岛民"></div>
+ </div>
+ <header>
+  <div id="brand"><svg><use href="#light"/></svg><h1>灯下之约</h1></div>
+  <div id="clock"><b id="day"></b><span id="flames"></span></div>
+  <nav>
+   <button id="book" class="shade"><svg><use href="#diary"/></svg><span>记忆簿</span></button>
+   <button id="help" class="shade" aria-label="玩法帮助">?</button>
+   <button id="sail" class="gold"></button>
+  </nav>
+ </header>
+ <section id="talk" class="paper">
+  <div id="tag"></div>
+  <div id="words"><div id="relation"></div><div id="speech" aria-live="polite"></div><div id="hint"></div></div>
+  <div id="answers"></div>
+ </section>
+ <div id="message" hidden role="status"></div>
+</main>
+<dialog id="sheet" class="paper" aria-labelledby="title">
+ <button id="close" aria-label="关闭">×</button>
+ <div id="content"></div>
+</dialog>
+<script>
+'use strict';
+__CODE__
+</script>
+</body>
+</html>

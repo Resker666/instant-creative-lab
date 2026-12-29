@@ -1,0 +1,21 @@
+{
+  "pairs": {
+    "refusalVsMiss": 24,
+    "keptVsLateFirst": 20,
+    "keptVsLateSecond": 16
+  },
+  "matchedProgress": 60,
+  "meetingChanged": 60,
+  "controlChanged": 0,
+  "unrelatedChanged": 0,
+  "helperTrials": 96,
+  "replays": 4416,
+  "endings": [
+    "四船迎灯",
+    "灯火连成海",
+    "一盏也是归途",
+    "静静的海湾",
+    "潮声里的约定"
+  ],
+  "paths": 120
+}

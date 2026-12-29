@@ -9,11 +9,13 @@
 
 ## 海岸作品集
 
-[下载仓库](https://github.com/Resker666/instant-creative-lab/archive/refs/heads/main.zip) 并解压，双击 [index.html](index.html) 可离线体验九轮作品。第九轮《潮汐商会》让四座岛自己生产、消耗和派船。也可单独下载 [trade.html](studies/09-trade/trade.html)，用新版浏览器打开，看看派出红帆号会给群岛带来什么变化。
+[下载仓库](https://github.com/Resker666/instant-creative-lab/archive/refs/heads/main.zip) 并解压，双击 [index.html](index.html) 可离线体验十轮作品。第十轮《灯下之约》把红帆号交回你手里。四位岛民记得你在哪一晚答应过什么，也会在你忙不过来时主动帮忙。单独下载 [pact.html](studies/10-pact/pact.html) 即可用新版浏览器打开。
 
-[第一轮 · 五项基线](REVIEW.md)　[第二轮 · 三秒潮汐](studies/02-tide/README.md)　[第三轮 · 雾港引航](studies/03-fog-port/README.md)　[第四轮 · 归航灯塔](studies/04-beacon/README.md)　[第五轮 · 海风来信](studies/05-red-scarf/README.md)　[第六轮 · 雾中回信](studies/06-reply/README.md)　[第七轮 · 候潮岛](studies/07-watch/README.md)　[第八轮 · 群岛夜邮](studies/08-passage/README.md)　[第九轮 · 潮汐商会](studies/09-trade/README.md)
+[第一轮 · 五项基线](REVIEW.md)　[第二轮 · 三秒潮汐](studies/02-tide/README.md)　[第三轮 · 雾港引航](studies/03-fog-port/README.md)　[第四轮 · 归航灯塔](studies/04-beacon/README.md)　[第五轮 · 海风来信](studies/05-red-scarf/README.md)　[第六轮 · 雾中回信](studies/06-reply/README.md)　[第七轮 · 候潮岛](studies/07-watch/README.md)　[第八轮 · 群岛夜邮](studies/08-passage/README.md)　[第九轮 · 潮汐商会](studies/09-trade/README.md)　[第十轮 · 灯下之约](studies/10-pact/README.md)
 
-[![潮汐商会，四座岛和三艘船的航运调度台](studies/09-trade/poster.png)](studies/09-trade/README.md)
+[![灯下之约，阿沫在日落前请你给候潮岛送一罐灯油](studies/10-pact/poster.png)](studies/10-pact/README.md)
+
+[第十轮玩法与记忆实验](studies/10-pact/README.md) · [记忆对照与路线测试](studies/10-pact/checks.json) · [第十轮独立试验单](studies/10-pact/TRIAL.md)
 
 [第九轮玩法与供给实验](studies/09-trade/README.md) · [三组模拟数据](studies/09-trade/checks.json) · [第九轮独立试验单](studies/09-trade/TRIAL.md)
 
