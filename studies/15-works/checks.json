@@ -1,0 +1,137 @@
+{
+  "calendars": 128,
+  "seeds": [
+    901,
+    1028
+  ],
+  "counts": {
+    "runs": 640,
+    "turns": 7680,
+    "islandTurns": 30720,
+    "deliveries": 4811,
+    "lineageEdges": 16703,
+    "handovers": 1280
+  },
+  "exceptions": 136,
+  "totals": {
+    "solo": {
+      "found": 1146,
+      "live": 1030,
+      "complex": 341,
+      "extinct": 116,
+      "credit": 61712,
+      "ships": 0,
+      "duplicates": 0,
+      "combined": 953,
+      "forgotten": 2291,
+      "allNine": 38
+    },
+    "random": {
+      "found": 1150,
+      "live": 1034,
+      "complex": 356,
+      "extinct": 116,
+      "credit": 74534,
+      "ships": 1406,
+      "duplicates": 219,
+      "combined": 1153,
+      "forgotten": 3452,
+      "allNine": 42
+    },
+    "combine": {
+      "found": 1149,
+      "live": 1027,
+      "complex": 361,
+      "extinct": 122,
+      "credit": 76916,
+      "ships": 1406,
+      "duplicates": 212,
+      "combined": 1441,
+      "forgotten": 3596,
+      "allNine": 36
+    },
+    "retain": {
+      "found": 1149,
+      "live": 1036,
+      "complex": 380,
+      "extinct": 113,
+      "credit": 78733,
+      "ships": 1406,
+      "duplicates": 197,
+      "combined": 1203,
+      "forgotten": 3528,
+      "allNine": 43
+    },
+    "retainAndRescue": {
+      "found": 1152,
+      "live": 1124,
+      "complex": 384,
+      "extinct": 28,
+      "credit": 78957,
+      "ships": 1406,
+      "duplicates": 185,
+      "combined": 1196,
+      "forgotten": 3528,
+      "allNine": 106
+    }
+  },
+  "liveCombineVsSolo": {
+    "higher": 40,
+    "equal": 45,
+    "lower": 43
+  },
+  "creditCombineVsSolo": {
+    "higher": 128,
+    "equal": 0,
+    "lower": 0
+  },
+  "liveRetainVsSolo": {
+    "higher": 40,
+    "equal": 48,
+    "lower": 40
+  },
+  "liveRescueVsRetain": {
+    "higher": 84,
+    "equal": 44,
+    "lower": 0
+  },
+  "creditRescueVsRetain": {
+    "higher": 30,
+    "equal": 77,
+    "lower": 21
+  },
+  "example8": {
+    "retain": {
+      "found": 9,
+      "live": 8,
+      "complex": 3,
+      "extinct": 1,
+      "credit": 586,
+      "ships": 11,
+      "duplicates": 3,
+      "combined": 9,
+      "forgotten": 28
+    },
+    "retainAndRescue": {
+      "found": 9,
+      "live": 9,
+      "complex": 3,
+      "extinct": 0,
+      "credit": 588,
+      "ships": 11,
+      "duplicates": 3,
+      "combined": 9,
+      "forgotten": 28
+    },
+    "pins": [
+      {
+        "i": 1,
+        "k": 3
+      },
+      {
+        "i": 0,
+        "k": 3
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#132f42">
+<title>海风工坊 · 四岛发明记</title>
+<style>__STYLE__</style>
+<main>
+<header>
+ <h1><canvas id="logo" width="46" height="46"></canvas>海风工坊</h1>
+ <nav id="nav" aria-label="切换工坊"></nav>
+ <div class="row"><button id="log">航海日志</button><button id="help" aria-label="玩法">?</button></div>
+</header>
+<section id="bay">
+ <canvas width="680" height="157" id="scene" aria-label="海湾里的水轮工坊与图纸船"></canvas>
+ <div id="voice"><canvas id="face" width="110" height="136"></canvas><div><b id="speaker"></b><p id="words"></p></div></div>
+</section>
+<div id="strip"></div>
+<div id="desk"></div>
+<footer></footer>
+</main>
+<dialog id="modal" aria-labelledby="heading">
+ <div class="bar"><h2 id="heading"></h2><button id="close" aria-label="关闭">×</button></div>
+ <div id="paper"></div>
+</dialog>
+<script>
+'use strict';
+__CODE__
+</script>
+</html>
