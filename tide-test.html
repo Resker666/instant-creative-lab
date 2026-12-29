@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>潮汐盲测 · Instant Creative Lab</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#152743;--muted:#576274;--line:#dad6cd;--coral:#ad422d;--paper:#f8f6ef}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(960px,92%);margin:auto}
+header,footer,.between,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:24px 0 18px;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:700 14px/1.1 system-ui,sans-serif;letter-spacing:.01em}
+.micro{font:600 11px/1.4 ui-monospace,monospace;letter-spacing:.1em}
+.kicker{color:var(--coral)}
+article{display:grid;grid-template-columns:minmax(270px,360px) minmax(0,1fr);gap:clamp(32px,6vw,76px);align-items:center;margin:32px auto}
+figure{position:relative;margin:0;isolation:isolate;background:#192443;border-radius:5px;overflow:hidden}
+figure svg{display:block;width:100%;height:auto;aspect-ratio:9/16}
+figcaption{position:absolute;inset:5% 7% auto;color:#fff;font-weight:500;display:flex;justify-content:space-between;align-items:center;letter-spacing:.1em;font-size:13px}
+#stamp{font:500 15px ui-monospace,monospace;letter-spacing:.04em}
+#rail{display:flex;position:absolute;inset:auto 7% 5%;gap:6px}
+#rail div{height:3px;flex:1;background:#ffffff40}
+#rail span{display:block;width:0;height:100%;background:#ffe0a6}
+h1{font:700 clamp(34px,4.1vw,50px)/1.2 "Noto Serif CJK SC","Songti SC",serif;margin:10px 0 14px;letter-spacing:.04em}
+p{margin:0}
+.lead{font-size:16px;line-height:1.8;max-width:28em}
+form{margin:24px 0 0}
+.field{padding:14px 0;border-top:1px solid var(--line)}
+label,.label{font-size:14px;font-weight:650}
+.note,footer,details{font-size:13px;color:var(--muted);line-height:1.7}
+.note{margin-top:6px;overflow-wrap:anywhere}
+button,select,.pick{font:inherit;color:inherit;cursor:pointer;border:1px solid #bcc0c3;border-radius:6px;background:transparent;min-height:42px;padding:9px 14px;font-weight:550;touch-action:manipulation}
+button:focus-visible,select:focus-visible,.pick:focus-within,summary:focus-visible{outline:3px solid #e57452;outline-offset:3px}
+button:hover:enabled,.pick:hover{border-color:var(--ink);background:#1727440a}
+button:disabled{opacity:.46;cursor:default}
+.compact,select,.pick{font-size:13px;padding:7px 11px;min-height:36px}
+.pick{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.pick input{position:absolute;inset:0;opacity:0;cursor:pointer;max-width:100%}
+.controls{gap:8px}
+select{max-width:75%;background:var(--paper)}
+#start{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;font-size:16px;min-height:50px;background:var(--ink);color:white;border-color:var(--ink)}
+#start:hover:enabled{background:#263e66}
+#mark{width:15px;height:15px;background:currentColor;clip-path:polygon(15% 0,100% 50%,15% 100%)}
+#start.active #mark{clip-path:polygon(0 0,33% 0,33% 100%,0 100%,0 0,66% 0,100% 0,100% 100%,66% 100%,66% 0)}
+#stop{min-height:50px}
+#status{margin:9px 0 18px;color:var(--muted);min-height:22px;font-size:13px}
+#status.error{color:var(--coral)}
+#votes button{flex:1;padding-inline:5px}
+#votes{display:flex;gap:8px;margin-top:10px}
+#result{border-top:1px solid var(--line);padding-top:15px}
+#result strong{font-size:18px;display:block;color:var(--coral)}
+#result .controls{margin-top:12px;justify-content:flex-start}
+details{margin:0 0 22px;border-block:1px solid var(--line);padding:14px 0}
+details p{margin:8px 0;max-width:60em}
+summary{cursor:pointer;font-weight:600;color:var(--ink)}
+footer{padding:0 0 28px;flex-wrap:wrap;font-size:12px}
+[hidden]{display:none!important}
+@media(max-width:720px){
+ main{width:min(92%,470px)}
+ header{padding:14px 0 12px}
+ article{display:flex;flex-direction:column;gap:18px;margin:18px auto 24px}
+ section{width:100%;display:contents}
+ .heading{order:-1;width:100%}
+ h1{font-size:31px;margin:0 0 5px}
+ .lead{font-size:14px;line-height:1.65}
+ .heading .micro{display:none}
+ figure{width:min(69%,28svh)}
+ figcaption{font-size:11px}#stamp{font-size:12px}
+ form{width:100%;margin:0}
+ .field{padding:10px 0}
+ .logo{font-size:12px}
+ .micro{font-size:10px}
+ .controls{gap:6px}
+ select{max-width:78%}
+ body.playing .heading,body.playing header,body.playing .field{display:none}
+ body.playing figure{width:min(92%,37svh)}
+ body.playing article{margin-top:10px}
+}
+</style>
+<main>
+<header>
+<div class="logo"><svg width="34" height="24" viewBox="0 0 34 24" aria-hidden="true"><circle cx="17" cy="10" r="9" fill="#e87350"/><path fill="#f8f6ef" d="M0 12h34v12H0z"/><path d="M0 13Q4 11 8 13T17 13T26 13T34 13M3 18Q7 16 11 18T20 18T29 18" fill="none" stroke="#152743" stroke-width="2"/></svg>Instant Creative Lab</div>
+<span class="micro">02 × 04 &nbsp; / &nbsp; 海岸实验</span>
+</header>
+<article>
+<figure aria-label="黄昏海岸，一个戴红围巾的人站在岸边，月光倒映在海面上">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640" width="360" height="640">
+    <defs><linearGradient id="sky" x2="0" y2="1">
+    <stop stop-color="#192443"/><stop offset="1" stop-color="#f08071"/></linearGradient></defs>
+    <path fill="url(#sky)" d="M0 0H360V412H0Z"/>
+    <circle cx="156" cy="363" r="65" fill="#ffe0a6"/>
+    <path fill="#393858" d="M0 340L83 395L112 390L170 412L310 350L360 367V420H0Z"/>
+    <path fill="#294265" d="M0 412H360V640H0Z"/><ellipse cx="156.00" cy="425" rx="60" ry="2" fill="#ffc88c"/><ellipse cx="156.00" cy="438" rx="56" ry="2" fill="#ffc88c"/><ellipse cx="156.00" cy="451" rx="52" ry="2" fill="#ffc88c"/><ellipse cx="156.00" cy="464" rx="48" ry="2" fill="#ffc88c"/><ellipse cx="156.00" cy="477" rx="44" ry="2" fill="#ffc88c"/><ellipse cx="156.00" cy="490" rx="40" ry="2" fill="#ffc88c"/><ellipse cx="156.00" cy="503" rx="36" ry="2" fill="#ffc88c"/><ellipse cx="156.00" cy="516" rx="32" ry="2" fill="#ffc88c"/><ellipse cx="156.00" cy="529" rx="28" ry="2" fill="#ffc88c"/><ellipse cx="156.00" cy="542" rx="24" ry="2" fill="#ffc88c"/><ellipse cx="156.00" cy="555" rx="20" ry="2" fill="#ffc88c"/><ellipse cx="156.00" cy="568" rx="16" ry="2" fill="#ffc88c"/>
+    <path fill="#10192d" d="M0 610L230 556L360 549V640H0Z"/>
+    <g transform="translate(258 560) scale(1.152)" fill="#10192d">
+    <circle cy="-90" r="10"/><path d="M-6 -82L6 -82L16 -28H8V0H3L0 -27L-4 0H-9V-28H-17Z"/>
+    <path fill="#ed6148" d="M8 -82L-9 -82L-35 -75L-49 -78L-36 -70L8 -77Z"/></g></svg>
+<figcaption><span id="phase">黄昏海岸</span><span id="stamp">A / B</span></figcaption>
+<div id="rail" aria-hidden="true"><div><span id="aBar"></span></div><div><span id="bBar"></span></div></div>
+</figure>
+<section>
+<div class="heading">
+<div class="micro kicker">FIELD STUDY &nbsp; / &nbsp; 01</div>
+<h1>潮汐盲测</h1>
+<p class="lead">听同一段声音，看两次海面。两版只有倒影的宽度变化不同。你更想留下哪一版？</p>
+</div>
+<form onsubmit="return false">
+<div class="field">
+<div class="between"><label for="mode">对照方式</label>
+<select id="mode"><option value="loop">固定循环与声音驱动</option><option value="shift">同步与错开 1.5 秒</option></select></div>
+</div>
+<div class="field">
+<div class="between"><span class="label">声音</span><div class="controls">
+<button type="button" class="compact" id="sample" hidden>用示例</button>
+<label class="pick">选择本地录音<input type="file" accept="audio/*" id="file"></label></div></div>
+<p class="note" id="source">内置 9 秒模拟风声。也可选用自己的录音，文件仅在本机处理。</p>
+</div>
+<div class="controls">
+<button type="button" id="start"><i aria-hidden="true" id="mark"></i><span id="startText">播放 A 和 B</span></button>
+<button type="button" id="stop" hidden>停止</button>
+</div>
+<p role="status" id="status">请先调低音量。两段按 A、B 顺序播放，间隔 0.6 秒。</p>
+<div id="choice">
+<div class="label">看完两段后选择</div>
+<div id="votes"><button type="button" disabled data-choice="A">保留 A</button><button type="button" disabled data-choice="B">保留 B</button><button type="button" disabled data-choice="tie">无偏好</button></div>
+</div>
+<div id="result" hidden aria-live="polite">
+<strong id="decision"></strong><p id="key"></p><p class="note" id="metrics"></p>
+<div class="controls"><button type="button" id="save" class="compact">保存记录 ↓</button>
+<button type="button" id="again" class="compact">重新随机分组</button></div>
+</div>
+</form>
+</section>
+</article>
+<details>
+<summary>盲测方法与结果解读</summary>
+<p>随机决定哪一段跟随声音，重播时保持顺序。两段的音频、人物和倒影横向位置完全相同。每秒取 30 个画面，合并各声道的样本计算均方根振幅（RMS），再用快起慢落平滑。RMS 反映信号强弱，不能识别节拍。</p>
+<p>第一组把三秒循环与音量驱动的倒影作比较。两段的宽度均值和标准差相同，变化速度和节奏可能不同。若喜欢声音驱动，可再试第二组。第二组把同一条宽度曲线循环延后 1.5 秒，保留所有宽度值，检验声音与画面是否对得上。错位处可能有跳变，周期性声音可能让两版难以区分。</p>
+<p>本地录音至少 3 秒。只使用开头的 3、6 或 9 秒，最长 9 秒。请选音量起伏明显的短片段。静音或变化过小的录音不能用于比较。请在前台完整播放后选择。导出记录不含录音及文件名。</p>
+<p>本页根据附件中的海岸图制作，用于检验个人偏好。它由 Codex 辅助编写，不能算作 Instant 独立创作的样本。</p>
+</details>
+<footer><span>取材于《海边的红围巾》 · 人物高度 18%</span><span>离线运行 &nbsp; / &nbsp; 无需麦克风</span></footer>
+</main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const bars = [el('aBar'),el('bBar')];
+const votes = [...document.querySelectorAll('[data-choice]')];
+const waves = [...document.querySelectorAll('figure ellipse')];
+const widths = waves.map(w => +w.getAttribute('rx'));
+const fps = 30, gap = .6, tau = 2 * Math.PI;
+const avg = xs => xs.reduce((a,b)=>a+b,0) / xs.length;
+const spread = xs => {
+  const mean = avg(xs);
+  return Math.sqrt(avg(xs.map(x => (x-mean)**2)));
+};
+const round = n => Math.round(n*1e6)/1e6;
+let context, clip, local = false, trial, answer, current, pending = 0;
+function status(text, error=false) {
+  el('status').textContent = text;
+  el('status').classList.toggle('error', error);
+}
+function audio() {
+  if (!context) context = new AudioContext();
+  return context;
+}
+// Deterministic filtered noise for equipment checks. No external media.
+function example() {
+  const ctx=audio(), rate=ctx.sampleRate;
+  const buffer=ctx.createBuffer(1,9*rate,rate), data=buffer.getChannelData(0);
+  const gusts=[[.45,.25,.6],[1.8,.46,.93],[2.9,.16,.45],[4.5,.56,1],
+               [5.4,.18,.63],[6.45,.28,.65],[7.8,.2,.78],[8.35,.17,.55]];
+  let seed=19,low=0,slow=0;
+  for(let i=0;i<data.length;i++){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    low+=.105*(seed/2147483648-1-low);
+    slow+=.017*(low-slow);
+    const t=i/rate;
+    let env=.045;
+    for(const [at,s,w] of gusts) env+=w*Math.exp(-.5*((t-at)/s)**2);
+    data[i]=.64*env*(low-slow)*Math.min(1,t*9,(9-t)*9);
+  }
+  return buffer;
+}
+function prepare(buffer) {
+  const rate=buffer.sampleRate, seconds=Math.min(9,3*Math.floor(buffer.duration/3));
+  if(seconds<3) throw new Error('录音少于 3 秒，请换一段稍长的录音。');
+  const channels=Array.from({length:buffer.numberOfChannels},(_,i)=>buffer.getChannelData(i));
+  const envelope=[];
+  for(let f=0; f<seconds*fps; f++){
+    const start=Math.floor(f*rate/fps), end=Math.floor((f+1)*rate/fps);
+    let power=0;
+    for(const data of channels) for(let i=start;i<end;i++) power+=data[i]**2;
+    const rms=Math.sqrt(power/((end-start)*channels.length));
+    const prev=envelope.at(-1)??rms;
+    envelope.push(prev+(rms-prev)*(rms > prev ? .7 : .28));
+  }
+  const mu=avg(envelope), sd=spread(envelope);
+  if(!Number.isFinite(sd)||mu<.0001||sd<mu*.045) throw new Error('这段录音太安静或音量太平稳，请换一段起伏明显的录音。');
+  const z=envelope.map(x=>(x-mu)/sd);
+  const sigma=Math.min(.27,.58/Math.max(...z.map(Math.abs)));
+  const sync=z.map(x=>1+sigma*x);
+  const loop=z.map((_,i)=>1+Math.SQRT2*sigma*Math.sin(tau*i/(3*fps)));
+  const shift=sync.map((_,i)=>sync[(i+sync.length-45)%sync.length]);
+  const pair=audio().createBuffer(channels.length,Math.round((seconds*2+gap)*rate),rate);
+  for(const [k,arr] of channels.entries()){
+    const data=pair.getChannelData(k), offset=Math.round(rate*(seconds+gap));
+    for(let i=0;i<seconds*rate;i++){
+      const fade=Math.min(1,i/(rate*.008),(seconds*rate-1-i)/(rate*.008));
+      data[i]=data[offset+i]=arr[i]*fade*.68;
+    }
+  }
+  return {pair,seconds,sync,loop,shift,rate};
+}
+function draw(i=0, factor=1) {
+  const sine=Math.sin(tau*(i%90)/90);
+  waves.forEach((w,j)=>{
+    w.setAttribute('cx',(156+sine*j).toFixed(2));
+    w.setAttribute('rx',(widths[j]*factor).toFixed(3));
+  });
+}
+function controls(){
+  const running=!!current, paused=running && current.paused;
+  el('stop').hidden=!running;
+  el('start').classList.toggle('active',running&&!paused);
+  el('startText').textContent=running ? (paused?'继续播放':'暂停') : (trial?.complete?'重播 A 和 B':'播放 A 和 B');
+  document.body.classList.toggle('playing',running);
+  for(const id of ['mode','file','sample','again']) el(id).disabled=running;
+  for(const b of votes) b.disabled=running||!trial?.complete;
+  el('choice').hidden=!!answer;
+  el('result').hidden=!answer;
+}
+function reset(){
+  const mode=el('mode').value;
+  const swap=crypto.getRandomValues(new Uint8Array(1))[0]<128;
+  trial={mode,order:swap?['sync',mode]:[mode,'sync'],complete:false,plays:0,missed:[]};
+  answer=null;
+  draw();
+  for(const b of bars) b.style.width='0%';
+  el('phase').textContent='黄昏海岸';
+  el('stamp').textContent='A / B';
+  controls();
+  status('请先调低音量。两段按 A、B 顺序播放，间隔 0.6 秒。');
+}
+function showDecision() {
+  if(matchMedia('(max-width:720px)').matches) {
+    requestAnimationFrame(()=>el(answer?'result':'choice').scrollIntoView({block:'nearest'}));
+  }
+}
+function finish(completed=false){
+  const run=current;
+  if(!run) return;
+  current=null;
+  cancelAnimationFrame(run.frame);
+  run.node.stop();
+  run.node.disconnect();
+  if(completed) {
+    trial.complete=true;
+    trial.plays++;
+    trial.missed.push(run.seen.map(set=>clip.sync.length-set.size));
+  }
+  bars.forEach(b=>b.style.width=completed?'100%':'0%');
+  el('stamp').textContent='A / B';
+  el('phase').textContent=completed?'播放完毕':'已停止';
+  draw();
+  controls();
+  if(completed)showDecision();
+  status(completed ? (answer?'已按原顺序重播。':'选出你想留下的版本，也可以按原顺序重播。') : '本次播放中止，重播会沿用相同顺序。');
+}
+function paint(run){
+  if(current!==run || run.paused) return;
+  const stamp=context.getOutputTimestamp?.();
+  const clock=stamp?.contextTime>0 ? Math.min(context.currentTime,stamp.contextTime+Math.max(0,performance.now()-stamp.performanceTime)/1000) : context.currentTime;
+  const t=Math.max(0,clock-run.start);
+  const s=clip.seconds;
+  if(t>=clip.pair.duration){finish(true);return;}
+  const half=t>=s+gap?1:0;
+  const time=t-half*(s+gap);
+  const between=time>=s;
+  if(!between){
+    const i=Math.min(clip.sync.length-1,Math.floor(time*fps));
+    if(run.last!==i||run.half!==half){
+      run.seen[half].add(i);
+      draw(i,clip[trial.order[half]][i]);
+      run.last=i;
+      run.half=half;
+    }
+  } else draw();
+  el('phase').textContent=between?'准备下一段':('片段 '+(half?'B':'A'));
+  el('stamp').textContent=between?'···':Math.min(s,time).toFixed(1)+' / '+s+'s';
+  bars[half].style.width=Math.min(100,100*time/s)+'%';
+  run.frame=requestAnimationFrame(()=>paint(run));
+}
+async function play(){
+  const ctx=audio();
+  if(current){
+    const run=current;
+    if(!run.paused){
+      run.paused=true;
+      cancelAnimationFrame(run.frame);
+      await ctx.suspend();
+      status('已暂停。');
+    } else {
+      await ctx.resume();
+      run.paused=false;
+      paint(run);
+      status('两段播放结束后即可选择。');
+    }
+    controls();
+    return;
+  }
+  await ctx.resume();
+  if(!clip) clip=prepare(example());
+  const node=ctx.createBufferSource();
+  node.buffer=clip.pair;
+  node.connect(ctx.destination);
+  current={node,start:ctx.currentTime+.08,seen:[new Set(),new Set()]};
+  node.start(current.start);
+  bars.forEach(b=>b.style.width='0%');
+  controls();
+  status('两段播放结束后即可选择。');
+  if(matchMedia('(max-width:720px)').matches) window.scrollTo(0,0);
+  paint(current);
+}
+el('start').onclick=async()=>{
+  el('start').disabled=true;
+  try{await play();}
+  catch(e){finish();status('无法播放。请在支持 Web Audio 的浏览器中打开。',true);}
+  finally{el('start').disabled=false;}
+};
+el('stop').onclick=()=>finish();
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden && current && !current.paused){
+    finish();
+    status('切换到后台中断了盲测，请回到前台重新播放。');
+  }
+});
+el('mode').onchange=el('again').onclick=reset;
+const initialSource=el('source').textContent;
+el('sample').onclick=()=>{
+  ++pending;
+  local=false;clip=null;
+  el('start').disabled=false;
+  el('source').textContent=initialSource;
+  el('sample').hidden=true;
+  reset();
+};
+el('file').onchange=async e=>{
+  const file=e.target.files?.[0];
+  if(!file)return;
+  e.target.value='';
+  const id=++pending;
+  el('start').disabled=true;
+  status('正在本地读取声音…');
+  try{
+    const buffer=await audio().decodeAudioData(await file.arrayBuffer());
+    if(id!==pending)return;
+    clip=prepare(buffer);
+    local=true;
+    el('source').textContent='本地录音 · 取开头 '+clip.seconds+' 秒 · '+file.name;
+    el('sample').hidden=false;
+    reset();
+  }catch(err){
+    if(id===pending) status((err.message.startsWith('录音')||err.message.startsWith('这段')? err.message:'无法读取音频，请换用 WAV 或 MP3 格式。')+' 已保留原声源。',true);
+  }finally{if(id===pending)el('start').disabled=false;}
+};
+const labels={sync:'声音同步',loop:'固定循环',shift:'延后 1.5 秒'};
+for(const b of votes) b.onclick=()=>{
+  if(current||!trial.complete||answer)return;
+  const choice=b.dataset.choice;
+  const [a,beta]=trial.order;
+  const winner=choice==='tie'?null:trial.order[choice==='A'?0:1];
+  const stats=trial.order.map(k=>({mean:round(avg(clip[k])),sd:round(spread(clip[k]))}));
+  answer={version:1,time:new Date().toISOString(),source:local?'local':'demo-noise',seconds:clip.seconds,
+          sampleRate:clip.rate,fps, ...trial,widthFactors:stats,choice,winner};
+  el('decision').textContent=winner?'你选择了 '+choice+' · '+labels[winner]:'这次没有明显偏好';
+  el('key').textContent='A 为'+labels[a]+'，B 为'+labels[beta]+'。';
+  const missed=trial.missed.at(-1);
+  el('metrics').textContent='两段宽度均值均为原图的 1 倍，标准差均为 '+(stats[0].sd*100).toFixed(1)+'%。末次播放中 A 有 '+missed[0]+' 帧未绘制，B 有 '+missed[1]+' 帧未绘制。'+
+    (trial.mode==='loop'?'可换成同步与错开对照，检验偏好是否来自同步。':'一次选择只代表你对这段声音的偏好。');
+  controls();
+  showDecision();
+  status('已揭晓。换组前可以保存本次记录。');
+};
+el('save').onclick=()=>{
+  if(!answer)return;
+  const url=URL.createObjectURL(new Blob([JSON.stringify(answer,null,2)],{type:'application/json'}));
+  const link=document.createElement('a');
+  link.href=url;link.download='tide-'+answer.mode+'-'+Date.now()+'.json';
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+};
+reset();
+</script>
+</html>
