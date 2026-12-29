@@ -1,0 +1,101 @@
+{
+  "width": 1280,
+  "height": 576,
+  "fps": 24,
+  "total_frames": 720,
+  "seconds": 30,
+  "audio_channels": 2,
+  "audio_peak": 0.7242,
+  "shots_start_frames": [
+    0,
+    108,
+    192,
+    300,
+    372,
+    438,
+    540,
+    612
+  ],
+  "both_cameras_matched": 720,
+  "max_grip_error_m": 0,
+  "lamp": [
+    {
+      "first": 207,
+      "stop": 217,
+      "frames": 10
+    },
+    {
+      "first": 229,
+      "stop": 240,
+      "frames": 11
+    },
+    {
+      "first": 252,
+      "stop": 284,
+      "frames": 32
+    }
+  ],
+  "tower": [
+    {
+      "first": 453,
+      "stop": 463,
+      "frames": 10
+    },
+    {
+      "first": 475,
+      "stop": 486,
+      "frames": 11
+    },
+    {
+      "first": 498,
+      "stop": 530,
+      "frames": 32
+    }
+  ],
+  "onset_delays_frames": [
+    246,
+    246,
+    246
+  ],
+  "handle_ruler_px_at_16_75": {
+    "cut": 69.9,
+    "follow": 1.0
+  },
+  "same_decoded_audio": true,
+  "follow": {
+    "lamp": [
+      {
+        "first": 207,
+        "stop": 217,
+        "frames": 10
+      },
+      {
+        "first": 229,
+        "stop": 240,
+        "frames": 11
+      },
+      {
+        "first": 252,
+        "stop": 284,
+        "frames": 32
+      }
+    ],
+    "tower": [
+      {
+        "first": 453,
+        "stop": 463,
+        "frames": 10
+      },
+      {
+        "first": 475,
+        "stop": 486,
+        "frames": 11
+      },
+      {
+        "first": 498,
+        "stop": 530,
+        "frames": 32
+      }
+    ]
+  }
+}

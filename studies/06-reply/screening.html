@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>短片初看 · 海岸实验 06</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{width:min(92%,1040px);margin:clamp(22px,5vh,54px) auto;background:#0c151c;color:#fff4e3;font:16px/1.7 system-ui,"PingFang SC",sans-serif}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:12px;border-bottom:1px solid #38434e;color:#ffc074;font:600 13px/1.6 ui-monospace,monospace;letter-spacing:.12em}
+h1{font:700 clamp(24px,4vw,36px)/1.4 "Songti SC","Noto Serif CJK SC",serif;letter-spacing:.08em;margin:23px 0 6px}
+p{margin:0 0 16px;color:#afbeca}video{display:block;width:100%;aspect-ratio:20/9;object-fit:contain;background:#040a10;border-radius:8px}
+button,textarea{background:#14232d;color:inherit;border:1px solid #4a5a68;border-radius:7px;padding:11px 18px;font:inherit}
+textarea{display:block;width:100%;min-height:112px;resize:vertical;margin:8px 0 16px}
+button{cursor:pointer;font-weight:650}button:hover{background:#2a3b4c}button.primary{background:#ffc074;color:#172634;border-color:#ffc074}
+button.primary:hover{background:#ffcf91}button:disabled{opacity:.55;cursor:default}
+section,nav{margin:18px 0}small{color:#a6b7c3}#answer{white-space:pre-wrap;overflow-wrap:anywhere;color:#fff4e3}
+#notice{color:#ffc074;margin:10px 0}footer{border-top:1px solid #38434e;padding-top:15px;margin-top:26px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><span>INSTANT CREATIVE LAB　/　06</span><span id="phase">01　初看</span></header>
+<h1 id="title">看一段 30 秒的短片</h1>
+<p id="intro">先看一遍。片尾会出现一个问题，请按自己的理解回答。</p>
+<video id="screen" playsinline preload="auto" disablepictureinpicture aria-label="试映短片"></video>
+<div role="status" id="notice" hidden></div>
+<nav id="controls"><button id="play" class="primary">开始观看</button><small id="time">0.0 / 30 s</small></nav>
+<section id="question" hidden>
+ <label for="story">你看到了什么故事？哪些细节让你这样理解？</label>
+ <textarea id="story" maxlength="1500" placeholder="没看懂也可以直接写下印象。请勿填写个人信息。"></textarea>
+ <button id="lock" class="primary" disabled>保留初看回答，揭晓版本</button>
+</section>
+<section id="result" hidden>
+ <strong id="version"></strong><p id="answer"></p>
+ <nav><button id="second" class="primary">观看另一版</button><button id="save">下载初看记录 ↓</button></nav>
+</section>
+<footer><small>每次打开随机选择一个版本。回答仅保留在此页面内，刷新会清空。下载的记录由你自己保存。</small></footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const clips=['reply.mp4','follow.mp4'],names=['分镜剪辑','连续跟拍'];
+const first=crypto.getRandomValues(new Uint8Array(1))[0]&1;
+const video=$('screen');
+let state=0,pauses=0,record;
+function message(text){$('notice').textContent=text;$('notice').hidden=!text}
+video.onerror=()=>message('视频无法读取。请先解压完整实验包，把本页和两段 MP4 放到同一文件夹，再用支持 H.264 的浏览器打开。');
+video.src=clips[first];
+video.ontimeupdate=()=>{$('time').textContent=video.currentTime.toFixed(1)+' / 30 s'};
+video.onplay=()=>{$('play').textContent='暂停';message('')};
+video.onpause=()=>{
+ if(!video.ended){if(state===0)pauses++;$('play').textContent='继续观看'}
+};
+async function toggle(){
+ if(state===1)return;
+ if(!video.paused){video.pause();return}
+ try{await video.play()}catch(e){if(!video.error)message('播放未启动，请再次点击观看。')}
+}
+$('play').onclick=toggle;
+video.onended=()=>{
+ if(state===0){
+   state=1;$('phase').textContent='02　回忆';$('title').textContent='写下你的第一印象';
+   $('intro').hidden=$('controls').hidden=video.hidden=true;
+   $('question').hidden=false;$('story').focus();
+ }else if(state===2){$('play').textContent='再看一遍'}
+};
+$('story').oninput=()=>{$('lock').disabled=!$('story').value.trim()};
+$('lock').onclick=()=>{
+ if(state!==1||!$('story').value.trim())return;
+ state=2;
+ record={firstVersion:names[first],pauses,answer:$('story').value.trim()};
+ $('question').hidden=true;$('result').hidden=false;
+ $('phase').textContent='03　对照';$('title').textContent='同一段表演，两种拍法';
+ $('version').textContent='你先看到的是「'+names[first]+'」。你的回答如下';
+ $('answer').textContent=record.answer;
+ $('second').textContent='观看「'+names[1-first]+'」';
+};
+$('second').onclick=()=>{
+ $('second').hidden=true;video.hidden=$('controls').hidden=false;
+ video.src=clips[1-first];$('title').textContent=names[1-first];toggle();
+};
+$('save').onclick=()=>{
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(record,null,2)],{type:'application/json'}));
+ link.download='first-view-'+Date.now()+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+};
+</script>
+</body>
+</html>

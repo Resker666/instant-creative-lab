@@ -9,13 +9,15 @@
 
 ## 海岸作品集
 
-[下载仓库](https://github.com/Resker666/instant-creative-lab/archive/refs/heads/main.zip) 并解压，双击 [index.html](index.html) 可离线体验五轮作品。第五轮的旅人从第一张插画里走了出来，在第四轮的海岛前停步举灯。
+[下载仓库](https://github.com/Resker666/instant-creative-lab/archive/refs/heads/main.zip) 并解压，双击 [index.html](index.html) 可离线体验六轮作品。第六轮《雾中回信》把第四轮的灯塔和第五轮的旅人放进一场海雨。想先自己猜剧情，可直接打开 [初看试映](studies/06-reply/screening.html)，保留同目录的两段 MP4。
 
-[第一轮 · 五项基线](REVIEW.md)　[第二轮 · 三秒潮汐](studies/02-tide/README.md)　[第三轮 · 雾港引航](studies/03-fog-port/README.md)　[第四轮 · 归航灯塔](studies/04-beacon/README.md)　[第五轮 · 海风来信](studies/05-red-scarf/README.md)
+[第一轮 · 五项基线](REVIEW.md)　[第二轮 · 三秒潮汐](studies/02-tide/README.md)　[第三轮 · 雾港引航](studies/03-fog-port/README.md)　[第四轮 · 归航灯塔](studies/04-beacon/README.md)　[第五轮 · 海风来信](studies/05-red-scarf/README.md)　[第六轮 · 雾中回信](studies/06-reply/README.md)
 
-[![海风来信，戴红围巾的旅人提着灯走上栈桥](studies/05-red-scarf/poster.png)](studies/05-red-scarf/README.md)
+[![雾中回信，越过旅人的红围巾望见灯塔](studies/06-reply/poster.png)](studies/06-reply/README.md)
 
-[观看八秒短片](studies/05-red-scarf/walk.mp4) · [下载角色动画 GLB](studies/05-red-scarf/traveller.glb) · [查看独立试验单](studies/05-red-scarf/TRIAL.md)
+[30 秒分镜短片](studies/06-reply/reply.mp4) · [连续跟拍版](studies/06-reply/follow.mp4) · [切换机位与逐帧检查](studies/06-reply/reply.html) · [第六轮独立试验单](studies/06-reply/TRIAL.md)
+
+[观看八秒短片](studies/05-red-scarf/walk.mp4) · [下载角色动画 GLB](studies/05-red-scarf/traveller.glb) · [第五轮独立试验单](studies/05-red-scarf/TRIAL.md)
 
 ## 1. 实验边界
 

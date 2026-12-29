@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>雾中回信 · Instant Creative Lab 06</title>
+<style>
+:root{color-scheme:dark;--bg:#0c151c;--line:#33404a;--paper:#fff2dc;--grey:#a3b3bd;--gold:#ffc074}
+*{box-sizing:border-box}body{margin:0 auto;background:var(--bg);color:var(--paper);font:15px/1.6 system-ui,"PingFang SC",sans-serif;width:min(93%,1230px);padding:clamp(16px,3vh,35px) 0}
+header,.brand,.identity,.bar,.modes,.status,.chapters,footer,.set,.icon{display:flex;gap:12px;align-items:center}
+header,.bar,.status,.chapters,footer{justify-content:space-between}header{margin-bottom:20px}
+.brand{color:var(--gold);font:650 12px/1.6 ui-monospace,monospace;letter-spacing:.115em}
+svg{display:block;flex-shrink:0}.brand svg{width:31px;height:30px}
+h1{font:700 clamp(25px,2.9vw,38px)/1.25 "Songti SC","Noto Serif CJK SC",serif;margin:0;letter-spacing:.1em}
+.identity{gap:23px}.identity::before{content:'';order:0} .identity>.brand{order:-1;padding-right:21px;border-right:1px solid var(--line);margin-right:-24px}
+button,input{font:inherit;color:inherit;accent-color:var(--gold);cursor:pointer;margin:0}
+button{background:none;border:1px solid transparent;padding:8px 13px;border-radius:6px;line-height:1.4;font-size:14px;color:var(--grey)}
+button:hover{color:var(--paper);background:#23313d}button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.modes{padding:3px;background:#1a2731;border-radius:8px;gap:2px}
+.modes button[aria-pressed=true]{background:#354656;color:var(--paper);box-shadow:0 1px 2px #0004}
+.stage{position:relative;aspect-ratio:20/9;overflow:hidden;background:#182a3b;border-radius:8px;isolation:isolate}
+canvas,.notice{position:absolute;inset:0;width:100%;height:100%}canvas{cursor:pointer}.notice{display:grid;place-items:center;color:var(--paper);padding:25px;text-align:center}
+[hidden]{display:none!important}
+.bar{margin:14px 0;gap:12px}.icon{justify-content:center;gap:5px;padding:8px;color:var(--paper);white-space:nowrap}
+.icon svg{width:19px;height:19px;fill:currentColor}
+#play{font-weight:700;color:#14202b;background:var(--gold);min-width:100px}#play:hover{background:#fed59a}
+#sound[aria-pressed=false]{color:var(--grey)}.set{gap:4px}#save{border-color:var(--line)}
+.seekbox{position:relative;flex:1;min-width:0;display:flex;align-items:center;height:32px}
+#seek{appearance:none;background:transparent;position:absolute;top:0;left:0;width:100%;height:32px;z-index:2}
+#seek::-webkit-slider-runnable-track{height:4px;background:transparent}
+#seek::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;margin-top:-4.5px;background:var(--gold);box-shadow:0 1px 7px #171717}
+#seek::-moz-range-track{background:none}#seek::-moz-range-thumb{border:none;background:var(--gold)}
+.track{position:absolute;left:6px;right:6px;height:4px;background:#33424e;border-radius:8px}
+#progress{height:100%;width:0;background:var(--gold)}.tick{position:absolute;top:-3px;height:10px;width:2px;background:var(--bg)}
+time,output,.tag,.num,.duration{font:500 13px/1.6 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+time{white-space:nowrap}.duration,.tag,footer{color:var(--grey)}
+.status{padding:15px 0 12px;border-top:1px solid var(--line);font-size:14px}.num{color:var(--gold);margin-right:10px}#lens{margin-left:12px;color:var(--grey)}
+.chapters{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+.chapters button{display:block;padding:0;min-width:0;text-align:left;color:var(--grey);border-radius:5px}
+.chapters button[aria-current=true]{color:var(--gold)}
+.image{aspect-ratio:20/9;border-radius:5px;background:url("data:image/jpeg;base64,__STRIP__") no-repeat;background-size:800% 100%;opacity:.67;display:block}
+.chapters button[aria-current=true] .image{opacity:1;outline:2px solid var(--gold);outline-offset:2px}
+.chapters button:hover .image{opacity:1}
+.chapters .caption{display:flex;align-items:center;justify-content:space-between;margin-top:9px;cursor:pointer;gap:4px;padding:0 2px;font-size:13px}
+.chapters time{font-size:11px}
+footer{font-size:13px;border-top:1px solid var(--line);padding-top:15px;margin-top:19px}
+@media(max-width:980px){.chapters{grid-template-columns:repeat(4,1fr);gap:14px}.bar{gap:8px}#sound span,#save span{display:none}}
+@media(max-width:720px){header{flex-wrap:wrap;gap:14px;margin-bottom:14px}.identity{width:100%;justify-content:space-between;gap:0}.identity::before{display:none}.identity>.brand{border:0;padding:0;gap:8px;font-size:11px;letter-spacing:.07em}
+.modes{width:100%}.modes button{flex:1;font-size:13px;padding:7px 10px}
+.bar{flex-wrap:wrap;gap:3px;margin:6px 0 13px}.seekbox{order:-1;flex-basis:100%;height:32px}
+#play{min-width:83px;font-size:13px;padding:9px 6px}.duration{display:none}.icon{padding:8px 5px}.icon svg{width:17px;height:17px}
+.set{gap:2px}.chapters{gap:10px 7px}.chapters .caption,.chapters time,.tag{font-size:11px}.status{padding-top:12px}.chapters .caption{margin:6px 0 0}
+footer{align-items:start;flex-direction:column;gap:6px}.keys{display:none}#lens{font-size:12px;margin-left:7px}}
+@media(max-width:400px){.chapters time{display:none}.tag{font-size:10px}.status{gap:2px}.brand svg{width:25px}.num{margin-right:5px}.icon{padding:8px 4px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="identity">
+  <div class="brand"><svg viewBox="0 0 34 35" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2"><path d="M12 13V7L17 3L22 7V13M9 13H25L23 29H11ZM8 30H26M3 21H6M28 21H31M3 10L7 13M31 10L27 13"/><path fill="currentColor" d="M15 18H19V25H15Z"/></svg>INSTANT CREATIVE LAB<br>海岸实验　/　06</div>
+  <h1>雾中回信</h1>
+ </div>
+ <div class="modes" role="group" aria-label="镜头版本"><button id="edited" aria-pressed="true">分镜剪辑</button><button id="follow" aria-pressed="false">连续跟拍</button></div>
+</header>
+<main>
+ <div class="stage"><canvas id="canvas" width="1280" height="576" aria-label="海边栈桥和灯塔，点击播放或暂停"></canvas><div id="notice" class="notice" role="status">正在搭建海岛…</div></div>
+ <div class="bar">
+  <div class="set">
+   <button id="play" class="icon"><svg viewBox="0 0 20 20"><path id="playIcon" d="M4 2L18 10L4 18Z"/></svg><span id="playText">播放全片</span></button>
+   <button id="prev" class="icon" aria-label="上一帧" title="上一帧"><svg viewBox="0 0 20 20"><path d="M3 3H5V17H3ZM17 3V17L6 10Z"/></svg></button>
+   <button id="next" class="icon" aria-label="下一帧" title="下一帧"><svg viewBox="0 0 20 20"><path d="M17 3H15V17H17ZM3 3V17L14 10Z"/></svg></button>
+  </div>
+  <div class="seekbox"><div class="track" id="track"><div id="progress"></div></div><input type="range" min="0" max="719" value="508" id="seek" aria-label="逐帧定位"></div>
+  <time><output id="clock"></output><span class="duration"> / 30.00 s</span></time>
+  <div class="set">
+   <button id="sound" class="icon" aria-pressed="true" aria-label="环境音" title="开关环境音"><svg viewBox="0 0 24 24"><path d="M2 9H6L12 4V20L6 15H2Z"/><path id="waves" d="M15 8Q19 12 15 16M18 5Q25 12 18 19" fill="none" stroke="currentColor" stroke-width="2"/></svg><span>环境音</span></button>
+   <button id="save" class="icon" title="保存当前帧" aria-label="保存当前帧"><svg viewBox="0 0 24 24"><path stroke="currentColor" fill="none" stroke-width="2" d="M12 3V16M6 10L12 16L18 10M3 16V21H21V16"/></svg><span>保存画面</span></button>
+  </div>
+ </div>
+ <div class="status"><div><span class="num" id="number"></span><strong id="shot"></strong><span id="lens"></span></div><span class="tag" id="counter"></span></div>
+ <div class="chapters" id="chapters" role="group" aria-label="定位到段落开头"></div>
+</main>
+<footer><div>切换镜头版本时，人物动作、天气和声音保持同步。设备较慢时可观看实验包里的 reply.mp4。</div><div class="keys">空格 播放或暂停　← → 逐帧</div></footer>
+<script>
+'use strict';
+__CODE__
+</script>
+</body>
+</html>
