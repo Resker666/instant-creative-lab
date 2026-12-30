@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白帆钱庄 · 黄昏海岸 18</title>
+<style>
+__STYLE__
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo"><canvas width="52" height="52" id="seal"></canvas><h1>白帆钱庄</h1></div>
+<div id="clock"></div>
+<nav><button id="compare">改传闻日</button><button id="journal">查账簿</button><button id="help" aria-label="玩法说明">?</button></nav>
+</header>
+<section class="board" aria-label="钱庄柜台">
+<canvas id="art" width="720" height="204"></canvas>
+<div id="plaque">白帆钱庄</div>
+<div id="clients"></div>
+</section>
+<div id="ticker" aria-live="polite"></div>
+<div id="desk"></div>
+<footer>
+<span id="status"></span>
+<nav><button id="accounts">存折</button><button id="bills">借据</button><button id="plans">六种经营法</button><button id="new">重开</button></nav>
+</footer>
+</main>
+<dialog id="panel" aria-labelledby="title">
+<div class="bar"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
+<div id="sheet"></div>
+</dialog>
+<script>
+'use strict';
+__CODE__
+</script>
+</body>
+</html>

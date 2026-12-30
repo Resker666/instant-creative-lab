@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白帆钱庄 · 黄昏海岸 18</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#352537;--teal:#08655f;--gold:#ffcf6c;--muted:#765040;--cream:#fff1cc;--edge:#c49358}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#3c395c,transparent 75%),repeating-linear-gradient(135deg,#171930 0 3px,#1a1d38 3px 6px);min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,"Noto Sans CJK SC","PingFang SC",sans-serif}
+main{max-width:1160px;margin:auto;padding:13px 20px 22px}
+header,nav,.bar,.logo,footer,.row,.spread,.lineup,.actions{display:flex;align-items:center;gap:10px}
+header,footer,.bar,.spread{justify-content:space-between}
+header,footer{color:var(--cream)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.caption{font-family:"Noto Serif CJK SC","Songti SC",serif;font-weight:900}
+h1{font-size:32px;letter-spacing:4px;text-shadow:0 3px #772f2c,0 5px #121c2c;line-height:1.35}
+h2{font-size:21px}
+h3{font-size:18px;margin:14px 0 6px;color:var(--teal)}
+p{line-height:1.75;margin:8px 0}
+b{font-weight:750}
+small,.small,footer{font-size:14px}
+canvas,img{image-rendering:pixelated;display:block}
+button,select,input{font:inherit;font-weight:700;color:inherit;border-radius:6px;border:2px solid var(--ink);background:#ffdf92;box-shadow:inset 0 2px #fff8d5,inset 0 -3px #db9856,0 2px var(--ink);cursor:pointer;padding:7px 14px;line-height:1.5}
+button:not(:disabled):hover{filter:brightness(1.06);transform:translateY(-1px)}
+button:not(:disabled):active{transform:translateY(2px)}
+:focus-visible{outline:3px solid #008bd3;outline-offset:2px}
+button:disabled{opacity:.63;cursor:default}
+nav button{font-size:15px;background:#303353;color:#fff1cc;box-shadow:inset 0 1px #585578,0 2px #091b26;border:1px solid #676783}
+#help{min-width:40px;color:var(--gold);font-weight:900}
+#clock{display:flex;gap:14px;align-items:center;white-space:nowrap}
+#clock strong{font-size:20px;color:var(--gold)}
+#clock div{display:flex;gap:3px}
+#clock i{width:9px;height:14px;background:#1c203a;border-radius:1px;box-shadow:0 1px #58737c}
+#clock .passed{background:#64d3b8}
+#clock .today{background:var(--gold);box-shadow:inset 0 2px #fff1ac}
+.board,article,aside,dialog{border:3px solid #261c2a;box-shadow:0 4px #101a2a,0 0 0 1px #996444;border-radius:10px}
+#desk{display:grid;grid-template-columns:1.38fr 1fr;gap:16px}
+article,aside,dialog{background:linear-gradient(100deg,#fff1c8,#fff7db 55%,#ffe8b7);box-shadow:inset 0 0 0 2px #d58e45,inset 0 0 0 5px #ffe2a3,0 4px #0b1d28;padding:18px 22px}
+article,aside{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.link{box-shadow:none;background:transparent;padding:3px 0;color:var(--teal);font-size:14px;font-weight:750;border:none;text-decoration:underline;text-underline-offset:4px}
+.hint{color:var(--muted);font-size:14px;font-weight:550}
+.alert{color:#a33d24}
+.row,.lineup{flex-wrap:wrap}
+.lineup{gap:6px}
+.lineup button{font-size:14px;padding:6px 10px}
+.metric{color:var(--teal);font:bold 26px/1.2 ui-monospace,monospace}
+.actions{flex-wrap:wrap;gap:8px}
+.actions button{flex:auto;padding:9px 8px}
+.actions button:first-child{flex:2;font-size:17px}
+.actions .primary{background:#ad3923;border-color:#632132;box-shadow:inset 0 2px #e26a38,inset 0 -3px #8c2826,0 2px #461f28}
+footer{margin:18px 0 0;color:#d2cfe9}
+footer button{font-size:14px;padding:6px 12px}
+dialog{width:min(730px,95%);padding:0;color:var(--ink);max-height:91dvh;overflow:auto}
+dialog::backdrop{background:#081622b5}
+.bar{padding:12px 20px;background:#262a49;color:#ffebb9;position:sticky;z-index:1;top:0;border-bottom:3px solid #a76536}
+#close{font-size:23px;line-height:1;color:var(--ink);width:37px;height:36px;padding:0}
+#sheet{padding:16px 24px 24px}
+#sheet>h3:first-child{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 12px;font-variant-numeric:tabular-nums}
+td,th{padding:8px 4px;text-align:center;border-bottom:1px solid #dcba87}
+th{background:#f6d496}
+td:first-child,th:first-child{text-align:left;padding-left:9px}
+tr.mark{color:#075d51;background:#c9ecce;font-weight:700}
+.inset{background:#ffdf9e;border-left:4px solid #b0452b;padding:8px 12px;margin:10px 0;border-radius:4px}
+#sheet .actions{margin-top:15px}
+#sheet .row{margin:6px 0}
+select,input{background:#fff9da;padding:6px;box-shadow:none;max-width:100%}
+label{display:block;font-weight:bold;margin:10px 0}
+.board{overflow:hidden;position:relative;margin-top:12px;background:#542633}
+#art{width:100%}
+#plaque{position:absolute;top:4.5%;left:50%;transform:translateX(-50%);font:900 clamp(14px,1.85vw,22px)/1.15 'Noto Serif CJK SC',serif;letter-spacing:.21em;color:#ffefaa;text-shadow:0 2px #53172c}
+#clock .wave{outline:2px solid #f98460}
+#clients{position:absolute;bottom:4%;width:100%;display:grid;grid-template-columns:16% 16% 36% 16% 16%;justify-items:center;align-items:center}
+#clients button{width:85%;color:#fff6d4;background:#213957;box-shadow:0 3px #361f33,inset 0 1px #799189;outline:2px solid #412431;border:2px solid #f5b857;padding:3px 2px;font-size:clamp(14px,1.43vw,17px)}
+#clients b{color:#ffdb7c}
+#clients .rush{background:#9a3027}
+#clients .still{background:#235150}
+#clients .safe{width:58%;background:#4d2436}
+#ticker{margin:13px auto 12px;background:#252642;color:#faf0d8;border-radius:6px;display:flex;align-items:center;gap:14px;font-size:15px;padding:8px 14px;box-shadow:inset 0 0 0 1px #514560}
+#ticker strong{color:#ffcf69;white-space:nowrap}
+#ticker .link{color:#8de6dd;margin-left:auto;white-space:nowrap}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.pick button{position:relative;display:flex;flex-direction:column;align-items:center;padding:9px 0 11px;border-color:#9e683b;box-shadow:inset 0 2px #fffbde,inset 0 -3px #dd9d5c,0 2px #a15a43;background:#ffdf99}
+.pick img{width:56px}
+.pick small{font-size:14px;font-weight:550;color:var(--muted)}
+.pick b{font-size:17px}
+.pick [aria-pressed=true],.primary{background:#076b65;color:#ffffdc;border-color:#12333a;box-shadow:inset 0 2px #3bb49a,inset 0 -3px #11514d,0 2px #31303c}
+.pick [aria-pressed=true] small{color:#ffde94}
+.pick [aria-pressed=true]::after{content:'✓';position:absolute;top:5px;right:6px;background:#ffd877;color:#124b4c;width:21px;border-radius:50%;font-size:14px}
+.pick button:disabled{background:#e3d4b6;filter:grayscale(.42);opacity:.77}
+.figures{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.figures div{background:#fbdfa8;border:1px solid #dcb076;text-align:center;padding:6px 0;border-radius:4px;font-size:14px;color:var(--muted)}
+.figures b{display:block;font-size:24px;color:var(--ink)}
+.figures b.red{color:#a33323}
+#desk table{margin:0}
+.chart{display:grid;grid-template-columns:repeat(12,1fr);gap:4px;align-items:end}
+.chart div{font-size:13px;text-align:center;color:var(--muted)}
+.chart span{display:block;background:#167870;height:6px;margin-top:3px}
+.chart .miss{background:#c44a29}
+.chart em{display:block;font-size:12px;border-top:1px solid #ab8453;font-style:normal}
+#sheet .hint{line-height:1.7}
+td button.link{font-size:inherit;padding:1px}
+@media(max-width:950px){
+ #clock i{width:6px}
+ article,aside{padding:14px 15px;gap:10px}
+ #desk{grid-template-columns:1.28fr 1fr;gap:10px}
+ .pick{gap:6px}
+ .pick b{font-size:16px}
+ h2{font-size:18px}
+ .pick img{width:46px}
+ #clients button{width:90%}
+ #ticker{font-size:14px}
+}
+@media(max-width:800px){
+ main{padding:10px}
+ #seal{width:36px}
+ .logo{gap:4px}
+ h1{font-size:25px}
+ nav{gap:5px}
+ nav button{font-size:14px;padding:6px 8px}
+ #clock div{display:none}
+ #desk{grid-template-columns:1fr}
+ #clients{bottom:3%}
+ #clients button{padding:1px 0}
+ .pick button{padding:5px 0 8px}
+ footer{flex-direction:column-reverse;gap:7px}
+ #plaque{letter-spacing:.1em}
+}
+@media(max-width:620px){
+ main{padding:7px 6px 15px}
+ body{font-size:14px}
+ h1{font-size:21px;letter-spacing:1px}
+ #seal{width:30px}
+ #clock{font-size:12px}
+ #clock strong{font-size:15px}
+ header{gap:4px}
+ nav button{font-size:13px;padding:5px 7px}
+ #help{min-width:26px}
+ #art{margin-bottom:-5%}
+ #plaque{font-size:2.35vw;top:3.7%}
+ #clients{position:relative;grid-template-columns:repeat(4,1fr);padding:5px 1px 8px;background:#5f2733}
+ #clients .safe{display:none}
+ #clients button{outline-width:1px;font-size:14px;padding:2px 0}
+ #clients b{display:block;font-size:13px}
+ #ticker{font-size:13px;gap:4px 9px;padding:7px 9px;margin:10px auto;display:grid;grid-template-columns:1fr auto}
+ #ticker span{grid-row:2;grid-column:span 2}
+ h2{font-size:17px}
+ .link,.hint,footer{font-size:13px}
+ article,aside{padding:13px;gap:9px}
+ .pick b{font-size:15px}
+ .pick small{font-size:12px}
+ .pick img{width:43px}
+ .pick [aria-pressed=true]::after{font-size:11px;width:16px;right:4px}
+ .figures div{padding:4px 0;font-size:13px}
+ .figures b{font-size:20px}
+ .spread{flex-wrap:wrap;gap:4px}
+ .actions button:first-child{font-size:15px}
+ .bar{padding:8px 12px}
+ #sheet{padding:13px}
+ td,th{font-size:12px;padding:6px 1px}
+ td:first-child,th:first-child{padding-left:2px}
+ .chart{gap:2px}
+}
+@media(max-width:375px){
+ #seal,#clock span{display:none}
+ .pick b{font-size:14px}
+ article .spread .row{gap:6px}
+ article h2{font-size:15px}
+ .pick small{font-size:11px}
+ h2{font-size:16px}
+ .bar h2{font-size:15px}
+ .actions{gap:5px}
+}
+
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo"><canvas width="52" height="52" id="seal"></canvas><h1>白帆钱庄</h1></div>
+<div id="clock"></div>
+<nav><button id="compare">改传闻日</button><button id="journal">查账簿</button><button id="help" aria-label="玩法说明">?</button></nav>
+</header>
+<section class="board" aria-label="钱庄柜台">
+<canvas id="art" width="720" height="204"></canvas>
+<div id="plaque">白帆钱庄</div>
+<div id="clients"></div>
+</section>
+<div id="ticker" aria-live="polite"></div>
+<div id="desk"></div>
+<footer>
+<span id="status"></span>
+<nav><button id="accounts">存折</button><button id="bills">借据</button><button id="plans">六种经营法</button><button id="new">重开</button></nav>
+</footer>
+</main>
+<dialog id="panel" aria-labelledby="title">
+<div class="bar"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
+<div id="sheet"></div>
+</dialog>
+<script>
+'use strict';
+// Small integer rasterizer for original pixel art. One grid cell is one source pixel.
+let ctx,randomState=7;
+const TAU=2*Math.PI,atTime=(t,n)=>Math.sin(t*n);
+function rnd(){randomState=(Math.imul(1664525,randomState)+1013904223)>>>0;return randomState/4294967296}
+const pick=a=>a[Math.floor(rnd()*a.length)];
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function dot(x,y,col,w=1){rect(x,y,w,w,col)}
+function line(x,y,u,v,col,w=1){
+ const n=Math.max(1,Math.abs(u-x),Math.abs(v-y));
+ for(let j=0;j<=n;j++)dot(x+(u-x)*j/n,y+(v-y)*j/n,col,w);
+}
+function poly(pts,col){
+ const ys=pts.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys);
+ for(let y=lo;y<hi;y++){
+   const xs=[];
+   for(let i=0;i<pts.length;i++){
+     const [x1,y1]=pts[i],[x2,y2]=pts[(i+1)%pts.length];
+     if((y1>y)!==(y2>y))xs.push(Math.round(x1+(x2-x1)*(y-y1)/(y2-y1)));
+   }
+   xs.sort((a,b)=>a-b);
+   for(let j=0;j<xs.length;j+=2)rect(xs[j],y,xs[j+1]-xs[j],1,col);
+ }
+}
+function oval(x,y,rx,ry,col){
+ for(let i=-ry;i<=ry;i++){
+   const dx=Math.round(rx*Math.sqrt(1-(i/(ry+.35))**2));
+   rect(x-dx,y+i,2*dx+1,1,col);
+ }
+}
+function placeAt(x,y,fn,flip=false){
+ ctx.save();ctx.translate(Math.round(x),Math.round(y));if(flip)ctx.scale(-1,1);fn();ctx.restore();
+}
+function halo(x,y,r,color){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r);
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');rect(x-r,y-r,r*2,r*2,g);
+}
+function stripe(y1,y2,colors,w=500){
+ const g=ctx.createLinearGradient(0,y1,0,y2);
+ colors.forEach((s,i)=>g.addColorStop(i/(colors.length-1),s));rect(0,y1,w,y2-y1,g);
+}
+function surface(w,h){
+ const a=document.createElement('canvas');
+ a.width=w;a.height=h;return a;
+}
+function useCanvas(a){
+ ctx=a.getContext('2d');ctx.imageSmoothingEnabled=false;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,a.width,a.height);
+}
+const dark='#301f38',shine='#fff1b5';
+const palettes=[
+ {hair:'#6d322f',gloss:'#b65436',shade:'#442235',coat:'#ee8926',coatHi:'#ffc64b',coatLo:'#b54c28',trim:'#db3e25',skin:'#ffbb82'},
+ {hair:'#a44624',gloss:'#ef913f',shade:'#652e28',coat:'#6d8883',coatHi:'#abc09a',coatLo:'#3a555d',trim:'#ac3828',skin:'#f9af70'},
+ {hair:'#333450',gloss:'#5a6380',shade:'#221e38',coat:'#216379',coatHi:'#47a394',coatLo:'#193954',trim:'#e69c36',skin:'#ffbc8d'},
+ {hair:'#44283d',gloss:'#865065',shade:'#281e35',coat:'#9e4061',coatHi:'#d4676c',coatLo:'#562c50',trim:'#F3B553',skin:'#db8b60'}
+];
+function gem(x,y,col){
+ poly([[x,y-5],[x+2,y-1],[x+5,y],[x+1,y+2],[x,y+5],[x-2,y+1],[x-5,y]],dark);
+ poly([[x,y-4],[x+1,y-1],[x+4,y],[x+1,y+1],[x,y+4],[x-1,y+1],[x-4,y],[x-1,y-1]],col);dot(x,y,'#ffffdc');
+}
+function hairLock(x,y,w,h,p){
+ oval(x,y,w,h,dark);oval(x,y,w-1,h-2,p.shade);
+ oval(x-1,y-1,w-2,h-3,p.hair);
+ line(x-w+2,y-1,x-w+3,y-3,p.gloss,2);rect(x-w+4,y-4,3,2,p.gloss);
+}
+function beanie(){
+ oval(55,30,34,26,dark);
+ oval(54,30,32,24,'#b34b28');oval(51,28,29,22,'#f38c21');
+ oval(49,25,25,19,'#ffb42c');
+ poly([[20,30],[26,17],[38,9],[51,7],[38,13],[29,23],[27,31]],'#ffe170');
+ for(let i=-3;i<=3;i++){
+   line(52+i*5,12+Math.abs(i)*2,52+i*9,32,'#ce6621',1);
+   line(52+i*5-1,12+Math.abs(i)*2,52+i*9-1,32,'#ffe277');
+ }
+ oval(48,6,9,6,dark);oval(48,6,7,5,'#df7629');oval(46,4,5,3,'#ffcf49');rect(43,2,5,2,shine);
+ poly([[18,32],[23,27],[48,23],[72,25],[88,32],[91,47],[86,49],[65,43],[36,43],[19,50],[16,47]],dark);
+ poly([[20,33],[24,29],[48,25],[71,27],[86,33],[89,46],[65,41],[35,41],[19,47]],'#e47b23');
+ poly([[20,33],[24,29],[48,25],[66,27],[73,32],[73,41],[54,39],[35,40],[19,46]],'#ffbf34');
+ for(let i=0;i<16;i++){
+   const x=21+i*4,y=Math.round(27+.008*(x-49)**2);
+   rect(x,y,2,10,i<12?'#f09a23':'#ba522c');rect(x+2,y,1,9,i<12?'#ffe164':'#ffae30');
+ }
+ line(23,29,46,25,shine);line(46,25,59,26,'#ffe073');
+ // Little enamel fish pin.
+ oval(73,35,8,5,dark);oval(73,35,6,3,'#fff4ca');dot(70,34,dark,2);
+ poly([[77,35],[84,30],[84,41]],dark);poly([[78,35],[83,32],[83,39]],'#f28555');
+}
+function cap(i,p){
+ if(!i)return beanie();
+ if(i===1){
+   for(let j=0;j<5;j++){
+     const x=25+j*14,y=23-Math.round(9*Math.sin(j*.77));
+     oval(x,y,13,11,dark);oval(x,y,11,9,'#dfaf7d');
+   }
+   for(let j=0;j<5;j++){
+     const x=25+j*14,y=21-Math.round(9*Math.sin(j*.77));
+     oval(x,y,11,8,'#ffe5ac');oval(x-2,y-2,7,5,'#fff8db');
+   }
+   poly([[20,24],[54,18],[85,23],[85,34],[51,29],[20,36]],dark);
+   poly([[22,25],[54,20],[83,24],[83,32],[51,27],[22,34]],'#ffeabd');
+   for(let j=0;j<7;j++)hairLock(26+j*9,35+Math.round(Math.cos(j)*3),8,9,p);
+   hairLock(34,44,7,8,p);hairLock(73,43,8,9,p);
+ }else if(i===2){
+   poly([[14,44],[19,18],[24,24],[37,9],[50,11],[56,2],[73,12],[81,10],[95,40],[81,56],[76,39],[67,50],[65,33],[46,50],[51,34],[28,50]],dark);
+   poly([[17,42],[21,23],[25,28],[39,12],[54,14],[57,6],[71,16],[80,13],[91,40],[82,51],[76,32],[69,45],[66,29],[50,45],[54,30],[26,48]],p.hair);
+   poly([[19,37],[25,27],[41,14],[48,16],[32,28],[41,26],[29,35]],p.gloss);
+   for(let j=0;j<4;j++)rect(44+5*j,19+j%2*2,3,3,p.gloss);
+   gem(79,34,'#ffca5b');gem(84,26,'#fff6b5');
+ }else{
+   oval(75,18,16,15,dark);oval(75,18,14,12,p.hair);oval(72,14,9,7,p.gloss);
+   poly([[17,39],[26,18],[45,9],[65,10],[84,22],[92,41],[76,32],[42,26]],dark);
+   poly([[19,37],[28,19],[45,11],[66,12],[83,23],[90,39],[75,30],[42,24]],'#1b817e');
+   line(26,25,49,13,'#8ed3ae',2);line(49,13,67,15,'#72c9a9',2);
+   poly([[17,54],[19,37],[35,24],[60,20],[81,31],[86,56],[68,40],[60,34],[44,44],[29,47],[21,57]],p.shade);
+   poly([[18,50],[23,36],[37,25],[57,23],[48,34],[30,43]],p.hair);
+   line(28,36,46,26,p.gloss,3);line(68,30,80,42,p.gloss,2);
+   for(let j=0;j<3;j++)gem(77+j*4,23+j*5,'#ffbd5f');
+ }
+}
+function eye(x,y,i,blink,expression){
+ placeAt(x,y,()=>{
+   const smile=expression==='happy',sad=expression==='sad';
+   line(-5,sad?-5:-7,4,sad?-9:-7,'#693033',2);
+   if(blink||smile){
+     line(-5,4,-2,smile?1:4,dark,2);rect(-1,smile?1:4,4,2,dark);line(2,smile?1:4,5,4,dark,2);
+   }else{
+     oval(0,3,5,6,ivorySkin(i));rect(-4,-2,8,11,dark);rect(-5,-1,10,7,dark);
+     rect(-6,-3,11,2,dark);rect(-2,5,5,3,['#994535','#677539','#33628a','#93574b'][i]);
+     dot(-3,-1,'#ffffff',3);dot(2,4,'#fffbe0',1);
+   }
+   rect(-7,11,12,3,i===3?'#bc5549':'#f27558');
+   if(i===1)for(let a=0;a<3;a++)dot(-5+4*a,10+a%2*3,'#a74a2d');
+   if(i===2){
+     line(-10,-6,9,-6,dark,2);line(-10,-6,-9,7,dark,2);line(-9,7,-5,11,dark,2);
+     rect(-4,11,10,2,dark);line(6,11,10,7,dark,2);rect(10,-6,2,14,dark);
+     line(5,-4,8,-1,'#fff4cf');
+   }
+ });
+}
+function ivorySkin(i){return i===3?'#ffc792':'#fff0cf'}
+function portrait(a,i,t=0,expression='calm'){
+ useCanvas(a);const p=palettes[i],blink=(t+i*.67)%4.37<.125&&t>.16;
+ randomState=27+i;
+ // Hood, collar and shoulders.
+ oval(54,51,39,39,dark);oval(54,52,37,36,p.shade);
+ for(let j=0;j<4;j++){
+   hairLock(23-(j%2)*3,49+8*j,9,13,p);hairLock(86+j%2*4,49+8*j,10,14,p);
+ }
+ poly([[6,136],[10,111],[17,98],[39,88],[72,88],[94,99],[102,110],[108,136]],dark);
+ poly([[9,136],[13,112],[18,101],[38,91],[74,91],[93,102],[99,112],[105,136]],p.coatLo);
+ poly([[10,136],[14,111],[20,101],[41,93],[74,94],[92,104],[94,136]],p.coat);
+ poly([[10,136],[14,111],[20,101],[39,94],[23,108],[18,136]],p.coatHi);
+ line(25,121,23,135,p.coatLo,2);line(86,119,89,135,dark,2);
+ rect(53,104,4,32,dark);rect(54,108,1,28,'#ffe281');
+ if(i===1){
+   for(let x of [27,78])rect(x,98,7,38,'#ffe4b2');
+   rect(27,114,57,22,'#fff1c5');line(27,115,83,115,'#e5ac6a',2);
+   for(let x of [31,78])dot(x,113,dark,3);
+ }else{
+   for(let j=0;j<2;j++){dot(60,118+j*11,dark,5);dot(61,118+j*11,'#ffd574',3)}
+   rect(70,119,14,3,p.coatLo);rect(71,118,12,2,p.coatHi);
+ }
+ // Scarf with folded tip.
+ poly([[32,87],[78,86],[85,99],[68,108],[82,134],[65,137],[51,111],[28,100]],dark);
+ poly([[34,87],[76,86],[82,97],[65,106],[78,131],[66,134],[53,109],[30,99]],p.trim);
+ line(38,96,62,104,'#ffad5d',2);line(64,122,71,119,'#ffe98c',2);
+ // Face and ears.
+ for(let x of [24,84]){oval(x,64,7,8,dark);oval(x,64,5,6,'#d97853');oval(x,64,3,4,'#9e493e')}
+ oval(54,60,31,31,dark);oval(54,60,29,29,'#ce6046');oval(52,60,27,27,p.skin);
+ oval(49,61,22,23,i===3?'#eea36e':'#ffcb90');
+ for(let j=0;j<2;j++)eye(41+26*j,57,i,blink,expression);
+ if(i===2)rect(52,57,6,2,dark);
+ rect(52,68,3,2,'#cd664a');dot(52,67,ivorySkin(i),2);
+ const smile=expression==='happy',sad=expression==='sad';
+ if(smile){oval(54,76,6,4,dark);rect(50,74,9,2,'#fff8db');rect(51,78,7,2,'#e4685b')}
+ else if(sad){rect(50,76,9,2,'#743138');dot(49,77,dark,2)}
+ else{rect(50,77,9,2,'#833537');dot(48,76,dark,2);dot(59,76,dark,2)}
+ if(i===0||i===3){
+   for(const x of [23,84]){
+     for(let n=0;n<(i===0?5:2);n++)hairLock(x+n%2*3-1,75+n*8,7,7,p);
+     if(i===0){rect(x-5,110,11,4,p.trim);oval(x,119,5,6,dark);oval(x,119,4,5,p.hair)}
+     else {line(x,70,x,77,'#ffcf73');gem(x,80,'#65d9bb')}
+   }
+ }
+ if(i===0){
+   poly([[19,56],[20,29],[83,28],[88,59],[75,50],[66,41],[64,52],[56,45],[42,51],[43,45],[31,55],[26,73]],p.shade);
+   poly([[25,53],[30,34],[65,34],[52,43],[45,47],[47,41],[34,51]],p.hair);
+   rect(33,44,5,2,p.gloss);
+ }
+ cap(i,p);
+ if(i===2)gem(36,109,'#ffe48c');
+ if(i===3)for(let x=20;x<88;x+=10)gem(x,130,'#ffb564');
+}
+function cloud(x,y,size,shade,mid,glow){
+ placeAt(x,y,()=>{
+   for(let j=0;j<8;j++){
+     const u=Math.floor((j-4)*size*.49),r=Math.round((.4+.4*rnd())*size),h=Math.round((.09+(.45-Math.abs(j-4)*.09)*rnd())*size);
+     oval(u,-h,r,h+1,glow);oval(u,-h-2,r,h+1,mid);
+     if(h>4)oval(u,-h-4,r-3,h,shade);
+   }
+   for(let j=0;j<12;j++)rect((rnd()-.5)*size*5,rnd()*7,size*rnd(),1,mid);
+ });
+}
+function ridge(base,high,tone){
+ let z=0;
+ for(let x=0;x<500;x++){
+   z=z*.91+(rnd()-.5)*2;
+   const h=high*(.7+.21*Math.sin(x*.044+base)+.18*Math.sin(x*.158+high)+.08*Math.sin(x*.278));
+   const top=Math.round(base-h+z);
+   rect(x,top,1,139-top,tone);
+ }
+}
+function shoreTree(x,y,h){
+ const size=Math.floor(h*.22);rect(x-1,y-h,2,h,'#372638');
+ for(let j=0;j<3;j++){
+   const w=Math.max(2,Math.floor(size*(1-j*.22))),top=y-h+Math.floor((2-j)*h*.24);
+   poly([[x,top],[x+w,top+Math.floor(h*.45)],[x-w,top+Math.floor(h*.45)]],'#253042');
+   poly([[x,top],[x+w,top+Math.floor(h*.45)],[x+1,top+Math.floor(h*.37)]],'#5a3e4b');
+ }
+}
+function hut(x,y,roof){
+ placeAt(x,y,()=>{
+   rect(-10,-11,21,12,'#b56d51');rect(4,-11,7,12,'#ffbb77');
+   rect(-12,-12,24,3,'#45223c');rect(-9,-15,20,3,roof);
+   rect(-6,-18,14,3,roof);rect(-6,-20,13,2,'#ff9e51');rect(-7,-21,3,6,dark);
+   poly([[4,-10],[8,-17],[12,-10]],'#ffbb77');
+   for(let u of [-7,0,7]){rect(u,-8,3,6,dark);rect(u,-7,2,3,shine)}
+   rect(-10,0,22,2,dark);
+ });
+}
+function tower(){
+ placeAt(88,124,()=>{
+   poly([[-12,0],[-7,-55],[7,-55],[12,0]],'#47253e');
+   for(let i=0;i<5;i++){
+     const y=-i*10-4,r=10-i;
+     rect(-r,y-10,r*2,11,i%2?'#8b2a38':'#ce886f');
+     rect(-r+5,y-10,r,11,i%2?'#cf3e2e':'#ffdaa0');
+     rect(r-3,y-10,4,11,i%2?'#ff7441':'#fff5b4');
+     if(i%2===0)rect(1,y-7,2,4,dark);
+   }
+   rect(-2,-12,5,9,dark);rect(-11,-56,23,4,dark);rect(-10,-57,21,1,'#ff9963');
+   for(let i=-10;i<=10;i+=4)rect(i,-61,1,5,dark);
+   rect(-10,-61,21,1,dark);rect(-6,-69,13,13,dark);
+   rect(-5,-68,11,10,'#ffa33f');rect(-3,-68,7,10,'#fff79f');
+   rect(-8,-70,17,2,dark);poly([[-8,-70],[0,-78],[9,-70]],'#952737');
+   line(1,-77,9,-70,'#ffac65');rect(0,-81,1,5,dark);
+   dot(0,-82,'#ffd778',2);
+   for(const a of [-3,4])rect(a,-69,1,12,'#8e5639');
+   halo(1,-63,18,'#ffb74398');
+ });
+}
+
+function sailboat(x,y,color){
+ placeAt(x,y,()=>{
+   line(-19,-1,16,-1,dark,2);
+   rect(-16,1,28,3,dark);rect(-12,4,20,1,dark);rect(-15,0,29,1,'#ffab58');
+   rect(-3,-35,1,34,dark);
+   poly([[-4,-30],[-4,-6],[-16,-4]],color);poly([[-1,-29],[15,-6],[-1,-5]],'#ffdb99');
+   poly([[-1,-28],[12,-6],[7,-6]],'#ed8b5c');
+   line(-3,-35,-11,-33,color,2);line(-3,-33,-8,-31,color,1);
+ });
+}
+
+const faces=new Map(),rooms=new Map();
+const younger=[
+ {hair:'#1f5361',gloss:'#38858a',shade:'#243046',coat:'#287b88',coatHi:'#5cc6b2',coatLo:'#1f485d',trim:'#c94c35',skin:'#ffc680'},
+ {hair:'#873434',gloss:'#b25442',shade:'#4b2938',coat:'#65925d',coatHi:'#b3cf6b',coatLo:'#335352',trim:'#e98a32',skin:'#ffbb83'},
+ {hair:'#44305e',gloss:'#71548b',shade:'#271f40',coat:'#90496b',coatHi:'#db6777',coatLo:'#592e56',trim:'#eaa843',skin:'#ffbb82'},
+ {hair:'#b7462d',gloss:'#de6737',shade:'#642538',coat:'#415f8d',coatHi:'#6a9ecc',coatLo:'#2a3762',trim:'#df8037',skin:'#ffa274'}
+];
+function crewFace(i,young,blink=false,smile=false){
+ const key=[i,young,blink,smile].join('/');
+ if(faces.has(key))return faces.get(key);
+ const a=surface(110,136),j=young?[2,3,0,1][i]:i,original=palettes[j];
+ palettes[j]=young?younger[i]:{...original,hair:'#958089',gloss:'#dfc7b4',shade:'#594353'};
+ portrait(a,j,blink?4.41-j*.67:1,smile?'happy':'calm');
+ palettes[j]=original;
+ if(!young){
+   for(const x of [28,73]){
+     line(x,69,x+5,70,'#b85648');line(x+1,72,x+5,73,'#d7795b');
+   }
+   rect(51,84,7,1,'#e0885a');
+ }else if(i===0){
+   // A sailor's cap with a little enamel anchor.
+   poly([[13,31],[10,15],[19,7],[41,2],[76,2],[95,9],[98,20],[89,32],[69,24],[45,26],[28,32]],dark);
+   poly([[14,27],[12,16],[21,9],[39,5],[73,4],[92,11],[96,18],[87,28],[71,20],[41,23],[28,29]],'#e5ac6a');
+   poly([[16,23],[14,15],[32,8],[72,5],[89,11],[92,17],[61,15],[31,18]],'#fff4cd');
+   poly([[15,25],[35,18],[67,15],[92,19],[89,27],[66,22],[41,24],[19,32]],'#18364b');
+   line(21,28,40,22,'#6aa5a1',2);
+   oval(57,16,10,10,dark);oval(57,16,8,8,'#247775');
+   oval(57,11,2,2,'#ffcf63');line(57,14,57,22,'#ffdb68',2);
+   line(51,17,57,22,'#ffce54',2);line(63,17,57,22,'#ffce54',2);rect(53,15,10,2,'#fff4a4');
+ }else if(i===1){
+   for(let k=0;k<4;k++)gem(22+k*6,26-k*3,'#fff29f');
+ }else if(i===2){
+   for(let k=0;k<2;k++){
+     oval(40+26*k,32,12,11,dark);oval(40+26*k,32,10,9,'#a55a38');
+     oval(40+26*k,32,8,7,'#42748b');line(35+26*k,32,40+26*k,27,'#b6f3df',2);
+   }
+ }else{
+   poly([[19,30],[27,23],[54,21],[84,25],[87,35],[53,29],[19,37]],'#247486');
+   gem(66,26,'#ffca56');
+ }
+ faces.set(key,a);return a;
+}
+
+function shell(x,y){
+ placeAt(x,y,()=>{
+   const hull=[[-17,8],[-22,-6],[-20,-12],[-15,-15],[-10,-16],[-7,-19],[0,-21],[7,-19],[11,-16],[16,-15],[21,-11],[23,-6],[19,5],[9,16],[10,20],[-9,20],[-8,16]];
+   const outline=(pts,c)=>pts.forEach(([a,b],j)=>line(a,b,...pts[(j+1)%pts.length],c,1));
+   poly(hull,'#ce6242');outline(hull,'#512533');
+   for(let j=0;j<8;j++){
+     const a=-1.05+j*.294,xy=(r,v)=>[r*Math.sin(v),16-r*Math.cos(v)];
+     const edge=xy(34-Math.abs(a)*6,a);
+     const w=xy(33-Math.abs(a)*6,a+.108),e=xy(33-Math.abs(a)*6,a-.108);
+     poly([[-1,17],e,edge,w,[2,17]],'#ffab78');
+     poly([[0,16],e,edge,xy(31-Math.abs(a)*6,a+.059)],'#ffe6ae');
+     line(-.5,14,...edge,'#fffbd8',2);
+     line(0,15,...w,'#d55541');
+   }
+   rect(-6,16,14,3,'#f78957');rect(-4,16,9,2,'#ffecc3');
+ });
+}
+
+// One calendar fixes every exogenous event. Moving the rumour consumes no random draws.
+const names=['潮生','小满','北辰','南星'],isles=['候潮岛','风车屿','松针岛','白帆港'];
+const guilds=['鱼行','果园','茶庄','陶坊'],people=[0,1,2,3],days=12,capital=6;
+const timing=[0,4,5,6,7,8,9,10],choices=[0,1,2];
+const terms=[null,{value:8,span:2,interest:1},{value:16,span:5,interest:3}];
+const plans=['只留现贝','只贷短单','优先长单','留足二十','长单加拆借','长单加转卖'];
+const lendNames=['留在柜里','两日短单','五日长单'],aidNames=['照常兑付','同业拆借','转卖借据'];
+const total=a=>a.reduce((v,x)=>v+x,0);
+const principal=a=>total(a.map(l=>l.value));
+const seq=n=>Array.from({length:n},(_,j)=>j);
+const demandBy=q=>people.map(i=>total(q.filter(x=>x.i===i).map(x=>x.amount)));
+const validSeed=s=>Number.isInteger(s)&&s>=1&&s<=9999;
+const validAction=a=>!!a&&choices.includes(a.lend)&&choices.includes(a.aid);
+function draw(seed,n,max){
+ let x=(Math.imul(seed,168071)+Math.imul(n,197711))>>>0;
+ x=Math.imul(x^(x>>>16),0x7feb352d);
+ x=Math.imul(x^(x>>>15),0x846ca68b);
+ return Math.floor(((x^(x>>>16))>>>0)/4294967296*max);
+}
+function calendar(seed,rumor){
+ if(!validSeed(seed)||!timing.includes(rumor))throw Error('日历无效');
+ const origin=draw(seed,20,4);
+ return {seed,rumor,origin,deposits:people.map(i=>14+draw(seed,i,7)),
+   threshold:people.map(i=>2+draw(seed,10+i,4)),
+   distance:people.map(i=>Math.min(Math.abs(i-origin),4-Math.abs(i-origin)))};
+}
+function startDay(cal,prev){
+ const day=(prev?.day||0)+1;
+ if(day>days)throw Error('已经结清');
+ const deposits=prev?prev.after.slice():cal.deposits.slice();
+ const outstanding=prev?.loans||[],mature=outstanding.filter(l=>l.due===day);
+ const loans=outstanding.filter(l=>l.due>day);
+ const opening=prev?prev.cash:total(deposits)+capital;
+ const recovered=total(mature.map(l=>l.value+l.interest));
+ const credit=prev?.credit||0,repay=day===days&&credit?Math.min(opening+recovered,22):0;
+ const ready=opening+recovered-repay;
+ const stopped=prev?.closed||0;
+ const old=prev?.queue||[],backlog=demandBy(old);
+ const first=draw(cal.seed,100+day,4);
+ const echo=prev?.panic||0,delay=old.length?3:0;
+ const calls=people.map(i=>{
+   const free=deposits[i]-backlog[i];
+   const distance=cal.distance[i];
+   const wave=cal.rumor&&day===cal.rumor+distance?[5,3,2][distance]:0;
+   const score=wave+echo+delay,target=cal.threshold[i];
+   const normal=i===first?1+draw(cal.seed,200+day,3):0;
+   const run=!!free&&!stopped&&day!==days&&score>=target;
+   const all=run||stopped||day===days;
+   const need=all?free:Math.min(free,normal);
+   const reason=!deposits[i]?'已取清':!free?'等候中':stopped?'停业清退':day===days?'期末结清':run?'集中提款':need?'日常支用':'暂不取款';
+   return {i,free,normal,wave,echo,delay,score,target,need,run,reason};
+ });
+ const fresh=seq(4).map(n=>calls[(first+n)%4]).filter(x=>x.need)
+   .map(x=>({day,i:x.i,amount:x.need}));
+ const queue=old.concat(fresh),ask=total(queue.map(x=>x.amount)),gap=Math.max(0,ask-ready);
+ const offer=loans.slice().sort((a,b)=>b.value-a.value||b.due-a.due)[0]||null;
+ const blocked=stopped?'已停业':day===days?'结清日':!gap?'现贝足够':'';
+ const aidBlock=['',blocked||(credit?'已借过':''),blocked||(!offer?'没有借据':'')];
+ return {day,deposits,opening,recovered,mature,loans,credit,repay,ready,stopped,
+   backlog,calls,first,queue,ask,gap,offer,aidBlock,panic:countRuns(calls),
+   guild:draw(cal.seed,300+day,4)};
+}
+const countRuns=calls=>calls.filter(x=>x.run).length;
+function counter(s,aid){
+ const allowed=!s.aidBlock[aid];
+ const sold=aid===2&&allowed?s.offer:null,advance=aid===1&&allowed?20:0;
+ const income=sold?sold.value*3/4:advance;
+ const free=Math.max(0,s.ready+income-s.ask);
+ const block=s.stopped?'已停业':s.day>7?'已停贷':income?'先度过今日':'';
+ return {sold,advance,income,free,lendBlock:terms.map(t=>!t?'':block||(free<t.value?'现贝不足':''))};
+}
+function closeDay(s,intent){
+ if(!validAction(intent))throw Error('指令无效');
+ const {sold,advance,income,free,lendBlock}=counter(s,intent.aid);
+ const aid=income?intent.aid:0,lend=lendBlock[intent.lend]?0:intent.lend;
+ const skipped=[s.aidBlock[intent.aid],lendBlock[intent.lend]].filter(Boolean);
+ const after=s.deposits.slice(),paid=[],queue=[];
+ let cash=s.ready+income;
+ for(const item of s.queue){
+   const amount=Math.min(item.amount,cash);
+   if(amount)paid.push({...item,amount});
+   if(amount<item.amount)queue.push({...item,amount:item.amount-amount});
+   after[item.i]-=amount;cash-=amount;
+ }
+ const issued=lend?{...terms[lend],guild:s.guild,day:s.day,due:s.day+terms[lend].span}:null;
+ const loans=s.loans.filter(l=>l!==sold);
+ if(issued){loans.push(issued);cash-=issued.value}
+ const credit=s.credit||(advance?s.day:0),liability=credit?22-s.repay:0;
+ const equity=cash+principal(loans)-total(after)-liability;
+ const deferred=total(queue.map(x=>x.amount));
+ // Suspension is permanent, but collections and withdrawals continue through day twelve.
+ const closed=s.stopped||(deferred&&total(s.backlog)?s.day:0);
+ return {day:s.day,start:s,intent:{...intent},aid,lend,skipped,income,advance,sold,
+   credit,liability,paid,queue,after,issued,loans,cash,equity,deferred,closed,panic:s.panic};
+}
+function policy(s,p){
+ const aid=p===4&&!s.aidBlock[1]?1:p===5&&!s.aidBlock[2]?2:0;
+ const {free,lendBlock}=counter(s,aid);
+ const list=p===0?[]:p===1?[1]:[2,1];
+ const lend=list.find(k=>!lendBlock[k]&&free-terms[k].value>=(p===3?20:0))||0;
+ return {lend,aid};
+}
+function simulate(cal,p=2,moves=[],end=days){
+ if(!Number.isInteger(end)||end<0||end>days||!Number.isInteger(p)||!plans[p])throw Error('计划无效');
+ const log=[];
+ for(let j=0;j<end;j++){
+   const s=startDay(cal,log.at(-1));
+   log.push(closeDay(s,moves[j]??policy(s,p)));
+ }
+ return log;
+}
+function report(log){
+ const last=log.at(-1);
+ const first=log.find(d=>d.deferred);
+ return {first:first?.day||0,atFirst:first?.equity??null,closed:last.closed,
+   profit:last.equity-capital,equity:last.equity,
+   borrowed:last.credit,unpaid:total(last.after),bankDue:last.liability,
+   peak:Math.max(...log.map(d=>d.deferred)),wait:total(log.map(d=>d.deferred)),
+   panic:total(log.map(d=>d.panic)),sales:log.filter(d=>d.sold).length,
+   lent:principal(log.map(d=>d.issued).filter(Boolean)),
+   interest:total(log.flatMap(d=>d.start.mature).map(l=>l.interest)),
+   lost:total(log.filter(d=>d.sold).map(d=>d.sold.value/4)),
+   skipped:log.filter(d=>d.skipped.length).length};
+}
+
+// Freeze the same portfolio at the end of day three, before the earliest possible rumour.
+const fixedPortfolio=()=>seq(days).map(i=>i<3?null:{aid:0,lend:0});
+
+// Sunset harbour, enamel vault, weather vanes and customers. All positions are in source pixels.
+const BW=720,BH=204,positions=[64,178,542,656];
+const lacquer='#7b2836',brass='#df8032',gold='#ffd673',navy='#1e2040',slate='#37527a';
+function mirror(fn){for(const right of [false,true])placeAt(right?BW:0,0,fn,right)}
+function coast(){
+ const a=surface(BW,BH);useCanvas(a);randomState=213;
+ stripe(0,110,['#414e98','#b873a1','#ff9478','#ffbe65','#ffdc93'],BW);
+ halo(112,60,89,'#ffb950ff');oval(112,59,26,26,'#fff7b8');
+ for(let z=0;z<85;z++){
+   const x=rnd()*BW,y=4+rnd()*79;
+   rect(x,y,rnd()*55,1,y>39?'#ffe39388':'#ffc3a57d');
+ }
+ for(const [x,y,r] of [[21,40,21],[182,27,20],[254,50,19],[486,63,28],[680,32,26],[574,44,14]]){
+   cloud(x,y,r,'#91508a','#e17d83','#ffba76');
+ }
+ for(let j=0;j<3;j++){
+   let v=0;
+   for(let x=0;x<BW;x++){
+     v=.84*v+(rnd()-.5)*2;
+     const y=65+12*j+9*Math.sin(x*.043+j*2+3)+5*Math.cos(x*.093+j*1.6)+v;
+     rect(x,y,1,108-y,['#c8747b','#884771','#534475'][j]);
+   }
+ }
+ mirror(()=>{
+   for(let j=0;j<20;j++)hut(13*j,104+rnd()*4,pick(['#5e385c','#3e3659','#783354']));
+   for(let j=0;j<9;j++){shoreTree(6+j*5,99,27+rnd()*24);shoreTree(186+8*j,98,20+rnd()*20)}
+   for(let j=0;j<36;j++)rect(j*7,105+rnd()*3,7,3,'#432743');
+ });
+ placeAt(528,9,()=>{ctx.scale(.79,.79);tower()});
+ stripe(108,177,['#a96483','#665e93','#296688','#26395c'],BW);
+ for(let z=0;z<540;z++){
+   const x=rnd()*BW,y=109+rnd()*54;
+   rect(x,y,rnd()*19+1,1,pick(['#f8a2728a','#80c6c285','#ffdd926f','#47376395']));
+ }
+ for(let j=0;j<100;j++)rect(66+rnd()*84,109+rnd()*28,rnd()*24,1,'#ffcb6860');
+ rooms.set('coast18',a);return a;
+}
+function lantern(x,y,t){
+ placeAt(x,y,()=>{
+   rect(-1,-44,3,39,navy);
+   rect(-1,14,3,15,brass);rect(-2,20,5,10,'#be3842');
+   oval(0,0,13,17,navy);oval(0,0,11,15,'#d33630');oval(0,-1,8,14,'#ff6724');
+   oval(0,-2,5,12,'#ffac2b');rect(-3,-8,6,12,shine);
+   for(const v of [-17,13]){
+     rect(-7,v,15,5,navy);rect(-6,v+1,13,2,gold);
+   }
+   for(const v of [-11,8])rect(-9,v,19,1,'#f78729');
+   halo(0,0,26+3*Math.sin(t*2),'#ffbd4459');
+ });
+}
+function vault(){
+ const a=surface(BW,BH);useCanvas(a);randomState=38;
+ rect(247,12,226,179,navy);rect(250,25,220,148,lacquer);
+ rect(261,34,198,131,'#542740');rect(278,44,164,118,'#2c2540');
+ mirror(()=>{
+   // Outer pillars and lattice windows.
+   for(let j=0;j<4;j++){
+     const x=252+9*j;
+     rect(x,48,7,124,'#c24632');rect(x+1,51,2,116,'#e97240');
+     for(let i=0;i<9;i++){
+       rect(x,53+i*12,7,9,'#5f2541');rect(x+1,54+i*12,5,6,'#ff8941');
+       dot(x+2,54+i*12,'#ffe380',2);
+     }
+   }
+   for(const x of [239,285]){
+     rect(x,28,20,147,navy);rect(x+2,28,16,145,'#852431');rect(x+3,36,11,128,'#be3e30');
+     rect(x+4,50,3,111,'#ff7240');
+     for(const y of [49,56,138,151]){
+       rect(x-3,y,26,7,navy);rect(x-2,y+1,24,4,brass);rect(x,y+1,13,2,gold);
+     }
+   }
+   // Curved teal tiles, gilded ridge and carved eaves.
+   poly([[192,4],[225,17],[280,15],[310,-2],[360,-2],[360,51],[229,51],[204,37]],navy);
+   for(let x=197;x<361;x++){
+     const y=43-Math.round(27*Math.pow(Math.max(0,250-x)/54,2)),h=31;
+     rect(x,y-h,1,h,'#164157');
+     for(let j=0;j<3;j++)rect(x,y-11*j-7,1,3,'#246574');
+     if((x-196)%13<4){
+       line(x,y-6,x+9,y-h,'#277e81',3);line(x,y-6,x+9,y-h,'#7db59a');
+     }
+     rect(x,y-2,1,4,navy);rect(x,y+1,1,2,'#ffb04e');
+     rect(x,y+4,1,2,lacquer);
+   }
+   for(let j=0;j<12;j++){
+     const x=206+13*j,y=40-Math.round(27*Math.pow(Math.max(0,250-x)/54,2));
+     oval(x,y,5,5,navy);oval(x,y,3,3,'#387184');dot(x-1,y-1,gold,2);
+   }
+   line(192,3,206,24,navy,5);line(193,2,207,23,'#eda542',3);
+   gem(195,6,shine);
+   for(let j=0;j<4;j++){
+     rect(237+j*13,46,9,5,brass);rect(238+j*13,46,7,2,shine);
+   }
+ });
+ // Cast brass door recessed into the front of the vault.
+ for(const [r,c] of [[71,navy],[68,brass],[65,gold],[63,'#80363b'],[60,navy],[57,slate],[54,'#68939a'],[52,'#1c4962'],[45,navy],[43,'#bd6630'],[40,gold],[38,'#662f35'],[35,'#18304c'],[32,'#146362']]){
+   oval(360,96,r,r,c);
+ }
+ for(let j=0;j<20;j++){
+   const ang=TAU*j/20,x=360+49*Math.cos(ang),y=96+49*Math.sin(ang);
+   oval(x,y,3,3,navy);oval(x,y-1,2,2,j%5?'#73b8ae':gold);dot(x-1,y-2,shine);
+ }
+ for(const x of [293,416])for(const y of [65,108]){
+   rect(x,y,12,21,navy);rect(x+2,y+2,8,17,'#bb5830');rect(x+3,y+2,3,17,gold);
+   rect(x+2,y+6,8,2,navy);rect(x+2,y+14,8,2,navy);
+ }
+ placeAt(360,95,()=>{ctx.scale(1.17,1.17);shell(0,0)});
+ for(let i=-3;i<=3;i++){
+   const w=68-Math.abs(i)*2;
+   rect(360-w,21+i*3,w*2,4,navy);
+   rect(362-w,21+i*3,w*2-4,4,brass);
+   rect(365-w,21+i*3,w*2-10,4,'#a32b31');
+ }
+ for(const x of [310,410])gem(x,22,shine);
+ rooms.set('vault',a);return a;
+}
+function desk(){
+ const a=surface(BW,BH);useCanvas(a);randomState=97;
+ rect(0,155,BW,49,navy);
+ for(let i=0;i<4;i++){
+   rect(0,158+10*i,BW,9,'#944533');rect(0,158+10*i,BW,2,'#e88044');
+   for(let j=0;j<112;j++)rect(rnd()*BW,161+10*i+rnd()*6,10+rnd()*25,1,pick(['#e8824077','#4e243866']));
+ }
+ rect(0,192,BW,12,'#571f36');rect(0,196,BW,2,brass);
+ mirror(()=>{
+   for(let n=0;n<3;n++){
+     const x=3+114*n;
+     rect(x,146,10,55,navy);rect(x+2,148,6,50,'#ad5737');
+     rect(x-2,148,14,5,navy);rect(x-1,148,12,2,gold);gem(x+5,155,shine);
+   }
+   for(let j=0;j<3;j++){
+     const x=246+j*3,y=162-j*10;
+     rect(x,y,52,11,navy);rect(x+2,y+2,48,7,['#952a38','#137475','#c9532f'][j]);
+     rect(x+14,y+2,34,5,'#edbf7e');rect(x+13,y+2,36,2,'#fff5c8');
+     rect(x+6,y+2,3,7,gold);
+   }
+ });
+ rooms.set('counter18',a);return a;
+}
+function paint(canvas,d,t){
+ const bg=rooms.get('coast18')||coast(),house=rooms.get('vault')||vault(),rail=rooms.get('counter18')||desk();
+ const heads=people.map(i=>crewFace(i,true,(t+i*1.7)%5<.15,!d.start.deposits[i]));
+ useCanvas(canvas);ctx.drawImage(bg,0,0);
+ for(let i=0;i<5;i++){
+   const x=493+Math.sin(t*.35+i)*25+i*9,y=20+4*i+3*Math.cos(i+t*.7),v=1+2*Math.sin(t*3+i);
+   line(x-4,y-v,x,y,navy,2);line(x,y,x+4,y-v,navy,2);
+ }
+ sailboat(59+26*Math.sin(t*.21),124+2*Math.cos(t),'#f7412b');
+ sailboat(665+23*Math.cos(t*.29),126+2*Math.sin(t*1.3),'#35677c');
+ ctx.drawImage(house,0,0);
+ for(const x of [217,503])lantern(x,59,t+x);
+ for(let j=0;j<4;j++){
+   const x=positions[j],a=d.start.calls[j],active=a.need||d.start.backlog[j];
+   const w=active?94:80;
+   ctx.drawImage(heads[j],x-(w-1)/2,160-w+Math.round(1.5*Math.sin(t*2+j)),w,Math.round(1.24*w));
+   if(a.run||d.start.backlog[j]){
+     const y=53+Math.round(2*Math.cos(t*3+j));
+     oval(x,y,11,11,navy);oval(x,y,9,9,'#da362d');
+     rect(x-1,y-6,3,7,shine);rect(x-1,y+3,3,3,shine);
+   }
+ }
+ ctx.drawImage(rail,0,0);
+ const n=Math.min(24,Math.ceil((d.start.ready+d.income)/3));
+ for(let j=0;j<n;j++){
+   const x=321+j%6*16,y=163-6*Math.floor(j/6);
+   oval(x,y,8,4,navy);oval(x,y-1,7,3,'#d66320');oval(x,y-2,7,2,gold);rect(x-5,y-3,7,1,shine);
+ }
+ for(let j=0;j<4;j++)if(Math.sin(t*2.7+j*5)>.4)gem(321+26*j,144-4*Math.cos(j),shine);
+ halo(360,96,47+4*Math.sin(t),'#ffd57728');
+}
+
+function badge(k){
+ const a=surface(52,52);useCanvas(a);randomState=122;
+ const pile=(x,y,n)=>{
+   for(let j=0;j<n;j++){
+     const v=y-4*j;oval(x,v,10,5,navy);oval(x,v-1,9,4,'#d46221');oval(x,v-2,9,3,gold);
+     rect(x-5,v-4,8,2,'#fff9a9');rect(x+3,v+1,2,2,'#ffc047');
+   }
+ };
+ const deed=(x,y,c)=>{
+   rect(x,y,27,36,navy);rect(x+2,y+2,23,32,'#d59556');rect(x+4,y+2,20,30,'#fff0bb');
+   rect(x-2,y-2,30,6,navy);rect(x,y,26,2,brass);rect(x+7,y,16,2,shine);
+   for(let j=0;j<4;j++)rect(x+7,y+7+4*j,12-4*(j===3),2,'#995035');
+   oval(x+18,y+25,6,6,navy);oval(x+18,y+25,5,5,c);dot(x+17,y+23,shine,2);
+ };
+ if(k===0){
+   for(let j=0;j<3;j++){rect(7+5*j,33-j*10,35,12,navy);rect(9+5*j,35-j*10,31,8,j===1?'#de512e':'#138170');rect(14+5*j,35-j*10,24,6,shine)}
+   pile(14,40,2);
+ }else if(k===1){
+   oval(25,41,23,7,navy);oval(25,40,21,5,'#4087b0');rect(9,40,32,2,'#88e9d7');
+   placeAt(26,34,()=>{ctx.scale(1.16,1.05);sailboat(0,0,'#ea432e')});pile(37,41,2);
+ }else if(k===2){deed(8,9,'#c42f2a');pile(37,41,4)}
+ else if(k===3){pile(30,38,7);pile(15,42,4);pile(39,43,2)}
+ else if(k===4){deed(13,9,'#0e8886');gem(39,10,'#fff8c0')}
+ else if(k===5){deed(18,6,'#0e8886');deed(7,11,'#cf4528')}
+ else shell(26,26);
+ return a.toDataURL();
+}
+
+const $=id=>document.getElementById(id),panel=$('panel'),key='coast.bank.v1';
+const btn=(id,title,cls='',off=false)=>`<button id="${id}" class="${cls}" ${off?'disabled':''}>${title}</button>`;
+const on=(id,fn)=>{if($(id))$(id).onclick=()=>fn()};
+const pad=n=>String(n).padStart(2,'0'),when=n=>n?'第 '+n+' 天':'无';
+const signed=n=>n>0?'+'+n:String(n);
+const art=seq(7).map(badge);
+const table=(cols,rows,mark=-1)=>`<table><thead><tr>${cols.map(c=>'<th>'+c+'</th>').join('')}</tr></thead><tbody>${
+ rows.map((r,i)=>`<tr class="${i===mark?'mark':''}">${r.map(x=>'<td>'+x+'</td>').join('')}</tr>`).join('')}</tbody></table>`;
+const figures=(labels,list,red=-1)=>`<div class="figures">${labels.map((v,i)=>`<div>${v}<b class="${i===red?'red':''}">${list[i]}</b></div>`).join('')}</div>`;
+const fresh=(seed=302,rumor=5,p=2,n=5)=>({seed,rumor,p,moves:Array(n).fill(null),pending:null});
+let game=fresh(),cal,log,today,done,notice='';
+function restore(){
+ try{
+   const raw=localStorage.getItem(key);
+   if(!raw)return;
+   const {seed,rumor,p,moves,pending}=JSON.parse(raw);
+   const accepted=x=>x===null||validAction(x);
+   const clean=x=>x&&{aid:x.aid,lend:x.lend};
+   if(!validSeed(seed)||!timing.includes(rumor)||!Number.isInteger(p)||!plans[p]||
+       !Array.isArray(moves)||moves.length>days||!moves.every(accepted)||!accepted(pending)||
+       moves.length===days&&pending)throw Error();
+   game={seed,rumor,p,moves:moves.map(clean),pending:clean(pending)};
+ }catch{notice='无法读取存档，已打开示例'}
+}
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(game))}
+ catch{notice='无法存档，本页仍可游玩'}
+}
+function modal(title,html){
+ $('title').textContent=title;$('sheet').innerHTML=html;
+ if(!panel.open)panel.showModal();
+ panel.scrollTop=0;
+}
+const closePanel=()=>panel.close();
+const stateName=r=>r.unpaid||r.bankDue?'期末仍有欠款':r.closed?'停业后还清':r.first?'延期后还清':'准时兑付';
+const rumorTitle=r=>r?'第 '+r+' 天传出风声':'没有传闻';
+const nextReceipts=d=>total(d.loans.filter(l=>l.due===d.day+1).map(l=>l.value+l.interest));
+const present=()=>done?log:[...log,today];
+function refresh(){
+ const focus=document.activeElement?.id;
+ const {seed,rumor,p,moves,pending}=game;
+ cal=calendar(seed,rumor);log=simulate(cal,p,moves,moves.length);
+ done=log.length===days;
+ today=done?log.at(-1):simulate(cal,p,[...moves,pending],moves.length+1).at(-1);
+ const d=today,s=d.start,n=d.day;
+ save();
+ $('clock').innerHTML=`<b>第 <strong>${pad(n)}</strong><span> / 12</span> 天</b>
+ <div>${seq(days).map(i=>`<i class="${i===n-1?'today':i<n?'passed':''} ${i+1===rumor?'wave':''}"></i>`).join('')}</div>`;
+ const customers=s.calls.map(c=>{
+   const ask=c.need+s.backlog[c.i];
+   const info=ask?'取 '+ask:s.deposits[c.i]?'存 '+s.deposits[c.i]:'已取清';
+   return btn('who'+c.i,`${names[c.i]} <b>${info}</b>`,c.run||s.backlog[c.i]?'rush':!ask?'still':'');
+ });
+ customers.splice(2,0,btn('vault','柜中现贝　<b>'+(s.ready+d.income)+'</b>','safe'));
+ $('clients').innerHTML=customers.join('');
+ people.forEach(i=>on('who'+i,()=>customer(i)));
+ on('vault',()=>balance(d));
+ paint($('art'),d,1.27);
+ $('status').textContent=notice||`日历 ${seed}　·　${plans[p]}　·　${rumorTitle(rumor)}`;
+ if(done){ending();return}
+ const wave=s.calls.filter(c=>c.wave&&c.free).map(c=>names[c.i]);
+ const news=s.stopped?'钱庄已停业。借据继续回款，按原顺序清退存款。':
+   n===days?'最后一天。先结同业拆借，再退还全部余款。':
+   wave.length?wave.join('、')+'听说「钱庄的白贝快空了」。点人名看取款缘由。':
+   total(s.backlog)?'昨天有 '+total(s.backlog)+' 枚未兑付。今天再有欠付就会停业。':
+   n===1?'四人存入 '+total(cal.deposits)+' 枚，东家另投 '+capital+' 枚。先付取款，再决定贷多少。':
+   s.recovered?'今天收回本息 '+s.recovered+' 枚。先兑付，再考虑新借据。':
+   n<=7?'今天'+guilds[s.guild]+'来借钱。留多少现贝给明天？':'发贷已经结束，等借据回款。';
+ $('ticker').innerHTML=`<strong>${s.stopped?'停业清退':s.gap?'柜台告急':wave.length?'海上传闻':'码头消息'}</strong><span>${news}</span>${btn('queue','看队伍','link')}`;
+ on('queue',()=>detail(d));
+ let heading='',text='',cards='';
+ const crisis=s.gap&&!s.stopped&&n<days;
+ if(crisis){
+   heading=`要取 ${s.ask} 枚，筹款前差 ${s.gap} 枚`;
+   cards=options(aidNames,['按顺序付款','借 20 还 22',s.offer?'换回 '+s.offer.value*3/4+' 枚':'无借据'],s.aidBlock,d.aid,0);
+   text=d.aid===0?'余款排到明天。连续两天有欠付，钱庄就停业。':
+     d.aid===1?'今日到账 20 枚，清算日先还 22 枚。只能借一次。':
+     `转卖${guilds[s.offer.guild]}的借据，损失本金 ${s.offer.value/4} 枚，放弃利息 ${s.offer.interest} 枚。`;
+ }else if(!s.stopped&&n<=7){
+   heading=guilds[s.guild]+'想借钱，贷多少？';
+   cards=options(lendNames,['不发新贷','贷 8 收 9','贷 16 收 19'],counter(s,0).lendBlock,d.lend,3);
+   text=`现贝 ${s.ready} 枚，今天要取 ${s.ask} 枚。`+(d.issued?'预计第 '+d.issued.due+' 天收回本息。':'余下的留给储户。');
+ }else{
+   heading=s.stopped?'停业清退':n===days?'最后一天 · 结清':'借据回款期';
+   cards=figures(['开柜现贝','收回本息','申请提款'],[s.opening,s.recovered,s.ask]);
+   text=s.repay?'先归还同业 '+s.repay+' 枚，余款再付储户。':'旧欠排在新提款之前。到期借据按约定收回。';
+ }
+ $('desk').innerHTML=`<article><div class="spread"><h2>${heading}</h2><div class="row">${!s.stopped&&(crisis||n<=7)?btn('paths','试算结局','link'):''}${btn('why','查账面','link')}</div></div>
+ ${cards}<div class="hint">${text}</div></article>
+ <aside><div class="spread"><h2>收柜预演</h2><b class="hint">净值 ${d.equity} 枚　·　${n<days?'明日回款 '+nextReceipts(d):'期末清算'}</b></div>
+ ${figures(['付给储户','尚欠取款','剩余现贝'],[s.ask-d.deferred,d.deferred,d.cash],d.deferred?1:-1)}
+ <div class="spread">${btn('undo','退一天','link',!moves.length)}<b class="hint ${d.deferred?'alert':''}">${d.closed?'停业清退':d.deferred?names[d.queue[0].i]+'还要等':'今天能付清'}</b>${btn('reset','按计划','link',!pending)}</div>
+ <div class="actions">${btn('next',n===days?'期末清算':'确认收柜　›','primary')}${n<days?btn('fast','走完十二天'):''}</div></aside>`;
+ choices.forEach(j=>on('opt'+j,()=>{game.pending=crisis?{aid:j,lend:0}:{aid:0,lend:j};refresh()}));
+ on('paths',()=>forecast(crisis));on('why',()=>balance(d));on('undo',undo);on('reset',()=>{game.pending=null;refresh()});
+ on('next',()=>finish(false));on('fast',()=>finish(true));
+ if(focus&&$(focus))$(focus).focus({preventScroll:true});
+}
+function options(labels,help,blocked,selected,offset){
+ return `<div class="pick">${choices.map(j=>`<button id="opt${j}" aria-pressed="${j===selected}" ${blocked[j]?'disabled':''}>
+ <img alt="" src="${art[offset+j]}"><b>${labels[j]}</b><small>${blocked[j]||help[j]}</small></button>`).join('')}</div>`;
+}
+function finish(all){
+ game.moves.push(game.pending);game.pending=null;
+ if(all)while(game.moves.length<days)game.moves.push(null);
+ refresh();
+}
+function undo(){game.pending=game.moves.pop();refresh()}
+function bars(path){
+ const top=Math.max(1,...path.map(d=>d.deferred));
+ return `<div class="chart">${path.map(d=>`<div>${d.deferred||''}<span class="${d.deferred?'miss':''}" style="height:${6+54*d.deferred/top}px"></span><em>${d.day}</em></div>`).join('')}</div>`;
+}
+function ending(){
+ const r=report(log);
+ $('ticker').innerHTML=`<strong>清算完毕</strong><span>${r.closed?'第 '+r.closed+' 天起停业。':'全程营业。'}${r.unpaid?'储户还有 '+r.unpaid+' 枚没拿回。':'四份存款已经全额兑付。'}累计发贷 ${r.lent} 枚。</span>${btn('summary','查盈亏','link')}`;
+ $('desk').innerHTML=`<article><div class="spread"><h2>${stateName(r)}</h2><b class="metric">盈亏 ${signed(r.profit)}</b></div>
+ ${bars(log)}
+ <div class="hint">每天收柜时尚欠的取款，最高 ${r.peak} 枚。每枚多等一天记 1，累计 ${r.wait} 枚天。</div></article>
+ <aside><div class="spread"><h2>同一家钱庄，再试一次</h2>${btn('undo','退一天','link')}</div>
+ <div class="hint">${r.first?'第 '+r.first+' 天首次欠付时，账面净值还有 '+r.atFirst+' 枚。':'准时付清了所有取款。'}把传闻挪一天，看看借据能不能赶上。</div>
+ <div class="actions">${btn('shift','改传闻日期','primary')}${btn('retry','重回缺钱那天')}</div>
+ <div class="spread">${btn('card','存清算单 PNG','link')}${btn('json','下载账本','link')}${btn('strategies','比较经营法','link')}</div></aside>`;
+ on('undo',undo);on('shift',()=>compare());on('strategies',comparePlans);on('json',exportBook);
+ on('summary',()=>balance(today));on('card',postcard);
+ const first=log.find(d=>d.start.gap&&d.day<days);
+ if(!first)$('retry').textContent='回到第一天';
+ on('retry',()=>rewind(first?.day||1));
+}
+function rewind(n){
+ game.pending=game.moves[n-1]??null;game.moves=game.moves.slice(0,n-1);
+ closePanel();refresh();
+}
+
+function customer(i){
+ const s=today.start,c=s.calls[i];
+ const heard=cal.rumor?when(cal.rumor+cal.distance[i]):'没有传闻';
+ const entries=present().filter(d=>d.start.calls[i].need||d.start.backlog[i]);
+ modal(names[i]+'的存折 · '+isles[i],`<h3>第 ${s.day} 天${done?'':'预演'} · ${c.reason}</h3>
+ ${figures(['最初存入','今日想取','今日拿到'],[cal.deposits[i],s.backlog[i]+c.need,demandBy(today.paid)[i]])}
+ <p>${cal.rumor?heard+'听到传闻。':'本局没有传闻。'}今天的紧张程度为 ${c.wave} 分传闻、${c.echo} 分邻里消息和 ${c.delay} 分欠付，共 ${c.score} 分。</p>
+ <p class="inset">${names[i]}达到 ${c.target} 分就会请求提走尚未排队的全部余额。${c.run?'今天已达到这个分数。':c.reason==='日常支用'?'今天只需取日用钱。':'已经排队的款项不会再报一遍。'}</p>
+ ${table(['日','新申请','旧欠','实付','仍在等','存款余额'],entries.map(d=>[d.day,d.start.calls[i].need,d.start.backlog[i],demandBy(d.paid)[i],demandBy(d.queue)[i],d.after[i]]))}
+ <p class="hint">传闻沿四岛环线一天走一站，首岛得 5 分，两侧各得 3 分，对岸得 2 分。昨天每有一人因紧张而提款，加 1 分。有欠付再加 3 分。停业清退和期末结清优先于这些规则。</p>`);
+}
+function accounts(){
+ const d=today;
+ modal('四份存折 · 第 '+d.day+' 天'+(done?'':'预演'),`
+ <p>开业时四人共存入 ${total(cal.deposits)} 枚，东家出资 ${capital} 枚。每人一份活期存款，随时可取，不计息。</p>
+ ${table(['储户','存入','晨间余额','今日付出','仍在等','收柜余额'],people.map(i=>[btn('account'+i,names[i],'link'),cal.deposits[i],d.start.deposits[i],demandBy(d.paid)[i],demandBy(d.queue)[i],d.after[i]]))}
+ <p class="hint">点人名查每次取款。「仍在等」包含在存款余额里。取款时白贝离开钱庄，放贷时白贝换成借据。</p>`);
+ people.forEach(i=>on('account'+i,()=>customer(i)));
+}
+function bills(){
+ const l=present(),all=l.map(d=>d.issued).filter(Boolean);
+ const rows=all.map(b=>{
+   const sale=l.find(d=>d.sold?.day===b.day);
+   const status=sale?'第 '+sale.day+' 天售得 '+sale.income:b.due<=today.day?'已到账':'等回款';
+   return [b.day,guilds[b.guild],b.value,b.due,b.value+b.interest,status];
+ });
+ modal('借据簿 · 含第 '+today.day+' 天'+(done?'':'预演'),`
+ ${all.length?table(['贷出日','借方','本金','到期日','本息','状态'],rows):'<h3>尚未放贷</h3>'}
+ <p>第 1 至 7 天每天最多放一笔。短单贷 8 枚，两天后收 9 枚。长单贷 16 枚，五天后收 19 枚。商户到期都会还清。</p>
+ <p>缺钱时能转卖一张未到期借据。先卖本金最大的一张，同额选最晚到期的。接手人立刻付本金的四分之三，日后由他收本息。转卖或拆借当天不发新贷。</p>
+ <div class="inset">${today.credit?'第 '+today.credit+' 天向同行借入 20 枚，'+(today.liability?'待归还 '+today.liability+' 枚。':'已还清 22 枚。'):'尚未用过同业拆借。'}</div>`);
+}
+function balance(d){
+ const s=d.start,assets=d.cash+principal(d.loans),debt=total(d.after)+d.liability;
+ modal('第 '+d.day+' 天 · '+(!done&&d===today?'预演':'收柜')+'账面',`
+ ${figures(['资产','负债','净值'],[assets,debt,d.equity],d.equity<0?2:-1)}
+ ${table(['资产','枚','负债','枚'],[['柜中现贝',d.cash,'未提存款',total(d.after)],['未到期本金',principal(d.loans),'应还同行',d.liability]])}
+ <div class="inset">现贝 ${d.cash} ＋ 借据本金 ${principal(d.loans)} − 存款 ${total(d.after)} − 同行欠款 ${d.liability} ＝ 净值 ${d.equity}</div>
+ <p>开业本金 ${capital} 枚，至今盈亏 ${signed(d.equity-capital)} 枚。${d.deferred?'取款还差 '+d.deferred+' 枚。':'当天的取款都付清了。'}${d.deferred&&d.equity>0?'净值为正，借据还没到期，今天却拿不出足够的现贝。':''}</p>
+ <div class="hint">已收利息 ${total(present().slice(0,d.day).flatMap(v=>v.start.mature).map(b=>b.interest))} 枚，转卖折损 ${total(present().slice(0,d.day).map(v=>v.sold?v.sold.value/4:0))} 枚，拆借费 ${d.credit?2:0} 枚。</div>
+ <h3>现贝去了哪里</h3>
+ <p>开柜 ${s.opening}，收回本息 ${s.recovered}，还同行 ${s.repay}，临时筹款 ${d.income}，给储户 ${s.ask-d.deferred}，贷出 ${d.issued?.value||0}，剩 ${d.cash} 枚。</p>
+ <p class="hint">欠付仍计入存款。利息到手才入账，拆借费当日计入负债。转卖借据时只确认本金折损。</p>`);
+}
+function detail(d){
+ const s=d.start,preview=!done&&d===today;
+ let cash=s.ready+d.income;
+ const rows=s.queue.map(q=>{
+   const payout=Math.min(q.amount,cash);cash-=payout;
+   return [names[q.i],q.day===s.day?s.calls[q.i].reason:'第 '+q.day+' 天旧欠',q.amount,payout,q.amount-payout];
+ });
+ modal('第 '+s.day+' 天 · '+(preview?'队伍预演':'兑付记录'),`
+ <p>开柜 ${s.opening} 枚，到账本息 ${s.recovered} 枚。${s.repay?'先还同行 '+s.repay+' 枚。':''}${d.income?aidNames[d.aid]+'筹得 '+d.income+' 枚。':''}可付 ${s.ready+d.income} 枚，要取 ${s.ask} 枚。</p>
+ ${rows.length?table(['储户','缘由','申请','实付','欠付'],rows):'<h3>今天无人排队</h3>'}
+ <p class="hint">先到先付，旧欠排在新申请前。新队伍从${names[s.first]}开始，沿潮生、小满、北辰、南星依次循环。</p>
+ <p>${d.issued?'贷给'+guilds[d.issued.guild]+' '+d.issued.value+' 枚，第 '+d.issued.due+' 天收回。':'没有新贷款。'}${d.closed?'第 '+d.closed+' 天收柜时已停业。':d.deferred?'如果明天还有欠付，就会停业。':''}</p>
+ ${d.skipped.length?'<p>未执行的指令因'+d.skipped.join('、')+'而取消。</p>':''}
+ <div class="actions">${btn('auditDay','看这天的账面','primary')}${!preview?btn('rewind','从这天重做'):''}</div>
+ ${!preview?'<p class="hint">重做会舍弃当天及之后的记录。</p>':''}`);
+ on('auditDay',()=>balance(d));on('rewind',()=>rewind(s.day));
+}
+function journal(){
+ modal('钱庄账簿 · 已收柜 '+log.length+' 天',`
+ <p>日历 ${cal.seed}　·　${plans[game.p]}　·　${rumorTitle(cal.rumor)}</p>
+ ${log.length?table(['日期','回款','取款','未付','放贷','现贝','净值'],log.map(d=>[btn('day'+d.day,pad(d.day)+(d.deferred?' !':''),'link'),d.start.recovered,d.start.ask,d.deferred,d.issued?.value||0,d.cash,d.equity])):'<p>收柜后这里会出现记录。</p>'}
+ <p class="hint">点日期看排队次序和收柜账面。! 表示有欠付。「取款」含上日未付。${notice}</p>
+ <div class="actions">${btn('book','下载已收柜账本 JSON','primary')}${btn('openBills','借据簿')}</div>`);
+ log.forEach(d=>on('day'+d.day,()=>detail(d)));on('book',exportBook);on('openBills',bills);
+}
+function outcomes(paths,labels,mark=-1){
+ return table(['安排','首次欠付','停业日','峰值','枚天','盈亏'],paths.map((l,i)=>{
+   const r=report(l);
+   return [labels[i],r.first||'—',r.closed||'—',r.peak,r.wait,signed(r.profit)];
+ }),mark);
+}
+const unitsNote='峰值为收柜时最多欠付的枚数。每枚等一晚记 1 枚天，最后一天仍欠的也记 1。盈亏以开业的 6 枚本金为基准。';
+const instructions=()=>done?game.moves:game.moves.concat([game.pending]);
+function forecast(crisis){
+ const s=today.start;
+ const block=crisis?s.aidBlock:counter(s,0).lendBlock;
+ const ids=choices.filter(j=>!block[j]);
+ const acts=ids.map(j=>crisis?{aid:j,lend:0}:{aid:0,lend:j});
+ const paths=acts.map(a=>simulate(cal,game.p,[...game.moves,a]));
+ const labels=ids.map(j=>btn('pick'+j,(crisis?aidNames:lendNames)[j],'link'));
+ const chosen=ids.indexOf(crisis?today.aid:today.lend);
+ modal('第 '+s.day+' 天 · 换个决定会怎样？',`
+ <p>只换今天的决定。明天起由「${plans[game.p]}」接手，一直推演到第十二天。</p>
+ ${outcomes(paths,labels,chosen)}
+ <div class="hint">${unitsNote}</div>
+ ${table(['今天','全程放贷','收息','转卖折损','期末欠储户'],paths.map((l,i)=>{
+   const r=report(l);return [(crisis?aidNames:lendNames)[ids[i]],r.lent,r.interest,r.lost,r.unpaid];
+ }),chosen)}
+ <div class="inset">点第一张表中的选项带回柜台，确认收柜前还可以更改。拆借费另计 2 枚。</div>`);
+ ids.forEach((j,i)=>on('pick'+j,()=>{game.pending=acts[i];closePanel();refresh()}));
+}
+function compare(fixed=false){
+ const moves=fixed?fixedPortfolio():instructions(),p=fixed?2:game.p;
+ const paths=timing.map(r=>simulate(calendar(game.seed,r),p,moves));
+ const labels=timing.map(r=>btn('try'+r,r?'第 '+r+' 天':'无传闻','link'));
+ modal('同一条传闻，哪天传开？',`
+ <div class="row">${btn("regular","本局计划",fixed?"":"primary")}${btn("fixed","锁定前三天借据",fixed?"primary":"")}</div>
+ <p>「白帆钱庄的白贝快空了。」从${isles[cal.origin]}传出，沿两侧一天走一站。初始存款、日常开支、到期条款都不变。</p>
+ ${outcomes(paths,labels,timing.indexOf(game.rumor))}
+ <div class="hint">${unitsNote}</div>
+ <div class="inset">点日期试算。${fixed?"前三天优先长单，此后不再放贷，不筹款，不用手动指令。所有路线持有相同借据。":"沿用「"+plans[p]+"」经营，保留手动指令，执行不了就跳过。自动放贷会随现贝变化。"}</div>`);
+ on('fixed',()=>compare(true));on('regular',()=>compare());
+ timing.forEach((r,j)=>on('try'+r,()=>branch(r,paths[j],fixed)));
+}
+function branch(r,alt,fixed){
+ const p=fixed?2:game.p,m=fixed?fixedPortfolio():instructions();
+ const current=simulate(cal,p,m),result=report(alt);
+ const missed=alt.filter(d=>d.skipped.length).map(d=>'第 '+d.day+' 天'+d.skipped.join('、'));
+ modal('试算 · '+rumorTitle(r),`
+ ${outcomes([current,alt],['原来','改后'],1)}
+ <h3>改后 · ${stateName(result)}</h3>${bars(alt)}
+ <p class="hint">柱高表示收柜时还欠储户的取款。${missed.length?'跳过手动指令，原因是'+missed.join('，')+'。':'没有跳过手动指令。'}</p>
+ <p>${result.closed?'第 '+result.closed+' 天收柜时连续两天有欠付。':'钱庄经营到最后。'}${result.first?'首次欠付时净值 '+result.atFirst+' 枚。':''}期末未兑存款 ${result.unpaid} 枚。</p>
+ <p class="hint">${fixed?"两行均锁定前三天借据。":""}采用会用这条十二天的记录替换当前进度，之后可从任一天重做。</p>
+ <div class="actions">${btn('apply','采用这条路线','primary')}${btn('back','返回日期表')}</div>`);
+ on('back',()=>compare(fixed));
+ on('apply',()=>{game.p=p;game.rumor=r;game.moves=seq(days).map(i=>m[i]??null);game.pending=null;closePanel();refresh()});
+}
+function comparePlans(){
+ const paths=plans.map((_,p)=>simulate(cal,p));
+ modal('六种经营法 · '+rumorTitle(cal.rumor),`
+ ${outcomes(paths,plans,game.p)}
+ <p class="hint">从第一天开始，均不采用你的手动指令。青色是本局的自动计划。${unitsNote}</p>
+ <h3>谁在留钱，谁在等回款</h3>
+ <p>只留现贝不发贷。只贷短单最多贷 8 枚。优先长单先试贷 16 枚，不够时再试 8 枚。留足二十在此基础上要求贷完至少还有 20 枚。</p>
+ <p>最后两种也优先长单。遇到缺口时，分别尝试一次性拆借或每天转卖一张借据。其他经营法都不临时筹款。</p>
+ ${btn('switch','选计划重新开业','primary')}`);
+ on('switch',configure);
+}
+
+function configure(){
+ const select=(id,items)=>`<select id="${id}">${items.map(([v,label,on])=>`<option value="${v}" ${on?'selected':''}>${label}</option>`).join('')}</select>`;
+ modal('重新开业',`<p>确定后会覆盖当前进度。日历号决定四份存款、取款顺序、紧张分数门槛和日常开支。</p>
+ <label>日历号　<input type="number" id="seed" min="1" max="9999" step="1" value="${game.seed}"></label>
+ <label>传闻日　${select('rumor',timing.map(v=>[v,rumorTitle(v),game.rumor===v]))}</label>
+ <label>经营法　${select('plan',plans.map((label,i)=>[i,label,game.p===i]))}</label>
+ <p id="warning" class="alert"></p><div class="actions">${btn('begin','从第一天开始','primary')}${btn('save','下载账本')}</div>
+ <h3>三个示例</h3>
+ <div class="lineup">${btn('demo','302 号 · 柜台缺钱')}${btn('sale','230 号 · 转卖借据')}${btn('windfall','1564 号 · 借后再贷')}</div>
+ <p class="hint">302 号从第六天接手。230 号从第一天开始，按计划转卖借据，留意清算时还剩多少本金。1564 号刚借到钱，试试第六天要不要继续放贷。</p>`);
+ const restart=x=>{game=x;closePanel();refresh()};
+ on('begin',()=>{
+   const seed=$('seed').valueAsNumber;
+   if(!validSeed(seed)){$('warning').textContent='请输入 1 到 9999 之间的整数。';return}
+   restart(fresh(seed,Number($('rumor').value),Number($('plan').value),0));
+ });
+ on('windfall',()=>restart(fresh(1564,7,4,5)));on('demo',()=>restart(fresh()));on('sale',()=>restart(fresh(230,4,5,0)));on('save',exportBook);
+}
+function download(url,file){
+ const link=document.createElement('a');link.href=url;link.download=file;
+ document.body.appendChild(link);link.click();link.remove();
+}
+function exportBook(){
+ const content=JSON.stringify({version:1,cal,plan:plans[game.p],moves:game.moves,names,guilds,capital,log,
+   result:done?report(log):null},null,2);
+ const url=URL.createObjectURL(new Blob([content],{type:'application/json'}));
+ download(url,'bank-'+cal.seed+'.json');setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+function postcard(){
+ const r=report(log),image=surface(1440,1138),top=surface(BW,BH);
+ const snap=log.find(d=>d.start.gap)||log[cal.rumor?cal.rumor-1:0];
+ paint(top,snap,1.27);
+ const c=image.getContext('2d');c.imageSmoothingEnabled=false;
+ c.fillStyle='#fff0c5';c.fillRect(0,0,1440,1138);c.drawImage(top,0,0,1440,408);
+ function write(txt,x,y,size,color='#382536',align='left'){
+   c.font='bold '+size+'px sans-serif';c.fillStyle=color;c.textAlign=align;c.fillText(txt,x,y);
+ }
+ write('白帆钱庄',720,58,36,'#fff2a3','center');
+ write('第 '+snap.day+' 天   ·   柜中可付 '+(snap.start.ready+snap.income)+' 枚',720,385,30,'#fff5c9','center');
+ write('白帆钱庄   /   十二日清算单',56,501,48);
+ write('日历 '+cal.seed+'   ·   '+rumorTitle(cal.rumor),1374,498,32,'#885041','right');
+ write(stateName(r),56,586,46,'#08635b');
+ write('放贷 '+r.lent+' 枚   ·   最高欠付 '+r.peak+' 枚   ·   盈亏 '+signed(r.profit)+' 枚',1374,582,35,'#08635b','right');
+ const scale=205/Math.max(1,...log.flatMap(d=>[d.start.ask,d.start.ready+d.income]));
+ for(const d of log){
+   const x=51+112*(d.day-1),a=d.start.ready+d.income,b=d.start.ask;
+   for(const [v,col,j] of [[a,'#118779',0],[b,'#bc4326',1]]){
+     c.fillStyle=col;c.fillRect(x+j*44,911-v*scale,39,v*scale);
+     write(v,x+19+j*44,900-v*scale,24,col,'center');
+   }
+   write(pad(d.day),x+41,955,26,'#714543','center');
+ }
+ c.fillStyle='#855638';c.fillRect(39,911,1360,3);
+ write('每天可付现贝',54,663,29,'#118779');write('取款申请（含旧欠）',315,663,29,'#bc4326');
+ write('首次欠付   '+when(r.first)+'　 /　 停业   '+when(r.closed)+'　 /　 期末欠储户   '+r.unpaid+' 枚',54,1052,34);
+ download(image.toDataURL(),'bank-'+cal.seed+'-12.png');
+}
+on('help',()=>modal('经营十二天的白帆钱庄',`
+ <h3>让四位储户准时拿到钱</h3>
+ <p>点人名看取款缘由，点「看队伍」看谁先领钱。未兑的部分明天先付，连续两天收柜时都有欠付就停业。停业后只收回贷款、退还存款，到第十二天统一结清。</p>
+ <h3>现贝和借据</h3>
+ <p>开业时四人存钱，东家另投 6 枚。前七天每天可发一笔贷款。商户会准时还本付息，但没到期的借据不能直接交给储户。遇到缺口可向同行拆借一次，或把一张借据以本金的七五折卖掉。</p>
+ <h3>先试一次，再改一天</h3>
+ <p>示例从第六天接手。选一种处理方式，点「确认收柜」走一天，或点「走完十二天」保留今天的选择，之后按经营法自动决定。账簿里能回到过去任一天。</p>
+ <p>在「改传闻日」里点「锁定前三天借据」，看看同样的贷款能否赶上提款。两种对照都先试算，点采用才会替换进度。</p>
+ <p class="hint">虚构的简化模型，金额单位为白贝。可离线运行，浏览器允许时自动存档。</p>`));
+on('compare',compare);on('plans',comparePlans);on('journal',journal);on('new',configure);
+on('accounts',accounts);on('bills',bills);on('close',closePanel);
+useCanvas($('seal'));shell(26,26);
+restore();refresh();
+let lastTick=0;
+function animate(t){
+ if(!panel.open&&t-lastTick>72){paint($('art'),today,t/1000);lastTick=t}
+ requestAnimationFrame(animate);
+}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(animate);
+document.body.dataset.ready='yes';
+
+</script>
+</body>
+</html>

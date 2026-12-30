@@ -1,0 +1,622 @@
+{
+  "seeds": [
+    1501,
+    1628
+  ],
+  "calendars": 128,
+  "policyRumorDays": [
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "byPolicy": [
+    {
+      "name": "只留现贝",
+      "n": 896,
+      "anyDeferral": 0,
+      "positiveEquityAtFirst": 0,
+      "suspended": 0,
+      "profitableSuspensions": 0,
+      "depositLoss": 0,
+      "meanWait": 0,
+      "meanProfit": 0,
+      "meanLent": 0,
+      "borrowed": 0,
+      "sold": 0
+    },
+    {
+      "name": "只贷短单",
+      "n": 896,
+      "anyDeferral": 0,
+      "positiveEquityAtFirst": 0,
+      "suspended": 0,
+      "profitableSuspensions": 0,
+      "depositLoss": 0,
+      "meanWait": 0,
+      "meanProfit": 6.8761,
+      "meanLent": 55.0089,
+      "borrowed": 0,
+      "sold": 0
+    },
+    {
+      "name": "优先长单",
+      "n": 896,
+      "anyDeferral": 577,
+      "positiveEquityAtFirst": 577,
+      "suspended": 418,
+      "profitableSuspensions": 418,
+      "depositLoss": 0,
+      "meanWait": 22.1328,
+      "meanProfit": 14.0145,
+      "meanLent": 75.8304,
+      "borrowed": 0,
+      "sold": 0
+    },
+    {
+      "name": "留足二十",
+      "n": 896,
+      "anyDeferral": 319,
+      "positiveEquityAtFirst": 319,
+      "suspended": 236,
+      "profitableSuspensions": 236,
+      "depositLoss": 0,
+      "meanWait": 7.1373,
+      "meanProfit": 11.577,
+      "meanLent": 64.4018,
+      "borrowed": 0,
+      "sold": 0
+    },
+    {
+      "name": "长单加拆借",
+      "n": 896,
+      "anyDeferral": 140,
+      "positiveEquityAtFirst": 140,
+      "suspended": 71,
+      "profitableSuspensions": 71,
+      "depositLoss": 0,
+      "meanWait": 1.2444,
+      "meanProfit": 13.9799,
+      "meanLent": 82.7411,
+      "borrowed": 577,
+      "sold": 0
+    },
+    {
+      "name": "长单加转卖",
+      "n": 896,
+      "anyDeferral": 198,
+      "positiveEquityAtFirst": 182,
+      "suspended": 39,
+      "profitableSuspensions": 0,
+      "depositLoss": 2,
+      "meanWait": 2.0737,
+      "meanProfit": 8.2109,
+      "meanLent": 81.3036,
+      "borrowed": 0,
+      "sold": 577
+    }
+  ],
+  "vsLong": [
+    {
+      "name": "只留现贝",
+      "wait": {
+        "higher": 0,
+        "same": 319,
+        "lower": 577,
+        "meanDifference": -22.1328
+      },
+      "profit": {
+        "higher": 0,
+        "same": 0,
+        "lower": 896,
+        "meanDifference": -14.0145
+      },
+      "closed": {
+        "higher": 0,
+        "same": 478,
+        "lower": 418,
+        "meanDifference": -0.4665
+      }
+    },
+    {
+      "name": "只贷短单",
+      "wait": {
+        "higher": 0,
+        "same": 319,
+        "lower": 577,
+        "meanDifference": -22.1328
+      },
+      "profit": {
+        "higher": 0,
+        "same": 0,
+        "lower": 896,
+        "meanDifference": -7.1384
+      },
+      "closed": {
+        "higher": 0,
+        "same": 478,
+        "lower": 418,
+        "meanDifference": -0.4665
+      }
+    },
+    {
+      "name": "优先长单",
+      "wait": {
+        "higher": 0,
+        "same": 896,
+        "lower": 0,
+        "meanDifference": 0
+      },
+      "profit": {
+        "higher": 0,
+        "same": 896,
+        "lower": 0,
+        "meanDifference": 0
+      },
+      "closed": {
+        "higher": 0,
+        "same": 896,
+        "lower": 0,
+        "meanDifference": 0
+      }
+    },
+    {
+      "name": "留足二十",
+      "wait": {
+        "higher": 132,
+        "same": 349,
+        "lower": 415,
+        "meanDifference": -14.9955
+      },
+      "profit": {
+        "higher": 82,
+        "same": 64,
+        "lower": 750,
+        "meanDifference": -2.4375
+      },
+      "closed": {
+        "higher": 42,
+        "same": 630,
+        "lower": 224,
+        "meanDifference": -0.2031
+      }
+    },
+    {
+      "name": "长单加拆借",
+      "wait": {
+        "higher": 1,
+        "same": 319,
+        "lower": 576,
+        "meanDifference": -20.8884
+      },
+      "profit": {
+        "higher": 215,
+        "same": 342,
+        "lower": 339,
+        "meanDifference": -0.0346
+      },
+      "closed": {
+        "higher": 0,
+        "same": 549,
+        "lower": 347,
+        "meanDifference": -0.3873
+      }
+    },
+    {
+      "name": "长单加转卖",
+      "wait": {
+        "higher": 0,
+        "same": 319,
+        "lower": 577,
+        "meanDifference": -20.0592
+      },
+      "profit": {
+        "higher": 0,
+        "same": 320,
+        "lower": 576,
+        "meanDifference": -5.8036
+      },
+      "closed": {
+        "higher": 0,
+        "same": 517,
+        "lower": 379,
+        "meanDifference": -0.423
+      }
+    }
+  ],
+  "byTiming": [
+    {
+      "day": 0,
+      "long": {
+        "n": 128,
+        "anyDeferral": 24,
+        "positiveEquityAtFirst": 24,
+        "suspended": 18,
+        "profitableSuspensions": 18,
+        "depositLoss": 0,
+        "meanWait": 6.3438,
+        "meanProfit": 16.5078,
+        "meanLent": 89,
+        "borrowed": 0,
+        "sold": 0
+      },
+      "fixed": {
+        "n": 128,
+        "anyDeferral": 0,
+        "positiveEquityAtFirst": 0,
+        "suspended": 0,
+        "profitableSuspensions": 0,
+        "depositLoss": 0,
+        "meanWait": 0,
+        "meanProfit": 9,
+        "meanLent": 48,
+        "borrowed": 0,
+        "sold": 0
+      }
+    },
+    {
+      "day": 4,
+      "long": {
+        "n": 128,
+        "anyDeferral": 118,
+        "positiveEquityAtFirst": 118,
+        "suspended": 117,
+        "profitableSuspensions": 117,
+        "depositLoss": 0,
+        "meanWait": 44.3984,
+        "meanProfit": 9.6016,
+        "meanLent": 51.5,
+        "borrowed": 0,
+        "sold": 0
+      },
+      "fixed": {
+        "n": 128,
+        "anyDeferral": 118,
+        "positiveEquityAtFirst": 118,
+        "suspended": 117,
+        "profitableSuspensions": 117,
+        "depositLoss": 0,
+        "meanWait": 43.7422,
+        "meanProfit": 9,
+        "meanLent": 48,
+        "borrowed": 0,
+        "sold": 0
+      }
+    },
+    {
+      "day": 5,
+      "long": {
+        "n": 128,
+        "anyDeferral": 128,
+        "positiveEquityAtFirst": 128,
+        "suspended": 128,
+        "profitableSuspensions": 128,
+        "depositLoss": 0,
+        "meanWait": 58.6641,
+        "meanProfit": 11.4219,
+        "meanLent": 61.6875,
+        "borrowed": 0,
+        "sold": 0
+      },
+      "fixed": {
+        "n": 128,
+        "anyDeferral": 84,
+        "positiveEquityAtFirst": 84,
+        "suspended": 84,
+        "profitableSuspensions": 84,
+        "depositLoss": 0,
+        "meanWait": 12.6094,
+        "meanProfit": 9,
+        "meanLent": 48,
+        "borrowed": 0,
+        "sold": 0
+      }
+    },
+    {
+      "day": 6,
+      "long": {
+        "n": 128,
+        "anyDeferral": 76,
+        "positiveEquityAtFirst": 76,
+        "suspended": 50,
+        "profitableSuspensions": 50,
+        "depositLoss": 0,
+        "meanWait": 11.2422,
+        "meanProfit": 12.6406,
+        "meanLent": 69.3125,
+        "borrowed": 0,
+        "sold": 0
+      },
+      "fixed": {
+        "n": 128,
+        "anyDeferral": 0,
+        "positiveEquityAtFirst": 0,
+        "suspended": 0,
+        "profitableSuspensions": 0,
+        "depositLoss": 0,
+        "meanWait": 0,
+        "meanProfit": 9,
+        "meanLent": 48,
+        "borrowed": 0,
+        "sold": 0
+      }
+    },
+    {
+      "day": 7,
+      "long": {
+        "n": 128,
+        "anyDeferral": 78,
+        "positiveEquityAtFirst": 78,
+        "suspended": 35,
+        "profitableSuspensions": 35,
+        "depositLoss": 0,
+        "meanWait": 12.2031,
+        "meanProfit": 14.9141,
+        "meanLent": 81.3125,
+        "borrowed": 0,
+        "sold": 0
+      },
+      "fixed": {
+        "n": 128,
+        "anyDeferral": 0,
+        "positiveEquityAtFirst": 0,
+        "suspended": 0,
+        "profitableSuspensions": 0,
+        "depositLoss": 0,
+        "meanWait": 0,
+        "meanProfit": 9,
+        "meanLent": 48,
+        "borrowed": 0,
+        "sold": 0
+      }
+    },
+    {
+      "day": 8,
+      "long": {
+        "n": 128,
+        "anyDeferral": 91,
+        "positiveEquityAtFirst": 91,
+        "suspended": 52,
+        "profitableSuspensions": 52,
+        "depositLoss": 0,
+        "meanWait": 14.2109,
+        "meanProfit": 16.5078,
+        "meanLent": 89,
+        "borrowed": 0,
+        "sold": 0
+      },
+      "fixed": {
+        "n": 128,
+        "anyDeferral": 0,
+        "positiveEquityAtFirst": 0,
+        "suspended": 0,
+        "profitableSuspensions": 0,
+        "depositLoss": 0,
+        "meanWait": 0,
+        "meanProfit": 9,
+        "meanLent": 48,
+        "borrowed": 0,
+        "sold": 0
+      }
+    },
+    {
+      "day": 9,
+      "long": {
+        "n": 128,
+        "anyDeferral": 62,
+        "positiveEquityAtFirst": 62,
+        "suspended": 18,
+        "profitableSuspensions": 18,
+        "depositLoss": 0,
+        "meanWait": 7.8672,
+        "meanProfit": 16.5078,
+        "meanLent": 89,
+        "borrowed": 0,
+        "sold": 0
+      },
+      "fixed": {
+        "n": 128,
+        "anyDeferral": 0,
+        "positiveEquityAtFirst": 0,
+        "suspended": 0,
+        "profitableSuspensions": 0,
+        "depositLoss": 0,
+        "meanWait": 0,
+        "meanProfit": 9,
+        "meanLent": 48,
+        "borrowed": 0,
+        "sold": 0
+      }
+    },
+    {
+      "day": 10,
+      "long": {
+        "n": 128,
+        "anyDeferral": 24,
+        "positiveEquityAtFirst": 24,
+        "suspended": 18,
+        "profitableSuspensions": 18,
+        "depositLoss": 0,
+        "meanWait": 6.3438,
+        "meanProfit": 16.5078,
+        "meanLent": 89,
+        "borrowed": 0,
+        "sold": 0
+      },
+      "fixed": {
+        "n": 128,
+        "anyDeferral": 0,
+        "positiveEquityAtFirst": 0,
+        "suspended": 0,
+        "profitableSuspensions": 0,
+        "depositLoss": 0,
+        "meanWait": 0,
+        "meanProfit": 9,
+        "meanLent": 48,
+        "borrowed": 0,
+        "sold": 0
+      }
+    }
+  ],
+  "fixedClosedDay6Vs5": {
+    "higher": 0,
+    "same": 44,
+    "lower": 84,
+    "meanDifference": -0.6563
+  },
+  "examples": {
+    "ordinary": {
+      "first": 6,
+      "atFirst": 9,
+      "closed": 7,
+      "profit": 9,
+      "equity": 15,
+      "borrowed": 0,
+      "unpaid": 0,
+      "bankDue": 0,
+      "peak": 13,
+      "wait": 17,
+      "panic": 4,
+      "sales": 0,
+      "lent": 48,
+      "interest": 9,
+      "lost": 0,
+      "skipped": 0
+    },
+    "bridge": {
+      "first": 0,
+      "atFirst": null,
+      "closed": 0,
+      "profit": 10,
+      "equity": 16,
+      "borrowed": 6,
+      "unpaid": 0,
+      "bankDue": 0,
+      "peak": 0,
+      "wait": 0,
+      "panic": 4,
+      "sales": 0,
+      "lent": 64,
+      "interest": 12,
+      "lost": 0,
+      "skipped": 0
+    },
+    "sell": {
+      "first": 6,
+      "atFirst": 5,
+      "closed": 0,
+      "profit": 3,
+      "equity": 9,
+      "borrowed": 0,
+      "unpaid": 0,
+      "bankDue": 0,
+      "peak": 1,
+      "wait": 1,
+      "panic": 4,
+      "sales": 1,
+      "lent": 56,
+      "interest": 7,
+      "lost": 4,
+      "skipped": 0
+    },
+    "fixed5": {
+      "first": 6,
+      "atFirst": 9,
+      "closed": 7,
+      "profit": 9,
+      "equity": 15,
+      "borrowed": 0,
+      "unpaid": 0,
+      "bankDue": 0,
+      "peak": 13,
+      "wait": 17,
+      "panic": 4,
+      "sales": 0,
+      "lent": 48,
+      "interest": 9,
+      "lost": 0,
+      "skipped": 0
+    },
+    "fixed6": {
+      "first": 0,
+      "atFirst": null,
+      "closed": 0,
+      "profit": 9,
+      "equity": 15,
+      "borrowed": 0,
+      "unpaid": 0,
+      "bankDue": 0,
+      "peak": 0,
+      "wait": 0,
+      "panic": 4,
+      "sales": 0,
+      "lent": 48,
+      "interest": 9,
+      "lost": 0,
+      "skipped": 0
+    },
+    "depositorLoss": {
+      "first": 12,
+      "atFirst": -3,
+      "closed": 0,
+      "profit": -9,
+      "equity": -3,
+      "borrowed": 0,
+      "unpaid": 3,
+      "bankDue": 0,
+      "peak": 3,
+      "wait": 3,
+      "panic": 3,
+      "sales": 3,
+      "lent": 64,
+      "interest": 3,
+      "lost": 12,
+      "skipped": 0
+    },
+    "reinvest": {
+      "first": 8,
+      "atFirst": 13,
+      "closed": 0,
+      "profit": 16,
+      "equity": 22,
+      "borrowed": 5,
+      "unpaid": 0,
+      "bankDue": 0,
+      "peak": 5,
+      "wait": 5,
+      "panic": 4,
+      "sales": 0,
+      "lent": 96,
+      "interest": 18,
+      "lost": 0,
+      "skipped": 0
+    },
+    "pause": {
+      "first": 0,
+      "atFirst": null,
+      "closed": 0,
+      "profit": 13,
+      "equity": 19,
+      "borrowed": 5,
+      "unpaid": 0,
+      "bankDue": 0,
+      "peak": 0,
+      "wait": 0,
+      "panic": 4,
+      "sales": 0,
+      "lent": 80,
+      "interest": 15,
+      "lost": 0,
+      "skipped": 0
+    }
+  },
+  "verified": {
+    "paths": 7176,
+    "days": 86112,
+    "requests": 86484,
+    "loans": 31234
+  }
+}
