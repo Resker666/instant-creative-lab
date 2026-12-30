@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四岛清算所 · 黄昏海岸 19</title>
+<style>
+__STYLE__
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo"><canvas id="seal" width="52" height="52"></canvas><h1>四岛清算所</h1></div>
+<nav><button id="settings">海图</button><button id="mode">换航线</button><button id="journal">总账</button><button id="help" aria-label="玩法说明">?</button></nav>
+</header>
+<div class="layout">
+<section>
+<div class="board">
+<canvas id="art" width="540" height="356" aria-label="群岛债务航线"></canvas>
+<div id="pins"></div>
+</div>
+<div id="transport">
+<div class="spread"><b id="phase"></b><div id="ticks"></div></div>
+<div class="actions"><button id="prev">上轮</button><button id="play">逐轮看</button><button id="next">下轮</button><button id="end">看结算</button></div>
+</div>
+</section>
+<aside>
+<div class="spread"><h2>调拨救助金</h2><button id="reset" class="link">全部收回</button></div>
+<div class="spread" id="pot"></div>
+<div id="fund"></div>
+<p class="hint">用 ＋ 和 − 分配白贝。点「全给」可将六枚全部改派给一家。</p>
+<div id="result"></div>
+<div class="actions"><button id="search" class="primary">比较救助方案</button><button id="undo">撤销</button></div>
+</aside>
+</div>
+<article id="notice" aria-live="polite"></article>
+<footer><span id="state"></span><nav><button id="rules">清算规则</button><button id="study">航线对照</button><button id="card">结算图</button><button id="book">导出账本</button></nav></footer>
+</main>
+<dialog id="panel" aria-labelledby="title"><div class="bar"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div><div id="sheet"></div></dialog>
+<script>
+'use strict';
+__CODE__
+</script>
+</body>
+</html>

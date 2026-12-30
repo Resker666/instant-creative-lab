@@ -1,0 +1,525 @@
+{
+  "seeds": [
+    1701,
+    1828
+  ],
+  "calendars": 128,
+  "allocations": 210,
+  "summaries": {
+    "ring": {
+      "byPolicy": {
+        "none": {
+          "meanLoss": 19.5859,
+          "meanFailed": 3.4141,
+          "allFailed": 75,
+          "noLoss": 0
+        },
+        "source": {
+          "meanLoss": 7.6328,
+          "meanFailed": 1.6797,
+          "allFailed": 26,
+          "noLoss": 40
+        },
+        "one": {
+          "meanLoss": 4.7109,
+          "meanFailed": 0.7891,
+          "allFailed": 0,
+          "noLoss": 40
+        },
+        "best": {
+          "meanLoss": 4.2734,
+          "meanFailed": 0.7891,
+          "allFailed": 0,
+          "noLoss": 40
+        }
+      },
+      "splitStrictlyBetter": 36,
+      "sourceStrictlyWorse": 52,
+      "minimumMeanLossByBudget": [
+        19.5859,
+        15.9922,
+        13.0469,
+        10.1328,
+        7.4297,
+        5.7813,
+        4.2734
+      ]
+    },
+    "split": {
+      "byPolicy": {
+        "none": {
+          "meanLoss": 16.25,
+          "meanFailed": 2.6875,
+          "allFailed": 48,
+          "noLoss": 0
+        },
+        "source": {
+          "meanLoss": 5.7344,
+          "meanFailed": 1.25,
+          "allFailed": 10,
+          "noLoss": 40
+        },
+        "one": {
+          "meanLoss": 4.4922,
+          "meanFailed": 0.8281,
+          "allFailed": 0,
+          "noLoss": 40
+        },
+        "best": {
+          "meanLoss": 3.3047,
+          "meanFailed": 0.6875,
+          "allFailed": 0,
+          "noLoss": 40
+        }
+      },
+      "splitStrictlyBetter": 46,
+      "sourceStrictlyWorse": 39,
+      "minimumMeanLossByBudget": [
+        16.25,
+        11.8203,
+        8.6563,
+        7.0859,
+        5.3438,
+        4.3203,
+        3.3047
+      ]
+    },
+    "freeRing": {
+      "byPolicy": {
+        "none": {
+          "meanLoss": 4,
+          "meanFailed": 1.6328,
+          "allFailed": 0,
+          "noLoss": 0
+        },
+        "source": {
+          "meanLoss": 0.8203,
+          "meanFailed": 0.7891,
+          "allFailed": 0,
+          "noLoss": 62
+        },
+        "one": {
+          "meanLoss": 0.8203,
+          "meanFailed": 0.7891,
+          "allFailed": 0,
+          "noLoss": 62
+        },
+        "best": {
+          "meanLoss": 0.8203,
+          "meanFailed": 0.7891,
+          "allFailed": 0,
+          "noLoss": 62
+        }
+      },
+      "splitStrictlyBetter": 0,
+      "sourceStrictlyWorse": 0,
+      "minimumMeanLossByBudget": [
+        4,
+        3.3516,
+        2.8359,
+        2.2344,
+        1.6953,
+        1.2031,
+        0.8203
+      ]
+    },
+    "freeSplit": {
+      "byPolicy": {
+        "none": {
+          "meanLoss": 3.8594,
+          "meanFailed": 1.3906,
+          "allFailed": 0,
+          "noLoss": 0
+        },
+        "source": {
+          "meanLoss": 0.7734,
+          "meanFailed": 0.7344,
+          "allFailed": 0,
+          "noLoss": 62
+        },
+        "one": {
+          "meanLoss": 0.7734,
+          "meanFailed": 0.7344,
+          "allFailed": 0,
+          "noLoss": 62
+        },
+        "best": {
+          "meanLoss": 0.7734,
+          "meanFailed": 0.7344,
+          "allFailed": 0,
+          "noLoss": 62
+        }
+      },
+      "splitStrictlyBetter": 0,
+      "sourceStrictlyWorse": 0,
+      "minimumMeanLossByBudget": [
+        3.8594,
+        3.1953,
+        2.6406,
+        2.0625,
+        1.6016,
+        1.1953,
+        0.7734
+      ]
+    }
+  },
+  "comparisons": {
+    "splitVsRing": {
+      "lower": 69,
+      "same": 51,
+      "higher": 8,
+      "meanDifference": -3.3359
+    },
+    "splitVsRingOptimized": {
+      "lower": 59,
+      "same": 64,
+      "higher": 5,
+      "meanDifference": -0.9688
+    },
+    "freeVsFeeRing": {
+      "lower": 128,
+      "same": 0,
+      "higher": 0,
+      "meanDifference": -15.5859
+    },
+    "freeVsFeeSplit": {
+      "lower": 128,
+      "same": 0,
+      "higher": 0,
+      "meanDifference": -12.3906
+    },
+    "splitVsRingFree": {
+      "lower": 24,
+      "same": 98,
+      "higher": 6,
+      "meanDifference": -0.1406
+    }
+  },
+  "examples": [
+    {
+      "c": {
+        "seed": 8,
+        "net": 0,
+        "fee": 6,
+        "origin": 3,
+        "shock": 9,
+        "capital": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "assets": [
+          14,
+          14,
+          14,
+          5
+        ]
+      },
+      "loss": 25,
+      "failedAt": [
+        2,
+        3,
+        4,
+        1
+      ],
+      "home": [
+        6,
+        7,
+        7,
+        3
+      ],
+      "steps": 8,
+      "allToOneLoss": [
+        6,
+        11,
+        16,
+        19
+      ],
+      "best": 5,
+      "optimal": [
+        [
+          3,
+          0,
+          0,
+          3
+        ],
+        [
+          4,
+          0,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "c": {
+        "seed": 8,
+        "net": 1,
+        "fee": 6,
+        "origin": 3,
+        "shock": 9,
+        "capital": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "assets": [
+          14,
+          14,
+          14,
+          5
+        ]
+      },
+      "loss": 25,
+      "failedAt": [
+        2,
+        3,
+        4,
+        1
+      ],
+      "home": [
+        6,
+        7,
+        7,
+        3
+      ],
+      "steps": 7,
+      "allToOneLoss": [
+        6,
+        17,
+        15,
+        19
+      ],
+      "best": 4,
+      "optimal": [
+        [
+          1,
+          0,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "c": {
+        "seed": 3,
+        "net": 0,
+        "fee": 6,
+        "origin": 2,
+        "shock": 11,
+        "capital": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "assets": [
+          13,
+          14,
+          5,
+          17
+        ]
+      },
+      "loss": 23,
+      "failedAt": [
+        3,
+        4,
+        1,
+        2
+      ],
+      "home": [
+        7,
+        8,
+        3,
+        7
+      ],
+      "steps": 7,
+      "allToOneLoss": [
+        10,
+        14,
+        3,
+        6
+      ],
+      "best": 3,
+      "optimal": [
+        [
+          0,
+          0,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "c": {
+        "seed": 3,
+        "net": 1,
+        "fee": 6,
+        "origin": 2,
+        "shock": 11,
+        "capital": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "assets": [
+          13,
+          14,
+          5,
+          17
+        ]
+      },
+      "loss": 6,
+      "failedAt": [
+        0,
+        0,
+        1,
+        0
+      ],
+      "home": [
+        12,
+        12,
+        6,
+        12
+      ],
+      "steps": 2,
+      "allToOneLoss": [
+        6,
+        6,
+        3,
+        6
+      ],
+      "best": 3,
+      "optimal": [
+        [
+          0,
+          0,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "c": {
+        "seed": 52,
+        "net": 0,
+        "fee": 6,
+        "origin": 2,
+        "shock": 13,
+        "capital": [
+          5,
+          1,
+          5,
+          4
+        ],
+        "assets": [
+          17,
+          13,
+          4,
+          16
+        ]
+      },
+      "loss": 11,
+      "failedAt": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "home": [
+        12,
+        12,
+        5,
+        8
+      ],
+      "steps": 3,
+      "allToOneLoss": [
+        11,
+        11,
+        4,
+        7
+      ],
+      "best": 4,
+      "optimal": [
+        [
+          0,
+          0,
+          5,
+          1
+        ],
+        [
+          0,
+          0,
+          6,
+          0
+        ]
+      ]
+    },
+    {
+      "c": {
+        "seed": 52,
+        "net": 1,
+        "fee": 6,
+        "origin": 2,
+        "shock": 13,
+        "capital": [
+          5,
+          1,
+          5,
+          4
+        ],
+        "assets": [
+          17,
+          13,
+          4,
+          16
+        ]
+      },
+      "loss": 17,
+      "failedAt": [
+        0,
+        2,
+        1,
+        2
+      ],
+      "home": [
+        12,
+        8,
+        3,
+        8
+      ],
+      "steps": 4,
+      "allToOneLoss": [
+        17,
+        10,
+        4,
+        12
+      ],
+      "best": 4,
+      "optimal": [
+        [
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          1,
+          5,
+          0
+        ]
+      ]
+    }
+  ],
+  "verified": {
+    "cases": 107520,
+    "rounds": 301976,
+    "totalsChecked": 107520,
+    "extraShellTests": 258048,
+    "maxRounds": 11
+  }
+}
