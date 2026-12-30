@@ -1,0 +1,1312 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白贝集市 · 黄昏海岸 17</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#352537;--teal:#08655f;--gold:#ffcf6c;--muted:#765040;--cream:#fff1cc;--edge:#c49358}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#215162,transparent 75%),repeating-linear-gradient(135deg,#0f303b 0 3px,#113440 3px 6px);min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,"Noto Sans CJK SC","PingFang SC",sans-serif}
+main{max-width:1192px;margin:auto;padding:16px 20px 26px}
+header,nav,.bar,.logo,footer,.row,.spread,.lineup,.actions,.legend{display:flex;align-items:center;gap:10px}
+header,footer,.bar,.spread{justify-content:space-between}
+header,footer{color:var(--cream)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.caption{font-family:"Noto Serif CJK SC","Songti SC",serif;font-weight:900}
+h1{font-size:32px;letter-spacing:4px;text-shadow:0 3px #772f2c,0 5px #121c2c;line-height:1.35}
+h2{font-size:21px}
+h3{font-size:18px;margin:14px 0 6px;color:var(--teal)}
+p{line-height:1.75;margin:8px 0}
+b{font-weight:750}
+small,.small,footer{font-size:14px}
+canvas,img{image-rendering:pixelated;display:block}
+button,select,input{font:inherit;font-weight:700;color:inherit;border-radius:6px;border:2px solid var(--ink);background:#ffdf92;box-shadow:inset 0 2px #fff8d5,inset 0 -3px #db9856,0 2px var(--ink);cursor:pointer;padding:7px 14px;line-height:1.5}
+button:not(:disabled):hover{filter:brightness(1.06);transform:translateY(-1px)}
+button:not(:disabled):active{transform:translateY(2px)}
+:focus-visible{outline:3px solid #008bd3;outline-offset:2px}
+button:disabled{opacity:.63;cursor:default}
+nav button{font-size:15px;background:#204c54;color:#fff1cc;box-shadow:inset 0 1px #48737b,0 2px #091b26;border:1px solid #628282}
+#help{min-width:40px;color:var(--gold);font-weight:900}
+#clock{display:flex;gap:14px;align-items:center;white-space:nowrap}
+#clock strong{font-size:20px;color:var(--gold)}
+#clock div{display:flex;gap:3px}
+#clock i{width:9px;height:14px;background:#0d2b36;border-radius:1px;box-shadow:0 1px #58737c}
+#clock .passed{background:#64d3b8}
+#clock .today{background:var(--gold);box-shadow:inset 0 2px #fff1ac}
+#clock i:nth-child(10){height:20px;margin-top:-3px;border:1px solid #ffcd8e}
+.board,article,aside,dialog{border:3px solid #261c2a;box-shadow:0 4px #101a2a,0 0 0 1px #996444;border-radius:10px}
+.board{margin:15px 0 18px;background:#61302b;overflow:hidden}
+#quay{position:relative;overflow:hidden}
+#scene{width:100%}
+#caption span{position:absolute;bottom:3%;left:22.8%;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:clamp(14px,1.5vw,19px);font-weight:800;padding:3px 15px;color:#fff6c3;background:#16494b;border-radius:5px;border:2px solid var(--gold);outline:2px solid #401d2a;box-shadow:0 4px #311c28}
+#caption span:nth-child(2){left:50%;background:#592332}
+#caption span:last-child{left:77.2%;background:#87372b}
+#caption small{color:var(--gold);margin-right:8px;font-weight:600}
+#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;padding:8px;background:#54262a;border-top:3px solid #381c28;box-shadow:inset 0 3px #bf6035}
+#tabs button{display:grid;align-items:center;text-align:left;grid-template-columns:auto 1fr auto;gap:10px;color:var(--cream);background:#773f32;box-shadow:inset 0 2px #aa623b,inset 0 -3px #58242a,0 2px #301828;padding:6px 14px}
+#tabs img{width:45px}
+#tabs small{background:#52252b;border-radius:4px;padding:3px 8px;color:#ffd88c;font-size:13px}
+#tabs button[aria-pressed=true]{background:#ffdf9d;color:var(--ink);box-shadow:inset 0 -4px #de9045,inset 0 3px #fff9d0}
+#tabs [aria-pressed=true] small{background:#08635b;color:#fffce2}
+#desk{display:grid;grid-template-columns:1.38fr 1fr;gap:16px}
+article,aside,dialog{background:linear-gradient(100deg,#fff1c8,#fff7db 55%,#ffe8b7);box-shadow:inset 0 0 0 2px #d58e45,inset 0 0 0 5px #ffe2a3,0 4px #0b1d28;padding:18px 22px}
+article,aside{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+article{position:relative}
+.link{box-shadow:none;background:transparent;padding:3px 0;color:var(--teal);font-size:14px;font-weight:750;border:none;text-decoration:underline;text-underline-offset:4px}
+.pay{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pay button{padding:8px 1px 10px;background:#ffe3aa;box-shadow:inset 0 2px #fff6ce,inset 0 -3px #eab267,0 2px #9b583c;border-color:#aa7037;position:relative}
+.pay img{width:54px;margin:auto}
+.pay b{display:block;font-size:17px;margin:1px 0}
+.pay small{font-size:14px;color:#72422d;font-weight:600}
+.pay button:disabled{background:#e4d7bc;box-shadow:inset 0 -3px #c7b49c,0 2px #9a7757;border-color:#91765c;opacity:.85}
+.pay button:disabled img{filter:grayscale(.45)}
+.pay [aria-pressed=true],.active,.primary{color:#fff8cf;background:#09766a;border-color:#144743;box-shadow:inset 0 2px #3ca492,inset 0 -3px #09544c,0 2px #332b2f}
+.pay [aria-pressed=true] small{color:#ffeaaf}
+.pay [aria-pressed=true]::after{position:absolute;top:6px;right:8px;content:'✓';color:#175651;background:#ffdf89;border-radius:50%;width:22px;font-size:15px}
+.hint{color:var(--muted);font-size:14px;font-weight:550}
+.alert{color:#a33d24}
+.row,.lineup{flex-wrap:wrap}
+.lineup{gap:6px}
+.lineup button{font-size:14px;padding:6px 10px}
+.metric{color:var(--teal);font:bold 26px/1.2 ui-monospace,monospace}
+#sales{display:flex;gap:8px;justify-content:space-between}
+#sales div{flex:1;text-align:center;padding:5px 0 7px;border:1px solid #ddb26e;border-radius:4px;background:#f8deb0;color:var(--muted);font-size:14px}
+#sales b{display:block;font:800 21px/1.35 system-ui;color:var(--ink)}
+.actions{flex-wrap:wrap;gap:8px}
+.actions button{flex:auto;padding:9px 8px}
+.actions button:first-child{flex:2;font-size:17px}
+.actions .primary{background:#ad3923;border-color:#632132;box-shadow:inset 0 2px #e26a38,inset 0 -3px #8c2826,0 2px #461f28}
+footer{margin:18px 0 0;color:#b6d5cf}
+footer button{font-size:14px;padding:6px 12px}
+dialog{width:min(730px,95%);padding:0;color:var(--ink);max-height:91dvh;overflow:auto}
+dialog::backdrop{background:#081622b5}
+.bar{padding:12px 20px;background:#16484a;color:#ffebb9;position:sticky;z-index:1;top:0;border-bottom:3px solid #a76536}
+#close{font-size:23px;line-height:1;color:var(--ink);width:37px;height:36px;padding:0}
+#sheet{padding:16px 24px 24px}
+#sheet>h3:first-child{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 12px;font-variant-numeric:tabular-nums}
+td,th{padding:8px 4px;text-align:center;border-bottom:1px solid #dcba87}
+th{background:#f6d496}
+td:first-child,th:first-child{text-align:left;padding-left:9px}
+tr.mark{color:#075d51;background:#c9ecce;font-weight:700}
+.inset{background:#ffdf9e;border-left:4px solid #b0452b;padding:8px 12px;margin:10px 0;border-radius:4px}
+#sheet img{width:48px}
+#sheet .actions{margin-top:15px}
+#sheet .list{border-bottom:1px dashed #c59862;padding:8px 0}
+#sheet .row{margin:6px 0}
+.dates{display:grid;grid-template-columns:repeat(9,1fr);gap:6px;margin:8px 0}
+.dates button{padding:6px 0}
+select,input{background:#fff9da;padding:6px;box-shadow:none;max-width:100%}
+label{display:block;font-weight:bold;margin:10px 0}
+.legend{justify-content:center;flex-wrap:wrap;gap:15px;font-weight:800}
+svg{display:block;width:100%}
+@media(max-width:980px){
+ #clock i{width:5px}
+ #tabs button{padding:6px;gap:5px;font-size:14px}
+ #tabs img{width:32px}
+ #tabs small{padding:3px}
+ article,aside{padding:14px 16px;gap:10px}
+ #desk{gap:12px;grid-template-columns:1.28fr 1fr}
+ .pay{gap:6px}
+ .pay b{font-size:16px}
+ h2{font-size:19px}
+}
+@media(max-width:820px){
+ main{padding:10px}
+ .logo{gap:5px}
+ #logo{width:38px}
+ h1{font-size:24px}
+ nav{gap:5px}
+ nav button{padding:6px 9px;font-size:14px}
+ #clock div{display:none}
+ #tabs button{grid-template-columns:auto 1fr;justify-items:center;gap:2px}
+ #tabs img{grid-row:span 2;width:40px}
+ #tabs small{padding:1px 6px}
+ #desk{grid-template-columns:1fr}
+ #caption span{padding:2px 9px}
+ #caption small{font-size:12px}
+ .pay button{padding:5px 1px 8px}
+ .pay img{width:45px}
+ footer{flex-direction:column-reverse}
+}
+@media(max-width:590px){
+ body{font-size:14px}
+ main{padding:8px 6px}
+ h1{font-size:21px;letter-spacing:1px}
+ h2{font-size:17px}
+ header{gap:5px}
+ #logo{width:31px}
+ nav button{padding:4px 7px;font-size:13px}
+ #help{min-width:28px}
+ #clock{font-size:12px}
+ #clock strong{font-size:16px}
+ .board{margin:11px 0 13px}
+ #scene{width:138%;margin-left:-19%}
+ #caption span{left:13%;bottom:4%;font-size:12px;padding:1px 6px;outline-width:1px}
+ #caption small{display:none}
+ #caption span:last-child{left:87%}
+ #tabs{gap:3px;padding:5px 3px}
+ #tabs button{display:flex;flex-direction:column;padding:3px 0 6px;font-size:13px;gap:2px}
+ #tabs img{width:32px}
+ #tabs small{font-size:12px;font-weight:600}
+ .pay small,.link,.hint,footer{font-size:13px}
+ .pay img{width:40px}
+ .pay b{font-size:15px}
+ .pay [aria-pressed=true]::after{width:17px;font-size:11px;right:4px;top:3px}
+ article,aside{padding:12px 13px;gap:9px}
+ .bar{padding:9px 12px}
+ #sheet{padding:12px}
+ td,th{padding:7px 1px;font-size:12px}
+ td:first-child,th:first-child{padding-left:3px}
+ .dates{grid-template-columns:repeat(6,1fr)}
+ .spread{gap:5px;flex-wrap:wrap}
+ .lineup button{padding:6px}
+ .actions button:first-child{font-size:15px}
+}
+@media(max-width:370px){
+ #logo{display:none}
+ #tabs button{font-size:12px}
+ .pay b{font-size:14px}
+ .pay small{font-size:12px}
+ #clock span{display:none}
+ h2{font-size:16px}
+}
+
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="logo"><canvas width="52" height="52" id="logo"></canvas><h1>白贝集市</h1></div>
+<div id="clock"></div>
+<nav><button id="prices">牌价簿</button><button id="ledger">查总账</button><button id="help" aria-label="玩法说明">?</button></nav>
+</header>
+<section class="board" aria-label="码头集市">
+<div id="quay">
+<canvas id="scene" width="680" height="178"></canvas>
+<div id="caption" aria-live="polite"></div>
+</div>
+<div id="tabs"></div>
+</section>
+<div id="desk"></div>
+<footer>
+<span id="status"></span>
+<nav><button id="trace">追踪钱币</button><button id="loans">欠条</button><button id="compare">对照</button><button id="new">换日历</button></nav>
+</footer>
+</main>
+<dialog id="panel" aria-labelledby="title">
+<div class="bar"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
+<div id="sheet"></div>
+</dialog>
+<script>
+'use strict';
+// Small integer rasterizer for original pixel art. One grid cell is one source pixel.
+let ctx,randomState=7;
+const TAU=2*Math.PI,atTime=(t,n)=>Math.sin(t*n);
+function rnd(){randomState=(Math.imul(1664525,randomState)+1013904223)>>>0;return randomState/4294967296}
+const pick=a=>a[Math.floor(rnd()*a.length)];
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function dot(x,y,col,w=1){rect(x,y,w,w,col)}
+function line(x,y,u,v,col,w=1){
+ const n=Math.max(1,Math.abs(u-x),Math.abs(v-y));
+ for(let j=0;j<=n;j++)dot(x+(u-x)*j/n,y+(v-y)*j/n,col,w);
+}
+function poly(pts,col){
+ const ys=pts.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys);
+ for(let y=lo;y<hi;y++){
+   const xs=[];
+   for(let i=0;i<pts.length;i++){
+     const [x1,y1]=pts[i],[x2,y2]=pts[(i+1)%pts.length];
+     if((y1>y)!==(y2>y))xs.push(Math.round(x1+(x2-x1)*(y-y1)/(y2-y1)));
+   }
+   xs.sort((a,b)=>a-b);
+   for(let j=0;j<xs.length;j+=2)rect(xs[j],y,xs[j+1]-xs[j],1,col);
+ }
+}
+function oval(x,y,rx,ry,col){
+ for(let i=-ry;i<=ry;i++){
+   const dx=Math.round(rx*Math.sqrt(1-(i/(ry+.35))**2));
+   rect(x-dx,y+i,2*dx+1,1,col);
+ }
+}
+function placeAt(x,y,fn,flip=false){
+ ctx.save();ctx.translate(Math.round(x),Math.round(y));if(flip)ctx.scale(-1,1);fn();ctx.restore();
+}
+function halo(x,y,r,color){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r);
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');rect(x-r,y-r,r*2,r*2,g);
+}
+function stripe(y1,y2,colors,w=500){
+ const g=ctx.createLinearGradient(0,y1,0,y2);
+ colors.forEach((s,i)=>g.addColorStop(i/(colors.length-1),s));rect(0,y1,w,y2-y1,g);
+}
+function surface(w,h){
+ const a=document.createElement('canvas');
+ a.width=w;a.height=h;return a;
+}
+function useCanvas(a){
+ ctx=a.getContext('2d');ctx.imageSmoothingEnabled=false;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,a.width,a.height);
+}
+const dark='#301f38',shine='#fff1b5';
+const palettes=[
+ {hair:'#6d322f',gloss:'#b65436',shade:'#442235',coat:'#ee8926',coatHi:'#ffc64b',coatLo:'#b54c28',trim:'#db3e25',skin:'#ffbb82'},
+ {hair:'#a44624',gloss:'#ef913f',shade:'#652e28',coat:'#6d8883',coatHi:'#abc09a',coatLo:'#3a555d',trim:'#ac3828',skin:'#f9af70'},
+ {hair:'#333450',gloss:'#5a6380',shade:'#221e38',coat:'#216379',coatHi:'#47a394',coatLo:'#193954',trim:'#e69c36',skin:'#ffbc8d'},
+ {hair:'#44283d',gloss:'#865065',shade:'#281e35',coat:'#9e4061',coatHi:'#d4676c',coatLo:'#562c50',trim:'#F3B553',skin:'#db8b60'}
+];
+function gem(x,y,col){
+ poly([[x,y-5],[x+2,y-1],[x+5,y],[x+1,y+2],[x,y+5],[x-2,y+1],[x-5,y]],dark);
+ poly([[x,y-4],[x+1,y-1],[x+4,y],[x+1,y+1],[x,y+4],[x-1,y+1],[x-4,y],[x-1,y-1]],col);dot(x,y,'#ffffdc');
+}
+function hairLock(x,y,w,h,p){
+ oval(x,y,w,h,dark);oval(x,y,w-1,h-2,p.shade);
+ oval(x-1,y-1,w-2,h-3,p.hair);
+ line(x-w+2,y-1,x-w+3,y-3,p.gloss,2);rect(x-w+4,y-4,3,2,p.gloss);
+}
+function beanie(){
+ oval(55,30,34,26,dark);
+ oval(54,30,32,24,'#b34b28');oval(51,28,29,22,'#f38c21');
+ oval(49,25,25,19,'#ffb42c');
+ poly([[20,30],[26,17],[38,9],[51,7],[38,13],[29,23],[27,31]],'#ffe170');
+ for(let i=-3;i<=3;i++){
+   line(52+i*5,12+Math.abs(i)*2,52+i*9,32,'#ce6621',1);
+   line(52+i*5-1,12+Math.abs(i)*2,52+i*9-1,32,'#ffe277');
+ }
+ oval(48,6,9,6,dark);oval(48,6,7,5,'#df7629');oval(46,4,5,3,'#ffcf49');rect(43,2,5,2,shine);
+ poly([[18,32],[23,27],[48,23],[72,25],[88,32],[91,47],[86,49],[65,43],[36,43],[19,50],[16,47]],dark);
+ poly([[20,33],[24,29],[48,25],[71,27],[86,33],[89,46],[65,41],[35,41],[19,47]],'#e47b23');
+ poly([[20,33],[24,29],[48,25],[66,27],[73,32],[73,41],[54,39],[35,40],[19,46]],'#ffbf34');
+ for(let i=0;i<16;i++){
+   const x=21+i*4,y=Math.round(27+.008*(x-49)**2);
+   rect(x,y,2,10,i<12?'#f09a23':'#ba522c');rect(x+2,y,1,9,i<12?'#ffe164':'#ffae30');
+ }
+ line(23,29,46,25,shine);line(46,25,59,26,'#ffe073');
+ // Little enamel fish pin.
+ oval(73,35,8,5,dark);oval(73,35,6,3,'#fff4ca');dot(70,34,dark,2);
+ poly([[77,35],[84,30],[84,41]],dark);poly([[78,35],[83,32],[83,39]],'#f28555');
+}
+function cap(i,p){
+ if(!i)return beanie();
+ if(i===1){
+   for(let j=0;j<5;j++){
+     const x=25+j*14,y=23-Math.round(9*Math.sin(j*.77));
+     oval(x,y,13,11,dark);oval(x,y,11,9,'#dfaf7d');
+   }
+   for(let j=0;j<5;j++){
+     const x=25+j*14,y=21-Math.round(9*Math.sin(j*.77));
+     oval(x,y,11,8,'#ffe5ac');oval(x-2,y-2,7,5,'#fff8db');
+   }
+   poly([[20,24],[54,18],[85,23],[85,34],[51,29],[20,36]],dark);
+   poly([[22,25],[54,20],[83,24],[83,32],[51,27],[22,34]],'#ffeabd');
+   for(let j=0;j<7;j++)hairLock(26+j*9,35+Math.round(Math.cos(j)*3),8,9,p);
+   hairLock(34,44,7,8,p);hairLock(73,43,8,9,p);
+ }else if(i===2){
+   poly([[14,44],[19,18],[24,24],[37,9],[50,11],[56,2],[73,12],[81,10],[95,40],[81,56],[76,39],[67,50],[65,33],[46,50],[51,34],[28,50]],dark);
+   poly([[17,42],[21,23],[25,28],[39,12],[54,14],[57,6],[71,16],[80,13],[91,40],[82,51],[76,32],[69,45],[66,29],[50,45],[54,30],[26,48]],p.hair);
+   poly([[19,37],[25,27],[41,14],[48,16],[32,28],[41,26],[29,35]],p.gloss);
+   for(let j=0;j<4;j++)rect(44+5*j,19+j%2*2,3,3,p.gloss);
+   gem(79,34,'#ffca5b');gem(84,26,'#fff6b5');
+ }else{
+   oval(75,18,16,15,dark);oval(75,18,14,12,p.hair);oval(72,14,9,7,p.gloss);
+   poly([[17,39],[26,18],[45,9],[65,10],[84,22],[92,41],[76,32],[42,26]],dark);
+   poly([[19,37],[28,19],[45,11],[66,12],[83,23],[90,39],[75,30],[42,24]],'#1b817e');
+   line(26,25,49,13,'#8ed3ae',2);line(49,13,67,15,'#72c9a9',2);
+   poly([[17,54],[19,37],[35,24],[60,20],[81,31],[86,56],[68,40],[60,34],[44,44],[29,47],[21,57]],p.shade);
+   poly([[18,50],[23,36],[37,25],[57,23],[48,34],[30,43]],p.hair);
+   line(28,36,46,26,p.gloss,3);line(68,30,80,42,p.gloss,2);
+   for(let j=0;j<3;j++)gem(77+j*4,23+j*5,'#ffbd5f');
+ }
+}
+function eye(x,y,i,blink,expression){
+ placeAt(x,y,()=>{
+   const smile=expression==='happy',sad=expression==='sad';
+   line(-5,sad?-5:-7,4,sad?-9:-7,'#693033',2);
+   if(blink||smile){
+     line(-5,4,-2,smile?1:4,dark,2);rect(-1,smile?1:4,4,2,dark);line(2,smile?1:4,5,4,dark,2);
+   }else{
+     oval(0,3,5,6,ivorySkin(i));rect(-4,-2,8,11,dark);rect(-5,-1,10,7,dark);
+     rect(-6,-3,11,2,dark);rect(-2,5,5,3,['#994535','#677539','#33628a','#93574b'][i]);
+     dot(-3,-1,'#ffffff',3);dot(2,4,'#fffbe0',1);
+   }
+   rect(-7,11,12,3,i===3?'#bc5549':'#f27558');
+   if(i===1)for(let a=0;a<3;a++)dot(-5+4*a,10+a%2*3,'#a74a2d');
+   if(i===2){
+     line(-10,-6,9,-6,dark,2);line(-10,-6,-9,7,dark,2);line(-9,7,-5,11,dark,2);
+     rect(-4,11,10,2,dark);line(6,11,10,7,dark,2);rect(10,-6,2,14,dark);
+     line(5,-4,8,-1,'#fff4cf');
+   }
+ });
+}
+function ivorySkin(i){return i===3?'#ffc792':'#fff0cf'}
+function portrait(a,i,t=0,expression='calm'){
+ useCanvas(a);const p=palettes[i],blink=(t+i*.67)%4.37<.125&&t>.16;
+ randomState=27+i;
+ // Hood, collar and shoulders.
+ oval(54,51,39,39,dark);oval(54,52,37,36,p.shade);
+ for(let j=0;j<4;j++){
+   hairLock(23-(j%2)*3,49+8*j,9,13,p);hairLock(86+j%2*4,49+8*j,10,14,p);
+ }
+ poly([[6,136],[10,111],[17,98],[39,88],[72,88],[94,99],[102,110],[108,136]],dark);
+ poly([[9,136],[13,112],[18,101],[38,91],[74,91],[93,102],[99,112],[105,136]],p.coatLo);
+ poly([[10,136],[14,111],[20,101],[41,93],[74,94],[92,104],[94,136]],p.coat);
+ poly([[10,136],[14,111],[20,101],[39,94],[23,108],[18,136]],p.coatHi);
+ line(25,121,23,135,p.coatLo,2);line(86,119,89,135,dark,2);
+ rect(53,104,4,32,dark);rect(54,108,1,28,'#ffe281');
+ if(i===1){
+   for(let x of [27,78])rect(x,98,7,38,'#ffe4b2');
+   rect(27,114,57,22,'#fff1c5');line(27,115,83,115,'#e5ac6a',2);
+   for(let x of [31,78])dot(x,113,dark,3);
+ }else{
+   for(let j=0;j<2;j++){dot(60,118+j*11,dark,5);dot(61,118+j*11,'#ffd574',3)}
+   rect(70,119,14,3,p.coatLo);rect(71,118,12,2,p.coatHi);
+ }
+ // Scarf with folded tip.
+ poly([[32,87],[78,86],[85,99],[68,108],[82,134],[65,137],[51,111],[28,100]],dark);
+ poly([[34,87],[76,86],[82,97],[65,106],[78,131],[66,134],[53,109],[30,99]],p.trim);
+ line(38,96,62,104,'#ffad5d',2);line(64,122,71,119,'#ffe98c',2);
+ // Face and ears.
+ for(let x of [24,84]){oval(x,64,7,8,dark);oval(x,64,5,6,'#d97853');oval(x,64,3,4,'#9e493e')}
+ oval(54,60,31,31,dark);oval(54,60,29,29,'#ce6046');oval(52,60,27,27,p.skin);
+ oval(49,61,22,23,i===3?'#eea36e':'#ffcb90');
+ for(let j=0;j<2;j++)eye(41+26*j,57,i,blink,expression);
+ if(i===2)rect(52,57,6,2,dark);
+ rect(52,68,3,2,'#cd664a');dot(52,67,ivorySkin(i),2);
+ const smile=expression==='happy',sad=expression==='sad';
+ if(smile){oval(54,76,6,4,dark);rect(50,74,9,2,'#fff8db');rect(51,78,7,2,'#e4685b')}
+ else if(sad){rect(50,76,9,2,'#743138');dot(49,77,dark,2)}
+ else{rect(50,77,9,2,'#833537');dot(48,76,dark,2);dot(59,76,dark,2)}
+ if(i===0||i===3){
+   for(const x of [23,84]){
+     for(let n=0;n<(i===0?5:2);n++)hairLock(x+n%2*3-1,75+n*8,7,7,p);
+     if(i===0){rect(x-5,110,11,4,p.trim);oval(x,119,5,6,dark);oval(x,119,4,5,p.hair)}
+     else {line(x,70,x,77,'#ffcf73');gem(x,80,'#65d9bb')}
+   }
+ }
+ if(i===0){
+   poly([[19,56],[20,29],[83,28],[88,59],[75,50],[66,41],[64,52],[56,45],[42,51],[43,45],[31,55],[26,73]],p.shade);
+   poly([[25,53],[30,34],[65,34],[52,43],[45,47],[47,41],[34,51]],p.hair);
+   rect(33,44,5,2,p.gloss);
+ }
+ cap(i,p);
+ if(i===2)gem(36,109,'#ffe48c');
+ if(i===3)for(let x=20;x<88;x+=10)gem(x,130,'#ffb564');
+}
+function cloud(x,y,size,shade,mid,glow){
+ placeAt(x,y,()=>{
+   for(let j=0;j<8;j++){
+     const u=Math.floor((j-4)*size*.49),r=Math.round((.4+.4*rnd())*size),h=Math.round((.09+(.45-Math.abs(j-4)*.09)*rnd())*size);
+     oval(u,-h,r,h+1,glow);oval(u,-h-2,r,h+1,mid);
+     if(h>4)oval(u,-h-4,r-3,h,shade);
+   }
+   for(let j=0;j<12;j++)rect((rnd()-.5)*size*5,rnd()*7,size*rnd(),1,mid);
+ });
+}
+function ridge(base,high,tone){
+ let z=0;
+ for(let x=0;x<500;x++){
+   z=z*.91+(rnd()-.5)*2;
+   const h=high*(.7+.21*Math.sin(x*.044+base)+.18*Math.sin(x*.158+high)+.08*Math.sin(x*.278));
+   const top=Math.round(base-h+z);
+   rect(x,top,1,139-top,tone);
+ }
+}
+function shoreTree(x,y,h){
+ const size=Math.floor(h*.22);rect(x-1,y-h,2,h,'#372638');
+ for(let j=0;j<3;j++){
+   const w=Math.max(2,Math.floor(size*(1-j*.22))),top=y-h+Math.floor((2-j)*h*.24);
+   poly([[x,top],[x+w,top+Math.floor(h*.45)],[x-w,top+Math.floor(h*.45)]],'#253042');
+   poly([[x,top],[x+w,top+Math.floor(h*.45)],[x+1,top+Math.floor(h*.37)]],'#5a3e4b');
+ }
+}
+function hut(x,y,roof){
+ placeAt(x,y,()=>{
+   rect(-10,-11,21,12,'#b56d51');rect(4,-11,7,12,'#ffbb77');
+   rect(-12,-12,24,3,'#45223c');rect(-9,-15,20,3,roof);
+   rect(-6,-18,14,3,roof);rect(-6,-20,13,2,'#ff9e51');rect(-7,-21,3,6,dark);
+   poly([[4,-10],[8,-17],[12,-10]],'#ffbb77');
+   for(let u of [-7,0,7]){rect(u,-8,3,6,dark);rect(u,-7,2,3,shine)}
+   rect(-10,0,22,2,dark);
+ });
+}
+function tower(){
+ placeAt(88,124,()=>{
+   poly([[-12,0],[-7,-55],[7,-55],[12,0]],'#47253e');
+   for(let i=0;i<5;i++){
+     const y=-i*10-4,r=10-i;
+     rect(-r,y-10,r*2,11,i%2?'#8b2a38':'#ce886f');
+     rect(-r+5,y-10,r,11,i%2?'#cf3e2e':'#ffdaa0');
+     rect(r-3,y-10,4,11,i%2?'#ff7441':'#fff5b4');
+     if(i%2===0)rect(1,y-7,2,4,dark);
+   }
+   rect(-2,-12,5,9,dark);rect(-11,-56,23,4,dark);rect(-10,-57,21,1,'#ff9963');
+   for(let i=-10;i<=10;i+=4)rect(i,-61,1,5,dark);
+   rect(-10,-61,21,1,dark);rect(-6,-69,13,13,dark);
+   rect(-5,-68,11,10,'#ffa33f');rect(-3,-68,7,10,'#fff79f');
+   rect(-8,-70,17,2,dark);poly([[-8,-70],[0,-78],[9,-70]],'#952737');
+   line(1,-77,9,-70,'#ffac65');rect(0,-81,1,5,dark);
+   dot(0,-82,'#ffd778',2);
+   for(const a of [-3,4])rect(a,-69,1,12,'#8e5639');
+   halo(1,-63,18,'#ffb74398');
+ });
+}
+
+function sailboat(x,y,color){
+ placeAt(x,y,()=>{
+   line(-19,-1,16,-1,dark,2);
+   rect(-16,1,28,3,dark);rect(-12,4,20,1,dark);rect(-15,0,29,1,'#ffab58');
+   rect(-3,-35,1,34,dark);
+   poly([[-4,-30],[-4,-6],[-16,-4]],color);poly([[-1,-29],[15,-6],[-1,-5]],'#ffdb99');
+   poly([[-1,-28],[12,-6],[7,-6]],'#ed8b5c');
+   line(-3,-35,-11,-33,color,2);line(-3,-33,-8,-31,color,1);
+ });
+}
+
+const faces=new Map(),rooms=new Map();
+const younger=[
+ {hair:'#1f5361',gloss:'#38858a',shade:'#243046',coat:'#287b88',coatHi:'#5cc6b2',coatLo:'#1f485d',trim:'#c94c35',skin:'#ffc680'},
+ {hair:'#873434',gloss:'#b25442',shade:'#4b2938',coat:'#65925d',coatHi:'#b3cf6b',coatLo:'#335352',trim:'#e98a32',skin:'#ffbb83'},
+ {hair:'#44305e',gloss:'#71548b',shade:'#271f40',coat:'#90496b',coatHi:'#db6777',coatLo:'#592e56',trim:'#eaa843',skin:'#ffbb82'},
+ {hair:'#b7462d',gloss:'#de6737',shade:'#642538',coat:'#415f8d',coatHi:'#6a9ecc',coatLo:'#2a3762',trim:'#df8037',skin:'#ffa274'}
+];
+function crewFace(i,young,blink=false,smile=false){
+ const key=[i,young,blink,smile].join('/');
+ if(faces.has(key))return faces.get(key);
+ const a=surface(110,136),j=young?[2,3,0,1][i]:i,original=palettes[j];
+ palettes[j]=young?younger[i]:{...original,hair:'#958089',gloss:'#dfc7b4',shade:'#594353'};
+ portrait(a,j,blink?4.41-j*.67:1,smile?'happy':'calm');
+ palettes[j]=original;
+ if(!young){
+   for(const x of [28,73]){
+     line(x,69,x+5,70,'#b85648');line(x+1,72,x+5,73,'#d7795b');
+   }
+   rect(51,84,7,1,'#e0885a');
+ }else if(i===0){
+   // A sailor's cap with a little enamel anchor.
+   poly([[13,31],[10,15],[19,7],[41,2],[76,2],[95,9],[98,20],[89,32],[69,24],[45,26],[28,32]],dark);
+   poly([[14,27],[12,16],[21,9],[39,5],[73,4],[92,11],[96,18],[87,28],[71,20],[41,23],[28,29]],'#e5ac6a');
+   poly([[16,23],[14,15],[32,8],[72,5],[89,11],[92,17],[61,15],[31,18]],'#fff4cd');
+   poly([[15,25],[35,18],[67,15],[92,19],[89,27],[66,22],[41,24],[19,32]],'#18364b');
+   line(21,28,40,22,'#6aa5a1',2);
+   oval(57,16,10,10,dark);oval(57,16,8,8,'#247775');
+   oval(57,11,2,2,'#ffcf63');line(57,14,57,22,'#ffdb68',2);
+   line(51,17,57,22,'#ffce54',2);line(63,17,57,22,'#ffce54',2);rect(53,15,10,2,'#fff4a4');
+ }else if(i===1){
+   for(let k=0;k<4;k++)gem(22+k*6,26-k*3,'#fff29f');
+ }else if(i===2){
+   for(let k=0;k<2;k++){
+     oval(40+26*k,32,12,11,dark);oval(40+26*k,32,10,9,'#a55a38');
+     oval(40+26*k,32,8,7,'#42748b');line(35+26*k,32,40+26*k,27,'#b6f3df',2);
+   }
+ }else{
+   poly([[19,30],[27,23],[54,21],[84,25],[87,35],[53,29],[19,37]],'#247486');
+   gem(66,26,'#ffca56');
+ }
+ faces.set(key,a);return a;
+}
+
+// Prices are in whole units per standard parcel, one posted quote per tender.
+// Tokens are indivisible and each has a persistent serial number.
+const islands=['候潮岛','风车屿','松针岛','白帆港'],traders=['潮生','小满','北辰','南星'];
+const goods=['鲜鱼','蜜橘','茶叶','陶罐'],currency=['白贝','铜片','稻米'],units=['枚','片','袋'];
+const four=[0,1,2,3],three=[0,1,2],END=18,OPEN=4,TIDE=10,NOTES=3;
+const tides=['没有贝潮','四岛均分','只到候潮岛'];
+const sum=a=>a.reduce((t,x)=>t+x,0);
+const validSeed=s=>Number.isInteger(s)&&s>0&&s<10000;
+const validMove=m=>m===null||!!m&&four.includes(m.buyer)&&three.includes(m.unit);
+const amount=(k,n)=>n+' '+units[k]+(k===1?'铜':currency[k]);
+function rand(seed,d,n){
+ let x=(Math.imul(seed,95119)+Math.imul(d,231779)+Math.imul(n,145753))>>>0;
+ x=Math.imul(x^(x>>>16),0x7feb352d);
+ x=Math.imul(x^(x>>>15),0x846ca68b);
+ return ((x^(x>>>16))>>>0)/4294967296;
+}
+function want(seed,d,i){
+ return (i+1+Math.floor(rand(seed,d,i)*3))%4;
+}
+const copy=a=>a.map(row=>row.map(list=>list.slice()));
+const balances=a=>a.map(wallet=>wallet.map(pile=>pile.length));
+function starter(seed){
+ if(!validSeed(seed))throw Error('无效日历');
+ return four.map(i=>three.map(k=>Array.from({length:1+Math.floor(rand(seed,0,i*3+k)*6)},
+   (_,n)=>k+'-'+i+'-'+(n+1))));
+}
+function transfer(wallet,record,from,to,k,n,kind,issued=null){
+ if(n===0)return;
+ if(n>wallet[from][k].length)throw Error('付款超出持有量');
+ const ids=wallet[from][k].splice(0,n);
+ record.push({from,to,k,kind,issued,ids});
+}
+// All payments in the same phase leave their owners before any are credited.
+function settle(wallet,entries){
+ for(const e of entries)wallet[e.to][e.k].push(...e.ids);
+}
+function morning(seed,history,tide,mode='market'){
+ const day=history.length+1,last=history.at(-1);
+ if(!three.includes(tide)||day>END)throw Error('无效交易日');
+ const wallet=last?copy(last.wallet):starter(seed);
+ const price=last?last.next.slice():[2,2,2];
+ const issued=day===TIDE&&tide?48:0;
+ for(let j=0;j<issued;j++)wallet[tide===1?j%4:0][0].push('0-4-'+(j+1));
+ const loans=(last?.loans||[]).map(x=>({...x})),paid=[];
+ for(const a of loans){
+   if(a.closed)continue;
+   const qty=Math.min(a.left,wallet[a.buyer][a.k].length);
+   transfer(wallet,paid,a.buyer,a.seller,a.k,qty,'repay',a.day);
+   a.left-=qty;
+   if(!a.left||day===a.day+3)a.closed=day;
+ }
+ settle(wallet,paid);
+ const cash=balances(wallet),wants=four.map(i=>want(seed,day,i));
+ const prior=history.slice(-4);
+ const offers=four.map(i=>{
+   const scores=three.map(k=>{
+     const outlets=four.filter(j=>j!==i&&prior.some(d=>d.orders.some(o=>o.seller===j&&o.k===k&&o.down>0)));
+     const stock=Math.min(3,Math.floor(cash[i][k]/price[k]));
+     return {k,outlets,stock,points:2*outlets.length-stock,tie:rand(seed,day,40+i*3+k)};
+   });
+   const top=scores.slice().sort((a,b)=>b.points-a.points||b.tie-a.tie);
+   const accepts=day<OPEN||mode==='barter'?[]:mode==='shell'?[0]:top.slice(0,2).map(a=>a.k);
+   return {scores,accepts};
+ });
+ const orders=four.map(buyer=>{
+   const seller=wants[buyer],swap=wants[seller]===buyer;
+   const own=loans.filter(a=>a.buyer===buyer);
+   const options=three.map(k=>{
+     const have=cash[buyer][k],gap=Math.max(0,price[k]-have);
+     let reason='';
+     if(swap)reason='已直接互换';
+     else if(day<OPEN||mode==='barter')reason='只收实物';
+     else if(!offers[seller].accepts.includes(k))reason='摊主不收';
+     else if(gap>0){
+       if(gap>2)reason='差额超过 2';
+       else if(day>END-3)reason='已停赊';
+       else if(own.some(a=>a.left&&a.closed))reason='有坏账';
+       else if(own.some(a=>a.left))reason='旧账未清';
+       else if(loans.length>=NOTES)reason='担保已用完';
+     }
+     return {k,have,gap,reason,rate:have/price[k],tie:rand(seed,day,60+buyer*3+k)};
+   });
+   const best=options.filter(x=>!x.reason&&!x.gap).sort((a,b)=>b.rate-a.rate||b.tie-a.tie)[0];
+   return {buyer,seller,swap,options,auto:best?.k??null};
+ });
+ return {day,issued,mode,wants,price,loans,paid,wallet,cash,offers,orders};
+}
+function suggest(morning){
+ // One guarantee per day at most. Do not borrow if a cash sale was possible.
+ const candidates=morning.orders.filter(o=>o.auto===null&&!o.swap)
+   .flatMap(o=>o.options.filter(a=>!a.reason&&a.gap).map(a=>({buyer:o.buyer,...a})));
+ const pick=candidates.sort((a,b)=>a.gap-b.gap||b.tie-a.tie)[0];
+ return pick?{buyer:pick.buyer,unit:pick.k}:null;
+}
+function closeMarket(start,move=null){
+ if(!validMove(move))throw Error('无效指令');
+ const {price,day}=start,wallet=copy(start.wallet),loans=start.loans.map(x=>({...x})),sales=[];
+ let skipped='';
+ const orders=start.orders.map(o=>{
+   const {buyer,seller}=o;
+   let k=o.auto,manual=false;
+   if(move?.buyer===buyer){
+     const choice=o.options[move.unit];
+     if(choice.reason)skipped=choice.reason;
+     else{k=move.unit;manual=true}
+   }
+   const debt=k===null?0:o.options[k].gap;
+   const down=k===null?0:price[k]-debt;
+   if(k!==null)transfer(wallet,sales,buyer,seller,k,down,'buy',day);
+   if(debt)loans.push({buyer,seller,day,k,debt,left:debt,closed:null});
+   return {...o,k,manual,down,debt,ok:o.swap||k!==null};
+ });
+ settle(wallet,sales);
+ const volume=three.map(k=>orders.filter(o=>o.k===k).length);
+ const short=three.map(k=>orders.some(o=>!o.swap&&start.offers[o.seller].accepts.includes(k)&&o.options[k].gap>0));
+ const next=three.map(k=>volume[k]>=2?Math.min(9,price[k]+1):
+   !volume[k]&&short[k]?Math.max(1,price[k]-1):price[k]);
+ return {...start,wallet,orders,loans,sales,move,skipped,volume,short,next,
+    success:orders.filter(o=>o.ok).length,swaps:orders.filter(o=>o.swap).length};
+}
+function run(seed,{tide=1,mode='market',moves=[],end=END}={}){
+ if(!validSeed(seed)||!three.includes(tide)||!Number.isInteger(end)||end<0||end>END)throw Error('日历参数错误');
+ const log=[];
+ for(let j=0;j<end;j++){
+   const start=morning(seed,log,tide,mode);
+   const move=j<moves.length?moves[j]:mode==='credit'?suggest(start):null;
+   log.push(closeMarket(start,move));
+ }
+ return log;
+}
+function stats(log){
+ const orders=log.flatMap(l=>l.orders),loans=log.at(-1)?.loans||[];
+ const flow=three.map(k=>orders.filter(o=>o.k===k).length);
+ const trail=new Set(),reuse=[0,0,0];
+ for(const d of log)for(const e of [...d.paid,...d.sales]){
+   for(const id of e.ids){
+     if(trail.has(id)&&e.kind==='buy')reuse[e.k]++;
+     trail.add(id);
+   }
+ }
+ return {success:orders.filter(o=>o.ok).length,swaps:orders.filter(o=>o.swap).length,flow,reuse,
+   issued:sum(log.map(d=>d.issued)),loans:loans.length,settled:loans.filter(a=>!a.left).length,
+   writtenOff:three.map(k=>sum(loans.filter(a=>a.closed&&a.k===k).map(a=>a.left))),
+   outstanding:three.map(k=>sum(loans.filter(a=>!a.closed&&a.k===k).map(a=>a.left))),
+   bad:loans.filter(a=>a.closed&&a.left>0).length,missed:log.filter(d=>d.skipped).length};
+}
+function circuit(log,id){
+ const steps=[];
+ for(const d of log)for(const e of [...d.paid,...d.sales]){
+   if(e.ids.includes(id))steps.push({day:d.day,kind:e.kind,from:e.from,to:e.to,issued:e.issued});
+ }
+ return steps;
+}
+function comparisons(seed,moves,tide,end=END){
+ return [run(seed,{tide,moves,end}),run(seed,{tide:0,end}),run(seed,{tide:1,end}),
+   run(seed,{tide:2,end}),run(seed,{mode:'credit',tide,end}),
+   run(seed,{mode:'barter',tide,end}),run(seed,{mode:'shell',tide,end})];
+}
+
+// Cached waterfront, striped market awnings and a moving brass balance.
+const W=680,H=178;
+function shrubs(x,y){
+ for(let j=0;j<20;j++){
+   const u=x+rnd()*23,v=y+rnd()*7;
+   oval(u,v,6,5,'#18574a');oval(u-1,v-1,5,4,'#388038');oval(u-2,v-3,4,2,'#8dae36');
+   rect(u-2,v-5,3,1,'#c6d960');
+ }
+}
+function villa(x,y,w,h,roof){
+ const top=y-h;
+ rect(x,top,w,h,'#e79956');rect(x+8,top,w-8,h,'#ffebae');
+ for(let j=0;j<4;j++){
+   const pad=4-j*3;
+   rect(x-pad,top-j*3,w+2*pad,3,roof);rect(x-pad,top-j*3,w+pad*2,1,'#ffac55');
+ }
+ for(let j=0;j<Math.floor(w/10);j++){
+   rect(x+4+j*10,top+6,4,7,'#3e4151');rect(x+5+j*10,top+7,2,5,'#147784');
+ }
+ rect(x+w-12,top-14,5,8,'#be734a');rect(x+w-12,top-14,7,2,'#633139');
+}
+function coast(){
+ const a=surface(W,H);useCanvas(a);randomState=942;
+ stripe(0,92,['#138ac5','#41c9e0','#93eae2','#ffe3a9'],W);
+ halo(416,45,50,'#fff3aa98');
+ for(const [x,y,z] of [[33,44,30],[213,37,24],[270,48,11],[412,29,18],[519,39,26],[664,50,22]]){
+   cloud(x,y,z,'#ffffdf','#ffe6b6','#f7c28b');
+ }
+ for(let n=0;n<24;n++)rect(135+rnd()*400,25+rnd()*32,5+rnd()*35,1,'#fff4ba88');
+ for(let j=0;j<3;j++){
+   let v=0;
+   for(let x=0;x<W;x++){
+     v=.85*v+(rnd()-.5)*2;
+     const h=63+j*9+Math.sin(x*.046+j)*6+Math.sin(x*.092+j)*4+v;
+     rect(x,h,1,92-h,['#71bec1','#548da3','#31698a'][j]);
+   }
+ }
+ stripe(88,H,['#2b9cb5','#2bcbbd','#14849c','#174768'],W);
+ for(let j=0;j<940;j++){
+   const x=rnd()*W,y=88+rnd()*58;
+   rect(x,y,rnd()*10,1,pick(['#01698c77','#90ffdf9a','#fff5c280']));
+ }
+ for(const flip of [false,true])placeAt(flip?W:0,0,()=>{
+   poly([[69,113],[117,52],[190,68],[237,83],[268,99],[233,103]],'#684d48');
+   for(let j=0;j<18;j++)rect(67+8*j,96,70+rnd()*8,3,'#ffc475');
+   for(let j=0;j<6;j++)shrubs(66+25*j,68+j*2);
+   for(let j=0;j<6;j++)villa(80+26*j,78+j*2,23,16+rnd()*9,'#dd4b31');
+   for(let j=0;j<6;j++)villa(90+26*j,96,28,14+rnd()*12,j%2?'#1f7279':'#c43c2e');
+   for(let j=0;j<8;j++)shrubs(43+25*j,94);
+   for(let j=0;j<75;j++)rect(99+rnd()*152,104+5*rnd(),7*rnd(),1,'#fffbda');
+ },flip);
+ placeAt(187,7,()=>{ctx.scale(.68,.68);tower()});
+ for(const x of [190,255,416,462,492]){
+   rect(x,102,5,23,'#764633');rect(x-1,102,7,3,'#482a34');rect(x,105,2,14,'#fcac5b');
+ }
+ for(const flip of [false,true])placeAt(flip?W:0,0,()=>{
+   rect(0,29,105,123,'#2c2031');
+   for(let j=0;j<7;j++){
+     rect(j*15,32,13,97,'#5a2e31');rect(j*15,32,3,101,'#804031');
+   }
+   for(const x of [0,87]){
+     rect(x,0,21,145,'#321f30');rect(x+2,3,17,142,'#9c4830');rect(x+5,3,3,142,'#cd6d34');rect(x+16,5,2,125,'#572332');
+     for(let j=0;j<4;j++)rect(x-1,43+3*j,23,2,'#efaa51');
+   }
+   for(let j=0;j<3;j++){
+     const x=23+20*j;
+     rect(x,20,1,50,'#d68339');
+     for(let k=0;k<6;k++){
+       const u=x+(k%2===0?-3:3);
+       oval(u,45+6*k,4,6,'#352039');oval(u,45+6*k,3,5,j===1?'#eeae56':'#d64621');rect(u-2,44+6*k,2,2,shine);
+     }
+     for(let k=0;k<5;k++)line(x,48,x-10+4*k,24,'#92ab43',2);
+   }
+   // Striped scalloped canopy with rope seam.
+   rect(0,18,202,10,'#542736');
+   for(let j=0;j<8;j++){
+     const x=j*26-9;
+     const c=j%2?'#fff2be':flip?'#15837e':'#d93625';
+     const c2=j%2?'#e8ad6e':flip?'#135957':'#982633';
+     oval(x+13,24,13,12,'#572238');oval(x+13,23,12,11,c2);oval(x+13,21,12,10,c);
+     poly([[x,22],[x+13,-1],[x+39,-1],[x+26,22]],c);
+     line(x,22,x+13,0,c2,2);line(x+5,22,x+16,1,'#fff2aa50',3);
+     rect(x,20,26,2,c2);rect(x,22,26,1,'#ffce71');
+   }
+   for(let j=0;j<7;j++)shrubs(12+j*10,101+j*2);
+ },flip);
+ // Bunting strung across the bay.
+ for(let x=165;x<515;x++){
+   const y=Math.round(-5+26*Math.cos((x-340)*.009));
+   dot(x,y,'#553336');
+   if(x%18===0){
+     poly([[x-6,y+1],[x+7,y+1],[x+1,y+13]],'#593339');
+     poly([[x-6,y],[x+6,y],[x,y+11]],pick(['#ff9f20','#f84a28','#ffffcd','#26a77c']));
+   }
+ }
+ rooms.set('bay',a);return a;
+}
+function counter(){
+ if(rooms.has('desk'))return rooms.get('desk');
+ const desk=surface(W,H);useCanvas(desk);randomState=772;
+ rect(0,132,W,H-132,'#452135');
+ for(let j=0;j<5;j++){
+   rect(0,134+j*9,W,8,'#a25332');rect(0,134+j*9,W,1,'#ffa350');
+   for(let z=0;z<140;z++)rect(rnd()*W,135+j*9+rnd()*6,2+rnd()*19,1,pick(['#ffba5b66','#69302b88']));
+ }
+ poly([[217,136],[463,136],[489,178],[192,178]],'#a02a2b');
+ for(const flip of [false,true])placeAt(flip?W:0,0,()=>{
+   line(223,137,201,177,'#ffb346',2);line(236,137,214,177,'#ffb346');
+   for(let j=0;j<6;j++)gem(228-j*4,139+7*j,'#ffc54a');
+   oval(55,158,71,10,'#552438');
+   rect(0,121,99,42,dark);
+   for(let j=0;j<3;j++){
+     rect(0,124+j*12,97,10,'#8b412c');rect(0,123+j*12,97,3,'#e78c39');
+     rect(39,128+j*12,48,1,'#b65b27');
+   }
+   for(let j=0;j<2;j++)for(let z=0;z<4;z++){
+     const k=flip?2:1;
+     ctx.drawImage(item(k),-13+22*z+j*6,77+20*j+Math.cos(z)*3,40,40);
+   }
+   rect(0,133,98,5,'#54232d');rect(0,134,99,2,'#ffb042');
+   rect(84,130,7,31,'#e17c39');rect(85,135,2,23,'#ffa444');
+   if(flip){
+     ctx.drawImage(item(3),52,109,66,66);ctx.drawImage(item(3),94,128,45,45);
+   }else{
+     for(let j=0;j<4;j++)ctx.drawImage(item(0),-14+j*27,119+j*4,55,55);
+   }
+ },flip);
+ rooms.set('desk',desk);return desk;
+}
+function scaleStand(t,o){
+ const tilt=Math.sin(t*1.5)*2.4+(o.ok?0:5);
+ const shade='#713529',gold='#eba63c',light='#ffdd75';
+ const plate=(cx,dy,k)=>{
+   const y=50+dy;
+   for(const side of [-1,1]){
+     line(cx,y,cx+side*38,y+68,dark,2);line(cx,y+1,cx+side*38,y+68,light);
+   }
+   oval(cx,y+68,40,7,dark);oval(cx,y+67,39,6,'#c37a25');
+   if(k===null){
+     for(let j=-2;j<=2;j++)rect(cx-2,y+48+4*j,5,3,shine);
+   }else{
+     const pic=item(k);
+     ctx.drawImage(pic,cx-24,Math.round(y+20),48,48);
+   }
+   poly([[cx-40,y+67],[cx+40,y+67],[cx+23,y+83],[cx-22,y+83]],dark);
+   poly([[cx-37,y+68],[cx+37,y+68],[cx+21,y+81],[cx-21,y+81]],'#ad4e20');
+   poly([[cx-34,y+69],[cx+34,y+69],[cx+21,y+78],[cx-21,y+78]],gold);
+   rect(cx-37,y+68,74,2,light);rect(cx-21,y+78,42,2,shade);
+   for(const j of [-28,26]){
+     oval(cx+j,y+68,3,3,dark);dot(cx+j-1,y+67,light,2);
+   }
+ };
+ oval(340,153,38,6,'#512238');
+ rect(333,48,15,103,dark);rect(335,50,11,100,'#ac5020');rect(337,51,5,96,light);
+ for(const y of [74,123,135]){
+   rect(330,y,21,6,dark);rect(331,y+1,19,3,gold);rect(331,y+1,18,1,light);
+ }
+ for(let j=0;j<3;j++){
+   const w=10+j*10,y=138+j*5;
+   rect(339-w,y,3+w*2,7,dark);rect(341-w,y+1,w*2-1,4,gold);rect(341-w,y+1,w*2-1,1,light);
+ }
+ plate(272,tilt,o.swap?o.buyer:o.k===null?null:4+o.k);
+ plate(408,-tilt,o.seller);
+ line(267,46+tilt,409,46-tilt,dark,7);line(268,47+tilt,410,47-tilt,gold,4);
+ line(269,47+tilt,411,47-tilt,light,1);
+ for(const [x,h] of [[272,tilt],[408,-tilt]]){
+   oval(x,50+h,5,5,dark);oval(x,49+h,4,4,gold);dot(x-1,47+h,shine,2);
+ }
+ coin(340,47,14);goldGlint(335,35);
+}
+function scene(canvas,order,t){
+ const bg=rooms.get('bay')||coast(),desk=counter();
+ const left=crewFace(order.buyer,true,t%4.4<.13,false);
+ const right=crewFace(order.seller,true,(t+1)%4.6<.12,order.ok&&t%6>3.8);
+ useCanvas(canvas);ctx.drawImage(bg,0,0);randomState=43;
+ for(let j=0;j<130;j++){
+   const x=164+rnd()*325,y=105+rnd()*26;
+   if(Math.sin(t*2+j)>.2)rect(x+Math.cos(j+t)*3,y,rnd()*8,1,'#f6ffc3');
+ }
+ sailboat(377+12*Math.cos(t*.35),119+Math.cos(t*2),'#fc4526');
+ for(let j=0;j<5;j++){
+   const x=222+j*14+Math.round(4*Math.sin(t*.7)),y=29+Math.round(7*Math.cos(j*4)),a=2+Math.round(Math.sin(3*t+j)*2);
+   line(x-4,y-a,x,y,'#234361');line(x,y,x+4,y-a,'#234361');
+ }
+ ctx.drawImage(left,101,31+Math.round(Math.sin(t*1.8)),108,134);
+ ctx.drawImage(right,471,31+Math.round(Math.cos(t*1.8)),108,134);
+ ctx.drawImage(desk,0,0);scaleStand(t,order);
+}
+
+// Small sprites use a 52px transparent canvas. Goods 0..3, tenders 4..6.
+const sprites=new Map();
+function shell(x,y){
+ placeAt(x,y,()=>{
+   const hull=[[-17,8],[-22,-6],[-20,-12],[-15,-15],[-10,-16],[-7,-19],[0,-21],[7,-19],[11,-16],[16,-15],[21,-11],[23,-6],[19,5],[9,16],[10,20],[-9,20],[-8,16]];
+   const outline=(pts,c)=>pts.forEach(([a,b],j)=>line(a,b,...pts[(j+1)%pts.length],c,1));
+   poly(hull,'#ce6242');outline(hull,'#512533');
+   for(let j=0;j<8;j++){
+     const a=-1.05+j*.294,xy=(r,v)=>[r*Math.sin(v),16-r*Math.cos(v)];
+     const edge=xy(34-Math.abs(a)*6,a);
+     const w=xy(33-Math.abs(a)*6,a+.108),e=xy(33-Math.abs(a)*6,a-.108);
+     poly([[-1,17],e,edge,w,[2,17]],'#ffab78');
+     poly([[0,16],e,edge,xy(31-Math.abs(a)*6,a+.059)],'#ffe6ae');
+     line(-.5,14,...edge,'#fffbd8',2);
+     line(0,15,...w,'#d55541');
+   }
+   rect(-6,16,14,3,'#f78957');rect(-4,16,9,2,'#ffecc3');
+ });
+}
+function coin(x,y,r){
+ oval(x,y+2,r,r,dark);oval(x,y+1,r-1,r,'#9f4326');oval(x,y,r,r,dark);
+ oval(x,y,r-1,r-1,'#ffbd38');oval(x,y,r-3,r-3,'#b4531f');
+ oval(x,y+1,r-4,r-4,'#ef8220');
+ rect(x-4,y-4,9,9,'#ffce60');rect(x-3,y-3,7,7,'#652537');rect(x-2,y-2,5,4,dark);
+ for(let j=0;j<8;j++){
+   const a=j*TAU/8;
+   rect(x+(r-5)*Math.cos(a)-1,y+(r-5)*Math.sin(a)-1,2,2,'#fff28c');
+ }
+ rect(x-6,y-r+1,10,1,'#fff6ae');
+}
+function lemon(x,y,r){
+ oval(x,y,r,r,dark);oval(x,y,r-1,r-1,'#e7561c');oval(x-1,y-2,r-2,r-3,'#ff9d19');
+ oval(x-3,y-3,2,1,'#ffdc4c');dot(x-5,y-4,'#fff6a3',2);
+ rect(x-2,y-r+1,4,2,'#79342a');
+ poly([[x-1,y-r+2],[x+1,y-r-4],[x+11,y-r-5],[x+8,y-r]],'#275231');
+ poly([[x+1,y-r],[x+3,y-r-4],[x+9,y-r-4]],'#87c338');
+}
+function leaf(x,y,dx,dy,shade){
+ const points=[[x,y],[x+dx*.4-dy*.27,y+dy*.4+dx*.27],[x+dx,y+dy],[x+dx*.58+dy*.23,y+dy*.58-dx*.23]];
+ poly(points,'#1b543c');
+ poly(points.slice(0,3),shade);line(x,y,x+dx*.77,y+dy*.77,'#c4d750');
+}
+function item(k){
+ if(sprites.has(k))return sprites.get(k);
+ const a=surface(52,52),prev=ctx;useCanvas(a);
+ switch(k){
+ case 0:
+   poly([[7,7],[21,14],[16,22],[3,25],[9,16]],dark);
+   poly([[8,10],[19,15],[15,20],[6,23],[11,16]],'#3691a7');
+   poly([[12,19],[19,14],[27,15],[33,9],[37,10],[36,17],[44,24],[48,32],[46,40],[40,43],[29,40],[19,34],[10,23]],dark);
+   poly([[14,20],[20,15],[30,18],[41,24],[46,33],[44,39],[34,41],[24,36],[15,28]],'#1e6885');
+   poly([[14,20],[22,21],[37,29],[43,38],[37,41],[26,36],[19,32]],'#77ded2');
+   poly([[16,25],[28,32],[43,38],[36,41],[25,36]],'#fff3c8');
+   poly([[28,30],[36,25],[45,30],[46,37],[42,40],[34,38]],'#e8bd81');
+   oval(39,32,3,3,dark);dot(39,30,'#fff',2);
+   line(44,37,47,36,dark);line(17,18,24,21,'#baffdd',2);
+   poly([[29,27],[19,28],[20,34]],'#163b69');
+   for(const x of [21,25,29])dot(x,23+(x-21)*.4,'#fff8b2',2);
+   break;
+ case 1:lemon(24,16,10);lemon(13,31,11);lemon(34,32,12);break;
+ case 2:
+   leaf(25,35,16,-30,'#71b535');leaf(27,34,-19,-26,'#4fb554');leaf(26,34,1,-32,'#bada52');
+   leaf(19,32,30,-14,'#53a73b');leaf(26,35,-24,-12,'#7bb03b');
+   oval(26,32,20,10,dark);
+   poly([[6,32],[12,46],[39,46],[47,32]],dark);
+   poly([[8,32],[13,44],[38,44],[45,32]],'#a94e2a');
+   for(let j=0;j<3;j++)rect(10+j*2,34+j*4,33-j*4,2,'#eca63f');
+   for(let j=0;j<6;j++)line(10+j*6,32,15+j*4,45,'#ffcf72');
+   oval(26,31,19,6,'#ffcc6d');oval(26,30,16,5,'#27572e');
+   for(let j=0;j<10;j++)rect(13+(j*7)%25,27+j%5,5,2,j%2?'#65ab35':'#9dcc3d');
+   break;
+ case 3:
+   oval(37,22,10,10,dark);oval(37,22,8,8,'#cd5932');oval(37,22,5,6,dark);
+   oval(23,30,17,17,dark);rect(12,40,23,8,dark);
+   oval(23,29,15,16,'#ae3d28');oval(20,27,12,14,'#eb713b');oval(17,24,7,9,'#ffac54');
+   rect(13,43,20,2,'#cc5b2c');rect(13,10,20,9,dark);rect(15,11,16,10,'#ca562e');rect(17,13,6,7,'#ffac61');
+   oval(23,10,13,5,dark);oval(23,10,12,4,'#ffb954');oval(23,9,9,2,'#642033');
+   rect(8,28,31,9,'#733032');rect(8,29,31,7,'#168884');rect(8,29,31,1,'#b1f0ba');
+   for(const u of [9,16,23,30]){line(u,34,u+3,31,shine);line(u+3,31,u+6,34,shine)}
+   rect(13,22,3,4,'#ffedb8');break;
+ case 4:shell(26,26);break;
+ case 5:
+   for(let j=0;j<4;j++){
+     oval(33,38-6*j,14,7,dark);oval(33,37-6*j,13,6,'#c14e23');oval(33,35-6*j,13,5,'#ffaf32');
+     rect(22,35-6*j,2,5,'#ffe278');rect(29,36-6*j,3,5,'#ffde5a');
+   }
+   coin(19,30,15);goldGlint(13,15);break;
+ case 6:
+   oval(26,32,18,16,dark);oval(26,31,16,15,'#ad6337');oval(23,30,13,14,'#edb04b');
+   rect(13,40,26,7,'#794235');rect(14,41,23,3,'#eba146');
+   rect(9,20,35,5,'#623028');oval(26,19,18,9,dark);oval(26,19,16,7,'#f3c46d');oval(26,18,14,6,'#a56230');
+   oval(26,15,12,7,'#ffdb82');
+   for(let j=0;j<47;j++){
+     const x=13+j*11%25;
+     rect(x,8+Math.abs(x-25)*.4+j*5%9,3,2,j%2?'#fffddc':'#ffd495');
+   }
+   rect(18,27,17,13,'#a93b2e');rect(26,28,1,11,shine);rect(20,33,13,1,shine);
+   line(22,29,30,37,shine);line(22,37,30,29,shine);break;
+ }
+ ctx=prev;sprites.set(k,a);return a;
+}
+function goldGlint(x,y){
+ rect(x-4,y,9,1,shine);rect(x,y-4,1,9,shine);rect(x-1,y-1,3,3,'#fff');
+}
+
+const $=id=>document.getElementById(id),panel=$('panel'),key='bay.market.17.v1';
+const button=(id,label,cls='',off=false)=>`<button id="${id}" class="${cls}" ${off?'disabled':''}>${label}</button>`;
+const listen=(id,fn)=>{if($(id))$(id).onclick=fn};
+const icons=Array.from({length:7},(_,j)=>item(j).toDataURL());
+const icon=k=>`<img alt="" src="${icons[k]}">`;
+const pad=n=>String(n).padStart(2,'0');
+const table=(labels,rows,mark=-1)=>`<table><thead><tr>${labels.map(x=>'<th>'+x+'</th>').join('')}</tr></thead>
+<tbody>${rows.map((row,i)=>`<tr class="${i===mark?'mark':''}">${row.map(x=>'<td>'+x+'</td>').join('')}</tr>`).join('')}</tbody></table>`;
+const fresh=(seed=25,tide=1,n=3)=>({seed,tide,moves:Array(n).fill(null),pending:null,focus:0});
+let state=fresh(),log,start,day,order,done,notice='';
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(state))}
+ catch{notice='无法存档，当前页面仍可游玩'}
+}
+function restore(){
+ try{
+   const raw=localStorage.getItem(key);
+   if(raw===null)return;
+   const {seed,tide,moves,pending,focus}=JSON.parse(raw);
+   if(!validSeed(seed)||!three.includes(tide)||!four.includes(focus)||!Array.isArray(moves)||
+      moves.length>END||!moves.every(validMove)||!validMove(pending)||moves.length===END&&pending)throw Error();
+   const clean=m=>m&&{buyer:m.buyer,unit:m.unit};
+   const all=moves.concat(pending?[pending]:[]).map(clean);
+   if(run(seed,{tide,moves:all,end:all.length}).some(d=>d.skipped))throw Error();
+   state={seed,tide,moves:moves.map(clean),pending:clean(pending),focus};
+ }catch{notice='存档无法读取，已回到示例日历'}
+}
+function modal(title,body){
+ $('title').textContent=title;
+ $('sheet').innerHTML=body;
+ if(!panel.open)panel.showModal();
+ panel.scrollTop=0;
+}
+const short=o=>o.swap?'互换':!o.ok?'没买到':(o.debt?'赊':'付')+['贝','铜','米'][o.k];
+const ticket=o=>o.swap?goods[o.buyer]:!o.ok?'未成交':
+ o.debt?`付 ${o.down} 赊 ${o.debt} ${units[o.k]}`:amount(o.k,o.down);
+const payment=o=>o.swap?'用'+goods[o.buyer]+'直接换':!o.ok?'没买到':
+ o.debt?`先付 ${amount(o.k,o.down)}，赊 ${o.debt} ${units[o.k]}`:'付 '+amount(o.k,o.down);
+function explain(o){
+ const i=o.buyer,j=o.seller;
+ if(o.swap)return traders[j]+'也想要'+goods[i]+'，两人直接互换。';
+ if(day.day<OPEN)return '前三天只换实物。'+traders[j]+'想要'+goods[day.wants[j]]+'，没有收下'+goods[i]+'。';
+ if(o.manual)return payment(o)+'。'+(o.debt?'明早起扣款，给三天还清。':'已改好这笔，收市前可撤回。');
+ if(state.pending)return traders[state.pending.buyer]+'已改付。再选一笔会替换刚才的安排。';
+ if(!o.ok)return o.options.some(a=>!a.reason)?'现钱不够。点亮着的选项担保差额，或放弃这笔。':'手里付得起的，摊主不收。可以看看其他买家。';
+ return '每天能改一笔。'+(o.options.some(a=>!a.reason&&a.gap)?'点选赊账会用掉一张担保。':'不改就由买家自己决定。');
+}
+function refresh(){
+ const prevId=document.activeElement?.id;
+ const {seed,tide,moves,pending,focus}=state;
+ done=moves.length===END;
+ log=run(seed,{tide,moves,end:moves.length});
+ start=done?null:morning(seed,log,tide);
+ day=done?log.at(-1):closeMarket(start,pending);
+ order=day.orders[focus];
+ save();
+ const n=day.day,o=order;
+ $('clock').innerHTML=`<b>第 <strong>${pad(n)}</strong><span> / 18</span> 天</b><div>${Array.from({length:END},(_,i)=>`<i class="${i===n-1?'today':i<n?'passed':''}"></i>`).join('')}</div>`;
+ $('caption').innerHTML=`<span><small>买家</small>${traders[focus]}</span><span>${ticket(o)} ⇄ ${goods[o.seller]}</span><span><small>摊主</small>${traders[o.seller]}</span>`;
+ $('tabs').innerHTML=day.orders.map((a,i)=>`<button id="buyer${i}" aria-pressed="${i===focus}">${icon(a.seller)}<b>${traders[i]}要${goods[a.seller]}</b><small>${a.manual?'★ ':''}${short(a)}</small></button>`).join('');
+ four.forEach(i=>listen('buyer'+i,()=>{state.focus=i;refresh()}));
+ scene($('scene'),o,1.5);
+ $('status').textContent=notice||`日历 ${pad(seed)}　·　第 10 天${['无贝潮','各得 12 枚白贝','潮生独得 48 枚'][tide]}`;
+ if(done){ending();return}
+ const cards=o.options.map(({k,have,gap,reason})=>{
+   const tip=reason||(gap?'有 '+have+' · 赊 '+gap+' '+units[k]:'持有 '+have+' '+units[k]);
+   return `<button id="pay${k}" aria-pressed="${k===o.k}" ${reason?'disabled':''} aria-label="${amount(k,day.price[k])}，有 ${have}，${tip}">
+    ${icon(4+k)}<b>${amount(k,day.price[k])}</b><small>${tip}</small></button>`;
+ }).join('');
+ const recent=day.issued?(tide===1?'贝潮来了！每人新得 12 枚。':'贝潮来了！潮生新得 48 枚。'):
+    day.paid.length?'今早收回 '+day.paid.map(e=>amount(e.k,e.ids.length)).join('、'):
+    n<OPEN?'第 4 天开放支付':'担保剩 '+(NOTES-day.loans.length)+' 张';
+ const forecast=three.map(k=>`<div>${currency[k]} · ${day.volume[k]} 笔<b>${day.price[k]} ${day.next[k]===day.price[k]?'→':day.next[k]>day.price[k]?'↗':'↘'} ${day.next[k]}</b></div>`).join('');
+ $('desk').innerHTML=`<article>
+  <div class="spread"><h2>${traders[focus]}怎么买${goods[o.seller]}？</h2>${button('why','摊主收什么？','link')}</div>
+  <div class="pay">${cards}</div>
+  <div class="spread"><span class="hint ${o.debt?'alert':''}">${explain(o)}</span>${button('cancel','撤回改付','link',!pending)}</div>
+ </article>
+ <aside>
+  <div class="spread"><h2>${n===END?'今日收市':'明日牌价'} <small>· 预计买到 ${day.success}/4</small></h2><b class="hint ${day.issued?'alert':''}">${recent}</b></div>
+  <div id="sales">${n===END?three.map(k=>`<div>${currency[k]} · ${day.volume[k]} 笔<b>${amount(k,day.price[k])}</b></div>`).join(''):forecast}</div>
+  <div class="spread">${button('today','预看今日流水','link')}${button('undo','退回前一天','link',!moves.length)}${button('credit','自动担保…','link',n>15)}</div>
+  <div class="actions">${button('go',n===END?'收市看结局':'确认收市　›','primary')}${n<END?button('auto','走完十八天'):''}</div>
+ </aside>`;
+ three.forEach(k=>listen('pay'+k,()=>{state.pending={buyer:focus,unit:k};refresh()}));
+ listen('why',()=>policy(day,focus));
+ listen('cancel',()=>{state.pending=null;refresh()});
+ listen('today',()=>details(day,true));
+ listen('go',()=>advance(false));
+ listen('auto',()=>advance(true));
+ listen('credit',()=>{modal('为买不到的人担保',`<p>保留已改的付款。其余日子里，若有人无法用现钱买到，每天替缺口最小的一笔担保。同额时按日历抽签，整局最多开三张欠条。</p>
+ <p>买家用接下来三天早市的钱还债，逾期剩下的由摊主承担。坏账会让买家失去再赊资格。</p>${button('accept','担保并走到第 18 天','primary')}`);
+ listen('accept',()=>advance(true,true))});
+ listen('undo',retreat);
+ if(prevId&&$(prevId))$(prevId).focus({preventScroll:true});
+}
+function advance(all,credit=false){
+ const {seed,tide,moves,pending}=state;
+ if(!credit||pending)moves.push(pending);
+ if(all)state.moves=run(seed,{tide,moves,mode:credit?'credit':'market'}).map(d=>d.move);
+ state.pending=null;panel.close();refresh();
+}
+function retreat(){
+ state.pending=state.moves.pop();
+ state.focus=state.pending?.buyer??0;
+ refresh();
+}
+const flowTable=(logs,labels)=>table(['路线','买到','贝','铜','米','坏账','收贝','贝价'],logs.map((l,i)=>{
+ const s=stats(l);
+ return [labels[i],s.success,...s.flow,s.bad,l.at(-1).offers.filter(a=>a.accepts.includes(0)).length,l.at(-1).price[0]];
+}),0);
+const legend='买到按人次算，互换一对算两人。贝、铜、米按计价笔数算，含赊购。坏账按张数算。收贝和贝价是最后一天愿收白贝的摊位数和挂牌数。';
+function ending(){
+ const example=[25,1352].includes(state.seed);
+ const s=stats(log),m=Math.max(...s.flow),winners=currency.filter((_,k)=>s.flow[k]===m);
+ const label=m?winners.join('、')+(winners.length>1?'并列第一':'用得最多'):'全靠互换';
+ $('desk').innerHTML=`<article><div class="spread"><h2>集市落幕 · ${label}</h2><b class="metric">${s.success} / 72</b></div>
+ ${table(['十八天','白贝','铜片','稻米'],[['计价笔数',...s.flow],['再次付出次数',...s.reuse],['收官牌价',...day.price]])}
+ <span class="hint">另有 ${s.swaps/2} 对互换。再次付出按每个编号被转手后又用于购物的次数算。</span></article>
+ <aside><div class="spread"><h2>若只改一笔呢？</h2>${button('undo','退回最后一天','link')}</div>
+ <span>${s.loans} 张欠条，${s.settled} 张还清，${s.bad} 张坏账。${example?'第四天潮生买'+goods[log[3].orders[0].seller]+'，付贝与付铜的差距有多大？':'点开任何一天的流水，就能试算改付。'}</span>
+ <div class="actions">${button('fork',example?'改第四天那一笔':'选一天改付','primary')}${button('result','对照七条路线')}</div>
+ <div class="spread">${button('story','追一枚白贝','link')}${button('saveEnd','下载账本','link')}${button('last','看最后一天','link')}</div></aside>`;
+ listen('undo',retreat);listen('result',compare);
+ listen('story',()=>trace());listen('saveEnd',exportBook);listen('last',()=>details(day));
+ listen('fork',()=>example?fork(3,log[3].orders[0].k===1?null:{buyer:0,unit:1}):ledger());
+}
+function policy(d,i){
+ const o=d.orders[i],offer=d.offers[o.seller];
+ const rows=offer.scores.map(x=>[currency[x.k],o.options[x.k].have,d.price[x.k],x.outlets.length,x.stock,x.points,offer.accepts.includes(x.k)?'收':'—']);
+ modal(traders[o.seller]+'的收款规矩 · 第 '+d.day+' 天',`
+ <p>${traders[i]}想买${goods[o.seller]}。${o.swap?'两人刚好想要对方的货，直接交换。':d.day<OPEN?'只许互换，双方没谈成。':o.auto===null?'买家自己付不起。':'买家原本会付'+amount(o.auto,d.price[o.auto])+'。'}</p>
+ ${table(['钱物','买家有','牌价','别摊','库存扣分','得分','收否'],rows)}
+ <p>过去四天，每有一个别的摊主在卖货时实际收到过这种钱物，就加两分。自己手里的每一份购买力扣一分，最多扣三分。</p>
+ ${offer.scores.map(x=>`<div class="hint">${currency[x.k]}　${x.outlets.map(j=>traders[j]).join('、')||'没有别的摊主收过'}　·　自有 ${d.cash[o.seller][x.k]} ${units[x.k]}</div>`).join('')}
+ <p>第四天起，摊主收得分最高的两种。买家优先花能买最多份货的现钱，分数或购买力相同时按日历抽签。</p>`);
+}
+
+function ledger(){
+ const s=stats(log);
+ modal('总账 · 已收市 '+log.length+' 天',`<p>共买到 <b>${s.success} / ${4*log.length}</b> 人次，含 ${s.swaps/2} 对直接互换。${notice}</p>
+ <div class="dates">${log.map(d=>button('d'+d.day,pad(d.day)+(d.move?'★':''),d.issued?'active':'')).join('')}</div>
+ <p class="hint">点日期看流水，★ 标出改过的日子。青色为贝潮日。${done?'':'今天的预演还没有入账。'}</p>
+ ${table(['收市持有','白贝','铜片','稻米'],balances(log.at(-1)?.wallet||starter(state.seed)).map((b,i)=>[traders[i],...b]))}
+ <div class="actions">${button('export','下载账本 JSON','primary')}${button('allNotes','查欠条')}${button('allTokens','查编号')}</div>`);
+ log.forEach(d=>listen('d'+d.day,()=>details(d)));
+ listen('export',exportBook);listen('allNotes',loans);listen('allTokens',()=>trace());
+}
+const numberOf=id=>{const [k,i,n]=id.split('-').map(Number);return currency[k]+' '+['潮','满','辰','星','海'][i]+pad(n)};
+const loanState=a=>!a.closed?'还欠 '+amount(a.k,a.left):a.left?'第 '+a.closed+' 天坏账 '+amount(a.k,a.left):'第 '+a.closed+' 天还清';
+function details(d,preview=false){
+ const entryId=(e,id)=>(e.kind==='buy'?'id':'paid')+id;
+ const ids=e=>!e?'':e.ids.map(id=>button(entryId(e,id),numberOf(id),'link')).join(' ');
+ const changes=[];
+ const rows=d.orders.map((o,i)=>{
+   let choices='';
+   if(!preview){
+     for(const opt of o.options){
+       if(opt.reason||o.k===opt.k)continue;
+       const label='改付'+currency[opt.k]+(opt.gap?' · 赊'+opt.gap:'');
+       const id='change'+i+'-'+opt.k;
+       changes.push([id,{buyer:i,unit:opt.k}]);choices+=button(id,label);
+     }
+   }
+   const e=d.sales.find(x=>x.from===i);
+   return `<div class="list"><div class="spread"><b>${traders[i]} → ${traders[o.seller]} · ${goods[o.seller]}</b>${button('why'+i,'收款规则','link')}</div>
+     <span>${o.manual?'★ ':''}${payment(o)}</span>
+     ${!preview&&e?`<div class="lineup">${ids(e)}</div>`:''}
+     ${choices?'<div class="lineup">'+choices+'</div>':''}</div>`;
+ }).join('');
+ const payments=d.paid.map(e=>`<p>${traders[e.from]}还给${traders[e.to]} ${amount(e.k,e.ids.length)}　${preview?'':ids(e)}</p>`).join('');
+ modal('第 '+d.day+' 天 · '+(preview?'收市预演':'交易流水'),`
+ <div class="spread"><b>买到 ${d.success} / 4 人次</b>${button('backLedger','返回总账','link')}</div>
+ ${d.issued?'<p class="inset">贝潮带来 48 枚白贝，'+tides[state.tide]+'。</p>':''}${payments}
+ <div class="hint">${preview?'收市后可以追踪钱物的去向。':'点编号追踪去向。试算改付时会替换当天原有安排。'}</div>${rows}
+ ${!preview&&d.move?button('release','试算当天全部自选','link'):''}`);
+ listen('backLedger',ledger);
+ listen('release',()=>fork(d.day-1,null));
+ four.forEach(i=>listen('why'+i,()=>policy(d,i)));
+ for(const [id,m] of changes)listen(id,()=>fork(d.day-1,m));
+ for(const e of [...d.paid,...d.sales])for(const id of e.ids)listen(entryId(e,id),()=>trace(id));
+}
+function loans(){
+ const list=log.at(-1)?.loans||[];
+ modal('欠条簿 · 已担保 '+list.length+' / 3',`
+ ${list.length?list.map(a=>`<div class="list"><b>第 ${a.day} 天　${traders[a.buyer]}向${traders[a.seller]}赊 ${amount(a.k,a.debt)}</b>
+ <p>${log.flatMap(d=>d.paid.filter(e=>e.issued===a.day).map(e=>'第 '+d.day+' 天还 '+amount(e.k,e.ids.length))).join('，')||'尚未还款'}　·　${loanState(a)}</p>
+ ${button('loan'+a.day,'查这天的流水','link')}</div>`).join(''):'<h3>已结算的日子里没有欠条</h3>'}
+ <p>每次最多赊两个单位。先付手上所有同种钱物，往后三天早晨有多少还多少。过期划为坏账，由摊主承担。没还清或曾有坏账的人不能再借。</p>
+ <p class="hint">第 15 天后停赊。只记录已收市的日子，今日晨间的还款要在收市后入账。</p>`);
+ list.forEach(a=>listen('loan'+a.day,()=>details(log[a.day-1])));
+}
+const seriesColors=['#b33422','#8b5805','#087365'];
+function chart(lines,colors=seriesColors){
+ const x=j=>35+j*32,y=v=>185-v*18;
+ const guides=[1,3,5,7,9].map(v=>`<path d="M35 ${y(v)} h550" stroke="#d9b77c"/><text x="10" y="${y(v)+5}">${v}</text>`).join('');
+ const ticks=[1,4,7,10,13,16,18].map(v=>`<text x="${x(v-1)}" y="202" text-anchor="middle">${v}日</text>`).join('');
+ const paths=lines.map((line,i)=>{
+   const pts=line.map((v,j)=>[x(j),y(v)]);
+   if(!pts.length)return '';
+   return `<path d="M${pts[0].join(' ')} ${pts.slice(1).map(([a,b])=>'H'+a+'V'+b).join(' ')}" fill="none" stroke="${colors[i]}" stroke-width="${3+3.5*(lines.length-i-1)}"/>
+   ${pts.map(([a,b])=>`<circle cx="${a}" cy="${b}" r="${3+1.7*(lines.length-i-1)}" fill="${colors[i]}"/>`).join('')}`;
+ }).join('');
+ return `<svg viewBox="0 0 610 216" role="img" aria-label="各日牌价曲线">${guides}${ticks}<path d="M323 13v164" stroke="#885942" stroke-dasharray="4 4"/>${paths}</svg>`;
+}
+function prices(){
+ const ds=done?log:[...log,day];
+ modal('牌价簿 · 一份货要付多少',`<div class="legend">${currency.map((c,k)=>`<span style="color:${seriesColors[k]}">● ${c}　${day.price[k]} ${units[k]}</span>`).join('')}</div>
+ ${chart(three.map(k=>ds.map(d=>d.price[k])))}
+ <div class="hint">同价时多色线重叠。虚线是第 10 天。前三天只互换，初始牌价暂不启用。</div>
+ <h3>第 ${day.day} 天${done?'实绩':'预演'}</h3>
+ ${table(['钱物','收的摊位','计价笔数','有人缺钱','牌价','次日'],three.map(k=>[currency[k],day.offers.filter(a=>a.accepts.includes(k)).length,day.volume[k],day.short[k]?'有':'无',day.price[k],day.day<END?day.next[k]:'—']))}
+ <p>每种钱物一天成交至少两笔，次日牌价加一。零笔且有买家在愿收它的摊位前付不起，减一。其余不变。上下限为 9 和 1。</p>
+ <p class="hint">赊购按整笔计价。牌价可以挂着却没人用。贝潮只改变手头的白贝数。</p>`);
+}
+function compare(){
+ const end=log.length;
+ if(!end){modal('对照','先收市一天，再对照同一份日历。');return}
+ const tracks=comparisons(state.seed,state.moves,state.tide,end);
+ const labels=['你的集市','无贝潮','均分白贝','潮生独得','自动担保','只换实物','只用白贝'];
+ modal('同一份日历 · 前 '+end+' 天',`${flowTable(tracks,labels)}
+ <div class="hint">${legend}</div>
+ <h3>贝潮的去向与白贝牌价</h3>
+ <div class="legend">${labels.slice(1,4).map((v,i)=>`<span style="color:${seriesColors[i]}">● ${v}</span>`).join('')}</div>
+ ${chart(tracks.slice(1,4).map(l=>l.map(d=>d.price[0])))}
+ <div class="hint">同价时多色线重叠。第 2 至 4 行都只用现钱，由买家自选。均分与独得都投放 48 枚。末三行沿用本局贝潮设定，全部路线保留直接互换。</div>
+ <p>自动担保每天至多帮一人，优先帮没有现钱能买、差额最小的买家。只用白贝时，所有摊主从第四天起只接受白贝支付。</p>`);
+}
+function fork(index,move){
+ const moves=state.moves.slice();moves[index]=move;
+ const alt=run(state.seed,{tide:state.tide,moves,end:moves.length});
+ const i=move?.buyer??log[index].move.buyer;
+ const a=log[index].orders[i],b=alt[index].orders[i],s=stats(alt);
+ const loan=alt.at(-1).loans.find(x=>x.day===index+1);
+ const outlets=d=>d.offers.filter(a=>a.accepts.includes(0)).length;
+ const lost=alt.find(d=>d.day>index+1&&!outlets(d)&&outlets(log[d.day-1]));
+ const context=lost?'第 '+lost.day+' 天，原来有 '+outlets(log[lost.day-1])+' 个摊位收白贝，改后一个也没有。':
+  '最后一天收白贝的摊位，原来有 '+outlets(log.at(-1))+' 个，改后有 '+outlets(alt.at(-1))+' 个。';
+ const diff=alt.findIndex((d,j)=>d.price[0]!==log[j].price[0]);
+ const skipped=alt.filter(d=>d.skipped).map(d=>'第 '+d.day+' 天'+d.skipped);
+ modal('只改第 '+(index+1)+' 天 · '+traders[i]+'买'+goods[a.seller],`
+ <div class="inset">原来${payment(a)}。改后${payment(b)}。${loan?loanState(loan)+'。':''}</div>
+ ${flowTable([log,alt],['原来','改后'])}
+ <div class="hint">${legend}</div>
+ <p><b>${context}</b></p>
+ <h3>白贝牌价${diff<0?'始终相同':'从第 '+(diff+1)+' 天开始不同'}</h3>
+ <div class="legend"><span style="color:${seriesColors[0]}">● 原来</span><span style="color:${seriesColors[2]}">● 改后</span></div>
+ ${chart([log,alt].map(l=>l.map(d=>d.price[0])),[seriesColors[0],seriesColors[2]])}
+ <p class="hint">推算到已收市的第 ${moves.length} 天。保留之后各天的付款指令。${s.missed?'以下指令失效，改由买家自选。'+skipped.join('，'):'之后没有失效的指令。'}${state.pending?'采用会清除今天的预选。':''}</p>
+ <div class="actions">${button('apply','采用改后路线','primary')}${button('leave','保留原来')}</div>`);
+ listen('leave',()=>panel.close());
+ listen('apply',()=>{
+   state.moves=alt.map(d=>d.skipped?null:d.move);
+   state.pending=null;panel.close();refresh();
+ });
+}
+
+const describeStep=e=>e.kind==='buy'?'买'+goods[e.to]:'还第 '+e.issued+' 天的欠款';
+function trace(chosen){
+ const wallet=log.at(-1)?.wallet||starter(state.seed);
+ const ids=wallet.flat(2).sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
+ const id=chosen??(state.seed===25?'0-0-1':ids.filter(x=>x.startsWith('0-')).sort((a,b)=>circuit(log,b).length-circuit(log,a).length)[0]);
+ const pos=ids.indexOf(id),chain=circuit(log,id),k=Number(id[0]);
+ const owner=traders[wallet.findIndex(w=>w[k].includes(id))];
+ const src=Number(id[2])===4?'第 10 天的贝潮':traders[Number(id[2])]+'的初始钱袋';
+ modal('钱物去向 · '+numberOf(id),`<div class="spread"><div class="row">${icon(4+k)}<div><b>来自${src}</b><br>目前在${owner}手上</div></div>
+ <select id="serial" aria-label="追踪编号">${ids.map(x=>`<option value="${x}" ${x===id?'selected':''}>${numberOf(x)}</option>`).join('')}</select></div>
+ <h3>${chain.length?'转手 '+chain.length+' 次':'还没被花过'}</h3>
+ ${chain.length?table(['日期','交出','收下','参与的交易'],chain.map(e=>[pad(e.day),traders[e.from],traders[e.to],describeStep(e)])):''}
+ <p class="hint">只看已收市的 ${log.length} 天。每一行只追踪其中一个单位，可以和其他编号一起付出。按入袋顺序先收先付。</p>
+ <div class="actions">${button('print','保存旅程图 PNG','primary')}${button('prev','上一个')}${button('next','下一个')}</div>`);
+ $('serial').onchange=e=>trace(e.target.value);
+ listen('prev',()=>trace(ids[(pos-1+ids.length)%ids.length]));
+ listen('next',()=>trace(ids[(pos+1)%ids.length]));
+ listen('print',()=>postcard(id,chain,owner));
+}
+function download(href,name){
+ const link=document.createElement('a');
+ link.href=href;link.download=name;
+ document.body.appendChild(link);link.click();link.remove();
+}
+function exportBook(){
+ const {seed,tide,moves}=state;
+ const json=JSON.stringify({version:1,seed,tide,moves,traders,currency,goods,totals:stats(log),log},null,2);
+ const href=URL.createObjectURL(new Blob([json],{type:'application/json'}));
+ download(href,'market-'+seed+'.json');setTimeout(()=>URL.revokeObjectURL(href),5000);
+}
+function postcard(id,chain,owner){
+ const top=surface(W,H),first=chain.find(e=>e.kind==='buy');
+ scene(top,first?log[first.day-1].orders[first.from]:order,1.5);
+ const pic=surface(1360,650+chain.length*78),c=pic.getContext('2d');
+ c.imageSmoothingEnabled=false;
+ c.fillStyle='#ffedbd';c.fillRect(0,0,pic.width,pic.height);
+ c.drawImage(top,0,0,1360,356);
+ const label=(text,x,y,size,color='#3f2732')=>{
+   c.fillStyle=color;c.font='bold '+size+'px sans-serif';c.fillText(text,x,y);
+ };
+ c.drawImage(item(4+Number(id[0])),42,378,104,104);
+ label(numberOf(id)+' 的旅程',166,449,54);
+ label('白贝集市   /   日历 '+state.seed+'   ·   '+tides[state.tide],747,444,32,'#07665c');
+ chain.forEach((e,j)=>{
+   const y=540+j*78;
+   c.fillStyle=j%2?'#ffedbd':'#ffda95';c.fillRect(46,y-48,1268,75);
+   label('第 '+pad(e.day)+' 天',80,y,34,'#a74429');
+   label(traders[e.from]+'   →   '+traders[e.to],368,y,38);
+   label(describeStep(e),865,y,36);
+ });
+ label('截至第 '+log.length+' 天收市　 ·　 转手 '+chain.length+' 次　 ·　 最后由'+owner+'持有',68,pic.height-58,35,'#07665c');
+ download(pic.toDataURL(),'market-'+state.seed+'-'+id+'.png');
+}
+function configure(){
+ modal('重开集市',`<p>同一日历的初始钱袋、每日需求和抽签都相同。确定后替换当前记录，可以先下载账本。</p>
+ <label>日历号　<input id="seed" type="number" min="1" max="9999" step="1" value="${state.seed}"></label>
+ <label>第十天　<select id="tide">${tides.map((t,i)=>`<option value="${i}" ${i===state.tide?'selected':''}>${t}</option>`).join('')}</select></label>
+ <p class="hint">两个示例从第四天开始，贝潮都由四岛均分。</p>
+ <p id="warning" class="alert"></p>
+ <div class="actions">${button('restart','从第一天开市','primary')}${button('sample','25 号 · 赊购')}${button('cashOnly','1352 号 · 现付')}${button('export','下载账本')}</div>`);
+ listen('restart',()=>{
+   const s=$('seed').valueAsNumber;
+   if(!validSeed(s)){$('warning').textContent='请输入 1 至 9999 的整数。';return}
+   state=fresh(s,Number($('tide').value),0);panel.close();refresh();
+ });
+ listen('cashOnly',()=>{state=fresh(1352);panel.close();refresh()});
+ listen('sample',()=>{state=fresh();panel.close();refresh()});
+ listen('export',exportBook);
+}
+listen('help',()=>modal('让更多人带着货回家',`
+ <h3>四座岛，一天四个愿望</h3>
+ <p>潮生卖鱼，小满卖橘，北辰卖茶，南星卖陶。每人每天想买一份别人的货。两人正好互相需要，就拿货直接换。前三天只许互换，示例从第四天开始。</p>
+ <h3>每天可以改一笔</h3>
+ <p>点选买家，再选付款方式。买家会从摊主收的两种里选自己买得起最多份的那种。有缺口也能担保赊购，整局最多三张欠条。当天卖货所得要明早才能用。</p>
+ <h3>观察两条路</h3>
+ <p>先点「走完十八天」，保留今天的选择，此后只用现钱。结局里点「改第四天那一笔」或从总账选一天试算。看买到的总人次、坏账和牌价怎么变。</p>
+ <p>在总账点编号，看看同一枚白贝后面又买了什么。每个编号只代表一个单位，天平显示种类，数量以账本为准。</p>
+ <p class="hint">本页离线运行，浏览器允许时自动保存在本机。数据为虚构规则模拟。</p>`));
+listen('trace',()=>trace());listen('ledger',ledger);listen('prices',prices);
+listen('loans',loans);listen('new',configure);listen('compare',compare);
+listen('close',()=>panel.close());
+$('logo').getContext('2d').drawImage(item(4),0,0);
+restore();refresh();
+let lastTick=0;
+function frame(t){
+ if(!panel.open&&t-lastTick>64){scene($('scene'),order,t/1000);lastTick=t}
+ requestAnimationFrame(frame);
+}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(frame);
+document.body.dataset.ready='yes';
+
+</script>
+</body>
+</html>
