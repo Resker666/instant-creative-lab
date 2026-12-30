@@ -9,11 +9,13 @@
 
 ## 海岸作品集
 
-[下载仓库](https://github.com/Resker666/instant-creative-lab/archive/refs/heads/main.zip) 并解压，双击 [index.html](index.html) 可离线体验十五轮作品。第十五轮《海风工坊》里，用青竹和麻绳编一只鱼笼，再把图纸送去有滑轮的白帆港。起笼机造出来了，十二季后还有人会编最初的鱼笼吗？下载 [works.html](studies/15-works/works.html) 可用新版浏览器单独打开。
+[下载仓库](https://github.com/Resker666/instant-creative-lab/archive/refs/heads/main.zip) 并解压，双击 [index.html](index.html) 可离线体验十六轮作品。第十六轮《潮纹译馆》里，潮生想教小满编鱼笼，小满却做出一面风帆。给信上的字贴一枚实物签，追踪十二夜里四座岛的写法和读法怎么变。下载 [glyph.html](studies/16-glyph/glyph.html) 可用新版浏览器单独打开。
 
-[第一轮 · 五项基线](REVIEW.md)　[第二轮 · 三秒潮汐](studies/02-tide/README.md)　[第三轮 · 雾港引航](studies/03-fog-port/README.md)　[第四轮 · 归航灯塔](studies/04-beacon/README.md)　[第五轮 · 海风来信](studies/05-red-scarf/README.md)　[第六轮 · 雾中回信](studies/06-reply/README.md)　[第七轮 · 候潮岛](studies/07-watch/README.md)　[第八轮 · 群岛夜邮](studies/08-passage/README.md)　[第九轮 · 潮汐商会](studies/09-trade/README.md)　[第十轮 · 灯下之约](studies/10-pact/README.md)　[第十一轮 · 群岛回声](studies/11-echo/README.md)　[第十二轮 · 群岛春秋](studies/12-seasons/README.md)　[第十三轮 · 潮汐学堂](studies/13-academy/README.md)　[第十四轮 · 灯塔传书](studies/14-legacy/README.md)　[第十五轮 · 海风工坊](studies/15-works/README.md)
+[第一轮 · 五项基线](REVIEW.md)　[第二轮 · 三秒潮汐](studies/02-tide/README.md)　[第三轮 · 雾港引航](studies/03-fog-port/README.md)　[第四轮 · 归航灯塔](studies/04-beacon/README.md)　[第五轮 · 海风来信](studies/05-red-scarf/README.md)　[第六轮 · 雾中回信](studies/06-reply/README.md)　[第七轮 · 候潮岛](studies/07-watch/README.md)　[第八轮 · 群岛夜邮](studies/08-passage/README.md)　[第九轮 · 潮汐商会](studies/09-trade/README.md)　[第十轮 · 灯下之约](studies/10-pact/README.md)　[第十一轮 · 群岛回声](studies/11-echo/README.md)　[第十二轮 · 群岛春秋](studies/12-seasons/README.md)　[第十三轮 · 潮汐学堂](studies/13-academy/README.md)　[第十四轮 · 灯塔传书](studies/14-legacy/README.md)　[第十五轮 · 海风工坊](studies/15-works/README.md)　[第十六轮 · 潮纹译馆](studies/16-glyph/README.md)
 
-[![海风工坊，潮生在海湾的水轮工坊挑选试制材料](studies/15-works/poster.png)](studies/15-works/README.md)
+[![潮纹译馆，潮生写的鱼笼配方被小满读成了风帆](studies/16-glyph/poster.png)](studies/16-glyph/README.md)
+
+[第十六轮玩法与字义实验](studies/16-glyph/README.md) · [六种通信方式的对照结果](studies/16-glyph/checks.json) · [第十六轮独立试验单](studies/16-glyph/TRIAL.md)
 
 [第十五轮玩法与发明实验](studies/15-works/README.md) · [五种安排的对照结果](studies/15-works/checks.json) · [第十五轮独立试验单](studies/15-works/TRIAL.md)
 

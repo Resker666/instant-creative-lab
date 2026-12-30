@@ -1,0 +1,232 @@
+{
+  "seeds": [
+    1101,
+    1228
+  ],
+  "calendars": 128,
+  "audited": {
+    "runs": 768,
+    "letters": 36864,
+    "words": 73728,
+    "removals": 947
+  },
+  "totals": {
+    "none": {
+      "right": 2825,
+      "hits": 8519,
+      "alone": 969,
+      "labels": 0,
+      "reversed": 0,
+      "wrong": 1261,
+      "writtenAgreement": {
+        "night0": [
+          648,
+          1262
+        ],
+        "night4": [
+          861,
+          1294
+        ],
+        "night8": [
+          699,
+          1496
+        ],
+        "night12": [
+          775,
+          1460
+        ]
+      }
+    },
+    "random": {
+      "right": 3269,
+      "hits": 9098,
+      "alone": 1036,
+      "labels": 1024,
+      "reversed": 0,
+      "wrong": 1103,
+      "writtenAgreement": {
+        "night0": [
+          648,
+          1262
+        ],
+        "night4": [
+          986,
+          1298
+        ],
+        "night8": [
+          751,
+          1658
+        ],
+        "night12": [
+          798,
+          1518
+        ]
+      }
+    },
+    "matched": {
+      "right": 3253,
+      "hits": 9083,
+      "alone": 1040,
+      "labels": 947,
+      "reversed": 0,
+      "wrong": 1110,
+      "writtenAgreement": {
+        "night0": [
+          648,
+          1262
+        ],
+        "night4": [
+          979,
+          1306
+        ],
+        "night8": [
+          751,
+          1656
+        ],
+        "night12": [
+          798,
+          1522
+        ]
+      }
+    },
+    "correct": {
+      "right": 3795,
+      "hits": 9550,
+      "alone": 954,
+      "labels": 947,
+      "reversed": 0,
+      "wrong": 927,
+      "writtenAgreement": {
+        "night0": [
+          648,
+          1262
+        ],
+        "night4": [
+          1076,
+          1272
+        ],
+        "night8": [
+          823,
+          1802
+        ],
+        "night12": [
+          831,
+          1584
+        ]
+      }
+    },
+    "local": {
+      "right": 3560,
+      "hits": 9289,
+      "alone": 870,
+      "labels": 947,
+      "reversed": 0,
+      "wrong": 1003,
+      "writtenAgreement": {
+        "night0": [
+          648,
+          1262
+        ],
+        "night4": [
+          1076,
+          1272
+        ],
+        "night8": [
+          761,
+          1716
+        ],
+        "night12": [
+          773,
+          1476
+        ]
+      }
+    },
+    "fixed": {
+      "right": 3319,
+      "hits": 9083,
+      "alone": 922,
+      "labels": 947,
+      "reversed": 0,
+      "wrong": 1068,
+      "writtenAgreement": {
+        "night0": [
+          648,
+          1262
+        ],
+        "night4": [
+          648,
+          1262
+        ],
+        "night8": [
+          648,
+          1262
+        ],
+        "night12": [
+          648,
+          1262
+        ]
+      }
+    }
+  },
+  "removals": {
+    "helpful": 678,
+    "neutral": 129,
+    "harmful": 140
+  },
+  "independent": {
+    "correctVsNone": {
+      "higher": 53,
+      "same": 17,
+      "lower": 58
+    },
+    "correctVsRandom": {
+      "higher": 39,
+      "same": 17,
+      "lower": 72
+    },
+    "correctVsMatched": {
+      "higher": 39,
+      "same": 16,
+      "lower": 73
+    },
+    "localVsPool": {
+      "higher": 47,
+      "same": 13,
+      "lower": 68
+    },
+    "poolVsFixed": {
+      "higher": 49,
+      "same": 24,
+      "lower": 55
+    }
+  },
+  "example9": {
+    "moves": [
+      1,
+      3,
+      1,
+      2,
+      1,
+      0,
+      1,
+      3
+    ],
+    "stats": {
+      "right": 34,
+      "hits": 81,
+      "alone": 7,
+      "labels": 8,
+      "reversed": 0,
+      "wrong": 7
+    },
+    "withoutFirst": {
+      "right": 28,
+      "hits": 74,
+      "alone": 5,
+      "labels": 7,
+      "reversed": 0,
+      "wrong": 11
+    },
+    "changed": 21
+  }
+}

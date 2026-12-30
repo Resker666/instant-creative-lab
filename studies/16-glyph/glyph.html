@@ -1,0 +1,1304 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#201c34">
+<title>潮纹译馆 · 四岛书信</title>
+<style>:root{--ink:#271d35;--cream:#fff1d6;--gold:#ffd282;--red:#a43b24;--teal:#166457;--serif:"Noto Serif CJK SC","Songti SC",serif;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:#131526;color:var(--cream);font:16px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;margin:0}
+main{max-width:1520px;margin:auto;background:linear-gradient(130deg,#35253e,#221e35 68%,#202237);box-shadow:0 0 60px #0e101d}
+canvas{display:block;image-rendering:pixelated}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:900 22px/1.42 var(--serif);letter-spacing:.05em}
+header,h1,h2,button,.row,.spread,#meter,#meter b,#meter span,.badge,.sealrow,nav,.bar,.materials,.object,.result,footer,.inline,.stats{display:flex;align-items:center;gap:10px}
+header,.spread,.bar,footer{justify-content:space-between}
+button{border:1px solid #896179;box-shadow:0 3px #150f21,inset 0 2px #fff6c512;background:#49324d;border-radius:6px;min-height:39px;padding:8px 14px;font:inherit;font-size:15px;font-weight:650;line-height:1.3;cursor:pointer;justify-content:center;gap:7px;color:inherit}
+button:disabled{opacity:.5;cursor:default}button:active:not(:disabled){translate:0 2px}
+button:focus-visible,input:focus-visible{outline:3px solid #ee8c38;outline-offset:2px}
+@media(hover:hover){button:enabled:hover{filter:brightness(1.12)}.link:enabled:hover,.paper:enabled:hover{filter:none;color:var(--red)}}
+svg{width:1.2em;height:1.2em;flex:none}
+header{height:66px;border-bottom:2px solid #b87648;background:linear-gradient(#32243e,#221c33);padding-inline:3.6%}
+h1{font-size:clamp(23px,2.1vw,33px);letter-spacing:.11em;gap:13px}
+h1 svg{width:1.34em;height:1.34em}
+#help,#close{font:bold 21px Georgia;padding:0;width:39px}
+header .row svg,#meter b{color:var(--gold)}
+#meter{gap:20px}#meter small{font:600 14px system-ui;color:#dbc2c4}#meter span{gap:6px}
+#meter i{width:clamp(9px,1.05vw,18px);height:10px;border-radius:2px;border:1px solid #876780;background:#171627}
+#meter i.trial{border-color:#62aa9c}#meter .trial:nth-child(9){margin-left:7px}
+#meter .past{background:#bd6644;border-color:#e99b6b}
+#meter i.current{background:#ffcd6b;box-shadow:0 0 9px #f79047;border-color:#ffebae}
+#hall{position:relative;aspect-ratio:680/172;overflow:hidden}
+#bay{position:absolute;inset:0;width:100%;height:100%}
+#letter{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:23%;height:75%;filter:drop-shadow(0 7px 6px #180e28a8)}
+.scroll{position:relative;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;color:#6e352a;background:linear-gradient(90deg,#e9bb78,#fff3c7 13%,#ffe7b2 80%,#e3aa64);box-shadow:inset 0 0 0 3px #8e4c2c,inset 0 0 0 6px #ffcd82,inset 0 0 0 7px #b9774b;padding-block:4%;font-size:clamp(15px,1.28vw,20px)}
+.scroll:before,.scroll:after{content:'';position:absolute;left:-5%;width:110%;height:6.3%;border-radius:4px;border:2px solid #4b2330;background:linear-gradient(to bottom,#ffcd6b 0 15%,#bc5c2e 18% 66%,#793125 67%);box-shadow:inset 7px 0 #7c3024,inset -7px 0 #7c3024}
+.scroll:before{top:-3%}.scroll:after{bottom:-3%}
+.scroll b{font-family:var(--serif);font-size:1.2em;font-weight:900;letter-spacing:.11em}
+.scroll span{font-size:.9em;font-weight:700;word-spacing:.6em;letter-spacing:.25em;white-space:pre}
+.sealrow{width:87%;justify-content:space-between;gap:0}
+.sealrow button{width:47.5%;padding:2%;background:#ffeec18c;box-shadow:none;border:1px solid #ce935b;border-radius:0}
+.sealrow canvas{width:100%;aspect-ratio:1}
+.badge{position:absolute;bottom:4.5%;transform:translateX(-50%);border:1px solid #d68a57;box-shadow:0 0 0 2px #1a1326;background:#271936f7;border-radius:5px;letter-spacing:.06em;white-space:nowrap;font-weight:700;padding:6px 15px}
+.badge small{color:var(--gold);padding-right:10px;border-right:1px solid #986256;font-size:14px}
+#from{left:19.86%}#to{left:80.14%;border-color:#7bd9b5}
+#to small{color:#91e1c1;border-color:#588781}
+nav{background:#1d192f;border-top:2px solid #ca8053;border-bottom:1px solid #60405b;gap:0;padding-inline:3.6%}
+nav button{border:0;background:none;box-shadow:none;border-radius:0;flex:1;min-height:58px;color:#e2cfd1;padding:5px;gap:10px;font-size:16px;white-space:nowrap}
+nav .current{background:linear-gradient(#45293d,#613345);box-shadow:inset 0 -3px #ffbe65;color:#ffdc8d}
+nav i{background:#fa8664;display:block;width:8px;height:8px;border-radius:50%}nav i.ok{background:#7adec4}
+nav span{font-size:13px;color:#fca989}nav i.ok~span{color:#8fd9c3}
+nav svg{width:1.05em;height:1.05em;opacity:.8}
+#board{padding:0 3.6%}
+.hint{min-height:58px;color:#f2decd}
+.hint b{color:var(--gold);white-space:nowrap}
+.panes{display:grid;grid-template-columns:1fr 1fr .87fr;gap:clamp(14px,1.5vw,24px)}
+article,aside,dialog{background:linear-gradient(112deg,#f2d49c,#fff3d2 30%,#ffedc0 75%,#f8d394);border:2px solid #c59055;box-shadow:0 0 0 2px #180f25,0 5px #150f20,inset 0 0 0 3px #fff4c788;border-radius:10px;color:#422932;color-scheme:light}
+article,aside{padding:13px clamp(15px,1.6vw,26px) 18px;display:flex;flex-direction:column;min-width:0}
+article.labeled{border-color:#85cbab;box-shadow:0 0 0 2px #31716c,0 5px #150f20}
+aside{color:var(--cream);border-color:#ae7550;background:linear-gradient(105deg,#4e2f44,#3c2a42);box-shadow:0 0 0 2px #1a1124,0 5px #140f23,inset 0 0 0 3px #dd885011}
+article .spread,aside .spread{min-height:45px;padding-bottom:9px;border-bottom:1px dashed #b57c55a8}
+h2 canvas{width:40px;box-shadow:0 0 0 1px #ae5035;border-radius:3px}
+h2{font-size:clamp(20px,1.75vw,27px)}
+.label{color:#9b432a;background:#f7d5a6;border:1px solid #e3a674;padding:1px 7px;border-radius:4px;font-weight:700;font-size:14px}
+.good{color:var(--teal);background:#d7ebc3;border-color:#97c19c}
+.link{font-size:14px;font-weight:700;background:none;box-shadow:none;min-height:32px;border:none;padding:2px;color:var(--teal)}
+article .link{margin-left:auto}
+.materials,.result{justify-content:space-around;flex:1;padding:15px 0;gap:7px}
+.object{gap:10px}.object small,.object b{display:block}
+.object small{font-size:13px;color:#84604c}.object b{font-size:18px}
+.item,.broken{width:clamp(53px,4.9vw,76px);aspect-ratio:1}
+.materials svg{color:#a55b34}
+.result span{display:flex;gap:6px;align-items:center}
+.result{font-weight:650}
+.broken{border:2px dashed #ce8a69;display:grid;place-items:center;font:800 28px var(--serif);border-radius:7px}
+.result svg,aside .spread b{color:#ffcc80}
+aside .spread b{font-size:14px}
+.tag,.paper,.gold{font-size:16px;min-height:44px;border:1px solid #ac693b;color:#7a3823;box-shadow:0 2px #a06138;background:linear-gradient(#fffae5,#ffe4ae)}
+.tag[aria-pressed=true]{background:#196c61;border-color:#12554b;box-shadow:0 2px #0d493d;color:#fff9da}
+.gold{background:linear-gradient(#ffdb83,#ffac50);border:1px solid #ffda7e;color:#492335;box-shadow:0 3px #25162a,inset 0 2px #fffcc2,inset 0 -3px #cd672b;font-weight:800}
+.recap{background:#edcd9988;line-height:44px;text-align:center;border-radius:6px;color:#694033;font-size:15px}
+footer{padding:18px 3.6%;color:#e1cfca;font-size:14px}
+.ghost{border:1px solid #795675;background:transparent;box-shadow:none;color:#ffe9c3;font-size:14px;min-height:36px}
+
+dialog{padding:0;width:min(630px,96vw);max-width:96vw;max-height:92svh;overscroll-behavior:contain;scrollbar-color:#bb8053 #ffedc4}
+dialog::backdrop{background:#100e25bb}
+body:has(dialog[open]){overflow:hidden}
+.bar{position:sticky;top:0;z-index:1;background:#38243d;padding:11px 21px;color:var(--cream);border-bottom:3px solid #b9713c}
+#sheet{padding:18px 23px 24px;line-height:1.7}
+#sheet>*+*,form>*+*{margin-top:14px}
+#sheet h3{font-size:19px}#sheet b,#sheet h3{color:#8e3926}
+#sheet>h3+table,#sheet>h3+p{margin-top:6px}
+#sheet .link{margin-inline:auto}#sheet .spread .link{margin-inline:0}
+.intro{display:flex;gap:16px;align-items:center}
+.intro canvas{width:79px;border:2px solid #ac4d33;border-radius:4px;flex:none}
+.glyphlink canvas{width:37px}.glyphlink{gap:4px;white-space:nowrap}
+table{width:100%;border-collapse:collapse;text-align:center;font-size:15px}
+th,td{border-bottom:1px solid #c1844c77;padding:5px 2px}
+th{background:#c5894b50;color:#673927}tbody tr:nth-child(even){background:#fffadc85}
+.emphasis{border-radius:4px;padding:2px 5px;color:var(--cream);background:#23695f}
+.note{font-size:14px;color:#674a38}
+.buttons{display:flex;gap:12px;flex-wrap:wrap}
+#sheet .gold{box-shadow:0 3px #8f4b22,inset 0 2px #ffe095;background:linear-gradient(#ffca69,#f29b40);border-color:#a25329}
+input{font:inherit;background:#fff9df;border-radius:4px;border:1px solid #ad7539;padding:6px 10px;margin-left:12px;max-width:118px}
+.stats{background:#38263d;border-radius:6px;padding:12px 0;font-size:14px;color:#fff3da;gap:0}
+.stats div{flex:1;text-align:center;border-right:1px solid #826076}
+.stats div:last-child{border:none}#sheet .stats b{display:block;color:#ffcc78;font-size:22px}
+@media(max-height:800px) and (min-width:1050px){
+ header{height:58px}#hall{max-height:max(270px,100svh - 462px)}#bay{object-fit:cover;object-position:50% 37%}
+ #letter{max-width:calc(max(270px,100svh - 462px) * .96);height:80%}.scroll{font-size:15px}
+ .hint{min-height:48px}nav button{min-height:49px}
+ .materials,.result{padding:12px 0}.item,.broken{max-width:57px}
+ footer{padding-block:14px}
+}
+@media(max-width:1130px){
+ #meter{gap:10px}#meter span{gap:4px}
+ .scroll{font-size:14px}
+ .badge{padding:4px 9px;font-size:14px}.badge small{font-size:12px}
+ .panes{gap:13px}article,aside{padding-inline:11px}
+ h2{font-size:19px;gap:6px}h2 canvas{width:35px}
+ article .spread{gap:5px}.label,.link{font-size:13px}
+ .object{gap:5px}.object b{font-size:16px}.item,.broken{width:47px}
+ .result{font-size:14px}.result span{gap:4px}.hint{font-size:15px}
+ #board,header,footer{padding-inline:2.8%}
+}
+@media(max-width:940px){
+ header{height:auto;flex-wrap:wrap;gap:10px;padding:11px 4%}
+ #meter{order:3;width:100%;justify-content:space-between}
+ #meter span{flex:1;max-width:60%}#meter i{flex:1}
+ #hall{aspect-ratio:3.3}
+ #bay{width:120%;left:-10%}
+ #from{left:14%}#to{left:86%}
+ #letter{width:27%;height:81%}.scroll{font-size:clamp(11px,1.7vw,14px)}
+ nav{padding:0}nav button{gap:6px;font-size:14px;min-height:49px}
+ nav span{display:none}
+ .panes{grid-template-columns:1fr 1fr}
+ aside{grid-column:1/3;display:grid;grid-template-columns:1fr 1.6fr 1fr;align-items:center;gap:14px;padding:9px 14px}
+ aside .spread{display:block;border:none;min-height:0;padding:0}
+ .result{padding:0}
+ #board{padding-inline:3.7%}
+ article{padding:12px 15px 15px}
+ .materials{padding:11px 0}.item,.broken{width:52px}
+ footer{flex-wrap:wrap;padding:16px 3.7%}
+ .badge{gap:5px;letter-spacing:0}.badge small{padding-right:5px}
+}
+@media(max-width:620px){
+ h1{font-size:20px;gap:6px}header{padding:10px 3.5%}header button{font-size:13px;padding:5px 8px;min-height:34px}
+ header .row{gap:6px}#help{width:32px}#meter{font-size:14px}
+ #hall{aspect-ratio:2.52}
+ #bay{width:123%;left:-11.5%;height:78%;top:4%}
+ #letter{width:32%;height:76%;top:46%}.scroll{font-size:11px;padding-block:7%}
+ .scroll:before,.scroll:after{height:6%;border-width:1px}
+ .scroll b{font-size:12px}.scroll span{font-size:10px}
+ .badge{font-size:12px;padding:3px 5px;bottom:5%;gap:4px}
+ .badge small{font-size:11px;padding-right:4px}
+ #from{left:16%}#to{left:84%}
+ .sealrow button{min-height:0}
+ nav i{width:6px;height:6px}nav button{font-size:12px;gap:3px;min-height:42px;padding:3px 1px}
+ nav svg{width:12px}
+ .hint{gap:12px;font-size:13px;min-height:60px;padding-block:8px}
+ .hint b{font-size:12px;white-space:normal;flex:0 0 56px;text-align:center}
+ .panes{gap:13px 10px}
+ article{padding:10px 8px 12px}
+ article .spread{flex-wrap:wrap;min-height:38px;gap:4px;padding-bottom:6px}
+ article .link{order:3;min-height:28px;margin:0;width:100%;font-size:13px}
+ h2{font-size:17px}h2 canvas{width:28px}
+ .label{font-size:12px;padding:1px 4px}
+ .object,.result span{flex-direction:column;gap:0;text-align:center}
+ .object small{font-size:12px}.object b{font-size:14px}
+ .item,.broken{width:45px}.materials{gap:0;padding:9px 0}
+ .tag,.recap{font-size:13px;padding:6px 2px;min-height:42px;line-height:1.4;gap:3px}
+ .recap{display:grid;place-items:center}
+ aside{grid-template-columns:1fr 2fr;padding:12px 15px;gap:9px}
+ aside .gold{grid-column:1/3}.result{gap:2px}.result span{flex-direction:row;gap:3px;font-size:13px}
+ aside .spread b{font-size:12px}.result .item,.broken{width:40px}
+ footer{font-size:13px;padding-top:13px;justify-content:center}
+ footer .row{gap:7px}.ghost{font-size:13px;padding:6px 9px}
+ .bar{padding:9px 12px}.bar h2{font-size:19px}
+ #sheet{padding:13px 11px 18px;font-size:14px}
+ .intro{gap:10px}.intro canvas{width:64px}
+ table{font-size:13px;line-height:1.45}th,td{padding:5px 1px}
+ .note{font-size:13px}.glyphlink canvas{width:30px}
+ .buttons{gap:7px}.buttons button{font-size:14px;padding-inline:8px}
+ .stats{font-size:13px}#sheet .stats b{font-size:17px}
+}
+@media(max-width:380px){
+ header button{padding-inline:6px;font-size:12px}h1{font-size:18px}
+ #hall{aspect-ratio:2.28}#bay{height:72%}
+ .badge small{font-size:10px}.badge{gap:3px}nav i{display:none}
+ .label{font-size:11px}.tag svg{display:none}
+ .panes h2{font-size:15px}.panes h2 canvas{width:24px}
+ #sheet{padding:12px 8px 16px}
+ table,#sheet .link{font-size:12px}.result .item,.broken{width:33px}
+}
+.sample canvas{display:block;width:42px;margin:auto}
+</style>
+<main>
+<header>
+ <h1><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="5" fill="#cc4732" stroke="#ff9864" stroke-width="2"/>
+ <path d="M8 16L16 13L20 6L24 13L32 16L24 19L20 24L16 19ZM8 24V31H32V24M20 25V31" stroke="#ffdf9d" fill="none" stroke-width="2.6"/></svg>潮纹译馆</h1>
+ <div id="meter"></div>
+ <div class="row"><button id="dict">四岛字簿</button><button id="journal">通航录</button><button id="help" aria-label="玩法说明">?</button></div>
+</header>
+<div id="hall">
+ <canvas width="680" height="172" id="bay" aria-label="月下译馆，临海的书案两边坐着两位岛民"></canvas>
+ <div id="letter"></div>
+ <div id="from" class="badge"></div><div id="to" class="badge"></div>
+</div>
+<nav id="routes" aria-label="查看当夜的四封信"></nav>
+<div id="board"></div>
+<footer></footer>
+</main>
+<dialog id="panel" aria-labelledby="heading">
+ <div class="bar"><h2 id="heading"></h2><button id="close" aria-label="关闭">×</button></div>
+ <div id="sheet"></div>
+</dialog>
+<script>
+'use strict';
+// Small integer rasterizer for original pixel art. One grid cell is one source pixel.
+let ctx,randomState=7;
+const TAU=2*Math.PI,atTime=(t,n)=>Math.sin(t*n);
+function rnd(){randomState=(Math.imul(1664525,randomState)+1013904223)>>>0;return randomState/4294967296}
+const pick=a=>a[Math.floor(rnd()*a.length)];
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function dot(x,y,col,w=1){rect(x,y,w,w,col)}
+function line(x,y,u,v,col,w=1){
+ const n=Math.max(1,Math.abs(u-x),Math.abs(v-y));
+ for(let j=0;j<=n;j++)dot(x+(u-x)*j/n,y+(v-y)*j/n,col,w);
+}
+function poly(pts,col){
+ const ys=pts.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys);
+ for(let y=lo;y<hi;y++){
+   const xs=[];
+   for(let i=0;i<pts.length;i++){
+     const [x1,y1]=pts[i],[x2,y2]=pts[(i+1)%pts.length];
+     if((y1>y)!==(y2>y))xs.push(Math.round(x1+(x2-x1)*(y-y1)/(y2-y1)));
+   }
+   xs.sort((a,b)=>a-b);
+   for(let j=0;j<xs.length;j+=2)rect(xs[j],y,xs[j+1]-xs[j],1,col);
+ }
+}
+function oval(x,y,rx,ry,col){
+ for(let i=-ry;i<=ry;i++){
+   const dx=Math.round(rx*Math.sqrt(1-(i/(ry+.35))**2));
+   rect(x-dx,y+i,2*dx+1,1,col);
+ }
+}
+function placeAt(x,y,fn,flip=false){
+ ctx.save();ctx.translate(Math.round(x),Math.round(y));if(flip)ctx.scale(-1,1);fn();ctx.restore();
+}
+function halo(x,y,r,color){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r);
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');rect(x-r,y-r,r*2,r*2,g);
+}
+function stripe(y1,y2,colors,w=500){
+ const g=ctx.createLinearGradient(0,y1,0,y2);
+ colors.forEach((s,i)=>g.addColorStop(i/(colors.length-1),s));rect(0,y1,w,y2-y1,g);
+}
+function surface(w,h){
+ const a=document.createElement('canvas');
+ a.width=w;a.height=h;return a;
+}
+function useCanvas(a){
+ ctx=a.getContext('2d');ctx.imageSmoothingEnabled=false;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,a.width,a.height);
+}
+const dark='#301f38',shine='#fff1b5';
+const palettes=[
+ {hair:'#6d322f',gloss:'#b65436',shade:'#442235',coat:'#ee8926',coatHi:'#ffc64b',coatLo:'#b54c28',trim:'#db3e25',skin:'#ffbb82'},
+ {hair:'#a44624',gloss:'#ef913f',shade:'#652e28',coat:'#6d8883',coatHi:'#abc09a',coatLo:'#3a555d',trim:'#ac3828',skin:'#f9af70'},
+ {hair:'#333450',gloss:'#5a6380',shade:'#221e38',coat:'#216379',coatHi:'#47a394',coatLo:'#193954',trim:'#e69c36',skin:'#ffbc8d'},
+ {hair:'#44283d',gloss:'#865065',shade:'#281e35',coat:'#9e4061',coatHi:'#d4676c',coatLo:'#562c50',trim:'#F3B553',skin:'#db8b60'}
+];
+function gem(x,y,col){
+ poly([[x,y-5],[x+2,y-1],[x+5,y],[x+1,y+2],[x,y+5],[x-2,y+1],[x-5,y]],dark);
+ poly([[x,y-4],[x+1,y-1],[x+4,y],[x+1,y+1],[x,y+4],[x-1,y+1],[x-4,y],[x-1,y-1]],col);dot(x,y,'#ffffdc');
+}
+function hairLock(x,y,w,h,p){
+ oval(x,y,w,h,dark);oval(x,y,w-1,h-2,p.shade);
+ oval(x-1,y-1,w-2,h-3,p.hair);
+ line(x-w+2,y-1,x-w+3,y-3,p.gloss,2);rect(x-w+4,y-4,3,2,p.gloss);
+}
+function beanie(){
+ oval(55,30,34,26,dark);
+ oval(54,30,32,24,'#b34b28');oval(51,28,29,22,'#f38c21');
+ oval(49,25,25,19,'#ffb42c');
+ poly([[20,30],[26,17],[38,9],[51,7],[38,13],[29,23],[27,31]],'#ffe170');
+ for(let i=-3;i<=3;i++){
+   line(52+i*5,12+Math.abs(i)*2,52+i*9,32,'#ce6621',1);
+   line(52+i*5-1,12+Math.abs(i)*2,52+i*9-1,32,'#ffe277');
+ }
+ oval(48,6,9,6,dark);oval(48,6,7,5,'#df7629');oval(46,4,5,3,'#ffcf49');rect(43,2,5,2,shine);
+ poly([[18,32],[23,27],[48,23],[72,25],[88,32],[91,47],[86,49],[65,43],[36,43],[19,50],[16,47]],dark);
+ poly([[20,33],[24,29],[48,25],[71,27],[86,33],[89,46],[65,41],[35,41],[19,47]],'#e47b23');
+ poly([[20,33],[24,29],[48,25],[66,27],[73,32],[73,41],[54,39],[35,40],[19,46]],'#ffbf34');
+ for(let i=0;i<16;i++){
+   const x=21+i*4,y=Math.round(27+.008*(x-49)**2);
+   rect(x,y,2,10,i<12?'#f09a23':'#ba522c');rect(x+2,y,1,9,i<12?'#ffe164':'#ffae30');
+ }
+ line(23,29,46,25,shine);line(46,25,59,26,'#ffe073');
+ // Little enamel fish pin.
+ oval(73,35,8,5,dark);oval(73,35,6,3,'#fff4ca');dot(70,34,dark,2);
+ poly([[77,35],[84,30],[84,41]],dark);poly([[78,35],[83,32],[83,39]],'#f28555');
+}
+function cap(i,p){
+ if(!i)return beanie();
+ if(i===1){
+   for(let j=0;j<5;j++){
+     const x=25+j*14,y=23-Math.round(9*Math.sin(j*.77));
+     oval(x,y,13,11,dark);oval(x,y,11,9,'#dfaf7d');
+   }
+   for(let j=0;j<5;j++){
+     const x=25+j*14,y=21-Math.round(9*Math.sin(j*.77));
+     oval(x,y,11,8,'#ffe5ac');oval(x-2,y-2,7,5,'#fff8db');
+   }
+   poly([[20,24],[54,18],[85,23],[85,34],[51,29],[20,36]],dark);
+   poly([[22,25],[54,20],[83,24],[83,32],[51,27],[22,34]],'#ffeabd');
+   for(let j=0;j<7;j++)hairLock(26+j*9,35+Math.round(Math.cos(j)*3),8,9,p);
+   hairLock(34,44,7,8,p);hairLock(73,43,8,9,p);
+ }else if(i===2){
+   poly([[14,44],[19,18],[24,24],[37,9],[50,11],[56,2],[73,12],[81,10],[95,40],[81,56],[76,39],[67,50],[65,33],[46,50],[51,34],[28,50]],dark);
+   poly([[17,42],[21,23],[25,28],[39,12],[54,14],[57,6],[71,16],[80,13],[91,40],[82,51],[76,32],[69,45],[66,29],[50,45],[54,30],[26,48]],p.hair);
+   poly([[19,37],[25,27],[41,14],[48,16],[32,28],[41,26],[29,35]],p.gloss);
+   for(let j=0;j<4;j++)rect(44+5*j,19+j%2*2,3,3,p.gloss);
+   gem(79,34,'#ffca5b');gem(84,26,'#fff6b5');
+ }else{
+   oval(75,18,16,15,dark);oval(75,18,14,12,p.hair);oval(72,14,9,7,p.gloss);
+   poly([[17,39],[26,18],[45,9],[65,10],[84,22],[92,41],[76,32],[42,26]],dark);
+   poly([[19,37],[28,19],[45,11],[66,12],[83,23],[90,39],[75,30],[42,24]],'#1b817e');
+   line(26,25,49,13,'#8ed3ae',2);line(49,13,67,15,'#72c9a9',2);
+   poly([[17,54],[19,37],[35,24],[60,20],[81,31],[86,56],[68,40],[60,34],[44,44],[29,47],[21,57]],p.shade);
+   poly([[18,50],[23,36],[37,25],[57,23],[48,34],[30,43]],p.hair);
+   line(28,36,46,26,p.gloss,3);line(68,30,80,42,p.gloss,2);
+   for(let j=0;j<3;j++)gem(77+j*4,23+j*5,'#ffbd5f');
+ }
+}
+function eye(x,y,i,blink,expression){
+ placeAt(x,y,()=>{
+   const smile=expression==='happy',sad=expression==='sad';
+   line(-5,sad?-5:-7,4,sad?-9:-7,'#693033',2);
+   if(blink||smile){
+     line(-5,4,-2,smile?1:4,dark,2);rect(-1,smile?1:4,4,2,dark);line(2,smile?1:4,5,4,dark,2);
+   }else{
+     oval(0,3,5,6,ivorySkin(i));rect(-4,-2,8,11,dark);rect(-5,-1,10,7,dark);
+     rect(-6,-3,11,2,dark);rect(-2,5,5,3,['#994535','#677539','#33628a','#93574b'][i]);
+     dot(-3,-1,'#ffffff',3);dot(2,4,'#fffbe0',1);
+   }
+   rect(-7,11,12,3,i===3?'#bc5549':'#f27558');
+   if(i===1)for(let a=0;a<3;a++)dot(-5+4*a,10+a%2*3,'#a74a2d');
+   if(i===2){
+     line(-10,-6,9,-6,dark,2);line(-10,-6,-9,7,dark,2);line(-9,7,-5,11,dark,2);
+     rect(-4,11,10,2,dark);line(6,11,10,7,dark,2);rect(10,-6,2,14,dark);
+     line(5,-4,8,-1,'#fff4cf');
+   }
+ });
+}
+function ivorySkin(i){return i===3?'#ffc792':'#fff0cf'}
+function portrait(a,i,t=0,expression='calm'){
+ useCanvas(a);const p=palettes[i],blink=(t+i*.67)%4.37<.125&&t>.16;
+ randomState=27+i;
+ // Hood, collar and shoulders.
+ oval(54,51,39,39,dark);oval(54,52,37,36,p.shade);
+ for(let j=0;j<4;j++){
+   hairLock(23-(j%2)*3,49+8*j,9,13,p);hairLock(86+j%2*4,49+8*j,10,14,p);
+ }
+ poly([[6,136],[10,111],[17,98],[39,88],[72,88],[94,99],[102,110],[108,136]],dark);
+ poly([[9,136],[13,112],[18,101],[38,91],[74,91],[93,102],[99,112],[105,136]],p.coatLo);
+ poly([[10,136],[14,111],[20,101],[41,93],[74,94],[92,104],[94,136]],p.coat);
+ poly([[10,136],[14,111],[20,101],[39,94],[23,108],[18,136]],p.coatHi);
+ line(25,121,23,135,p.coatLo,2);line(86,119,89,135,dark,2);
+ rect(53,104,4,32,dark);rect(54,108,1,28,'#ffe281');
+ if(i===1){
+   for(let x of [27,78])rect(x,98,7,38,'#ffe4b2');
+   rect(27,114,57,22,'#fff1c5');line(27,115,83,115,'#e5ac6a',2);
+   for(let x of [31,78])dot(x,113,dark,3);
+ }else{
+   for(let j=0;j<2;j++){dot(60,118+j*11,dark,5);dot(61,118+j*11,'#ffd574',3)}
+   rect(70,119,14,3,p.coatLo);rect(71,118,12,2,p.coatHi);
+ }
+ // Scarf with folded tip.
+ poly([[32,87],[78,86],[85,99],[68,108],[82,134],[65,137],[51,111],[28,100]],dark);
+ poly([[34,87],[76,86],[82,97],[65,106],[78,131],[66,134],[53,109],[30,99]],p.trim);
+ line(38,96,62,104,'#ffad5d',2);line(64,122,71,119,'#ffe98c',2);
+ // Face and ears.
+ for(let x of [24,84]){oval(x,64,7,8,dark);oval(x,64,5,6,'#d97853');oval(x,64,3,4,'#9e493e')}
+ oval(54,60,31,31,dark);oval(54,60,29,29,'#ce6046');oval(52,60,27,27,p.skin);
+ oval(49,61,22,23,i===3?'#eea36e':'#ffcb90');
+ for(let j=0;j<2;j++)eye(41+26*j,57,i,blink,expression);
+ if(i===2)rect(52,57,6,2,dark);
+ rect(52,68,3,2,'#cd664a');dot(52,67,ivorySkin(i),2);
+ const smile=expression==='happy',sad=expression==='sad';
+ if(smile){oval(54,76,6,4,dark);rect(50,74,9,2,'#fff8db');rect(51,78,7,2,'#e4685b')}
+ else if(sad){rect(50,76,9,2,'#743138');dot(49,77,dark,2)}
+ else{rect(50,77,9,2,'#833537');dot(48,76,dark,2);dot(59,76,dark,2)}
+ if(i===0||i===3){
+   for(const x of [23,84]){
+     for(let n=0;n<(i===0?5:2);n++)hairLock(x+n%2*3-1,75+n*8,7,7,p);
+     if(i===0){rect(x-5,110,11,4,p.trim);oval(x,119,5,6,dark);oval(x,119,4,5,p.hair)}
+     else {line(x,70,x,77,'#ffcf73');gem(x,80,'#65d9bb')}
+   }
+ }
+ if(i===0){
+   poly([[19,56],[20,29],[83,28],[88,59],[75,50],[66,41],[64,52],[56,45],[42,51],[43,45],[31,55],[26,73]],p.shade);
+   poly([[25,53],[30,34],[65,34],[52,43],[45,47],[47,41],[34,51]],p.hair);
+   rect(33,44,5,2,p.gloss);
+ }
+ cap(i,p);
+ if(i===2)gem(36,109,'#ffe48c');
+ if(i===3)for(let x=20;x<88;x+=10)gem(x,130,'#ffb564');
+}
+function cloud(x,y,size,shade,mid,glow){
+ placeAt(x,y,()=>{
+   for(let j=0;j<8;j++){
+     const u=Math.floor((j-4)*size*.49),r=Math.round((.4+.4*rnd())*size),h=Math.round((.09+(.45-Math.abs(j-4)*.09)*rnd())*size);
+     oval(u,-h,r,h+1,glow);oval(u,-h-2,r,h+1,mid);
+     if(h>4)oval(u,-h-4,r-3,h,shade);
+   }
+   for(let j=0;j<12;j++)rect((rnd()-.5)*size*5,rnd()*7,size*rnd(),1,mid);
+ });
+}
+function ridge(base,high,tone){
+ let z=0;
+ for(let x=0;x<500;x++){
+   z=z*.91+(rnd()-.5)*2;
+   const h=high*(.7+.21*Math.sin(x*.044+base)+.18*Math.sin(x*.158+high)+.08*Math.sin(x*.278));
+   const top=Math.round(base-h+z);
+   rect(x,top,1,139-top,tone);
+ }
+}
+function shoreTree(x,y,h){
+ const size=Math.floor(h*.22);rect(x-1,y-h,2,h,'#372638');
+ for(let j=0;j<3;j++){
+   const w=Math.max(2,Math.floor(size*(1-j*.22))),top=y-h+Math.floor((2-j)*h*.24);
+   poly([[x,top],[x+w,top+Math.floor(h*.45)],[x-w,top+Math.floor(h*.45)]],'#253042');
+   poly([[x,top],[x+w,top+Math.floor(h*.45)],[x+1,top+Math.floor(h*.37)]],'#5a3e4b');
+ }
+}
+function hut(x,y,roof){
+ placeAt(x,y,()=>{
+   rect(-10,-11,21,12,'#b56d51');rect(4,-11,7,12,'#ffbb77');
+   rect(-12,-12,24,3,'#45223c');rect(-9,-15,20,3,roof);
+   rect(-6,-18,14,3,roof);rect(-6,-20,13,2,'#ff9e51');rect(-7,-21,3,6,dark);
+   poly([[4,-10],[8,-17],[12,-10]],'#ffbb77');
+   for(let u of [-7,0,7]){rect(u,-8,3,6,dark);rect(u,-7,2,3,shine)}
+   rect(-10,0,22,2,dark);
+ });
+}
+function tower(){
+ placeAt(88,124,()=>{
+   poly([[-12,0],[-7,-55],[7,-55],[12,0]],'#47253e');
+   for(let i=0;i<5;i++){
+     const y=-i*10-4,r=10-i;
+     rect(-r,y-10,r*2,11,i%2?'#8b2a38':'#ce886f');
+     rect(-r+5,y-10,r,11,i%2?'#cf3e2e':'#ffdaa0');
+     rect(r-3,y-10,4,11,i%2?'#ff7441':'#fff5b4');
+     if(i%2===0)rect(1,y-7,2,4,dark);
+   }
+   rect(-2,-12,5,9,dark);rect(-11,-56,23,4,dark);rect(-10,-57,21,1,'#ff9963');
+   for(let i=-10;i<=10;i+=4)rect(i,-61,1,5,dark);
+   rect(-10,-61,21,1,dark);rect(-6,-69,13,13,dark);
+   rect(-5,-68,11,10,'#ffa33f');rect(-3,-68,7,10,'#fff79f');
+   rect(-8,-70,17,2,dark);poly([[-8,-70],[0,-78],[9,-70]],'#952737');
+   line(1,-77,9,-70,'#ffac65');rect(0,-81,1,5,dark);
+   dot(0,-82,'#ffd778',2);
+   for(const a of [-3,4])rect(a,-69,1,12,'#8e5639');
+   halo(1,-63,18,'#ffb74398');
+ });
+}
+
+function sailboat(x,y,color){
+ placeAt(x,y,()=>{
+   line(-19,-1,16,-1,dark,2);
+   rect(-16,1,28,3,dark);rect(-12,4,20,1,dark);rect(-15,0,29,1,'#ffab58');
+   rect(-3,-35,1,34,dark);
+   poly([[-4,-30],[-4,-6],[-16,-4]],color);poly([[-1,-29],[15,-6],[-1,-5]],'#ffdb99');
+   poly([[-1,-28],[12,-6],[7,-6]],'#ed8b5c');
+   line(-3,-35,-11,-33,color,2);line(-3,-33,-8,-31,color,1);
+ });
+}
+
+const faces=new Map(),rooms=new Map();
+const younger=[
+ {hair:'#1f5361',gloss:'#38858a',shade:'#243046',coat:'#287b88',coatHi:'#5cc6b2',coatLo:'#1f485d',trim:'#c94c35',skin:'#ffc680'},
+ {hair:'#873434',gloss:'#b25442',shade:'#4b2938',coat:'#65925d',coatHi:'#b3cf6b',coatLo:'#335352',trim:'#e98a32',skin:'#ffbb83'},
+ {hair:'#44305e',gloss:'#71548b',shade:'#271f40',coat:'#90496b',coatHi:'#db6777',coatLo:'#592e56',trim:'#eaa843',skin:'#ffbb82'},
+ {hair:'#b7462d',gloss:'#de6737',shade:'#642538',coat:'#415f8d',coatHi:'#6a9ecc',coatLo:'#2a3762',trim:'#df8037',skin:'#ffa274'}
+];
+function crewFace(i,young,blink=false,smile=false){
+ const key=[i,young,blink,smile].join('/');
+ if(faces.has(key))return faces.get(key);
+ const a=surface(110,136),j=young?[2,3,0,1][i]:i,original=palettes[j];
+ palettes[j]=young?younger[i]:{...original,hair:'#958089',gloss:'#dfc7b4',shade:'#594353'};
+ portrait(a,j,blink?4.41-j*.67:1,smile?'happy':'calm');
+ palettes[j]=original;
+ if(!young){
+   for(const x of [28,73]){
+     line(x,69,x+5,70,'#b85648');line(x+1,72,x+5,73,'#d7795b');
+   }
+   rect(51,84,7,1,'#e0885a');
+ }else if(i===0){
+   // A sailor's cap with a little enamel anchor.
+   poly([[13,31],[10,15],[19,7],[41,2],[76,2],[95,9],[98,20],[89,32],[69,24],[45,26],[28,32]],dark);
+   poly([[14,27],[12,16],[21,9],[39,5],[73,4],[92,11],[96,18],[87,28],[71,20],[41,23],[28,29]],'#e5ac6a');
+   poly([[16,23],[14,15],[32,8],[72,5],[89,11],[92,17],[61,15],[31,18]],'#fff4cd');
+   poly([[15,25],[35,18],[67,15],[92,19],[89,27],[66,22],[41,24],[19,32]],'#18364b');
+   line(21,28,40,22,'#6aa5a1',2);
+   oval(57,16,10,10,dark);oval(57,16,8,8,'#247775');
+   oval(57,11,2,2,'#ffcf63');line(57,14,57,22,'#ffdb68',2);
+   line(51,17,57,22,'#ffce54',2);line(63,17,57,22,'#ffce54',2);rect(53,15,10,2,'#fff4a4');
+ }else if(i===1){
+   for(let k=0;k<4;k++)gem(22+k*6,26-k*3,'#fff29f');
+ }else if(i===2){
+   for(let k=0;k<2;k++){
+     oval(40+26*k,32,12,11,dark);oval(40+26*k,32,10,9,'#a55a38');
+     oval(40+26*k,32,8,7,'#42748b');line(35+26*k,32,40+26*k,27,'#b6f3df',2);
+   }
+ }else{
+   poly([[19,30],[27,23],[54,21],[84,25],[87,35],[53,29],[19,37]],'#247486');
+   gem(66,26,'#ffca56');
+ }
+ faces.set(key,a);return a;
+}
+
+// Public pictographs. Each design has two visible motifs, and can mean more
+// than one thing. There is no "correct" island-wide meaning outside a letter.
+const ports=[0,1,2,3],mats=[0,1,2,3,4],signs=[0,1,2,3,4,5,6];
+const harbors=['候潮岛','风车屿','松针岛','白帆港'],people=['潮生','小满','北辰','南星'];
+const materials=['青竹','麻绳','帆布','陶罐','铜片'];
+const recipes=[
+ {name:'鱼笼',pair:[0,1]},{name:'风帆',pair:[0,2]},{name:'滑轮',pair:[1,4]},
+ {name:'渗灌壶',pair:[1,3]},{name:'集雨器',pair:[2,3]},{name:'盐锅',pair:[3,4]}
+];
+const crowns=['竹','环','帆','瓶','日','月','星'],feet=['节','结','角','足','钱','川','山'];
+const NIGHTS=12,GUIDED=8,KEEP=4,WEIGHT=4;
+const validSeed=n=>Number.isInteger(n)&&n>=1&&n<=9999;
+const validPick=n=>Number.isInteger(n)&&n>=-1&&n<8;
+const total=xs=>xs.reduce((v,x)=>v+x,0);
+const highest=xs=>xs.indexOf(Math.max(...xs));
+const craft=pair=>recipes.findIndex(r=>r.pair[0]===Math.min(...pair)&&r.pair[1]===Math.max(...pair));
+const eqPair=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+function draw(seed,day,channel){
+ let n=(Math.imul(seed,37871)+Math.imul(day,71273)+Math.imul(channel,651943))>>>0;
+ n=Math.imul(n^(n>>>16),0x7feb352d);
+ n=Math.imul(n^(n>>>15),0x846ca68b);
+ return ((n^(n>>>16))>>>0)/4294967296;
+}
+function harbor(seed){
+ if(!validSeed(seed))throw Error('日历编号应为 1 至 9999');
+ // A cycle guarantees distinct motifs, with neither decorative pair on its own.
+ const order=[...mats].sort((a,b)=>draw(seed,0,a)-draw(seed,0,b));
+ order.splice(1,0,5);order.splice(4,0,6);
+ const tail=signs.map(g=>order[(order.indexOf(g)+1)%7]);
+ const names=signs.map(g=>crowns[g]+feet[tail[g]]);
+ const choices=mats.map(m=>[m,tail.indexOf(m)]);
+ // Each of two illustrations starts with one point. Three local workshops
+ // add one point each to the depiction that first catches their eye.
+ const votes=ports.map(i=>mats.map(m=>[0,1,2].map(j=>
+   Number(draw(seed,i,30+m*3+j)<.5))));
+ const base=ports.map(i=>mats.map(m=>signs.map(g=>{
+   const slot=choices[m].indexOf(g);
+   return slot<0?0:1+votes[i][m].filter(x=>x===slot).length;
+ })));
+ return {seed,tail,names,choices,votes,base};
+}
+function plan(seed,d){
+ // Every island sends exactly one letter and receives exactly one.
+ const swap=d<=4?1:d<=8?(d%2?2:3):[1,2,3,1][d-9];
+ return ports.map(i=>({from:i,to:i^swap,recipe:Math.floor(draw(seed,d,80+i)*recipes.length)}));
+}
+function notes(log,i,from=-1){
+ return log.slice(-KEEP).flatMap(n=>n.letters.filter(l=>l.to===i&&(from<0||l.from===from)).flatMap(l=>
+   l.glyphs.map((g,j)=>({day:n.day,from:l.from,j,g,m:l.read[j],weight:l.label===j?WEIGHT:1}))));
+}
+function scores(world,i,entries){
+ const a=world.base[i].map(row=>row.slice());
+ for(const e of entries)a[e.m][e.g]+=e.weight;
+ return a;
+}
+function draft(world,log,style='pool'){
+ const day=log.length+1;
+ if(day>NIGHTS)throw Error('通航已结束');
+ const lines=plan(world.seed,day);
+ const books=ports.map(i=>scores(world,i,style==='fixed'?[]:notes(log,i)));
+ return lines.map(({from,to,recipe})=>{
+   const want=recipes[recipe].pair;
+   const glyphs=want.map(m=>highest(books[from][m]));
+   const reader=style==='local'?scores(world,to,notes(log,to,from)):books[to];
+   const guessed=glyphs.map(g=>highest(reader.map(row=>row[g])));
+   return {from,to,recipe,want,glyphs,guessed};
+ });
+}
+function deliver(letters,pick=-1){
+ return letters.map(l=>{
+   const label=pick>=0&&Math.floor(pick/2)===l.from?pick%2:-1;
+   // An unlabeled guess remains a normal local note even when it was wrong.
+   const read=l.guessed.map((m,j)=>j===label?l.want[j]:m);
+   return {...l,label,read,made:craft(read),hits:read.filter((m,j)=>m===l.want[j]).length};
+ });
+}
+function finish(letters,pick,day){
+ if(!validPick(pick)||(day>GUIDED&&pick!==-1))throw Error('无效的实物签');
+ const mail=deliver(letters,pick);
+ return {day,pick,letters:mail,right:mail.filter(l=>l.recipe===l.made).length,
+   hits:total(mail.map(l=>l.hits))};
+}
+function recommend(letters){
+ // First maximize completed recipes, then correct one material, then prefer
+ // the lowest visible slot. The other nights and their scores are never read.
+ let best=-1,bump=0;
+ for(let p=0;p<8;p++){
+   const l=letters[Math.floor(p/2)],j=p%2;
+   if(l.guessed[j]===l.want[j])continue;
+   const read=l.guessed.slice();read[j]=l.want[j];
+   const gain=1+2*(Number(craft(read)===l.recipe)-Number(craft(l.guessed)===l.recipe));
+   if(gain>bump){best=p;bump=gain}
+ }
+ return best;
+}
+function run(world,moves=[],style='pool',policy='none',end=NIGHTS){
+ const log=[];
+ for(let day=1;day<=end;day++){
+   const letters=draft(world,log,style);
+   let pick=-1;
+   if(day<=GUIDED){
+     if(day<=moves.length)pick=moves[day-1];
+     else if(policy==='correct')pick=recommend(letters);
+     else if(policy==='random')pick=Math.floor(draw(world.seed,day,123)*8);
+   }
+   log.push(finish(letters,pick,day));
+ }
+ return log;
+}
+function stats(log){
+ return {right:total(log.map(n=>n.right)),hits:total(log.map(n=>n.hits)),
+   alone:total(log.slice(GUIDED).map(n=>n.right)),
+   labels:log.filter(n=>n.pick>=0).length,
+   reversed:log.flatMap(n=>n.letters).filter(l=>l.hits===0&&l.recipe===l.made).length,
+   wrong:log.flatMap(n=>n.letters).filter(l=>l.made!==-1&&l.made!==l.recipe).length};
+}
+function alternatives(world,moves){
+ const corrected=run(world,[],'pool','correct'),schedule=corrected.slice(0,GUIDED).map(n=>n.pick);
+ const matched=schedule.map((v,i)=>v<0?-1:Math.floor(draw(world.seed,i+1,123)*8));
+ return [run(world,moves),run(world),run(world,[],'pool','random'),run(world,matched),corrected,
+   run(world,schedule,'local'),run(world,schedule,'fixed')];
+}
+function erase(world,moves,baseline,idx){
+ const less=[...moves];less[idx]=-1;
+ const other=run(world,less,'pool','none',baseline.length);
+ const changed=[];
+ for(let n=idx;n<baseline.length;n++)for(const i of ports){
+   const a=baseline[n].letters[i],b=other[n].letters[i];
+   if(!eqPair(a.glyphs,b.glyphs)||!eqPair(a.read,b.read))
+     changed.push({day:n+1,from:i,actual:a,without:b});
+ }
+ return {diff:stats(baseline).right-stats(other).right,other:stats(other),changed};
+}
+
+// Seven hand-drawn tops and seven feet. Combine motifs according to the calendar.
+const signsCache=new Map();
+function impression(world,g,red=false){
+ const m=world.tail[g],key=g+'-'+m+'-'+red;
+ if(signsCache.has(key))return signsCache.get(key);
+ const a=surface(64,64),prev=ctx;useCanvas(a);
+ const ink=red?'#b23724':'#272235';
+ function stroke(points,weight=4){
+   for(let i=1;i<points.length;i++){
+     const [x,y]=points[i-1],[u,v]=points[i],steps=Math.max(1,Math.hypot(u-x,v-y));
+     for(let j=0;j<=steps;j++){
+       const t=j/steps,size=Math.max(1,Math.round(weight*(.82+.36*Math.sin(t*3.14))-(i===points.length-1&&t>.82?1:0)));
+       rect(x+(u-x)*t-size/2,y+(v-y)*t-size/2,size,size,ink);
+     }
+   }
+ }
+ const slit=(x,y,u,v,w)=>stroke([[x,y],[u,v]],w);
+ function ring(x,y,w,h){
+   stroke(Array.from({length:29},(_,i)=>[x+w*Math.cos(i*Math.PI/14),y+h*Math.sin(i*Math.PI/14)]));
+ }
+ const spot=(x,y)=>oval(x,y,3,3,ink);
+ switch(g){
+ case 0:for(const x of [21,43]){
+   slit(x,7,x-8,21);slit(x-4,13,x+10,13);slit(x+1,16,x+3,26);
+ }break;
+ case 1:ring(26,17,13,9);ring(39,17,13,9);break;
+ case 2:slit(24,5,24,28);stroke([[29,7],[47,21],[29,24]]);slit(18,17,12,26);break;
+ case 3:slit(23,7,41,7);stroke([[26,8],[26,14],[16,21],[18,26],[46,26],[48,21],[38,14],[38,8]],3);spot(32,21);break;
+ case 4:ring(32,17,14,10);spot(32,17);slit(10,17,14,17);slit(50,17,54,17);break;
+ case 5:stroke([[20,7],[31,16],[43,7],[39,21],[30,27],[21,20],[20,7]]);spot(50,19);break;
+ case 6:stroke([[32,5],[37,13],[52,16],[37,20],[32,29],[27,20],[12,16],[27,13],[32,5]],3);spot(32,16);break;
+ }
+ switch(m){
+ case 0:slit(16,35,48,35);slit(32,35,32,59);slit(22,45,42,45);slit(18,55,45,55);break;
+ case 1:stroke([[13,34],[28,45],[16,56],[11,49],[25,40],[47,56],[52,49],[38,40],[21,56]],3);slit(48,34,31,45);break;
+ case 2:stroke([[10,35],[15,47],[32,56],[50,47],[54,34]]);slit(32,35,32,56);slit(22,40,42,40);break;
+ case 3:slit(19,34,45,34);stroke([[27,36],[25,50],[15,57]]);stroke([[37,36],[39,50],[49,57]]);break;
+ case 4:stroke([[31,32],[51,45],[32,58],[13,45],[31,32]]);spot(32,45);break;
+ case 5:for(const x of [17,32,47])stroke([[x+2,33],[x-2,41],[x+2,48],[x-2,57]]);break;
+ case 6:stroke([[13,39],[15,55],[49,55],[51,39]]);slit(32,32,32,54);break;
+ }
+ ctx=prev;signsCache.set(key,a);return a;
+}
+const WIDTH=680,HEIGHT=172;
+function goldStar(x,y,r,color){
+ rect(x-r,y,2*r+1,1,color);rect(x,y-r,1,2*r+1,color);
+ dot(x,y,'#ffe7a9');
+}
+function city(){
+ randomState=834;
+ stripe(0,106,['#171838','#292e63','#54447e','#b45387','#fa8668','#ffbb6d'],WIDTH);
+ for(let j=0;j<275;j++){
+   const x=Math.floor(rnd()*WIDTH),y=Math.floor(rnd()*77);
+   if(j%11===0)goldStar(x,y,1+rnd()*1.5,'#fbc2a1');else dot(x,y,pick(['#f8d8c0','#be99ca','#8f96c8']));
+ }
+ halo(212,53,63,'#ffba6f87');oval(212,53,22,22,'#ffa653');oval(212,52,21,21,'#ffdf8a');oval(212,51,19,19,'#fff0b9');
+ for(let i=0;i<58;i++){
+   const x=i%2?145+rnd()*114:423+rnd()*138,y=47+rnd()*35;
+   rect(x,y,5+rnd()*32,1,pick(['#ffb86794','#e4808555','#ffcb9088']));
+ }
+ for(let j=0;j<4;j++){
+   let noise=0;
+   for(let x=0;x<WIDTH;x++){
+     noise=noise*.88+rnd()*1.9-.95;
+     const top=Math.round(78+6*j+Math.sin(x*.049+j)*5+Math.cos(x*.092+j)*3.7+noise);
+     rect(x,top,1,107-top,['#a15075','#713e6b','#3f365d','#2a2749'][j]);
+   }
+ }
+ stripe(104,HEIGHT,['#b35a6d','#764577','#34365a','#143444','#0c2836'],WIDTH);
+ for(let j=0;j<1140;j++)rect(rnd()*WIDTH,105+rnd()*65,1+9*rnd(),1,pick(['#3b396788','#633a6288','#ff7f6588','#66b9af66']));
+ for(let j=0;j<280;j++){
+   const z=rnd()*52;
+   rect(210+(rnd()-.5)*(17+z*.93),104+z,2+7*rnd(),1,pick(['#ff6452','#ffac58','#ffde89']));
+ }
+ for(const flip of [false,true])placeAt(flip?WIDTH:0,0,()=>{
+   for(let i=0;i<14;i++){
+     const x=11+i*13,y=100+rnd()*9;
+     for(const h of [0,12])hut(x,y-h,pick(['#aa3236','#542947','#712436']));
+   }
+   rect(0,105,186,6,'#1d2039');
+   for(let j=0;j<21;j++)rect(2+j*9,106,5,1,'#ffc865');
+ },flip);
+ // Tiered roof of the little harbor shrine.
+ for(let j=0;j<4;j++){
+   const x=473,y=51+13*j,w=9+3*j;
+   rect(x-w,y,w*2,15,'#34213d');rect(x-w+1,y+5,w*2-2,6,'#c54e33');
+   for(let k=-w+3;k<w-1;k+=5)rect(x+k,y+6,2,4,'#ffdc85');
+   poly([[x-w-7,y+1],[x-w+1,y+1],[x,y-7],[x+w-1,y+1],[x+w+7,y+1],[x+w+1,y+6],[x-w,y+6]],'#25203f');
+   line(x-w-5,y+2,x,y-6,'#774264');line(x-w-4,y+4,x+w+3,y+4,'#ed7742');
+ }
+ rect(472,34,2,15,'#2d2038');goldStar(473,35,2,'#ffd46d');
+ for(let j=0;j<78;j++)rect(452+rnd()*47,105+rnd()*39,1+4*rnd(),1,pick(['#f18555','#ffcd76','#fe7852']));
+}
+function eave(){
+ rect(0,0,57,153,'#16132c');
+ for(const x of [4,20,36]){
+   rect(x,0,11,144,'#47223b');rect(x+1,0,3,144,'#6f2b39');
+   rect(x+7,0,2,144,'#301d30');rect(x+10,0,1,144,'#a34538');
+ }
+ rect(54,0,5,129,'#9a4235');rect(58,0,2,138,'#ff9d56');
+ for(let j=0;j<3;j++){
+   const y=j*13-4,w=156-36*j;
+   rect(0,y,w,14,'#1a1a33');rect(0,y+3,w-1,6,'#512438');
+   for(let x=4;x<w-8;x+=15){
+     rect(x,y+3,10,7,'#89313c');rect(x,y+3,10,1,'#f49254');rect(x+2,y+8,6,2,'#d04c39');
+   }
+   rect(0,y+10,w,1,'#b65741');rect(0,y+11,w,1,'#ee935a');
+ }
+ for(let x=51;x<251;x++){
+   const y=Math.round(7+12*Math.sin((x-100)*.022));
+   dot(x,y,'#27162f',2);dot(x,y,'#e68044');
+   if(x%13===0){rect(x,y+1,1,4,'#2e2038');oval(x,y+6,2,3,'#a93534');rect(x-1,y+4,3,4,'#ff9543');dot(x,y+5,'#ffeb9b',2)}
+ }
+}
+function lanternAt(x,y,w,t){
+ rect(x-1,2,2,y,'#331c32');rect(x-1,y,2,w+13,'#f5a744');
+ for(let j=-2;j<=2;j++)line(x+j,y+w+8,x+j+Math.round(2*Math.sin(t+j*.4)),y+w+17,'#df4731');
+ rect(x-3,y+w+6,7,3,'#ffb844');
+ halo(x,y,w*2.95,'#ff882a8f');
+ for(const [r,c] of [[0,'#471d30'],[1,'#b92330'],[3,'#f34b27'],[5,'#fd8a28']])if(r<w)oval(x,y,w-r,w+5-r,c);
+ if(w>7)oval(x,y,w-6,w+1,'#ffba4a');
+ for(let j=-w+2;j<=w;j+=4){
+   const d=Math.floor(w*Math.sqrt(1-(j/(w+4))**2));
+   rect(x-d,y+j,d*2,1,'#b8322b88');
+ }
+ for(const z of [y-w-5,y+w+2]){rect(x-w*.6,z,1+w*1.2,4,'#301d30');rect(x-w*.5,z+1,w,1,'#f7a652')}
+ if(w>9){rect(x-3,y-3,7,7,'#bc352a');goldStar(x,y,4,'#ffe78a')}
+}
+function desk(){
+ rect(0,144,WIDTH,28,'#201a31');
+ for(let j=0;j<3;j++){
+   rect(0,146+9*j,WIDTH,8,'#632e34');rect(0,146+9*j,WIDTH,1,'#d87645');
+   for(let k=0;k<80;k++)rect(rnd()*WIDTH,147+9*j+6*rnd(),2+24*rnd(),1,pick(['#321d31','#8c4234','#aa5039']));
+ }
+ for(const flip of [false,true])placeAt(flip?WIDTH:0,0,()=>{
+   for(let j=0;j<3;j++){
+     const x=1+j*3,y=151-j*9,w=57+Math.round(rnd()*16);
+     rect(x,y,w,11,dark);rect(x,y+1,w-1,8,['#277172','#a53a2c','#244f66'][j]);
+     rect(x+5,y+3,w-6,4,'#eaa760');rect(x+6,y+3,w-9,1,'#ffe3a1');
+     rect(x+17,y+1,3,8,dark);
+   }
+   oval(206,151,22,5,'#27182c');
+   rect(191,142,31,10,'#282031');rect(193,144,26,5,'#4d3b51');rect(191,141,30,3,'#bc553d');
+   rect(194,137,23,5,'#221d31');rect(197,138,18,1,'#835449');
+   line(215,140,233,106,dark,4);line(216,139,234,107,'#f3b656',2);
+   poly([[231,109],[232,99],[240,90],[238,104],[235,110]],'#fff1c0');
+   poly([[233,99],[241,89],[239,100]],'#192536');
+ },flip);
+}
+function seascape(canvas,l,t){
+ if(!rooms.has('dusk')){
+   const a=surface(WIDTH,HEIGHT);useCanvas(a);city();eave();placeAt(WIDTH,0,eave,true);rooms.set('dusk',a);
+ }
+ const faces=[crewFace(l.from,true,t%4.2<.16,false),crewFace(l.to,true,(t+.9)%4.9<.15,l.made===l.recipe)];
+ useCanvas(canvas);ctx.drawImage(rooms.get('dusk'),0,0);randomState=831;
+ for(let j=0;j<120;j++){
+   const x=140+rnd()*400,y=107+rnd()*38;
+   if(Math.sin(t*2+j)>0)rect(x+3*Math.cos(j+t),y,rnd()*6,1,pick(['#db97a0','#ffd574','#ffa763']));
+ }
+ placeAt(431+Math.sin(t*.51)*10,125+Math.cos(t*2),()=>{ctx.scale(.78,.78);sailboat(0,0,'#ed5537')});
+ for(let u=0;u<20;u++){
+   const x=rnd()*WIDTH,y=rnd()*70;
+   if(Math.cos(t*2+u)>.48)goldStar(x,y,1.4,'#fff4dd');
+ }
+ for(const flip of [false,true])placeAt(flip?WIDTH:0,0,()=>{
+   lanternAt(26,72,17,t);lanternAt(72,40,9,t+.5);
+   const a=faces[Number(flip)];ctx.save();if(flip){ctx.translate(270,0);ctx.scale(-1,1)}
+   ctx.drawImage(a,80,20+Math.round(Math.sin(2*t+Number(flip))),110,136);ctx.restore();
+ },flip);
+ desk();
+ for(let j=0;j<32;j++){
+   const x=rnd()*WIDTH,y=(rnd()*150-t*5%150+150)%150;
+   if((x>170&&x<510||x<65||x>615)&&Math.sin(t+j)>.2){
+     halo(x,y,4,'#ffa34a80');dot(x,y,'#ffd35e',1.5);
+   }
+ }
+}
+
+// Five materials and nine inventions, each drawn on a transparent 44px stamp.
+const stamps=new Map();
+function vessel(x,y,s){
+ placeAt(x,y,()=>{
+   ctx.scale(s,s);
+   oval(0,2,14,14,dark);rect(-9,11,18,6,dark);
+   oval(0,2,12,13,'#a7442e');rect(-7,12,14,3,'#af512f');
+   oval(-2,0,10,11,'#ed7738');oval(-4,-2,7,8,'#ffab4c');
+   rect(-7,-3,3,5,'#ffd976');
+   rect(-9,-12,18,6,dark);rect(-7,-11,14,6,'#c85930');
+   oval(0,-13,10,4,dark);oval(0,-13,9,3,'#ffb659');oval(0,-13,7,2,'#642d2b');
+   rect(-11,2,23,5,'#8b392f');rect(-11,3,23,3,'#186269');
+   for(let j=-9;j<=10;j+=5)dot(j,3,'#74e0c3',2);
+ });
+}
+function wicker(x,y,s){
+ placeAt(x,y,()=>{
+   ctx.scale(s,s);
+   rect(-12,-8,25,19,dark);oval(0,9,12,5,dark);
+   oval(0,8,10,4,'#bc632d');rect(-10,-7,21,17,'#a04e28');
+   for(let j=-9;j<=9;j+=3)line(j,-7,j,10,'#ffa848',1);
+   for(const z of [-2,3,8])for(let j=-10;j<=10;j++)dot(j,z+Math.round(2*Math.cos(j*.15)),'#ffdb79');
+   oval(0,-7,12,5,dark);oval(0,-7,10,4,'#f5be56');oval(0,-7,7,3,'#8d4425');oval(0,-7,4,2,dark);
+   line(-11,-7,-4,-15,dark,2);line(9,-7,-3,-15,dark,2);
+ });
+}
+function copperWheel(x,y,r){
+ for(const [a,col] of [[1,dark],[.88,'#ffc067'],[.72,'#ae502d'],[.54,'#663233'],[.4,'#ff9640'],[.21,dark]]){
+   const d=Math.round(r*a);oval(x,y,d,d,col);
+ }
+ dot(x-2,y-3,shine,2);
+}
+function drawItem(id){
+ if(stamps.has(id))return stamps.get(id);
+ const a=surface(44,44);useCanvas(a);
+ const ink='#3f2632',gold='#f7ad47',rope='#fcca5f',teal='#166c75',blue='#5fe5db';
+ const bar=(x,y,u,v,col,w=2)=>{
+   line(x-1,y-1,u-1,v-1,ink,w+2);line(x,y,u,v,col,w);
+ };
+ const shape=(points,col)=>{
+   poly(points,col);points.forEach(([x,y],j)=>line(x,y,...points[(j+1)%points.length],ink));
+ };
+ switch(id){
+ case 0:
+   for(const [x,y] of [[5,26],[15,33],[8,32]]){
+     const u=x+18,v=y-23;
+     line(x-3,y-3,u-3,v-3,ink,8);
+     line(x-2,y-2,u-2,v-2,'#417339',6);line(x-2,y-2,u-2,v-2,'#97bd39',4);
+     line(x-2,y-2,u-2,v-2,'#d4e858');
+     for(let j=1;j<3;j++){
+       const m=x+j*6,n=y-j*8;
+       line(m-3,n-3,m+3,n+2,'#29503e',2);line(m-3,n-3,m+3,n+2,'#c6de63');
+     }
+     oval(x,y,4,4,ink);oval(x,y,3,3,'#ffdb71');oval(x,y,2,2,'#916338');
+   }
+   shape([[25,21],[34,15],[42,16],[36,21]],'#559e3a');
+   shape([[25,21],[32,22],[37,27],[29,26]],'#84ae36');
+   break;
+ case 1:
+   for(let j=0;j<4;j++){
+     const y=28-j*5;
+     oval(21,y,16,8,ink);oval(21,y,15,7,'#bb622a');oval(20,y-1,14,6,gold);oval(21,y,9,4,'#67322a');
+     for(let k=0;k<13;k++){
+       const t=k*Math.PI/6.5;
+       const x0=21+Math.cos(t)*12,y0=y+Math.sin(t)*5;
+       line(x0-1,y0+1,x0+1,y0-1,'#fff0a2');
+     }
+   }
+   bar(7,14,12,32,rope,3);bar(30,16,33,34,rope,3);bar(33,34,40,30,rope,2);break;
+ case 2:
+   shape([[3,14],[25,5],[41,19],[34,24],[32,34],[9,39]],'#a7442e');
+   shape([[4,15],[26,7],[38,18],[16,28],[9,36]],'#f35c36');
+   shape([[6,13],[26,5],[37,14],[16,22]],'#fff0c1');
+   line(17,9,26,18,'#e2462d',4);
+   shape([[14,26],[39,17],[36,29],[10,38]],'#f58349');
+   line(19,30,33,24,'#ffdac0',2);
+   oval(10,27,8,10,ink);oval(10,27,7,9,'#fff0c1');oval(10,27,5,7,'#e79e53');
+   oval(10,27,3,5,'#fff1bd');rect(9,24,3,6,'#784132');break;
+ case 3:vessel(22,22,1);break;
+ case 4:
+   for(const y of [12,6,0]){
+     shape([[4,14+y],[28,5+y],[40,13+y],[40,18+y],[16,27+y],[4,20+y]],'#9c392d');
+     shape([[4,14+y],[28,5+y],[40,13+y],[16,22+y]],'#f88943');
+     line(5,14+y,28,6+y,'#ffcf79',2);line(17,22+y,39,14+y,'#ffb255');
+     rect(16,23+y,3,3,'#cf5531');
+   }
+   gem(33,12,'#ffffbe');break;
+ case 5:wicker(21,23,1.2);bar(26,9,36,18,'#ad702d');oval(35,19,4,4,dark);oval(35,18,3,3,'#ed4930');break;
+ case 6:
+   bar(18,5,18,35,'#985338');bar(5,35,37,35,'#de863c');
+   shape([[21,8],[37,29],[21,32]],'#ff5932');
+   shape([[15,13],[5,31],[15,31]],'#fff0bf');
+   poly([[22,15],[27,17],[34,26],[22,25]],'#fff2c0');
+   shape([[17,4],[7,7],[17,10]],'#fa472d');break;
+ case 7:
+   bar(10,19,10,34,rope);bar(32,16,32,32,rope);
+   bar(20,26,20,38,gold,3);bar(20,37,26,34,gold,2);
+   copperWheel(21,17,14);rect(8,31,7,5,dark);rect(9,32,5,3,'#f05c35');break;
+ case 8:vessel(15,23,.75);bar(15,12,26,9,rope);bar(26,9,32,30,rope);
+   shape([[27,33],[37,33],[34,38],[30,38]],teal);oval(32,31,2,3,blue);
+   shape([[31,21],[34,13],[41,12],[39,18]],'#749f36');break;
+ case 9:
+   vessel(22,30,.65);bar(5,9,5,37,gold);bar(36,9,36,37,gold);
+   shape([[5,12],[22,17],[37,12],[23,26],[19,26]],'#e55229');
+   line(8,14,21,19,shine,2);line(21,19,34,14,shine,2);
+   for(const x of [13,23,30])bar(x,5,x-2,9,blue);break;
+ case 10:
+   bar(8,25,4,37,'#804c34');bar(30,25,34,37,'#804c34');
+   oval(21,21,16,12,ink);oval(21,20,14,10,'#b6512d');oval(21,15,19,9,ink);
+   oval(21,15,17,7,'#fd9144');oval(21,15,14,5,'#94332b');oval(21,16,12,4,'#69c4c6');
+   for(const x of [13,23,29])oval(x,16,3,2,'#fff5d3');
+   shape([[15,39],[21,29],[28,39]],'#fb562a');rect(20,35,4,4,shine);break;
+ case 11:
+   bar(4,5,4,38,'#af582c',4);bar(4,6,31,6,'#cd6635',3);
+   bar(7,21,20,8,gold);bar(31,9,31,24,rope);
+   copperWheel(30,10,8);wicker(30,30,.72);bar(1,38,17,38,'#a7512a');break;
+ case 12:
+   bar(21,13,21,37,'#ae542d',4);
+   for(let j=0;j<4;j++)placeAt(21,17,()=>{
+     ctx.rotate(j*Math.PI/2);
+     shape([[0,1],[-2,-14],[4,-14],[7,-10],[0,1]],j%2?'#f65d35':'#ffde84');
+   });
+   copperWheel(21,17,5);vessel(34,32,.49);bar(4,38,30,38,teal);
+   break;
+ case 13:
+   bar(8,14,8,37,gold);bar(33,14,33,37,gold);bar(7,37,35,37,'#794732',3);
+   vessel(21,28,.57);
+   shape([[3,10],[21,3],[39,10],[35,14],[7,14]],'#ea562b');
+   shape([[6,14],[36,14],[23,20],[19,20]],'#ffb451');
+   oval(21,21,2,3,teal);rect(20,20,2,3,blue);gem(34,9,shine);
+ }
+ stamps.set(id,a);return a;
+}
+function paintIcons(root=document){
+ for(const c of root.querySelectorAll('[data-stamp]')){
+   const image=drawItem(Number(c.dataset.stamp));
+   const pen=c.getContext('2d');pen.clearRect(0,0,44,44);pen.drawImage(image,0,0);
+ }
+}
+
+const $=id=>document.getElementById(id),panel=$('panel'),KEY='tide-glyphs-16';
+const paths={
+ arrow:'M3 12h17m-6-6 6 6-6 6',undo:'M8 5l-6 6 6 6M3 11h11a7 7 0 0 1 7 7',
+ note:'M4 3h16v18H4zM8 8h8M8 12h8M8 16h5',
+ book:'M12 6Q7 2 2 4v15q5-2 10 2 5-4 10-2V4q-5-2-10 2v15',
+ tag:'M3 3h9l10 10-9 9L3 12zM7 7h1v1H7z',
+ tick:'M3 12l6 6L21 5',moon:'M17 4a9 9 0 1 0 3 14A10 10 0 0 1 17 4z',
+ fast:'M3 5l9 7-9 7zM12 5l9 7-9 7z'
+};
+const icon=k=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${paths[k]}" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2"/></svg>`;
+const btn=(id,text,cls='paper',disabled=false)=>`<button id="${id}" class="${cls}" ${disabled?'disabled':''}>${text}</button>`;
+const stamp=k=>`<canvas class="item" width="44" height="44" data-stamp="${k}"></canvas>`;
+const mark=(g,red=false)=>`<canvas width="64" height="64" data-print="${g}" data-red="${red}" aria-label="${world.names[g]}印"></canvas>`;
+const thing=k=>k<0?'未成器':recipes[k].name;
+const success=l=>l.made===l.recipe;
+const phrase=pair=>pair.map(m=>materials[m]).join('、');
+const msg=(i,j)=>people[i]+' → '+people[j];
+const blank=seed=>({seed,moves:[],focus:0,pick:-1,view:-1});
+function restore(x){
+ if(!x||!validSeed(x.seed)||!Array.isArray(x.moves)||x.moves.length>GUIDED||
+   !x.moves.every(validPick)||!validPick(x.pick)||!ports.includes(x.focus)||
+   !Number.isInteger(x.view)||x.view< -1||x.view>=(x.moves.length===GUIDED?NIGHTS:x.moves.length))return null;
+ const {seed,moves,focus,pick,view}=x;
+ return {seed,moves,focus,pick,view};
+}
+let state=blank(9),world,log,night,letter,saved=false,frame=0;
+try{state=restore(JSON.parse(localStorage.getItem(KEY)))||state}catch{}
+function save(){
+ try{localStorage.setItem(KEY,JSON.stringify(state));saved=true}catch{saved=false}
+}
+const finished=()=>state.moves.length===GUIDED;
+const reading=()=>state.view>=0||finished();
+const prior=()=>log.slice(0,night.day-1);
+function paint(root){
+ paintIcons(root);
+ for(const canvas of root.querySelectorAll('[data-print]')){
+   canvas.getContext('2d').drawImage(impression(world,+canvas.dataset.print,canvas.dataset.red==='true'),0,0);
+ }
+}
+function wordCard(j){
+ const l=letter,g=l.glyphs[j],a=l.want[j],b=l.read[j],ok=a===b,sel=l.label===j;
+ const meaning=sel?'实物签':ok?'同义':'异义';
+ const place=(k,m)=>`<div class="object">${stamp(m)}<span><small>${k?'读成':'原意'}</small><b>${materials[m]}</b></span></div>`;
+ return `<article class="${sel?'labeled':''}">
+  <div class="spread"><h2>${mark(g,true)}${world.names[g]}</h2><span class="label ${ok?'good':''}">${meaning}</span>${btn('why'+j,'查词义 ›','link')}</div>
+  <div class="materials">${place(0,a)}${icon('arrow')}${place(1,b)}</div>
+  ${reading()?`<div class="recap">${sel?'已贴签 · 原读作'+materials[l.guessed[j]]:'按本岛字簿读作'+materials[b]}</div>`:
+   `<button class="tag" id="tag${j}" aria-pressed="${sel}">${icon(sel?'tick':'tag')}${sel?'已贴'+materials[a]+'签 · 撤回':'贴'+materials[a]+'签'}</button>`}
+ </article>`;
+}
+function verdict(){
+ const l=letter;
+ const output=k=>`<span>${k<0?'<i class="broken">?</i>':stamp(k+5)}${thing(k)}</span>`;
+ return `<aside>
+ <div class="spread"><h2>${reading()?'试制结果':'试制预览'}</h2><b>${success(l)?'配方相符':l.made<0?'无法制成':'配方有误'}</b></div>
+ <div class="result">${output(l.recipe)}${icon('arrow')}${output(l.made)}</div>
+ ${reading()?btn('overview',finished()?'查看十二夜结局':'回到待寄信件','gold'):
+ btn('send','投递四封信 '+icon('arrow'),'gold')}
+ </aside>`;
+}
+function render(){
+ world=harbor(state.seed);
+ log=run(world,state.moves,'pool','none',finished()?NIGHTS:state.moves.length);
+ night=reading()?log[state.view<0?NIGHTS-1:state.view]:finish(draft(world,log),state.pick,log.length+1);
+ letter=night.letters[state.focus];
+ $('meter').innerHTML=`<b>${icon('moon')}第 ${night.day} 夜 <small>/ 12</small></b><span>${Array.from({length:NIGHTS},(_,j)=>
+   `<i class="${j===night.day-1?'current':j<night.day-1?'past':''} ${j>=GUIDED?'trial':''}"></i>`).join('')}</span>`;
+ const {from,to,glyphs,recipe}=letter;
+ $('letter').innerHTML=`<div class="scroll"><b>${thing(recipe)}配方笺</b>
+  <div class="sealrow">${glyphs.map((g,j)=>`<button id="glyph${j}" aria-label="查看${world.names[g]}的词义">${mark(g)}</button>`).join('')}</div>
+  <span>${world.names[glyphs[0]]}　　${world.names[glyphs[1]]}</span></div>`;
+ $('from').innerHTML=`<small>寄 · ${harbors[from]}</small>${people[from]}`;
+ $('to').innerHTML=`<small>收 · ${harbors[to]}</small>${people[to]}`;
+ $('routes').innerHTML=night.letters.map(l=>btn('route'+l.from,
+   `<i class="${success(l)?'ok':''}"></i>${people[l.from]}${icon('arrow')}${people[l.to]}<span>${l.label>=0?'已贴签':success(l)?'相符':'有误'}</span>`,l.from===from?'current':'')).join('');
+ const tip=reading()?night.day>GUIDED?'独立通信 · 这四夜不能贴签':'复盘 · '+(night.pick<0?'本夜没有贴签':'实物签贴在'+people[Math.floor(night.pick/2)]+'的信上'):
+   state.pick<0?'每夜只有一枚实物签，选一个字帮收信人读懂。':'实物签已贴在'+people[Math.floor(state.pick/2)]+'信中的第 '+(state.pick%2+1)+' 个字，投递前可以换位置。';
+ $('board').innerHTML=`<div class="hint spread"><span>${tip}</span><b>本夜相符　${night.right} / 4</b></div>
+ <div class="panes">${wordCard(0)}${wordCard(1)}${verdict()}</div>`;
+ const prev=btn('previous','‹ 前一夜','ghost',night.day===1),next=btn('next','后一夜 ›','ghost',night.day===log.length);
+ document.querySelector('footer').innerHTML=`<span>${log.length?'已投递 '+(4*log.length)+' 封　做对 '+stats(log).right+' 件':'通航前八夜可贴签，最后四夜独立通信。'}</span>
+ <div class="row">${btn('undo',icon('undo')+(finished()?'改第八夜':'退一夜'),'ghost',!log.length)}
+ ${reading()?prev+next:btn('auto',icon('fast')+'托管余下信件','ghost')}</div>`;
+ for(const j of [0,1]){
+   $('why'+j).onclick=$('glyph'+j).onclick=()=>explain(j);
+   if(!reading())$('tag'+j).onclick=()=>{
+     const p=state.focus*2+j;state.pick=state.pick===p?-1:p;
+     render();$('tag'+j).focus({preventScroll:true});
+   };
+ }
+ for(const i of ports)$('route'+i).onclick=()=>{state.focus=i;render()};
+ if(reading()){
+   $('overview').onclick=()=>finished()?ending():jump(-1);
+   $('previous').onclick=()=>jump(night.day-2);
+   $('next').onclick=()=>jump(night.day);
+ }else{
+   $('send').onclick=()=>post(false);
+   $('auto').onclick=()=>post(true);
+ }
+ $('undo').onclick=()=>{
+   const old=state.moves.pop();state.pick=old;state.view=-1;
+   if(old>=0)state.focus=Math.floor(old/2);
+   render();
+ };
+ paint(document.querySelector('main'));seascape($('bay'),letter,1.4);save();
+}
+function jump(idx){
+ state.view=idx;if(panel.open)panel.close();render();window.scrollTo(0,0);
+}
+function post(auto){
+ if(auto){
+   if(state.pick>=0)state.moves.push(state.pick);
+   state.moves=run(world,state.moves,'pool','correct',GUIDED).map(n=>n.pick);
+ }else state.moves.push(state.pick);
+ state.pick=-1;state.view=-1;render();window.scrollTo(0,0);
+ if(finished())ending();
+}
+function show(title,html){
+ $('heading').textContent=title;$('sheet').innerHTML=html;paint($('sheet'));
+ if(!panel.open)panel.showModal();
+ panel.scrollTop=0;$('close').focus({preventScroll:true});
+}
+const table=(head,rows)=>`<table><thead><tr>${head.map(x=>'<th>'+x+'</th>').join('')}</tr></thead>
+ <tbody>${rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table>`;
+$('close').onclick=()=>panel.close();
+panel.onclick=e=>{
+ if(e.target!==panel)return;
+ const r=panel.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close();
+};
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+function animate(t){
+ if(!still.matches&&!panel.open&&!document.hidden&&t-frame>65){
+   frame=t;seascape($('bay'),letter,1.4+t/1000);
+ }
+ requestAnimationFrame(animate);
+}
+function explain(j){
+ const l=letter,g=l.glyphs[j],a=l.want[j],b=l.guessed[j],records=prior();
+ const sender=notes(records,l.from),reader=notes(records,l.to);
+ const left=scores(world,l.from,sender),right=scores(world,l.to,reader);
+ const writer=signs.filter(k=>left[a][k]>0),meanings=mats.filter(m=>right[m][g]>0);
+ const entries=reader.filter(e=>e.g===g);
+ show(world.names[g]+' · 第 '+night.day+' 夜',`
+ <div class="intro">${mark(g,true)}<p>${people[l.from]}写的是<b>${materials[a]}</b>。${people[l.to]}按本岛字簿${a===b?'也':''}读成<b>${materials[b]}</b>。${l.label===j?'实物签指明了'+materials[a]+'，这次按签收下。':''}</p></div>
+ <h3>${people[l.from]}为什么用这个字</h3>
+ ${table(['写'+materials[a],'初始分','来信加分','总分'],writer.map(k=>{
+   const p=world.base[l.from][a][k];return [world.names[k]+(g===k?' ✓':''),p,left[a][k]-p,left[a][k]];
+ }))}
+ <h3>${people[l.to]}原来怎么读</h3>
+ ${table(['读'+world.names[g],'初始分','来信加分','总分'],meanings.map(m=>{
+   const p=world.base[l.to][m][g];return [materials[m]+(m===b?' ✓':''),p,right[m][g]-p,right[m][g]];
+ }))}
+ <p class="note">${entries.length?entries.map(e=>`第 ${e.day} 夜从${people[e.from]}收到，记作${materials[e.m]} ＋${e.weight}`).join('。')+'。':'收信人最近四夜没有抄到这枚字印。'}写字看同一种材料里哪个字分最高，读信看同一个字哪种意思分最高。✓ 为原来的选择。</p>
+ <div class="buttons">${btn('origin','这枚印怎么来的')+btn('lookup','看四岛读法')}</div>`);
+ $('origin').onclick=()=>birth(g);$('lookup').onclick=()=>dictionary(g);
+}
+function birth(g,at=night.day-1){
+ const options=mats.filter(m=>world.choices[m].includes(g));
+ show(world.names[g]+' · 造字札记',`
+ <div class="intro">${mark(g)}<p>上半枚取「${crowns[g]}」，下半枚取「${feet[world.tail[g]]}」。四岛都用这一套字形，最初的工匠却可能各有所指。</p></div>
+ <p>一种材料能用两枚印来画，两枚各有 1 分。岛上三家工坊各投一票，每票给选中的字加 1 分。</p>
+ ${options.map(m=>`<h3>${materials[m]} · 工匠最初投给了谁</h3>
+  ${table(['岛屿',...world.choices[m].map(k=>world.names[k]+'得票'),'初选'],ports.map(i=>{
+    const votes=world.votes[i][m];return [harbors[i],votes.filter(v=>v===0).length,votes.filter(v=>v===1).length,world.names[highest(world.base[i][m])]];
+  }))}`).join('')}
+ <p class="note">七种上部和七种下部按日历重新配对。前五种取材自青竹、麻绳、帆布、陶罐和铜片，另外两种作装饰。写字同分看上部顺序，读字同分按上面的材料顺序。</p>
+ ${btn('lookup','查看四岛字簿')}`);
+ $('lookup').onclick=()=>dictionary(g,at);
+}
+function dictionary(g=letter.glyphs[0],at=night.day-1){
+ const slice=log.slice(0,at),books=ports.map(i=>scores(world,i,notes(slice,i)));
+ const pref=(i,k)=>highest(books[i].map(a=>a[k]));
+ show('四岛字簿',`<div class="spread"><h3>同一个字怎么读</h3>${btn('writes','比较写法 ›','link')}</div><div class="spread">${btn('earlier','‹ 上一夜','link',!at)}<b>${at?'第 '+at+' 夜后':'通航之前'}</b>${btn('later','下一夜 ›','link',at>=log.length)}</div>
+ ${table(['字印',...harbors],signs.map(k=>[btn('entry'+k,mark(k,k===g)+world.names[k],'link glyphlink'),
+   ...ports.map(i=>`<span class="${k===g?'emphasis':''}">${materials[pref(i,k)]}</span>`)]))}
+ <p class="note">不贴签时各岛会把字读成什么？点字印对比初始和当前读法。</p>
+ <div class="spread"><h3>${world.names[g]}的读法</h3>${btn('origin','查造字札记 ›','link')}</div>
+ ${table(['岛屿','最初','现在','当前分数'],ports.map(i=>{
+    const k=pref(i,g);
+    return [harbors[i],materials[highest(world.base[i].map(r=>r[g]))],materials[k],books[i][k][g]];
+ }))}
+ <div class="buttons">${btn('cover','保存这页字帖','paper')}</div>`);
+ $('earlier').onclick=()=>dictionary(g,at-1);$('later').onclick=()=>dictionary(g,at+1);
+ $('writes').onclick=()=>writing(at);
+ for(const k of signs)$('entry'+k).onclick=()=>dictionary(k,at);
+ $('origin').onclick=()=>birth(g,at);
+ $('cover').onclick=()=>poster(at);
+}
+function writing(at){
+ const books=ports.map(i=>scores(world,i,notes(log.slice(0,at),i)));
+ const letters=books.map(b=>b.map(highest));
+ const match=[0,0];
+ for(const a of ports)for(const b of ports)if(a<b){
+   for(const m of mats)if(letters[a][m]===letters[b][m])match[(a^b)===1?0:1]++;
+ }
+ show('同一种材料，四岛怎么写',`
+ <div class="spread">${btn('earlier','‹ 上一夜','link',!at)}<b>${at?'第 '+at+' 夜后':'通航之前'}</b>${btn('later','下一夜 ›','link',at>=log.length)}</div>
+ <div class="stats"><div>同湾写法相同<b>${match[0]} / 10</b></div><div>跨湾写法相同<b>${match[1]} / 20</b></div></div>
+ ${table(['材料',...harbors],mats.map(m=>[materials[m],...ports.map(i=>{
+   const g=letters[i][m],changed=g!==highest(world.base[i][m]);
+   return `<div class="sample">${mark(g,changed)}${world.names[g]}</div>`;
+ })]))}
+ <p class="note">朱印表示写法与通航前不同。候潮岛与风车屿同湾，松针岛与白帆港同湾。比较每对岛写五种材料时选择的字，同湾共十次，跨湾共二十次。</p>
+ ${btn('readings','切回读法')}`);
+ $('earlier').onclick=()=>writing(at-1);$('later').onclick=()=>writing(at+1);
+ $('readings').onclick=()=>dictionary(letter.glyphs[0],at);
+}
+function journal(){
+ show('通航录 · 日历 '+state.seed,`
+ <div class="buttons">${finished()?btn('end','十二夜结局','gold'):''}${btn('new','重开或换日历')+btn('download','导出记录')}</div>
+ <p class="note">${saved?'浏览器已保存进度。':'当前无法存档，关闭页面会丢失进度。'}点夜次回看当时的四封信，点实物签可临时拿掉这枚签做对照。</p>
+ ${log.length?table(['夜次','实物签','原字读对','做对'],log.map((n,i)=>{
+   const k=Math.floor(n.pick/2);
+   return [btn('night'+i,'第 '+n.day+' 夜 ›','link'),n.pick>=0?btn('drop'+i,people[k]+' · '+materials[n.letters[k].want[n.pick%2]]+' ›','link'):n.day>GUIDED?'独立通信':'未贴签',n.hits+' / 8',n.right+' / 4'];
+ })):`<p>还没有寄出的信。今夜${people[0]}写给${people[1]}，两地同一枚印的含义可能不同。</p>`}
+ <p class="note">实物签会决定对应位置的最终读法。逐字读对数按原顺序计算。</p>`);
+ for(const [i,n] of log.entries()){
+   $('night'+i).onclick=()=>jump(i);
+   if(n.pick!==-1)$('drop'+i).onclick=()=>effect(i);
+ }
+ if(finished())$('end').onclick=ending;
+ $('new').onclick=()=>{
+   show('重新通航',`<form id="start">
+   <label>日历编号（1 至 9999）<input type="number" required min="1" max="9999" value="${state.seed}" id="seed"></label>
+   <p>确认后会覆盖本局进度。用相同编号可以重现字形、投票和来信。初始日历为 9。</p>
+   <div class="buttons">${btn('confirm','确认重开','gold')}<button id="cancel" type="button" class="paper">取消</button></div></form>`);
+   $('cancel').onclick=journal;
+   $('start').onsubmit=e=>{
+     e.preventDefault();const seed=$('seed').valueAsNumber;
+     if(!validSeed(seed))return;
+     state=blank(seed);panel.close();render();window.scrollTo(0,0);
+   };
+ };
+ $('download').onclick=exportData;
+}
+const diffText=n=>!n?'不变':n>0?'少做对 '+n+' 件':'多做对 '+(-n)+' 件';
+function effect(i){
+ const p=state.moves[i],l=log[i].letters[Math.floor(p/2)],j=p%2;
+ const result=erase(world,state.moves,log,i);
+ const other=result.other,current=stats(log);
+ const short=a=>a.glyphs.map(g=>world.names[g]).join('、')+'<br>'+phrase(a.read)+' → '+thing(a.made);
+ const letters=result.changed;
+ show('拿掉第 '+(i+1)+' 夜的签',`
+  <div class="intro">${mark(l.glyphs[j],true)}<p>${msg(l.from,l.to)}。只拿掉「${materials[l.want[j]]}」签，其余仍贴在同一夜、同一个寄件人的同一字位。</p></div>
+  <div class="stats"><div>原来做对<b>${current.right} 件</b></div><div>去签后<b>${other.right} 件</b></div><div>写法或读法变化<b>${letters.length} 封</b></div></div>
+  <p>拿掉实物签后，截至第 ${log.length} 夜，<b>${current.right===other.right?'做对的总数不变':diffText(current.right-other.right)}</b>。下表列出写法或最终读法有变化的信，点夜次可回看原信。</p>
+  ${letters.length?table(['夜 · 寄件人','原来','去签后'],letters.map((x,n)=>[
+    btn('past'+n,x.day+' · '+people[x.from],'link'),short(x.actual),short(x.without)
+   ])):'<p>两条路线的写法与最终读法都相同。</p>'}
+  <p class="note">表里依次是字印、最终读法和成品。这里只做对照，不会改动你的存档。</p>
+  <div class="buttons">${btn('return','回到通航录')}${finished()?btn('end','十二夜结局'):''}</div>`);
+ letters.forEach((x,n)=>$('past'+n).onclick=()=>{state.focus=x.from;jump(x.day-1)});
+ $('return').onclick=journal;if(finished())$('end').onclick=ending;
+}
+const captions=['本局','不贴签','随机贴签','同夜随机','先救配方','分岛记读法','只看初始票'];
+function ending(){
+ const logs=alternatives(world,state.moves),numbers=logs.map(stats),z=numbers[0];
+ const labels=state.moves.flatMap((p,i)=>p<0?[]:[{i,p,result:erase(world,state.moves,log,i)}]);
+ show('十二夜结局 · 日历 '+state.seed,`
+ <div class="stats"><div>做对工具<b>${z.right} / 48</b></div><div>逐字读对<b>${z.hits} / 96</b></div><div>独立通信做对<b>${z.alone} / 16</b></div></div>
+ <p>前八夜贴了 <b>${z.labels}</b> 枚签。十二夜里，有 ${z.wrong} 封做出了别的工具，${48-z.right-z.wrong} 封的材料无法制成工具。</p>
+ <div class="buttons">${btn('cover','保存字帖','gold')+btn('download','导出记录')+btn('last','回看第九夜')}</div>
+ <h3>同一批信，换个办法</h3>
+ ${table(['安排','签数','前八夜','独立四夜','共做对'],numbers.map((row,i)=>[captions[i],row.labels,row.right-row.alone,row.alone,row.right]))}
+ <p class="note">先救配方优先修正能立刻做对工具的字。同夜随机与它在相同夜晚贴签，只改贴签位置。最后两行沿用先救配方的贴签位置，分别只参考同一寄件人的来信来读字，或读写都只看初始分。</p>
+ <h3>只去掉其中一枚签</h3>
+ ${labels.length?table(['夜次','寄件人','去签后','变化信件'],labels.map(({i,p,result})=>[
+  btn('drop'+i,'第 '+(i+1)+' 夜 ›','link'),people[Math.floor(p/2)],diffText(result.diff),result.changed.length])):'<p>本局没有贴签。</p>'}
+ <p class="note">点夜次查看具体哪些信变了。每一行都单独重跑，不能把差额相加。</p>`);
+ for(const {i} of labels)$('drop'+i).onclick=()=>effect(i);
+ $('last').onclick=()=>jump(8);$('cover').onclick=()=>poster(NIGHTS);$('download').onclick=exportData;
+}
+function download(blob,filename){
+ if(!blob)return;
+ const a=document.createElement('a'),url=URL.createObjectURL(blob);
+ a.href=url;a.download='潮纹译馆-'+state.seed+'-'+filename;
+ document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function exportData(){
+ const data={version:1,world,harbors,people,materials,recipes,moves:state.moves,log,stats:stats(log),
+   counterfactuals:state.moves.flatMap((p,i)=>p<0?[]:[{removedNight:i+1,...erase(world,state.moves,log,i)}])};
+ if(finished())data.modes=alternatives(world,state.moves).map((l,i)=>({name:captions[i],...stats(l)}));
+ download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'通航录.json');
+}
+function poster(at){
+ const card=surface(1360,1190),hero=surface(WIDTH,HEIGHT);
+ const pen=card.getContext('2d');pen.imageSmoothingEnabled=false;
+ const page=log.slice(0,at),books=ports.map(i=>scores(world,i,notes(page,i)));
+ const sample=at?log[at-1].letters[0]:finish(draft(world,[]),-1,1).letters[0];
+ seascape(hero,sample,1.4);
+ const draw=(txt,x,y,size,col='#fff2c8')=>{
+   pen.fillStyle=col;pen.font='bold '+size+'px system-ui,sans-serif';pen.textAlign='center';pen.fillText(txt,x,y);
+ };
+ const box=(x,y,w,h,col)=>{pen.fillStyle=col;pen.fillRect(x,y,w,h)};
+ box(0,0,1360,1190,'#251e35');pen.drawImage(hero,0,0,1360,344);
+ pen.shadowColor='#321c30';pen.shadowBlur=9;pen.shadowOffsetY=3;
+ draw('潮纹译馆',680,155,46,'#ffecbc');draw('四 岛 字 帖',680,214,28);
+ pen.shadowBlur=0;pen.shadowOffsetY=0;
+ draw('日历 '+state.seed+'   /   '+(at?'第 '+at+' 夜后':'通航前'),236,411,28,'#ffcf7b');
+ for(const i of ports)draw(harbors[i]+' · '+people[i],493+224*i,411,23);
+ for(const g of signs){
+   const y=444+g*94;
+   box(60,y,1240,87,g%2?'#f8dfac':'#ffefca');
+   pen.drawImage(impression(world,g,true),103,y+5,76,76);
+   draw(world.names[g],274,y+54,29,'#903726');
+   for(const i of ports){
+     const k=highest(books[i].map(v=>v[g])),x=493+i*224;
+     pen.drawImage(drawItem(k),x-75,y+10,64,64);
+     draw(materials[k],x+35,y+52,25,'#3a2630');
+   }
+ }
+ draw('每岛按当前字簿单独读字，不带实物签',300,1151,23);
+ draw('INSTANT CREATIVE LAB   /   16',1100,1150,21,'#deb183');
+ card.toBlob(blob=>download(blob,'第'+at+'夜字帖.png'));
+}
+$('journal').onclick=journal;$('dict').onclick=()=>dictionary(letter.glyphs[0],finished()&&state.view<0?NIGHTS:night.day-1);
+$('help').onclick=()=>show('怎样当译员',`
+ <p>每夜四封信，每封都写两种材料。选一封信，给一个字贴上画有原材料的实物签，再一起投递。你能看见双方的词义，岛民只看见来信和你贴的签。</p>
+ <h3>先看两个字</h3>
+ <p>点路线切换寄件人。红点表示按目前的读法，收信人会做错工具。点「查词义」看写法和读法的依据。签可改贴或取消，也可以不贴。两种材料前后对调仍能做对工具。</p>
+ <h3>字义会改变</h3>
+ <p>各岛从自己的工坊投票起步。收到信后，岛民按自己的读法抄入字簿，每字加 1 分。贴签的字按寄件人的意思记 4 分。记错也会照抄，最近四夜的记录会影响下次写信和读信。所有人先写再收，当夜不互相影响。</p>
+ <h3>十二夜的航程</h3>
+ <p>前四夜同湾通信，接着四夜跨湾换伙伴。最后四夜无人贴签，自动寄完。点「托管余下信件」会保留已选的签，其余优先补救一件做错的工具。若有多个等效位置，按画面从左到右选。</p>
+ <p>在通航录里回看任一夜、单独撤签对照或换日历。要真正修改决定，从最新进度退回。四岛字簿可以保存不同夜次的字帖。</p>`);
+render();requestAnimationFrame(animate);document.body.dataset.ready='yes';
+
+</script>
+</html>

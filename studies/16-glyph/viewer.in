@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#201c34">
+<title>潮纹译馆 · 四岛书信</title>
+<style>__STYLE__</style>
+<main>
+<header>
+ <h1><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="5" fill="#cc4732" stroke="#ff9864" stroke-width="2"/>
+ <path d="M8 16L16 13L20 6L24 13L32 16L24 19L20 24L16 19ZM8 24V31H32V24M20 25V31" stroke="#ffdf9d" fill="none" stroke-width="2.6"/></svg>潮纹译馆</h1>
+ <div id="meter"></div>
+ <div class="row"><button id="dict">四岛字簿</button><button id="journal">通航录</button><button id="help" aria-label="玩法说明">?</button></div>
+</header>
+<div id="hall">
+ <canvas width="680" height="172" id="bay" aria-label="月下译馆，临海的书案两边坐着两位岛民"></canvas>
+ <div id="letter"></div>
+ <div id="from" class="badge"></div><div id="to" class="badge"></div>
+</div>
+<nav id="routes" aria-label="查看当夜的四封信"></nav>
+<div id="board"></div>
+<footer></footer>
+</main>
+<dialog id="panel" aria-labelledby="heading">
+ <div class="bar"><h2 id="heading"></h2><button id="close" aria-label="关闭">×</button></div>
+ <div id="sheet"></div>
+</dialog>
+<script>
+'use strict';
+__CODE__
+</script>
+</html>
