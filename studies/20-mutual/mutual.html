@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>群岛互保社 · 四岛航海保险实验</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#352537;--teal:#08655f;--gold:#ffcf6c;--muted:#765040;--cream:#fff1cc;--edge:#c49358}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#17465b,transparent 75%),repeating-linear-gradient(135deg,#0c2438 0 3px,#0e293d 3px 6px);min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,"Noto Sans CJK SC","PingFang SC",sans-serif}
+main{max-width:1240px;margin:auto;padding:13px 20px 22px}
+header,nav,.bar,.logo,footer,.row,.spread,.lineup,.actions{display:flex;align-items:center;gap:10px}
+header,footer,.bar,.spread{justify-content:space-between}
+header,footer{color:var(--cream)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.caption{font-family:"Noto Serif CJK SC","Songti SC",serif;font-weight:900}
+h1{font-size:32px;letter-spacing:4px;text-shadow:0 3px #772f2c,0 5px #121c2c;line-height:1.35}
+h2{font-size:21px}
+h3{font-size:18px;margin:14px 0 6px;color:var(--teal)}
+p{line-height:1.75;margin:8px 0}
+b{font-weight:750}
+small,.small,footer{font-size:14px}
+canvas,img{image-rendering:pixelated;display:block}
+button,select,input{font:inherit;font-weight:700;color:inherit;border-radius:6px;border:2px solid var(--ink);background:#ffdf92;box-shadow:inset 0 2px #fff8d5,inset 0 -3px #db9856,0 2px var(--ink);cursor:pointer;padding:7px 14px;line-height:1.5}
+button:not(:disabled):hover{filter:brightness(1.06);transform:translateY(-1px)}
+button:not(:disabled):active{transform:translateY(2px)}
+:focus-visible{outline:3px solid #008bd3;outline-offset:2px}
+button:disabled{opacity:.63;cursor:default}
+nav button{font-size:15px;background:#17415a;color:#fff1cc;box-shadow:inset 0 1px #396477,0 2px #091b26;border:1px solid #507286}
+#help{min-width:40px;color:var(--gold);font-weight:900}
+.board,article,aside,dialog{border:3px solid #261c2a;box-shadow:0 4px #101a2a,0 0 0 1px #996444;border-radius:10px}
+article,aside,dialog{background:linear-gradient(100deg,#fff1c8,#fff7db 55%,#ffe8b7);box-shadow:inset 0 0 0 2px #d58e45,inset 0 0 0 5px #ffe2a3,0 4px #0b1d28;padding:18px 22px}
+.link{box-shadow:none;background:transparent;padding:3px 0;color:var(--teal);font-size:14px;font-weight:750;border:none;text-decoration:underline;text-underline-offset:4px}
+.hint{color:var(--muted);font-size:14px;font-weight:550}
+.alert{color:#a33d24}
+.row,.lineup{flex-wrap:wrap}
+.lineup{gap:6px}
+.lineup button{font-size:14px;padding:6px 10px}
+.actions{flex-wrap:wrap;gap:8px}
+.actions button{flex:auto;padding:9px 8px}
+.actions button:first-child{flex:2;font-size:17px}
+.actions .primary{background:#ad3923;border-color:#632132;box-shadow:inset 0 2px #e26a38,inset 0 -3px #8c2826,0 2px #461f28}
+footer{margin:18px 0 0;color:#b6d7d9}
+footer button{color:var(--ink);font-size:14px;padding:6px 12px}
+dialog{width:min(730px,95%);padding:0;color:var(--ink);max-height:91dvh;overflow:auto}
+dialog::backdrop{background:#081622b5}
+.bar{padding:12px 20px;background:#13354a;color:#ffebb9;position:sticky;z-index:1;top:0;border-bottom:3px solid #a76536}
+#close{font-size:23px;line-height:1;color:var(--ink);width:37px;height:36px;padding:0}
+#sheet{padding:16px 24px 24px}
+#sheet>h3:first-child{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 12px;font-variant-numeric:tabular-nums}
+td,th{padding:8px 4px;text-align:center;border-bottom:1px solid #dcba87}
+th{background:#f6d496}
+td:first-child,th:first-child{text-align:left;padding-left:9px}
+tr.mark{color:#075d51;background:#c9ecce;font-weight:700}
+.inset{background:#ffdf9e;border-left:4px solid #b0452b;padding:8px 12px;margin:10px 0;border-radius:4px}
+#sheet .actions{margin-top:15px}
+#sheet .row{margin:6px 0}
+select,input{background:#fff9da;padding:6px;box-shadow:none;max-width:100%}
+label{display:block;font-weight:bold;margin:10px 0}
+header{margin:0 0 12px}
+#clock{font-size:17px;font-weight:800;gap:6px;color:var(--gold)}
+#clock b{margin-right:6px}
+#clock i{height:13px;width:16px;background:#36637a;border:1px solid #6290a1;transform:skewX(-18deg)}
+#clock .now{border:2px solid var(--gold)}
+#clock .past{background:var(--gold);border-color:#ffeebd}
+.board{overflow:hidden;background:#143449}
+.scene{position:relative}
+#art{width:100%}
+#fund{position:absolute;bottom:2.4%;left:50%;transform:translateX(-50%);background:#432237;color:#ffe9ac;border:2px solid #f9bc59;box-shadow:0 2px #291a31;font-size:clamp(12px,1.6vw,19px);padding:3px 1.75%;letter-spacing:1px;white-space:nowrap}
+#crew{display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid #ebae5e}
+#crew button{display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(0deg,#122b42,#215069);padding:7px 2px;border:none;border-radius:0;border-right:2px solid #0c2334;box-shadow:inset 0 2px #42637a;color:#ffedbb;text-align:left}
+#crew button:last-child{border:none}
+#crew img{width:61px;height:61px;object-fit:cover;object-position:top}
+#crew small,#crew b{display:block}
+#crew small{color:#b9eded;margin-top:3px}
+#crew .hit{color:#ffab82}
+#crew .arrow{color:#f1bd71;font-size:22px}
+.layout{display:grid;grid-template-columns:1.22fr 1fr;gap:14px;margin-top:15px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.choices button,.choices b,.choices small{display:block}
+.choices button{display:flex;align-items:center;text-align:left;gap:10px;padding:11px 10px;background:#ffebbd;box-shadow:inset 0 -3px #e9b974,inset 0 2px #fff8da,0 2px #976746;border-color:#c18146}
+.choices b{font-size:18px}
+.choices small{font-weight:550;font-size:14px}
+.choices [aria-pressed=true]{background:linear-gradient(0deg,#075854,#128274);color:white;border-color:#193338;box-shadow:inset 0 -3px #073944,inset 0 2px #75ceb6,0 2px #926132}
+.choices [aria-pressed=true] small,.primary{color:#fff2c3}
+.choices [aria-pressed=true] b:after{content:' ✓';color:#ffe073}
+aside{display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+aside p,article p{margin:0}
+.tag{color:var(--teal);font-weight:800}
+.numbers{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:7px 0;background:#ffe6af;border:1px solid #d8a863;border-radius:6px}
+.numbers div+div{border-left:1px solid #dca769}
+.numbers b{display:block;font-size:25px;color:#11605a;line-height:1.3;font-variant-numeric:tabular-nums}
+.numbers small{color:var(--muted);font-weight:700}
+.numbers b.alert{color:#af321d}
+#desk table{margin:6px 0 0}
+#desk td,#desk th{padding:5px 3px}
+#desk td:first-child,#desk th:first-child{padding-left:6px}
+#sheet td,#sheet th{line-height:1.5}
+#sheet input{width:110px}
+#sheet .inset{font-size:15px}
+#sheet .link{padding:0}
+.loss{font-weight:750;color:#ae3b25}
+#save{font-size:13px}
+@media(max-width:1000px){
+ main{padding:10px 12px 18px}
+ #clock i{width:10px}
+ #crew button{gap:5px}
+ .choices img{width:38px}
+ .choices button{gap:5px;padding:12px 5px}
+ article,aside{padding:14px}
+ .choices small,.hint{font-size:13px}
+ .layout{gap:10px}
+ aside p{font-size:15px}
+}
+@media(max-width:880px){
+ .layout{grid-template-columns:1fr}
+ #clock i{width:7px}
+ #clock{gap:3px}
+ h1{font-size:26px}
+ #seal{width:41px}
+ #crew img{width:46px;height:48px}
+ #crew small{font-size:13px}
+ #crew .arrow{display:none}
+ .choices img{width:46px}
+ .choices button{padding:10px;gap:10px}
+}
+@media(max-width:740px){
+ header,footer{flex-wrap:wrap;gap:8px}
+ #clock{order:3;width:100%;justify-content:center;font-size:14px;gap:6px}
+ #clock i{width:5%;height:9px}
+ #crew button{display:block;line-height:1.35;text-align:center;font-size:14px}
+ #crew img{margin:0 auto 3px}
+ #crew small{font-size:12px}
+ .isle{display:none}
+ #fund{padding:1px 6px;bottom:1%}
+ .layout{margin-top:11px}
+ nav{gap:5px}
+ nav button{padding:6px 8px;font-size:14px}
+ #sheet{padding:12px}
+ .bar{padding:10px 14px}
+ td,th{padding:6px 2px;font-size:13px}
+ td:first-child,th:first-child{padding-left:3px}
+}
+@media(max-width:550px){
+ main{padding:7px 6px 18px}
+ h1{font-size:21px;letter-spacing:1px}
+ .logo{gap:3px}
+ #seal{width:32px}
+ h2{font-size:18px}
+ body{font-size:15px}
+ header{margin:0 2px 8px}
+ .choices{gap:7px}
+ .choices img{width:31px}
+ .choices button{gap:4px;padding:9px 4px}
+ .choices b{font-size:15px}
+ .choices small{font-size:12px}
+ .choices .desc{white-space:nowrap}
+ .hint{font-size:12px}
+ #desk .spread .hint{display:none}
+ #crew img{width:40px;height:39px}
+ .actions button,.actions button:first-child{font-size:15px}
+ .numbers small{font-size:13px}
+ .numbers b{font-size:22px}
+ #sheet td,#sheet th{font-size:12px}
+ footer{margin:14px 4px}
+ footer button{padding:6px 10px}
+ .numbers{padding:5px 0}
+}
+@media(max-width:385px){
+ nav button{padding:6px 5px;font-size:13px}
+ #help{min-width:36px}
+ .choices img{width:22px}
+ .choices b{font-size:14px}
+ .choices small,#crew small{font-size:11px}
+ article,aside{padding:11px 9px}
+ td,th{font-size:12px}
+ #fund{font-size:11px;letter-spacing:0}
+ #sheet{padding:9px}
+ #sheet td,#sheet th{font-size:11px}
+}
+.goal{margin-top:12px;line-height:1.5}
+@media(max-width:550px){
+ .goal{font-size:12px}
+ #crew small{line-height:1.4;text-wrap:balance}
+}
+#sheet:has(#season,#try) th,#sheet:has(#season,#try) td{padding-top:5px;padding-bottom:5px}
+@media(max-width:550px){
+ #sheet:has(#season) select{font-size:13px}
+ #sheet:has(#season) .row{gap:5px}
+}
+
+</style>
+</head>
+<body>
+<main>
+ <header>
+   <div class="logo"><canvas width="52" height="52" id="seal"></canvas><h1>群岛互保社</h1></div>
+   <div class="row" id="clock"></div>
+   <nav><button id="journal">账簿</button><button id="compare">对照</button><button id="help">玩法</button></nav>
+ </header>
+ <div class="board">
+   <div class="scene">
+    <canvas id="art" width="720" height="182" aria-label="四岛帆船和互保金箱"></canvas>
+    <button id="fund"></button>
+   </div>
+   <div id="crew"></div>
+ </div>
+ <div class="layout">
+   <article id="desk"></article>
+   <aside id="report" aria-live="polite"></aside>
+ </div>
+ <footer>
+   <div class="row"><button id="settings"></button><span id="save"></span></div>
+   <div class="row"><button id="undo">撤回一季</button><button id="fork">改签对比</button><button id="receipt">存海报</button></div>
+ </footer>
+</main>
+<dialog id="modal" aria-labelledby="title">
+ <div class="bar"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
+ <div id="sheet"></div>
+</dialog>
+<script>
+'use strict';
+// Small integer rasterizer for original pixel art. One grid cell is one source pixel.
+let ctx,randomState=7;
+const TAU=2*Math.PI,atTime=(t,n)=>Math.sin(t*n);
+function rnd(){randomState=(Math.imul(1664525,randomState)+1013904223)>>>0;return randomState/4294967296}
+const pick=a=>a[Math.floor(rnd()*a.length)];
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function dot(x,y,col,w=1){rect(x,y,w,w,col)}
+function line(x,y,u,v,col,w=1){
+ const n=Math.max(1,Math.abs(u-x),Math.abs(v-y));
+ for(let j=0;j<=n;j++)dot(x+(u-x)*j/n,y+(v-y)*j/n,col,w);
+}
+function poly(pts,col){
+ const ys=pts.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys);
+ for(let y=lo;y<hi;y++){
+   const xs=[];
+   for(let i=0;i<pts.length;i++){
+     const [x1,y1]=pts[i],[x2,y2]=pts[(i+1)%pts.length];
+     if((y1>y)!==(y2>y))xs.push(Math.round(x1+(x2-x1)*(y-y1)/(y2-y1)));
+   }
+   xs.sort((a,b)=>a-b);
+   for(let j=0;j<xs.length;j+=2)rect(xs[j],y,xs[j+1]-xs[j],1,col);
+ }
+}
+function oval(x,y,rx,ry,col){
+ for(let i=-ry;i<=ry;i++){
+   const dx=Math.round(rx*Math.sqrt(1-(i/(ry+.35))**2));
+   rect(x-dx,y+i,2*dx+1,1,col);
+ }
+}
+function placeAt(x,y,fn,flip=false){
+ ctx.save();ctx.translate(Math.round(x),Math.round(y));if(flip)ctx.scale(-1,1);fn();ctx.restore();
+}
+function halo(x,y,r,color){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r);
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');rect(x-r,y-r,r*2,r*2,g);
+}
+function stripe(y1,y2,colors,w=500){
+ const g=ctx.createLinearGradient(0,y1,0,y2);
+ colors.forEach((s,i)=>g.addColorStop(i/(colors.length-1),s));rect(0,y1,w,y2-y1,g);
+}
+function surface(w,h){
+ const a=document.createElement('canvas');
+ a.width=w;a.height=h;return a;
+}
+function useCanvas(a){
+ ctx=a.getContext('2d');ctx.imageSmoothingEnabled=false;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,a.width,a.height);
+}
+const dark='#301f38',shine='#fff1b5';
+const palettes=[
+ {hair:'#6d322f',gloss:'#b65436',shade:'#442235',coat:'#ee8926',coatHi:'#ffc64b',coatLo:'#b54c28',trim:'#db3e25',skin:'#ffbb82'},
+ {hair:'#a44624',gloss:'#ef913f',shade:'#652e28',coat:'#6d8883',coatHi:'#abc09a',coatLo:'#3a555d',trim:'#ac3828',skin:'#f9af70'},
+ {hair:'#333450',gloss:'#5a6380',shade:'#221e38',coat:'#216379',coatHi:'#47a394',coatLo:'#193954',trim:'#e69c36',skin:'#ffbc8d'},
+ {hair:'#44283d',gloss:'#865065',shade:'#281e35',coat:'#9e4061',coatHi:'#d4676c',coatLo:'#562c50',trim:'#F3B553',skin:'#db8b60'}
+];
+function gem(x,y,col){
+ poly([[x,y-5],[x+2,y-1],[x+5,y],[x+1,y+2],[x,y+5],[x-2,y+1],[x-5,y]],dark);
+ poly([[x,y-4],[x+1,y-1],[x+4,y],[x+1,y+1],[x,y+4],[x-1,y+1],[x-4,y],[x-1,y-1]],col);dot(x,y,'#ffffdc');
+}
+function hairLock(x,y,w,h,p){
+ oval(x,y,w,h,dark);oval(x,y,w-1,h-2,p.shade);
+ oval(x-1,y-1,w-2,h-3,p.hair);
+ line(x-w+2,y-1,x-w+3,y-3,p.gloss,2);rect(x-w+4,y-4,3,2,p.gloss);
+}
+function beanie(){
+ oval(55,30,34,26,dark);
+ oval(54,30,32,24,'#b34b28');oval(51,28,29,22,'#f38c21');
+ oval(49,25,25,19,'#ffb42c');
+ poly([[20,30],[26,17],[38,9],[51,7],[38,13],[29,23],[27,31]],'#ffe170');
+ for(let i=-3;i<=3;i++){
+   line(52+i*5,12+Math.abs(i)*2,52+i*9,32,'#ce6621',1);
+   line(52+i*5-1,12+Math.abs(i)*2,52+i*9-1,32,'#ffe277');
+ }
+ oval(48,6,9,6,dark);oval(48,6,7,5,'#df7629');oval(46,4,5,3,'#ffcf49');rect(43,2,5,2,shine);
+ poly([[18,32],[23,27],[48,23],[72,25],[88,32],[91,47],[86,49],[65,43],[36,43],[19,50],[16,47]],dark);
+ poly([[20,33],[24,29],[48,25],[71,27],[86,33],[89,46],[65,41],[35,41],[19,47]],'#e47b23');
+ poly([[20,33],[24,29],[48,25],[66,27],[73,32],[73,41],[54,39],[35,40],[19,46]],'#ffbf34');
+ for(let i=0;i<16;i++){
+   const x=21+i*4,y=Math.round(27+.008*(x-49)**2);
+   rect(x,y,2,10,i<12?'#f09a23':'#ba522c');rect(x+2,y,1,9,i<12?'#ffe164':'#ffae30');
+ }
+ line(23,29,46,25,shine);line(46,25,59,26,'#ffe073');
+ // Little enamel fish pin.
+ oval(73,35,8,5,dark);oval(73,35,6,3,'#fff4ca');dot(70,34,dark,2);
+ poly([[77,35],[84,30],[84,41]],dark);poly([[78,35],[83,32],[83,39]],'#f28555');
+}
+function cap(i,p){
+ if(!i)return beanie();
+ if(i===1){
+   for(let j=0;j<5;j++){
+     const x=25+j*14,y=23-Math.round(9*Math.sin(j*.77));
+     oval(x,y,13,11,dark);oval(x,y,11,9,'#dfaf7d');
+   }
+   for(let j=0;j<5;j++){
+     const x=25+j*14,y=21-Math.round(9*Math.sin(j*.77));
+     oval(x,y,11,8,'#ffe5ac');oval(x-2,y-2,7,5,'#fff8db');
+   }
+   poly([[20,24],[54,18],[85,23],[85,34],[51,29],[20,36]],dark);
+   poly([[22,25],[54,20],[83,24],[83,32],[51,27],[22,34]],'#ffeabd');
+   for(let j=0;j<7;j++)hairLock(26+j*9,35+Math.round(Math.cos(j)*3),8,9,p);
+   hairLock(34,44,7,8,p);hairLock(73,43,8,9,p);
+ }else if(i===2){
+   poly([[14,44],[19,18],[24,24],[37,9],[50,11],[56,2],[73,12],[81,10],[95,40],[81,56],[76,39],[67,50],[65,33],[46,50],[51,34],[28,50]],dark);
+   poly([[17,42],[21,23],[25,28],[39,12],[54,14],[57,6],[71,16],[80,13],[91,40],[82,51],[76,32],[69,45],[66,29],[50,45],[54,30],[26,48]],p.hair);
+   poly([[19,37],[25,27],[41,14],[48,16],[32,28],[41,26],[29,35]],p.gloss);
+   for(let j=0;j<4;j++)rect(44+5*j,19+j%2*2,3,3,p.gloss);
+   gem(79,34,'#ffca5b');gem(84,26,'#fff6b5');
+ }else{
+   oval(75,18,16,15,dark);oval(75,18,14,12,p.hair);oval(72,14,9,7,p.gloss);
+   poly([[17,39],[26,18],[45,9],[65,10],[84,22],[92,41],[76,32],[42,26]],dark);
+   poly([[19,37],[28,19],[45,11],[66,12],[83,23],[90,39],[75,30],[42,24]],'#1b817e');
+   line(26,25,49,13,'#8ed3ae',2);line(49,13,67,15,'#72c9a9',2);
+   poly([[17,54],[19,37],[35,24],[60,20],[81,31],[86,56],[68,40],[60,34],[44,44],[29,47],[21,57]],p.shade);
+   poly([[18,50],[23,36],[37,25],[57,23],[48,34],[30,43]],p.hair);
+   line(28,36,46,26,p.gloss,3);line(68,30,80,42,p.gloss,2);
+   for(let j=0;j<3;j++)gem(77+j*4,23+j*5,'#ffbd5f');
+ }
+}
+function eye(x,y,i,blink,expression){
+ placeAt(x,y,()=>{
+   const smile=expression==='happy',sad=expression==='sad';
+   line(-5,sad?-5:-7,4,sad?-9:-7,'#693033',2);
+   if(blink||smile){
+     line(-5,4,-2,smile?1:4,dark,2);rect(-1,smile?1:4,4,2,dark);line(2,smile?1:4,5,4,dark,2);
+   }else{
+     oval(0,3,5,6,ivorySkin(i));rect(-4,-2,8,11,dark);rect(-5,-1,10,7,dark);
+     rect(-6,-3,11,2,dark);rect(-2,5,5,3,['#994535','#677539','#33628a','#93574b'][i]);
+     dot(-3,-1,'#ffffff',3);dot(2,4,'#fffbe0',1);
+   }
+   rect(-7,11,12,3,i===3?'#bc5549':'#f27558');
+   if(i===1)for(let a=0;a<3;a++)dot(-5+4*a,10+a%2*3,'#a74a2d');
+   if(i===2){
+     line(-10,-6,9,-6,dark,2);line(-10,-6,-9,7,dark,2);line(-9,7,-5,11,dark,2);
+     rect(-4,11,10,2,dark);line(6,11,10,7,dark,2);rect(10,-6,2,14,dark);
+     line(5,-4,8,-1,'#fff4cf');
+   }
+ });
+}
+function ivorySkin(i){return i===3?'#ffc792':'#fff0cf'}
+function portrait(a,i,t=0,expression='calm'){
+ useCanvas(a);const p=palettes[i],blink=(t+i*.67)%4.37<.125&&t>.16;
+ randomState=27+i;
+ // Hood, collar and shoulders.
+ oval(54,51,39,39,dark);oval(54,52,37,36,p.shade);
+ for(let j=0;j<4;j++){
+   hairLock(23-(j%2)*3,49+8*j,9,13,p);hairLock(86+j%2*4,49+8*j,10,14,p);
+ }
+ poly([[6,136],[10,111],[17,98],[39,88],[72,88],[94,99],[102,110],[108,136]],dark);
+ poly([[9,136],[13,112],[18,101],[38,91],[74,91],[93,102],[99,112],[105,136]],p.coatLo);
+ poly([[10,136],[14,111],[20,101],[41,93],[74,94],[92,104],[94,136]],p.coat);
+ poly([[10,136],[14,111],[20,101],[39,94],[23,108],[18,136]],p.coatHi);
+ line(25,121,23,135,p.coatLo,2);line(86,119,89,135,dark,2);
+ rect(53,104,4,32,dark);rect(54,108,1,28,'#ffe281');
+ if(i===1){
+   for(let x of [27,78])rect(x,98,7,38,'#ffe4b2');
+   rect(27,114,57,22,'#fff1c5');line(27,115,83,115,'#e5ac6a',2);
+   for(let x of [31,78])dot(x,113,dark,3);
+ }else{
+   for(let j=0;j<2;j++){dot(60,118+j*11,dark,5);dot(61,118+j*11,'#ffd574',3)}
+   rect(70,119,14,3,p.coatLo);rect(71,118,12,2,p.coatHi);
+ }
+ // Scarf with folded tip.
+ poly([[32,87],[78,86],[85,99],[68,108],[82,134],[65,137],[51,111],[28,100]],dark);
+ poly([[34,87],[76,86],[82,97],[65,106],[78,131],[66,134],[53,109],[30,99]],p.trim);
+ line(38,96,62,104,'#ffad5d',2);line(64,122,71,119,'#ffe98c',2);
+ // Face and ears.
+ for(let x of [24,84]){oval(x,64,7,8,dark);oval(x,64,5,6,'#d97853');oval(x,64,3,4,'#9e493e')}
+ oval(54,60,31,31,dark);oval(54,60,29,29,'#ce6046');oval(52,60,27,27,p.skin);
+ oval(49,61,22,23,i===3?'#eea36e':'#ffcb90');
+ for(let j=0;j<2;j++)eye(41+26*j,57,i,blink,expression);
+ if(i===2)rect(52,57,6,2,dark);
+ rect(52,68,3,2,'#cd664a');dot(52,67,ivorySkin(i),2);
+ const smile=expression==='happy',sad=expression==='sad';
+ if(smile){oval(54,76,6,4,dark);rect(50,74,9,2,'#fff8db');rect(51,78,7,2,'#e4685b')}
+ else if(sad){rect(50,76,9,2,'#743138');dot(49,77,dark,2)}
+ else{rect(50,77,9,2,'#833537');dot(48,76,dark,2);dot(59,76,dark,2)}
+ if(i===0||i===3){
+   for(const x of [23,84]){
+     for(let n=0;n<(i===0?5:2);n++)hairLock(x+n%2*3-1,75+n*8,7,7,p);
+     if(i===0){rect(x-5,110,11,4,p.trim);oval(x,119,5,6,dark);oval(x,119,4,5,p.hair)}
+     else {line(x,70,x,77,'#ffcf73');gem(x,80,'#65d9bb')}
+   }
+ }
+ if(i===0){
+   poly([[19,56],[20,29],[83,28],[88,59],[75,50],[66,41],[64,52],[56,45],[42,51],[43,45],[31,55],[26,73]],p.shade);
+   poly([[25,53],[30,34],[65,34],[52,43],[45,47],[47,41],[34,51]],p.hair);
+   rect(33,44,5,2,p.gloss);
+ }
+ cap(i,p);
+ if(i===2)gem(36,109,'#ffe48c');
+ if(i===3)for(let x=20;x<88;x+=10)gem(x,130,'#ffb564');
+}
+function cloud(x,y,size,shade,mid,glow){
+ placeAt(x,y,()=>{
+   for(let j=0;j<8;j++){
+     const u=Math.floor((j-4)*size*.49),r=Math.round((.4+.4*rnd())*size),h=Math.round((.09+(.45-Math.abs(j-4)*.09)*rnd())*size);
+     oval(u,-h,r,h+1,glow);oval(u,-h-2,r,h+1,mid);
+     if(h>4)oval(u,-h-4,r-3,h,shade);
+   }
+   for(let j=0;j<12;j++)rect((rnd()-.5)*size*5,rnd()*7,size*rnd(),1,mid);
+ });
+}
+function ridge(base,high,tone){
+ let z=0;
+ for(let x=0;x<500;x++){
+   z=z*.91+(rnd()-.5)*2;
+   const h=high*(.7+.21*Math.sin(x*.044+base)+.18*Math.sin(x*.158+high)+.08*Math.sin(x*.278));
+   const top=Math.round(base-h+z);
+   rect(x,top,1,139-top,tone);
+ }
+}
+function shoreTree(x,y,h){
+ const size=Math.floor(h*.22);rect(x-1,y-h,2,h,'#372638');
+ for(let j=0;j<3;j++){
+   const w=Math.max(2,Math.floor(size*(1-j*.22))),top=y-h+Math.floor((2-j)*h*.24);
+   poly([[x,top],[x+w,top+Math.floor(h*.45)],[x-w,top+Math.floor(h*.45)]],'#253042');
+   poly([[x,top],[x+w,top+Math.floor(h*.45)],[x+1,top+Math.floor(h*.37)]],'#5a3e4b');
+ }
+}
+function hut(x,y,roof){
+ placeAt(x,y,()=>{
+   rect(-10,-11,21,12,'#b56d51');rect(4,-11,7,12,'#ffbb77');
+   rect(-12,-12,24,3,'#45223c');rect(-9,-15,20,3,roof);
+   rect(-6,-18,14,3,roof);rect(-6,-20,13,2,'#ff9e51');rect(-7,-21,3,6,dark);
+   poly([[4,-10],[8,-17],[12,-10]],'#ffbb77');
+   for(let u of [-7,0,7]){rect(u,-8,3,6,dark);rect(u,-7,2,3,shine)}
+   rect(-10,0,22,2,dark);
+ });
+}
+function tower(){
+ placeAt(88,124,()=>{
+   poly([[-12,0],[-7,-55],[7,-55],[12,0]],'#47253e');
+   for(let i=0;i<5;i++){
+     const y=-i*10-4,r=10-i;
+     rect(-r,y-10,r*2,11,i%2?'#8b2a38':'#ce886f');
+     rect(-r+5,y-10,r,11,i%2?'#cf3e2e':'#ffdaa0');
+     rect(r-3,y-10,4,11,i%2?'#ff7441':'#fff5b4');
+     if(i%2===0)rect(1,y-7,2,4,dark);
+   }
+   rect(-2,-12,5,9,dark);rect(-11,-56,23,4,dark);rect(-10,-57,21,1,'#ff9963');
+   for(let i=-10;i<=10;i+=4)rect(i,-61,1,5,dark);
+   rect(-10,-61,21,1,dark);rect(-6,-69,13,13,dark);
+   rect(-5,-68,11,10,'#ffa33f');rect(-3,-68,7,10,'#fff79f');
+   rect(-8,-70,17,2,dark);poly([[-8,-70],[0,-78],[9,-70]],'#952737');
+   line(1,-77,9,-70,'#ffac65');rect(0,-81,1,5,dark);
+   dot(0,-82,'#ffd778',2);
+   for(const a of [-3,4])rect(a,-69,1,12,'#8e5639');
+   halo(1,-63,18,'#ffb74398');
+ });
+}
+
+const faces=new Map(),rooms=new Map();
+const younger=[
+ {hair:'#1f5361',gloss:'#38858a',shade:'#243046',coat:'#287b88',coatHi:'#5cc6b2',coatLo:'#1f485d',trim:'#c94c35',skin:'#ffc680'},
+ {hair:'#873434',gloss:'#b25442',shade:'#4b2938',coat:'#65925d',coatHi:'#b3cf6b',coatLo:'#335352',trim:'#e98a32',skin:'#ffbb83'},
+ {hair:'#44305e',gloss:'#71548b',shade:'#271f40',coat:'#90496b',coatHi:'#db6777',coatLo:'#592e56',trim:'#eaa843',skin:'#ffbb82'},
+ {hair:'#b7462d',gloss:'#de6737',shade:'#642538',coat:'#415f8d',coatHi:'#6a9ecc',coatLo:'#2a3762',trim:'#df8037',skin:'#ffa274'}
+];
+function crewFace(i,young,blink=false,smile=false){
+ const key=[i,young,blink,smile].join('/');
+ if(faces.has(key))return faces.get(key);
+ const a=surface(110,136),j=young?[2,3,0,1][i]:i,original=palettes[j];
+ palettes[j]=young?younger[i]:{...original,hair:'#958089',gloss:'#dfc7b4',shade:'#594353'};
+ portrait(a,j,blink?4.41-j*.67:1,smile?'happy':'calm');
+ palettes[j]=original;
+ if(!young){
+   for(const x of [28,73]){
+     line(x,69,x+5,70,'#b85648');line(x+1,72,x+5,73,'#d7795b');
+   }
+   rect(51,84,7,1,'#e0885a');
+ }else if(i===0){
+   // A sailor's cap with a little enamel anchor.
+   poly([[13,31],[10,15],[19,7],[41,2],[76,2],[95,9],[98,20],[89,32],[69,24],[45,26],[28,32]],dark);
+   poly([[14,27],[12,16],[21,9],[39,5],[73,4],[92,11],[96,18],[87,28],[71,20],[41,23],[28,29]],'#e5ac6a');
+   poly([[16,23],[14,15],[32,8],[72,5],[89,11],[92,17],[61,15],[31,18]],'#fff4cd');
+   poly([[15,25],[35,18],[67,15],[92,19],[89,27],[66,22],[41,24],[19,32]],'#18364b');
+   line(21,28,40,22,'#6aa5a1',2);
+   oval(57,16,10,10,dark);oval(57,16,8,8,'#247775');
+   oval(57,11,2,2,'#ffcf63');line(57,14,57,22,'#ffdb68',2);
+   line(51,17,57,22,'#ffce54',2);line(63,17,57,22,'#ffce54',2);rect(53,15,10,2,'#fff4a4');
+ }else if(i===1){
+   for(let k=0;k<4;k++)gem(22+k*6,26-k*3,'#fff29f');
+ }else if(i===2){
+   for(let k=0;k<2;k++){
+     oval(40+26*k,32,12,11,dark);oval(40+26*k,32,10,9,'#a55a38');
+     oval(40+26*k,32,8,7,'#42748b');line(35+26*k,32,40+26*k,27,'#b6f3df',2);
+   }
+ }else{
+   poly([[19,30],[27,23],[54,21],[84,25],[87,35],[53,29],[19,37]],'#247486');
+   gem(66,26,'#ffca56');
+ }
+ faces.set(key,a);return a;
+}
+
+function shell(x,y){
+ placeAt(x,y,()=>{
+   const hull=[[-17,8],[-22,-6],[-20,-12],[-15,-15],[-10,-16],[-7,-19],[0,-21],[7,-19],[11,-16],[16,-15],[21,-11],[23,-6],[19,5],[9,16],[10,20],[-9,20],[-8,16]];
+   const outline=(pts,c)=>pts.forEach(([a,b],j)=>line(a,b,...pts[(j+1)%pts.length],c,1));
+   poly(hull,'#ce6242');outline(hull,'#512533');
+   for(let j=0;j<8;j++){
+     const a=-1.05+j*.294,xy=(r,v)=>[r*Math.sin(v),16-r*Math.cos(v)];
+     const edge=xy(34-Math.abs(a)*6,a);
+     const w=xy(33-Math.abs(a)*6,a+.108),e=xy(33-Math.abs(a)*6,a-.108);
+     poly([[-1,17],e,edge,w,[2,17]],'#ffab78');
+     poly([[0,16],e,edge,xy(31-Math.abs(a)*6,a+.059)],'#ffe6ae');
+     line(-.5,14,...edge,'#fffbd8',2);
+     line(0,15,...w,'#d55541');
+   }
+   rect(-6,16,14,3,'#f78957');rect(-4,16,9,2,'#ffecc3');
+ });
+}
+
+// Every season is a new loan book. Only the reserve and last observed payout rate carry forward.
+const islands=['候潮岛','风车屿','松针岛','白帆港'],keepers=['潮生','小满','北辰','南星'];
+const policies=['不投保','半额互保','全额互保','分档收费'],routes=['近湾','远海'];
+const ids=[0,1,2,3],seasons=10,initial=12,deposit=12;
+const sum=xs=>xs.reduce((a,b)=>a+b,0);
+const span=n=>Array.from({length:n},(_,i)=>i);
+const validSeed=n=>Number.isInteger(n)&&n>=1&&n<=9999;
+const validPlan=a=>Array.isArray(a)&&a.length<=seasons&&a.every(p=>ids.includes(p));
+const fixed=(p,n=seasons)=>Array(n).fill(p);
+function draw(seed,t,k,m){
+ let x=(Math.imul(seed,15485863)+Math.imul(t,231779)+Math.imul(k,145753))>>>0;
+ x=Math.imul(x^(x>>>16),0x7feb352d);
+ x=Math.imul(x^(x>>>15),0x846ca68b);
+ return Math.floor(((x^(x>>>16))>>>0)/4294967296*m);
+}
+function conditions(seed,t,i){
+ const risk=2+draw(seed,t,10+i,4);
+ return [{risk:risk-2,gain:2,hole:2},{risk,gain:5+draw(seed,t,20+i,4),hole:8}];
+}
+function price(plan,far){
+ return plan===0?0:plan===3&&far?3:1;
+}
+function quote(term,far,plan,trust){
+ const {risk,gain,hole}=term,fee=price(plan,far);
+ const cover=plan===0?0:plan===1?hole/2:hole;
+ // Scores are in tenths of a shell, scaled by the denominator of the trust ratio.
+ const margin=(10-risk)*gain-risk*2-fee*10;
+ const attrition=risk*(hole*trust.due-cover*trust.paid);
+ return {...term,fee,cover,margin,attrition,score:margin*trust.due-attrition};
+}
+function offer(seed,t,plan,trust,i){
+ const options=conditions(seed,t,i).map((term,j)=>quote(term,j,plan,trust));
+ const far=Number(options[1].score>options[0].score);
+ return {i,options,far};
+}
+function opening(seed,log,plan){
+ const t=log.length+1,prior=log.at(-1);
+ if(!validSeed(seed)||!ids.includes(plan)||t>seasons)throw Error('无效保单');
+ const reserve=prior?.end??initial,trust=prior?.nextTrust||{paid:1,due:1};
+ const offers=ids.map(i=>offer(seed,t,plan,trust,i));
+ return {t,plan,reserve,trust,offers};
+}
+// Proportional payment, then distribute indivisible leftovers by largest remainder.
+// Rotate the first island in each season to resolve equal remainders.
+function apportion(claims,available,t){
+ const due=sum(claims);
+ if(due<=available)return claims.slice();
+ const paid=claims.map(x=>Math.floor(x*available/due));
+ const rank=ids.map(i=>({i,remainder:claims[i]*available%due,tie:(i+1-t+12)%4}))
+   .sort((a,b)=>b.remainder-a.remainder||a.tie-b.tie);
+ for(let i=0,n=available-sum(paid);i<n;i++)paid[rank[i].i]++;
+ return paid;
+}
+function settle(seed,start,locked=null){
+ const {t,plan,reserve,trust,offers}=start;
+ const sea=1+draw(seed,t,0,10);
+ const loans=offers.map((a,i)=>{
+   const far=locked?locked[i]:a.far;
+   const {risk,gain,hole,fee,cover}=a.options[far];
+   const hit=sea<=risk;
+   return {i,far,risk,fee,hit,gross:hit?hole:0,claim:hit?cover:0,profit:(hit?-2:gain)-fee};
+ });
+ const fees=sum(loans.map(l=>l.fee)),available=reserve+fees;
+ const claims=loans.map(l=>l.claim),due=sum(claims);
+ const amounts=apportion(claims,available,t),paid=sum(amounts);
+ for(const l of loans){
+   l.paid=amounts[l.i];l.loss=l.gross-l.paid;
+ }
+ const nextTrust=due?{paid,due}:trust;
+ return {...start,sea,loans,fees,available,due,paid,short:due-paid,end:available-paid,nextTrust,
+   far:sum(loans.map(l=>l.far)),gross:sum(loans.map(l=>l.gross)),loss:sum(loans.map(l=>l.loss)),
+   profit:sum(loans.map(l=>l.profit))};
+}
+function run(seed,plan,locked=null){
+ if(!validSeed(seed)||!validPlan(plan))throw Error('日历或保单错误');
+ if(locked&&(!Array.isArray(locked)||locked.length!==plan.length||
+   locked.some(row=>!Array.isArray(row)||row.length!==4||row.some(n=>n!==0&&n!==1))))throw Error('航线记录错误');
+ const log=[];
+ for(const [i,p] of plan.entries()){
+   const a=opening(seed,log,p);
+   log.push(settle(seed,a,locked?.[i]));
+ }
+ return log;
+}
+function totals(log){
+ const all=key=>sum(log.map(d=>d[key]));
+ return {far:all('far'),profit:all('profit'),fees:all('fees'),gross:all('gross'),due:all('due'),
+   paid:all('paid'),short:all('short'),loss:all('loss'),end:log.at(-1)?.end??initial,
+   first:log.find(d=>d.short)?.t||0,misses:log.filter(d=>d.short).length};
+}
+const decisions=log=>log.map(d=>d.loans.map(l=>l.far));
+function controls(seed,n=seasons){
+ const paths=ids.map(p=>run(seed,fixed(p,n)));
+ paths.push(run(seed,fixed(2,n),decisions(paths[0])));
+ paths.push(run(seed,fixed(2,n),decisions(paths[3])));
+ return paths;
+}
+
+// Four independent hulls, realigned sails, two weather layers and the shared coffer.
+const W=720,H=182,navy='#24233f',cream='#fff3c3',brass='#ffb637',deep='#74313b';
+const sails=[['#e53625','#922138','#ff7c39'],['#039c93','#07526c','#42e0bf'],
+ ['#8851b1','#522e73','#d883d3'],['#f78916','#ac4033','#ffd348']];
+function panorama(storm){
+ const a=surface(W,H);useCanvas(a);randomState=512;
+ stripe(0,105,storm?['#161b48','#544980','#8682a4','#ffb394']:['#533f9d','#c9699a','#ff9269','#ffd267','#fff7b0'],W);
+ const colors=storm?['#25294d','#414372','#6a6693']:['#b25386','#e77389','#ffb676'];
+ for(const [x,y,size] of [[31,47,35],[123,22,26],[186,53,21],[254,33,23],[452,31,19],[514,54,24],[612,25,41],[701,44,30]]){
+   cloud(x,y,size,...colors);
+ }
+ if(!storm){
+   halo(360,68,125,'#ffde5ad1');oval(360,68,48,48,'#fff29b');oval(360,66,46,46,'#fffbd9');
+   for(let j=0;j<140;j++)rect(rnd()*W,rnd()*71,5+rnd()*44,1,'#ffdc9280');
+ }else{
+   for(let j=0;j<10;j++)cloud(80*j,23,45,...colors);
+   for(const x of [144,570]){
+     poly([[x,19],[x-17,46],[x-3,43],[x-15,69],[x+5,39],[x-10,42]],'#ffeaaa');
+     halo(x-5,44,22,'#ffd9be75');
+   }
+ }
+ for(let k=0;k<3;k++){
+   let v=0;
+   for(let x=0;x<W;x++){
+     v=v*.88+(rnd()-.5)*2;
+     const y=76+9*k+10*Math.sin(x*.021+k)+4*Math.cos(x*.078+k*3)+v;
+     rect(x,y,1,106-y,storm?['#645786','#484877','#273961'][k]:['#e58177','#a95e80','#654474'][k]);
+   }
+ }
+ for(const flip of [false,true])placeAt(flip?W:0,0,()=>{
+   poly([[0,57],[45,73],[87,87],[152,98],[159,110],[0,111]],'#372840');
+   for(let i=0;i<7;i++)hut(i*19,82+4*i,pick(['#a33441','#26757b','#cc442a']));
+   for(let i=0;i<8;i++)hut(1+19*i,103,pick(['#b93c3b','#257989']));
+   for(let i=0;i<18;i++)shoreTree(rnd()*111,95,17+rnd()*33);
+   placeAt(-35,9,()=>{ctx.scale(.75,.75);tower()});
+   for(let j=0;j<6;j++)rect(16*j,104,78,2,'#443047');
+   if(!flip)for(let j=0;j<4;j++)hut(252+16*j,103,'#8a3856');
+   else for(let j=0;j<4;j++)shoreTree(247+13*j,105,22+rnd()*18);
+ });
+ stripe(106,H,storm?['#8c8ab7','#394e83','#152b54']:['#ffc77c','#bd88a3','#406e95','#164874','#116075'],W);
+ for(let j=0;j<1600;j++){
+   const x=rnd()*W,y=107+rnd()*75;
+   rect(x,y,2+rnd()*15,1,pick(['#251e5266','#99f7de91','#ffefba77','#3876ac72']));
+ }
+ if(!storm)for(let j=0;j<200;j++)rect(252+rnd()*198,108+rnd()*74,3+rnd()*16,1,'#ffe3a085');
+ if(storm)rect(0,62,W,46,'#26265463');
+ rooms.set('water'+storm,a);return a;
+}
+function skiff(i,t,hit){
+ const [c,shadow,light]=sails[i];
+ const bend=Math.round(Math.sin(2*t+i)*2),wave=Math.round(Math.cos(t*3+i)*2);
+ // Rigging and a cream jib.
+ rect(-4,-98,4,85,navy);rect(-3,-97,1,77,brass);
+ for(const x of [-42,50])line(-2,-83,x,-17,navy);
+ poly([[2,-76],[12,-57],[33,-27],[4,-31]],navy);
+ poly([[4,-69],[11,-55],[30,-29],[5,-33]],cream);
+ poly([[4,-51],[12,-51],[24,-34],[4,-39]],light);
+ poly([[11,-54],[21,-36],[26,-33],[16,-46]],c);
+ poly([[-4,-97],[-21,-100+wave],[-35,-95],[-26,-91],[-36,-84],[-17,-87+wave],[-4,-85]],navy);
+ poly([[-5,-95],[-21,-98+wave],[-32,-95],[-23,-91],[-31,-86],[-17,-89+wave],[-5,-87]],hit?'#d82b34':c);
+ rect(-17,-95+wave,4,5,cream);dot(-4,-100,goldColor,4);
+ // The mainsail is built a scanline at a time.
+ for(let j=0;j<=54;j++){
+   const y=-84+j,w=Math.round(23+16*Math.sin(j*.046)+j*.26+bend);
+   const x=-4-w;
+   rect(x,y,w+3,1,navy);
+   if(j<2||j>52)continue;
+   rect(x+2,y,w-2,1,c);
+   rect(x+3,y,5,1,light);
+   rect(-10,y,6,1,shadow);
+   if(j===9||j===45)rect(x+2,y,w-2,2,cream);
+ }
+ for(const y of [-84,-30]){rect(-50,y,51,3,navy);rect(-49,y,48,1,'#cb793a')}
+ // Four hand-drawn pennant marks: star, waves, mountain, rising sun.
+ if(i===0){
+   poly([[-25,-70],[-22,-60],[-13,-57],[-22,-54],[-25,-44],[-28,-54],[-37,-57],[-28,-60]],cream);
+ }else if(i===1){
+   for(let j=0;j<2;j++)for(let x=-36;x<=-15;x++)rect(x,-62+8*j+2*Math.sin(x*.44),1,4,cream);
+ }else if(i===2){
+   poly([[-39,-48],[-29,-68],[-23,-57],[-19,-63],[-11,-48]],cream);
+   poly([[-34,-48],[-29,-58],[-24,-48]],c);
+ }else{
+   oval(-25,-58,9,9,cream);rect(-38,-57,28,3,c);rect(-35,-51,21,2,cream);
+ }
+ // Cabin and hull.
+ rect(-47,-31,22,16,navy);rect(-44,-29,17,12,'#be6136');rect(-50,-34,26,5,navy);rect(-48,-33,23,2,brass);
+ for(let k=0;k<3;k++)rect(-43+5*k,-27,3,5,shine);
+ line(37,-17,57,-32,navy,3);line(37,-18,57,-33,brass,1);
+ poly([[-57,-23],[-25,-21],[24,-21],[54,-27],[44,-10],[31,-1],[-38,-1],[-52,-11]],navy);
+ poly([[-54,-21],[-26,-18],[29,-18],[50,-24],[43,-13],[30,-4],[-38,-4],[-49,-12]],'#994034');
+ rect(-45,-14,84,5,'#d5692d');rect(-39,-8,68,3,shadow);
+ line(-55,-22,-20,-19,brass,2);rect(-22,-19,51,2,brass);line(28,-19,50,-24,goldColor,2);
+ for(let j=0;j<6;j++){
+    const x=-36+j*13;
+    oval(x,-13,3,3,navy);dot(x-1,-14,cream,2);
+ }
+ rect(-45,-5,82,2,navy);
+ if(hit){
+   oval(8,-27,11,11,navy);oval(8,-28,10,10,'#e5392d');rect(7,-35,3,9,cream);dot(7,-24,cream,3);
+ }
+}
+const goldColor='#ffdf65';
+function pier(){
+ const a=surface(W,H);useCanvas(a);randomState=343;
+ placeAt(360,0,()=>{
+   for(let j=0;j<6;j++){
+     const w=68+j*9,y=126+j*10;
+     rect(-w,y,w*2,10,navy);rect(1-w,y+1,w*2-2,8,'#99513b');rect(2-w,y+1,w*2-4,2,'#ef9c53');
+     for(let k=0;k<12;k++)rect(-w+14+rnd()*(2*w-36),y+3+5*rnd(),12,1,'#5a2736aa');
+   }
+   for(const m of [-1,1])for(let k=0;k<2;k++){
+     const x=m*(75+22*k),y=122+36*k;
+     rect(x-6,y,13,32,navy);rect(x-4,y,9,30,'#a1452f');rect(x-4,y,2,30,brass);
+     oval(x,y,6,4,navy);oval(x,y-1,5,3,'#f3ac63');
+     for(let j=0;j<3;j++)rect(x-7,y+6+3*j,15,2,'#f1b05f');
+     if(!k){rect(x-4,y-10,9,11,navy);rect(x-2,y-9,5,7,brass);rect(x-1,y-9,3,6,cream);halo(x,y-6,17,'#ffb83788')}
+   }
+   // Bronze lid, rivets and dark lining.
+   oval(0,141,70,10,'#4f2534');
+   poly([[-55,98],[-61,51],[-51,37],[51,37],[61,51],[55,98]],navy);
+   poly([[-53,94],[-58,52],[-49,40],[49,40],[58,52],[53,94]],'#aa482a');
+   poly([[-50,90],[-55,52],[-47,42],[47,42],[55,52],[50,90]],goldColor);
+   poly([[-46,88],[-51,54],[-45,46],[45,46],[51,54],[46,88]],'#532333');
+   rect(-44,51,89,37,'#7e293a');rect(-43,55,87,23,'#61233b');
+   rect(-11,31,23,16,navy);rect(-9,33,19,11,brass);rect(-5,36,11,5,deep);
+   for(const x of [-41,-22,19,38])dot(x,42,'#ae522a',3);
+   for(const m of [-1,1])for(let j=0;j<4;j++)dot(m*(54-j)-1,54+j*8,'#8c3b23',3);
+   rect(-56,91,112,53,navy);rect(-53,94,106,47,brass);rect(-50,97,100,40,navy);
+   for(let j=0;j<4;j++){rect(-48,98+9*j,96,8,'#146067');rect(-48,98+j*9,96,2,'#3b9889')}
+   for(const x of [-44,33]){
+     rect(x-2,95,14,46,navy);rect(x,95,10,45,brass);rect(x,95,3,45,goldColor);
+     for(let j=0;j<4;j++)dot(x+4,100+11*j,deep,3);
+   }
+   rect(-60,90,120,11,navy);rect(-58,92,116,6,brass);rect(-58,92,116,2,goldColor);
+   for(let j=0;j<11;j++)dot(-52+10*j,94,deep,2);
+   shield(0,113,2,1);
+ });
+ rooms.set('pier',a);return a;
+}
+function shield(x,y,k,size=1){
+ placeAt(x,y,()=>{
+   ctx.scale(size,size);
+   const shape=[[-20,-15],[0,-21],[20,-15],[18,6],[12,15],[0,23],[-12,15],[-18,6]];
+   const draw=(s,c)=>poly(shape.map(([x,y])=>[x*s,y*s]),c);
+   draw(1,navy);draw(.91,'#aa5424');draw(.84,goldColor);draw(.73,navy);
+   draw(.66,['#697080','#428486','#0d706a','#8c3940'][k]);
+   if(k===0){line(-8,8,8,-8,cream,3)}
+   if(k===1){poly([[0,-12],[10,-9],[9,3],[4,9],[0,12]],cream)}
+   if(k===2){placeAt(0,0,()=>{ctx.scale(.46,.46);shell(0,0)})}
+   if(k===3){
+     for(let j=0;j<3;j++)rect(-8+j*6,2-j*5,4,5+j*5,cream);
+   }
+ });
+}
+function chest(balance,t){
+ const layer=rooms.get('pier')||pier();
+ ctx.drawImage(layer,0,0);
+ if(!balance)return;
+ const n=Math.min(balance,28);
+ halo(360,79,42+Math.sin(t*2)*4,'#ffbf4494');
+ for(let j=0;j<n;j++){
+   const row=Math.floor(j/6),x=360+[-9,9,-26,26,-41,41][j%6],y=81-5*row-Math.floor(6-Math.abs(x-360)*.14);
+   placeAt(x,y,()=>{ctx.scale(.43,.43);shell(0,0)});
+ }
+ for(let j=0;j<5;j++)if(Math.sin(3*t+j)>.47)gem(325+j*18,67-3*Math.sin(t+j),cream);
+}
+function paint(canvas,active,balance,t){
+ const storm=active.some(l=>l.hit);
+ const bg=rooms.get('water'+storm)||panorama(storm);
+ if(!rooms.has('pier'))pier();
+ useCanvas(canvas);ctx.drawImage(bg,0,0);
+ randomState=624;
+ for(let i=0;i<4;i++){
+   const l=active[i],x=[81,215,505,639][i]+4*Math.cos(t*.47+i*2);
+   const y=(l.far?138:166)+Math.round((storm?4:2)*Math.sin(t*1.8+i*2));
+   oval(x,y+2,53,6,'#122c55a6');
+   placeAt(x,y,()=>{
+     if(l.far)ctx.scale(.90,.9);
+     skiff(i,t,!!l.hit);
+   },i>=2);
+   for(let j=0;j<32;j++)rect(x-56+rnd()*104,y-4+rnd()*10+2*Math.sin(j+t*3),3+8*rnd(),1,pick(['#aaf8ea','#658dc2','#ffffff','#296291']));
+ }
+ if(storm){
+   for(let j=0;j<260;j++){
+     const x=(rnd()*W+W-(t*38)%W)%W,y=(rnd()*H+t*86)%H;
+     line(x,y,x-3,y+6,'#d4f7ff80');
+   }
+ }else{
+   for(let j=0;j<6;j++){
+     const x=243+j*15+7*Math.cos(t*.6),y=23+9*Math.cos(j*2+t*.6),v=Math.sin(t*3+j)*2;
+     line(x-4,y-v,x,y,navy);line(x,y,x+4,y-v,navy);
+   }
+ }
+ chest(balance,t);
+}
+
+const $=id=>document.getElementById(id);
+const key='tide-mutual-v1';
+const blank=seed=>({seed,plan:[],p:2,revealed:false});
+function restore(){
+ try{
+   const {seed,plan,p,revealed}=JSON.parse(localStorage.getItem(key));
+   if(validSeed(seed)&&validPlan(plan)&&ids.includes(p)&&typeof revealed==='boolean'&&
+      (revealed?p===plan.at(-1):plan.length<seasons))return {seed,plan,p,revealed};
+ }catch{}
+ return blank(5);
+}
+let state=restore(),log,d,lastTick=0;
+const icons=ids.map(i=>{
+ const a=surface(52,52);
+ useCanvas(a);shield(26,25,i,1);
+ return a.toDataURL();
+});
+useCanvas($('seal'));shield(26,25,2,1);
+const people=ids.map(i=>crewFace(i,true).toDataURL());
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function frame(t){
+ paint($('art'),state.revealed?d.loans:d.offers,state.revealed?d.end:d.reserve,t);
+}
+function tick(ms){
+ if(!reduced.matches&&ms-lastTick>80){frame(ms/1000);lastTick=ms}
+ requestAnimationFrame(tick);
+}
+const rate=t=>Math.round(100*t.paid/t.due)+'%';
+const signed=n=>n>0?'+'+n:String(n);
+function table(labels,rows,highlight=-1){
+ return '<table><thead><tr>'+labels.split(' ').map(n=>`<th>${n}</th>`).join('')+'</tr></thead><tbody>'+
+ rows.map((r,i)=>`<tr class="${i===highlight?'mark':''}">${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')+'</tbody></table>';
+}
+function stats(items){
+ return '<div class="numbers">'+items.map(([name,n,bad])=>`<div><small>${name}</small><b class="${bad?'alert':''}">${n}</b></div>`).join('')+'</div>';
+}
+const action=(id,label,cls='')=>`<button id="${id}" class="${cls}">${label}</button>`;
+const primary=(id,label)=>action(id,label,'primary');
+const link=(id,label)=>action(id,label,'link');
+const lossText=n=>n?`<span class="loss">${n}</span>`:0;
+function openSheet(title,body){
+ $('title').textContent=title;
+ $('sheet').innerHTML=body;
+ if(!$('modal').open)$('modal').showModal();
+ $('modal').scrollTop=0;
+}
+function closeSheet(){$('modal').close()}
+function render(){
+ const {seed,plan,p,revealed}=state,n=plan.length;
+ const done=n===seasons;
+ log=run(seed,plan);
+ d=revealed?log.at(-1):opening(seed,log,p);
+ const a=totals(log);
+ $('settings').textContent=`日历 ${seed} · 重开`;
+ try{
+   localStorage.setItem(key,JSON.stringify(state));
+   $('save').textContent='已自动保存';
+ }catch{$('save').textContent='仅本页保留进度'}
+ $('clock').innerHTML=`<b>第 ${String(d.t).padStart(2,'0')} / 10 季</b>`+span(seasons).map(k=>`<i class="${k<n?'past':k===n?'now':''}"></i>`).join('');
+ $('fund').textContent=`互保金 · ${a.end} 枚`;
+ $('crew').innerHTML=d.offers.map(({i,options,far})=>{
+   const l=d.loans?.[i],term=options[far];
+   const line=l?(l.hit?`赔 ${l.paid} · 损 ${l.loss}`:'平安归港'):`出险 ${term.risk*10}%`;
+   return `<button id="bank${i}"><img src="${people[i]}" alt=""><span><b>${keepers[i]}<span class="isle"> · ${islands[i]}</span></b><small class="${l?.hit?'hit':''}">${routes[far]} · ${line}</small></span><span class="arrow">›</span></button>`;
+ }).join('');
+ if(!revealed){
+   const prices=['不收费 · 不赔付','每家 1 枚 · 赔一半','每家 1 枚 · 赔全额','近 1 远 3 · 赔全额'];
+   const far=sum(d.offers.map(o=>o.far)),fees=sum(d.offers.map(o=>o.options[o.far].fee));
+   $('desk').innerHTML=`<div class="spread"><h2>选择本季保单</h2><span class="hint">四家共用 · 点头像看选船理由</span></div>
+    <div class="choices">${ids.map(i=>`<button id="plan${i}" aria-pressed="${p===i}"><img src="${icons[i]}" alt=""><span><b>${policies[i]}</b><small class="desc">${prices[i]}</small></span></button>`).join('')}</div><p class="hint goal">保费由掌柜付，赔款给储户。十季能保住多少存款？</p>`;
+   $('report').innerHTML=`<div class="spread"><h2>出航前 · ${far} 家选远海</h2>${link('why','谁换了航线？')}</div>
+    ${stats([['期初白贝',d.reserve],['本季保费','+'+fees],['可用互保金',d.reserve+fees]])}
+    <p>${p?`掌柜预计本季兑现率为 <b>${rate(d.trust)}</b>。基金用完，余下的缺口由储户承担。`:'没有保险。遇险时，近湾储户损失 2 枚，远海储户损失 8 枚。'}</p>
+    <div class="actions">${primary('sign','签单出航  ›')}${n<9?action('fast','按此跑完十季'):''}</div>`;
+   ids.forEach(i=>$('plan'+i).onclick=()=>{
+     state.p=i;render();$('plan'+i).focus({preventScroll:true});
+   });
+   $('why').onclick=preview;
+   $('sign').onclick=()=>sign(false);
+ }else{
+   $('desk').innerHTML=`<div class="spread"><h2>第 ${n} 季 · ${policies[p]}</h2>${link('split',`海况 ${d.sea} / 10 · 查分账`)}</div>${breakdown(d)}`;
+   const head=done?'十季结算':d.short?'互保金不足':d.gross?'风浪过后':'四船平安归港';
+   $('report').innerHTML=`<div class="spread"><h2>${head}</h2><span class="tag">${done?'共 '+a.far+' 次远海':'下季预计兑现 '+rate(d.nextTrust)}</span></div>
+    ${done?stats([['累计保费',a.fees],['实际赔付',a.paid],['储户损失',a.loss,a.loss]]):
+       stats([['应赔白贝',d.due],['实际赔付',d.paid],['储户损失',d.loss,d.loss]])}
+    <p>${done?`钱庄合计盈亏 <b>${signed(a.profit)}</b> 枚。${a.misses?`有 ${a.misses} 季未能足额赔付，首次在第 ${a.first} 季。`:'没有未兑现的理赔。'}`:
+    `互保金 ${d.reserve} ＋ 保费 ${d.fees} − 实赔 ${d.paid} ＝ 结余 <b>${d.end}</b> 枚。${d.short?`少赔 ${d.short} 枚，以后不补。`:`储户累计损失 ${a.loss} 枚。`}`}</p>
+    <div class="actions">${done?primary('finished','看同海况对照')+action('change','改签一季'):primary('next','下一季  ›')+(n<9?action('fast','按此跑完十季'):'')}</div>`;
+   ids.forEach(i=>$('look'+i).onclick=()=>bank(d,i));
+   $('split').onclick=()=>settlement(d);
+   if(done){$('finished').onclick=compare;$('change').onclick=()=>fork(n-1)}
+   else $('next').onclick=()=>{state.revealed=false;render()};
+ }
+ if($('fast'))$('fast').onclick=()=>sign(true);
+ ids.forEach(i=>$('bank'+i).onclick=()=>bank(d,i));
+ for(const id of ['undo','fork','receipt'])$(id).disabled=!n;
+ frame(reduced.matches?1:lastTick/1000);
+ document.body.dataset.ready='yes';
+}
+function sign(fast){
+ do{state.plan.push(state.p)}while(fast&&state.plan.length<seasons);
+ state.revealed=true;render();
+}
+function preview(){
+ const options=ids.map(p=>opening(state.seed,log,p));
+ openSheet('只换本季保单',`<p>四家先看保费和预计能兑现的保障，再决定把贷款交给哪条船。海况仍未揭晓。</p>`+
+ table('保单 '+keepers.join(' ')+' 保费',options.map((a,i)=>[policies[i],...a.offers.map(o=>routes[o.far]),sum(a.offers.map(o=>o.options[o.far].fee))]),state.p)+
+ `<p>点钱庄掌柜，查看已选「${policies[state.p]}」下两种航线的得分。</p>${bankButtons()}`);
+ bindBanks(d);
+}
+const bankButtons=()=>'<div class="lineup">'+ids.map(i=>action('ask'+i,keepers[i])).join('')+'</div>';
+function bindBanks(day){ids.forEach(i=>$('ask'+i).onclick=()=>bank(day,i))}
+function bank(day,i){
+ const o=day.offers[i],l=day.loans?.[i],q=day.trust.due;
+ const score=x=>(x/(10*q)).toFixed(2);
+ openSheet(`${keepers[i]} · ${islands[i]}钱庄`,`<h3>第 ${day.t} 季 · ${policies[day.plan]} · 选${routes[o.far]}</h3>
+ <p>${o.options[0].score===o.options[1].score?'两边同分，我选近湾。':'我选得分高的航线。'} 这季我按 ${rate(day.trust)} 的兑现率估算保险能赔多少。</p>
+ ${table('航线 出险 利息 保费 缺口 应保',o.options.map((x,j)=>[routes[j],x.risk*10+'%',x.gain,x.fee,x.hole,x.cover]),o.far)}
+ ${table('航线 预期盈亏 客源代价 得分',o.options.map((x,j)=>[routes[j],(x.margin/10).toFixed(2),score(x.attrition),score(x.score)]),o.far)}
+ <p class="hint">平安赚利息，遇险亏本金 2 枚，保费照付。我还在意来季的生意，储户预期每损失 1 枚，我就扣 1 分。得分按精确值比较。</p>
+ ${l?`<p class="inset">海况 ${day.sea}，${l.hit?'遇险':'平安'}。本季盈亏 ${signed(l.profit)} 枚。储户缺口 ${l.gross} 枚，应赔 ${l.claim} 枚，实赔 ${l.paid} 枚，储户损失 ${l.loss} 枚。</p>`:''}
+ ${bankButtons()}<div class="actions">${action('back',l?'查本季分账':'对照四种保单')}</div>`);
+ bindBanks(day);
+ $('back').onclick=l?()=>settlement(day):preview;
+}
+function breakdown(day){
+ return table('钱庄 航线 缺口 应赔 实赔 储户损失',day.loans.map(l=>[link('look'+l.i,keepers[l.i]),routes[l.far],l.gross,l.claim,l.paid,lossText(l.loss)]));
+}
+function settlement(day){
+ openSheet(`第 ${day.t} 季 · ${policies[day.plan]}`,`<p>海况 <b>${day.sea}</b>，四岛共用。海况不高于出险门槛就遇险。</p>
+ ${table('掌柜 门槛 保费 遇险 盈亏',day.loans.map(l=>[keepers[l.i],l.risk,l.fee,l.hit?'是':'否',signed(l.profit)]))}
+ <p>期初 ${day.reserve} ＋ 保费 ${day.fees} − 实赔 ${day.paid} ＝ 结余 ${day.end} 枚。</p>
+ ${breakdown(day).replaceAll('id="look','id="ask')}
+ <p class="inset">应赔 ${day.due}，实赔 ${day.paid}。储户承担未承保的 ${day.gross-day.due} 枚和少赔的 ${day.short} 枚，合计 ${day.loss} 枚。</p>
+ <p>${day.short?`可用 ${day.available} 枚，按各家应赔额占比分配，先取整数，再按余数从大到小补一枚。同余数从${islands[(day.t-1)%4]}起，依表循环。`:''}预计兑现率从 ${rate(day.trust)} 变为 ${rate(day.nextTrust)}。${day.due?'':'本季没有应赔，沿用原值。'}</p>
+ <div class="actions">${action('ledger','回账簿')}${action('edit','改签这一季')}</div>`);
+ bindBanks(day);
+ $('ledger').onclick=journal;$('edit').onclick=()=>fork(day.t-1);
+}
+const names=[...policies,'锁不保航线','锁分档航线'];
+function changeText(before,after,unit='枚'){
+ return before===after?`仍为 <b>${after}</b> ${unit}`:`从 ${before} ${unit}${before<after?'增至':'降至'} <b>${after}</b> ${unit}`;
+}
+function compare(){
+ const n=log.length;
+ if(!n)return preview();
+ const values=controls(state.seed,n).map(totals),[none,,full,tier,base,cheap]=values;
+ const rows=[totals(log),...values].map((a,i)=>[i?names[i-1]:'你的保单',a.far,a.fees,a.gross,a.paid,lossText(a.loss),a.end]);
+ openSheet(`同海况对照 · 前 ${n} 季`,`<p>同一批船、同一组海况。前四种固定保单让钱庄各自重新选船，最后两行沿用指定航线，统一按全额互保结算。</p>
+ ${table('方案 远海 保费 缺口 实赔 损失 结余',rows,0)}
+ <h3>保险赔了多少，换船又改变多少？</h3>
+ <p>沿用不投保时的航线，按全额互保收费赔付，储户损失${changeText(none.loss,base.loss)}。让钱庄自行选船，远海${changeText(none.far,full.far,'次')}，损失${changeText(base.loss,full.loss)}。</p>
+ <h3>分档收费靠多收钱，还是靠换船？</h3>
+ <p>从全额互保出发，换成分档时的航线，仍每家收 1 枚，损失${changeText(full.loss,cheap.loss)}。沿用这批船，远海改收 3 枚，损失${changeText(cheap.loss,tier.loss)}。</p>
+ <p class="hint">远海按笔计，其余按白贝计。损失指储户缺口减实赔。锁航线只用来拆解差异，掌柜不能再改主意。</p>
+ <div class="actions">${primary('try','试改一季')}${action('ledger','查账簿')}</div>`);
+ $('try').onclick=()=>fork(n-1);
+ $('ledger').onclick=journal;
+}
+function fork(k,p=state.plan[k]===3?2:3){
+ const original=state.plan[k],candidate=state.plan.slice();
+ candidate[k]=p;
+ const revised=run(state.seed,candidate),a=totals(log),b=totals(revised);
+ const opts=(labels,index)=>labels.map((s,i)=>`<option value="${i}" ${index===i?'selected':''}>${s}</option>`).join('');
+ openSheet('改签一季 · 先试算',`<div class="row"><select aria-label="改签季节" id="season">${opts(log.map(x=>`第 ${x.t} 季 · ${policies[x.plan]}`),k)}</select>改为<select aria-label="替代保单" id="newPolicy">${opts(policies,p)}</select></div>
+ <p>只改这一季，保留其余已签保单和全部海况。重算后续选船和理赔，目前仍保留原账。</p>
+ ${stats([['远海变化',signed(b.far-a.far)],['保费变化',signed(b.fees-a.fees)],['储户损失变化',signed(b.loss-a.loss),b.loss>a.loss]])}
+ <p class="hint">共 ${log.length} 季。每格左边是原账，右边是试算。</p>
+ ${table('季 远海 保费 实赔 损失 结余',revised.map((x,j)=>[j+1,...['far','fees','paid','loss','end'].map(s=>log[j][s]+' → '+x[s])]),k)}
+ <div class="actions">${primary('apply','采用改签')}${action('cancel','保留原账')}</div>`);
+ $('season').onchange=()=>fork(+$('season').value);
+ $('newPolicy').onchange=()=>fork(k,+$('newPolicy').value);
+ $('apply').disabled=p===original;
+ $('apply').onclick=()=>{
+   state.plan=candidate;
+   if(state.revealed)state.p=candidate.at(-1);
+   closeSheet();render();
+ };
+ $('cancel').onclick=closeSheet;
+}
+function journal(){
+ const a=totals(log);
+ openSheet(`日历 ${state.seed} · 互保账簿`,`<p>初始 ${initial} ＋ 累计保费 ${a.fees} − 累计赔付 ${a.paid} ＝ 余额 <b>${a.end}</b> 枚。</p>
+ ${log.length?table('季 保单 海况 保费 应赔 实赔 损失 余额',log.map((x,i)=>[x.t,link('day'+i,policies[x.plan]),x.sea,x.fees,x.due,x.paid,lossText(x.loss),x.end])):'<p>还没有签单。选好保单，点「签单出航」揭晓海况。</p>'}
+ <p class="hint">每季新收 48 枚存款。${log.length?'点保单查四岛明细。':''}没有应赔时，钱庄继续采用上次的兑现率。</p>
+ ${stats([['钱庄盈亏',signed(a.profit)],['少赔总额',a.short],['储户损失',a.loss,a.loss]])}
+ ${log.length?`<div class="actions">${primary('test','同海况对照')}${action('export','导出 JSON')}</div>`:''}`);
+ log.forEach((x,i)=>$('day'+i).onclick=()=>settlement(x));
+ if(log.length){
+   $('test').onclick=compare;
+   $('export').onclick=()=>download(new Blob([JSON.stringify({version:1,seed:state.seed,policies,plan:state.plan,log,total:a,
+     controls:controls(state.seed,log.length).map((r,i)=>({name:names[i],routes:decisions(r),total:totals(r)}))},null,2)],{type:'application/json'}),'json');
+ }
+}
+function rules(){
+ openSheet('怎样经营互保社',`<h3>十季里，能保住多少存款？</h3>
+ <p>你替四岛选统一保单。每季四家钱庄各收 12 枚白贝存款，另有本金 2 枚，挑一条船贷出 12 枚。点头像查看掌柜如何选船。切换保单可以预演，签单后才揭晓海况。</p>
+ <h3>远海利息高，出险代价也大</h3>
+ <p>平安归来，近湾赚 2 枚，远海赚 5 至 8 枚。遇险只能收回 8 或 2 枚，掌柜再赔上 2 枚本金，储户仍缺 2 或 8 枚。四岛共用一个 1 到 10 的海况数，越小越险。门槛为 3，出险率就是 30%。</p>
+ <h3>钱给储户，掌柜为什么改变主意？</h3>
+ <p>掌柜从预期盈亏扣掉储户预计损失，怕客人以后离开。保费由掌柜另付。基金起始 12 枚，先收保费，再赔储户。钱不够就按应赔额比例分，少赔部分不再补发。全额指承保范围。</p>
+ <p>掌柜起初相信基金会足额赔付，以后用最近一次有应赔时的实赔比例估算。每季钱庄重新开账，只有互保金和这个比例延续。</p>
+ <h3>如何做对照</h3><p>「按此跑完十季」会沿用当前保单。签过一季就能在「对照」里锁定航线，或在「改签对比」里试改一季。账簿可以查历季分账并导出。切换日历会换一组利息、风险和海况。</p>`);
+}
+function settings(){
+ openSheet('开启新日历',`<p>同一编号会复现相同海况和航线条件。开始后替换当前进度。</p>
+ <div class="lineup">${action('first','5 号 · 四岛同险')}${action('second','89 号 · 另一种结局')}</div>
+ <label>日历编号　<input type="number" id="seed" min="1" max="9999" value="${state.seed}" required></label>
+ <div class="actions">${primary('reset','从第一季开始')}${action('cancel','取消')}</div>`);
+ $('first').onclick=()=>$('seed').value=5;
+ $('second').onclick=()=>$('seed').value=89;
+ $('cancel').onclick=closeSheet;
+ $('reset').onclick=()=>{
+   if(!$('seed').reportValidity())return;
+   state=blank(+$('seed').value);closeSheet();render();
+ };
+}
+function download(blob,ext){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download=`群岛互保社-${state.seed}-${log.length}季.${ext}`;
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+function receipt(){
+ const a=totals(log),day=log.at(-1);
+ const c=surface(1080,938),scene=surface(W,H);
+ paint(scene,day.loans,day.end,1.2);
+ useCanvas(c);
+ const text=(s,x,y,size,col=navy,align='left')=>{
+   ctx.fillStyle=col;ctx.font=`bold ${size}px "Noto Sans CJK SC", sans-serif`;
+   ctx.textAlign=align;ctx.fillText(s,x,y);
+ };
+ rect(0,0,1080,938,'#143449');rect(14,14,1052,910,brass);rect(18,18,1044,902,'#143449');
+ text('群岛互保社',54,84,46,cream);text(`日历 ${state.seed}   /   已结 ${log.length} 季`,1022,82,28,cream,'right');
+ ctx.drawImage(scene,20,113,1040,263);
+ rect(20,376,1040,542,'#fff1cc');
+ const green='#08655f',red='#b73925';
+ text(`储户损失  ${a.loss} 枚`,56,449,42,red);
+ text(`实赔 ${a.paid}　保费 ${a.fees}　结余 ${a.end}`,1018,446,31,green,'right');
+ text('每季缺口   /   白贝',56,525,25);
+ rect(710,501,28,27,green);text('已赔付',748,525,24);rect(870,501,28,27,red);text('储户承担',908,525,24);
+ rect(60,784,960,3,navy);
+ const labels=['不保','半额','全额','分档'];
+ for(const [i,x] of log.entries()){
+   const mid=108+96*i;
+   rect(mid-28,784-6*x.paid,56,x.paid*6,green);
+   rect(mid-28,784-6*x.gross,56,x.loss*6,red);
+   text(x.gross,mid,774-6*x.gross,24,navy,'center');
+   text('第'+x.t+'季',mid,821,22,navy,'center');text(labels[x.plan],mid,856,22,deep,'center');
+ }
+ text(`共 ${a.far} 次远海   ·   钱庄盈亏 ${signed(a.profit)} 枚   ·   ${a.misses} 季未足额赔付`,540,896,24,green,'center');
+ c.toBlob(blob=>download(blob,'png'));
+}
+$('close').onclick=closeSheet;
+$('journal').onclick=$('fund').onclick=journal;
+$('help').onclick=rules;
+$('compare').onclick=compare;
+$('fork').onclick=()=>fork(log.length-1);
+$('settings').onclick=settings;
+$('receipt').onclick=receipt;
+$('undo').onclick=()=>{state.p=state.plan.pop();state.revealed=false;render()};
+render();
+requestAnimationFrame(tick);
+
+</script>
+</body>
+</html>
