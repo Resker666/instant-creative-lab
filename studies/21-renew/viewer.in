@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四岛续保夜 · 逆向选择实验</title>
+<style>
+__STYLE__
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <div class="logo"><canvas id="seal" width="50" height="58" aria-hidden="true"></canvas><h1>四岛续保夜</h1></div>
+  <div id="clock"></div>
+  <nav><button id="journal">账簿</button><button id="compare">对照</button><button id="help">玩法</button></nav>
+ </header>
+ <div class="board">
+  <canvas id="art" width="720" height="172" aria-label="从左到右依次是候潮岛、风车屿、松针岛和白帆港，亮灯表示本季投保"></canvas>
+  <div id="isles"></div>
+ </div>
+ <div class="layout">
+  <article id="panel"></article>
+  <aside aria-live="polite" id="desk"></aside>
+ </div>
+ <footer>
+  <div class="row"><button id="settings"></button><button id="reset">再玩一次</button><span id="save"></span></div>
+  <div class="row"><button id="undo">撤回一季</button><button id="solve">找最优解</button><button id="poster">存海报</button></div>
+ </footer>
+</main>
+<dialog id="modal" aria-labelledby="title">
+ <div class="bar"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
+ <div id="sheet"></div>
+</dialog>
+<script>
+'use strict';
+__CODE__
+</script>
+</body>
+</html>
