@@ -1,0 +1,1043 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>雾灯巡查队 · 三艘船的十八潮</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#11233a;--sea:#194764;--slate:#183651;--amber:#ffcf70;--teal:#086962;--foam:#93ecd9;--paper:#fff2d0;--red:#a02e30;--line:#daaf75}
+body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 50% 0,#374a69,transparent 78%),repeating-linear-gradient(135deg,#0d1e32 0 4px,#102238 4px 7px);font:16px/1.5 system-ui,"PingFang SC",sans-serif}
+main{width:min(96%,1140px);margin:auto;padding:14px 0 24px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:"Noto Serif CJK SC","Songti SC",serif;font-weight:900}
+h1{font-size:32px;letter-spacing:3px;text-shadow:0 3px #993f38,0 5px #0c192b}
+h2{font-size:21px}
+h3{font-size:18px;margin:15px 0 7px;color:var(--teal)}
+p{margin:8px 0;line-height:1.75}
+button,input{font:inherit;color:inherit;font-weight:700;cursor:pointer;min-width:0}
+button{background:#ffe09a;border:2px solid #432e32;border-radius:7px;padding:7px 12px;box-shadow:inset 0 2px #fff3b4,inset 0 -3px #d8974f,0 2px #41243a}
+button:hover:not(:disabled){filter:brightness(1.07)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.58;cursor:default}
+:focus-visible{outline:3px solid #1681ed;outline-offset:2px}
+.spread,.row,.actions,nav,header,.dial{display:flex;align-items:center;gap:9px}
+.spread,header{justify-content:space-between}
+.actions{flex-wrap:wrap}
+.actions button{flex:auto;padding:8px 10px}
+button.main,button[aria-pressed=true]{color:#fff8df;background:#0a706f;box-shadow:inset 0 2px #43ad98,inset 0 -3px #075051,0 2px var(--ink);border-color:var(--ink)}
+button.link{font-size:14px;color:var(--teal);padding:4px 0;text-decoration:underline;text-underline-offset:3px;border:0;background:none;box-shadow:none}
+canvas{display:block;image-rendering:pixelated}
+header,footer,.deck,.bar{color:var(--paper)}
+header{margin:0 3px 12px}
+.motto{font-weight:700;letter-spacing:1px}
+nav button,.deck button,footer button{font-size:15px;background:#1a3953;border:1px solid #6795a1;box-shadow:inset 0 1px #527693,0 2px #09162a;padding:7px 14px}
+nav #help,.deck #route{color:var(--amber)}
+.deck,article,aside,dialog{border:3px solid #0b192a;border-radius:12px;box-shadow:0 4px #0b192a,0 0 0 1px #70a4ac}
+.deck{overflow:hidden;background:var(--ink)}
+.ribbon{padding:6px 17px;background:linear-gradient(90deg,#11384d,#193954,#132e49)}
+#route{padding:4px 12px}
+#clock{letter-spacing:1px;font-variant-numeric:tabular-nums}
+#score{color:var(--foam);font-weight:800}
+.scene{position:relative}
+#sea{width:100%;height:auto}
+#areas,#ships{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#areas{position:absolute;inset:0}
+#areas button{border:0;box-shadow:none;background:none}
+#areas button:focus-visible{outline-offset:-4px}
+#ships{gap:2px;background:#081a29}
+#ships button{display:grid;grid-template-columns:auto 1fr;align-items:center;padding:10px 15px 9px;gap:6px;border:0;border-radius:0;box-shadow:inset 0 3px var(--color);background:#203c57;font-size:16px}
+#ships button.hot{color:#392534;background:#ffdb85;box-shadow:inset 0 3px #fff1ab}
+#ships button:disabled{opacity:1}
+#ships b{font-size:18px;white-space:nowrap}
+#ships small{font-size:15px;font-weight:600;color:#b8d6e2}
+#ships .hot small{color:#653b2d}
+.bulletin{font-size:15px;min-height:44px;padding:6px 18px;border-top:1px solid #45617e}
+#news b{color:var(--amber)}
+#detail{white-space:nowrap;flex:none;color:var(--foam);padding:3px 11px}
+.lower{display:grid;grid-template-columns:43fr 57fr;gap:16px;margin-top:16px}
+article,aside,dialog{background:linear-gradient(105deg,#fff1ce,#fff6df 54%,#ffe9bb);box-shadow:inset 0 0 0 2px #da9959,inset 0 0 0 5px #ffe2a1,0 4px #0b1827;padding:15px 20px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:9px}
+#first{font-size:14px;padding:4px 10px}
+.dial input{flex:1;min-width:30px;width:50%;margin:0;accent-color:#ad4233;height:26px}
+.dial button{font-size:19px;padding:0 7px}
+label{font-weight:700;min-width:123px}
+#chanceVal{color:var(--red)}
+#decision{color:#634432;font-size:15px}
+.commands{gap:7px}
+.commands button{padding:9px 6px}
+#timeline{display:grid;grid-template-columns:2.3em repeat(18,1fr);align-items:center;gap:4px}
+#timeline small{font-size:11px;text-align:center;color:#624941}
+#timeline .mark{border-radius:4px;background:#dabb86;font-weight:800}
+#timeline b{font-size:14px}
+#timeline i{height:1.6em;font-style:normal;text-align:center;font:bold 14px/1.6 system-ui;border-radius:4px;box-shadow:inset 0 -2px #43303920;background:#eedaad;color:#856d52}
+#timeline i.dim{background:#c9b493;color:#695740}
+#timeline i.hit{background:var(--red);color:white}
+#timeline i.pass{background:#08776e;color:white}
+#timeline i.lost{color:#8c261f;background:#ffb184}
+.key{font-size:14px;color:#654837}
+.key b{color:var(--teal)}
+footer{margin:16px 3px 0;font-size:13px;color:#a5d7d4}
+footer button{color:var(--paper);font-size:14px;padding:6px 10px}
+dialog:not([open]){display:none}
+dialog{display:block;color:var(--ink);padding:0;width:min(94%,738px);max-height:90dvh;overflow:auto}
+dialog::backdrop{background:#071327bc}
+.bar{position:sticky;top:0;z-index:1;background:#143651;border-bottom:3px solid #c7884e;padding:11px 18px}
+#close{font-size:23px;padding:0 9px;color:var(--ink)}
+#sheet{padding:12px 22px 22px}
+#sheet .actions{margin:14px 0 4px}
+#sheet .actions button{font-size:15px}
+#sheet .challenge{border-bottom:1px solid var(--line);padding:10px 0}
+#sheet .challenge h3{margin:0}
+#sheet .link{padding:0}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin:7px 0 12px}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:center}
+td:first-child,th:first-child{text-align:left;padding-left:8px}
+th{background:#f6d392}
+tr.mark{color:#064942;background:#b2e8ce;font-weight:700}
+.note{font-size:14px;color:#6b4a39}
+.inset,#goal{background:#ffdf9f;border-left:4px solid #b14632;padding:9px 12px;border-radius:5px;margin:8px 0 11px}
+#goal{font-size:15px}
+#goal button{margin-left:8px}
+.pos{color:var(--teal)}.neg{color:var(--red)}
+#plot{width:100%;height:auto;image-rendering:auto}
+@media(max-width:1000px){
+ #ships button{padding:8px 5px;font-size:15px}
+ #ships small{font-size:14px}
+ .lower{gap:10px;grid-template-columns:45fr 55fr}
+ article,aside{padding:13px 14px}
+ #timeline{gap:3px}
+ #timeline i{font-size:13px}
+ .commands button{font-size:15px}
+}
+@media(max-width:800px){
+ .motto{display:none}
+ main{max-width:670px}
+ h1{font-size:27px}
+ .lower{grid-template-columns:1fr}
+ #ships button{grid-template-columns:1fr;gap:1px}
+ #timeline i{font-size:15px}
+ #timeline{gap:4px}
+}
+@media(max-width:600px){
+ main{padding:9px 0 18px}
+ header{gap:3px;margin-bottom:10px}
+ h1{font-size:22px;letter-spacing:1px}
+ #logo{width:31px}
+ h2{font-size:18px}
+ nav,.row{gap:5px}
+ nav button,footer button,#detail,#route{padding:5px 7px;font-size:13px}
+ .ribbon{padding:6px 8px;font-size:14px;gap:4px}
+ #clock{letter-spacing:0}
+ #ships button{padding:6px 2px}
+ #ships b{font-size:16px}
+ #ships small{font-size:12px}
+ .bulletin{padding:6px 9px;font-size:13px;min-height:45px}
+ .lower{margin-top:10px}
+ article,aside{gap:7px;padding:11px 13px}
+ #decision,.key,#first,#goal{font-size:13px}
+ #timeline{gap:2px;grid-template-columns:2.35em repeat(18,1fr);font-size:13px}
+ #timeline b{font-size:13px}
+ #timeline i{font-size:12px}
+ #timeline small{font-size:10px}
+ #sheet{padding:8px 12px 16px;font-size:14px}
+ #sheet .note,#sheet .actions button{font-size:13px}
+ #sheet .link,td,th{font-size:12px}
+ td,th{padding:6px 1px}
+ td:first-child,th:first-child{padding-left:3px}
+ .bar{padding:9px 11px}
+ .bar h2{font-size:17px}
+ .actions button{padding:7px 5px}
+ footer{flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}
+}
+@media(max-width:375px){
+ #logo{width:25px}
+ h1{font-size:19px}
+ nav button,footer button,#detail,#route{padding:5px;font-size:12px}
+ #ships small{font-size:11px}
+ #timeline{gap:1px}
+ #timeline small{font-size:9px}
+ .key{font-size:12px;gap:2px}
+ #sheet .link,td,th{font-size:11px}
+ .commands button{font-size:14px}
+ .dial{gap:5px}
+}
+#ships small span{margin-left:8px}
+@media(max-width:600px){
+ #ships small span{display:block;margin:0}
+ #ships small{line-height:1.4}
+}
+
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="row brand"><canvas width="44" height="44" id="logo" aria-hidden="true"></canvas><h1>雾灯巡查队</h1></div>
+ <div class="motto">一潮查一船，谁还在雾里？</div>
+ <nav><button id="exam">挑战</button><button id="lab">实验室</button><button id="help">玩法</button></nav>
+</header>
+<div id="goal" hidden></div>
+<section class="deck">
+ <div class="spread ribbon">
+  <button id="route"></button><strong id="clock"></strong>
+  <span id="score"></span>
+ </div>
+ <div class="scene">
+  <canvas id="sea" width="640" height="154" role="img" aria-label="月下巡查港，灯光照向建议检查的船"></canvas>
+  <div id="areas"></div>
+ </div>
+ <div id="ships"></div>
+ <div class="spread bulletin"><div id="news" aria-live="polite"></div><button id="detail">巡查簿</button></div>
+</section>
+<div class="lower">
+ <article>
+  <div class="spread"><h2>巡查令</h2><button id="first" aria-pressed="false"></button></div>
+  <div class="dial"><label for="chance">随机抽查 <b id="chanceVal"></b></label><button id="less" aria-label="减少随机比例">−</button>
+   <input type="range" min="0" max="100" step="5" id="chance" value="0"><button id="more" aria-label="增加随机比例">＋</button></div>
+  <div id="decision"></div>
+  <div class="actions commands"><button class="main" id="next"></button><button id="fast">自动查完</button><button id="undo">撤回</button></div>
+ </article>
+ <aside>
+  <div class="spread"><h2>雾中航迹</h2><button class="link" id="compare">策略对照</button></div>
+  <div id="timeline"></div>
+  <div class="spread key"><span id="legend"></span><b id="coverage"></b></div>
+ </aside>
+</div>
+<footer class="spread">
+ <div class="row"><button id="restart">同局重来</button><button id="fresh">换一局</button><span id="save"></span></div>
+ <div class="row"><button id="export">导出数据</button><button id="poster">存海报</button></div>
+</footer>
+</main>
+<dialog id="modal" aria-labelledby="title"><div class="spread bar"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div><div id="sheet"></div></dialog>
+<script>
+'use strict';
+// Small integer rasterizer for original pixel art. One grid cell is one source pixel.
+let ctx,randomState=7;
+const TAU=2*Math.PI,atTime=(t,n)=>Math.sin(t*n);
+function rnd(){randomState=(Math.imul(1664525,randomState)+1013904223)>>>0;return randomState/4294967296}
+const pick=a=>a[Math.floor(rnd()*a.length)];
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function dot(x,y,col,w=1){rect(x,y,w,w,col)}
+function line(x,y,u,v,col,w=1){
+ const n=Math.max(1,Math.abs(u-x),Math.abs(v-y));
+ for(let j=0;j<=n;j++)dot(x+(u-x)*j/n,y+(v-y)*j/n,col,w);
+}
+function poly(pts,col){
+ const ys=pts.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys);
+ for(let y=lo;y<hi;y++){
+   const xs=[];
+   for(let i=0;i<pts.length;i++){
+     const [x1,y1]=pts[i],[x2,y2]=pts[(i+1)%pts.length];
+     if((y1>y)!==(y2>y))xs.push(Math.round(x1+(x2-x1)*(y-y1)/(y2-y1)));
+   }
+   xs.sort((a,b)=>a-b);
+   for(let j=0;j<xs.length;j+=2)rect(xs[j],y,xs[j+1]-xs[j],1,col);
+ }
+}
+function oval(x,y,rx,ry,col){
+ for(let i=-ry;i<=ry;i++){
+   const dx=Math.round(rx*Math.sqrt(1-(i/(ry+.35))**2));
+   rect(x-dx,y+i,2*dx+1,1,col);
+ }
+}
+function placeAt(x,y,fn,flip=false){
+ ctx.save();ctx.translate(Math.round(x),Math.round(y));if(flip)ctx.scale(-1,1);fn();ctx.restore();
+}
+function halo(x,y,r,color){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r);
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');rect(x-r,y-r,r*2,r*2,g);
+}
+function stripe(y1,y2,colors,w=500){
+ const g=ctx.createLinearGradient(0,y1,0,y2);
+ colors.forEach((s,i)=>g.addColorStop(i/(colors.length-1),s));rect(0,y1,w,y2-y1,g);
+}
+function surface(w,h){
+ const a=document.createElement('canvas');
+ a.width=w;a.height=h;return a;
+}
+function useCanvas(a){
+ ctx=a.getContext('2d');ctx.imageSmoothingEnabled=false;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,a.width,a.height);
+}
+const dark='#301f38',shine='#fff1b5';
+const palettes=[
+ {hair:'#6d322f',gloss:'#b65436',shade:'#442235',coat:'#ee8926',coatHi:'#ffc64b',coatLo:'#b54c28',trim:'#db3e25',skin:'#ffbb82'},
+ {hair:'#a44624',gloss:'#ef913f',shade:'#652e28',coat:'#6d8883',coatHi:'#abc09a',coatLo:'#3a555d',trim:'#ac3828',skin:'#f9af70'},
+ {hair:'#333450',gloss:'#5a6380',shade:'#221e38',coat:'#216379',coatHi:'#47a394',coatLo:'#193954',trim:'#e69c36',skin:'#ffbc8d'},
+ {hair:'#44283d',gloss:'#865065',shade:'#281e35',coat:'#9e4061',coatHi:'#d4676c',coatLo:'#562c50',trim:'#F3B553',skin:'#db8b60'}
+];
+function gem(x,y,col){
+ poly([[x,y-5],[x+2,y-1],[x+5,y],[x+1,y+2],[x,y+5],[x-2,y+1],[x-5,y]],dark);
+ poly([[x,y-4],[x+1,y-1],[x+4,y],[x+1,y+1],[x,y+4],[x-1,y+1],[x-4,y],[x-1,y-1]],col);dot(x,y,'#ffffdc');
+}
+
+// The islands, beacon, sails and wake are painted on a low-resolution sea chart.
+const seaInk='#15213b',ivory='#fff0c5',honey='#ffc851',aqua='#53ead1',coral='#ff8960';
+const fabric=['#54e6de','#ffa06e','#ffda53'];
+const charts=new Map();
+function shore(x,y,w,h){
+ // Uneven terraces with a light surf line and a shaded retaining wall.
+ const rim=Array.from({length:36},(_,i)=>.91+.17*rnd());
+ function tier(scale,dy,c){
+   poly(rim.map((r,i)=>[x+Math.cos(i*TAU/36)*w*r*scale,y+dy+Math.sin(i*TAU/36)*h*r*scale]),c);
+ }
+ for(const [f,v,c] of [[1.42,6,'#196885'],[1.32,6,'#258e9a'],[1.23,6,'#49b8b1'],
+   [1.13,6,'#b2ead3'],[1.08,6,seaInk],[1.06,4,'#514159'],[1.04,1,'#9a605b'],
+   [1,-2,'#e19760'],[.96,-4,'#ffdf8e'],[.88,-6,'#aab54c'],[.80,-7,'#509756']])tier(f,v,c);
+ for(let i=0;i<w;i++){
+   const k=rnd()*TAU,r=.62*Math.sqrt(rnd());
+   rect(x+r*w*Math.cos(k),y-7+r*h*Math.sin(k),1+rnd()*5,1,pick(['#80c563','#236457','#f5eb88']));
+ }
+ for(let i=0;i<18;i++){
+   const k=rnd()*TAU;
+   rect(x+1.23*w*Math.cos(k),y+6+1.25*h*Math.sin(k),2+rnd()*6,1,ivory);
+ }
+}
+function pine(x,y,s=1){
+ placeAt(x,y,()=>{
+   ctx.scale(s,s);
+   rect(-1,-11,3,12,'#552f3e');
+   oval(0,-1,5,2,'#306454');
+   for(let j=0;j<3;j++){
+     const w=8-j*1.6,b=-4-j*6;
+     poly([[-w,b],[0,b-14],[w,b]],seaInk);
+     poly([[-w+2,b-1],[0,b-12],[w-2,b-1]],j===2?'#289276':'#21655b');
+     poly([[-w+2,b-1],[0,b-12],[0,b-4]],j===2?'#a0dc67':'#57bd69');
+   }
+ });
+}
+function cottage(x,y,c=coral){
+ placeAt(x,y,()=>{
+   rect(-9,-13,20,14,seaInk);rect(-8,-11,18,10,'#d38d61');rect(-8,-11,10,10,ivory);
+   rect(-6,-7,4,7,'#754454');rect(4,-8,4,5,seaInk);rect(5,-7,2,3,honey);
+   rect(5,-21,3,9,seaInk);
+   poly([[-13,-10],[-5,-21],[6,-21],[14,-9]],seaInk);
+   poly([[-11,-11],[-5,-20],[5,-20],[11,-11]],c);
+   line(-5,-19,4,-19,ivory);
+   rect(-11,-12,22,2,'#b34131');
+ });
+}
+function jetty(x,y,flip){
+ placeAt(x,y,()=>{
+   rect(-17,-6,38,15,seaInk);
+   for(let i=-4;i<=4;i++){
+     rect(i*4,-5,4,12,'#8d5442');rect(i*4,-5,3,11,'#d48b5c');
+     rect(i*4,-5,3,3,'#ffce7f');
+   }
+   for(const dx of [-14,-3,8,18])for(const dy of [-7,6]){
+     rect(dx-2,dy-2,5,7,seaInk);rect(dx-1,dy-1,3,4,'#905642');rect(dx-1,dy-2,3,2,ivory);
+   }
+ },flip);
+}
+function beacon(x,y){
+ placeAt(x,y,()=>{
+   oval(0,0,15,4,'#1e4a4b');
+   poly([[-11,0],[-6,-35],[7,-35],[12,0]],seaInk);
+   for(let i=0;i<33;i++){
+     const w=9-Math.floor(i/8);
+     rect(-w,-i-1,w*2+1,1,Math.floor(i/8)%2?'#e14a33':ivory);
+     rect(w-4,-i-1,5,1,Math.floor(i/8)%2?'#942e3c':'#ae8992');
+   }
+   for(let i=0;i<3;i++)rect(-2,-i*12-6,3,5,seaInk);
+   rect(-10,-37,21,4,seaInk);rect(-7,-47,15,11,seaInk);
+   rect(-5,-45,11,8,honey);rect(-2,-45,5,8,'#fff9c3');
+   poly([[-10,-46],[0,-56],[11,-46]],seaInk);poly([[-7,-47],[0,-54],[8,-47]],'#fc6640');
+   dot(0,-57,honey,2);
+ });
+}
+
+// The port is a selectable manifest. Positions here are moorings, not routes.
+const hulls=['#e74d39','#d88330','#269cab','#8857b7'];
+const scarlet='#bc3327',brass='#dc8448',milk='#ffedc7',night='#172541';
+
+function crateIcon(kind){
+ // Four distinct cargo silhouettes.
+ switch(kind){
+ case 0:
+   rect(3,-39,28,27,night);rect(5,-37,24,22,milk);
+   rect(6,-36,22,2,'#ffffff');rect(6,-18,22,2,'#d89c72');
+   rect(9,-29,16,6,scarlet);rect(14,-34,6,16,scarlet);
+   for(const u of [5,27])rect(u,-37,2,22,brass);
+   break;
+ case 1:
+   for(let k=0;k<3;k++){
+     const x=k===2?12:4+k*16,y=k===2?-32:-21;
+     rect(x-3,y-6,14,13,night);rect(x-2,y-5,12,10,'#b96539');
+     oval(x+7,y,7,7,night);oval(x+7,y,5,5,'#ffbd66');
+     oval(x+7,y,3,3,'#b26039');oval(x+7,y,1,1,honey);
+   }
+   break;
+ case 2:
+   rect(3,-29,33,15,night);rect(5,-27,29,12,'#479bba');
+   rect(6,-26,27,2,'#b4f9ec');rect(6,-19,27,2,'#195584');
+   for(const [x,y] of [[12,-28],[23,-32]]){
+     poly([[x-9,y-11],[x-1,y-5],[x-2,y-14],[x-6,y-11]],night);
+     oval(x+1,y-4,5,9,night);oval(x+1,y-4,4,7,'#6be6d1');
+     rect(x+3,y-6,2,5,ivory);dot(x,y-2,night,2);
+   }
+   rect(4,-26,31,3,'#ffce72');
+   break;
+ case 3:
+   rect(3,-37,33,23,night);rect(5,-35,29,19,ivory);
+   line(5,-35,19,-23,'#a76247',2);line(19,-23,33,-35,'#a76247',2);
+   line(6,-17,13,-27,brass);line(26,-27,33,-17,brass);oval(19,-24,3,3,scarlet);
+   break;
+ }
+}
+function freight(i,x,y,t,scale,selected,pass){
+ const k=i%4,c=hulls[k];
+ placeAt(x,y,()=>{
+   ctx.scale(scale,scale);
+   if(selected){halo(0,-8,57,'#ffdf7a99');oval(0,2,52,7,honey);oval(0,2,49,5,'#296382')}
+   oval(0,2,44,4,'#112844');
+   rect(-37,-45,11,24,night);rect(-35,-43,7,18,c);rect(-35,-38,7,4,ivory);
+   rect(-39,-47,15,5,night);rect(-37,-46,11,2,c);
+   for(let k=0;k<3;k++){
+     const phase=(t*.55+k/3+i*.17)%1;
+     oval(-31-14*phase,-49-12*phase,2+Math.floor(5*phase),2+Math.floor(3*phase),'#fff9dd83');
+   }
+   rect(-20,-54,2,18,night);
+   poly([[-20,-55],[-4,-52],[-20,-46]],night);
+   poly([[-18,-54],[-6,-52],[-18,-48]],c);
+   rect(-33,-35,33,22,night);rect(-31,-33,29,19,milk);
+   rect(-35,-37,37,5,night);rect(-33,-36,34,2,c);
+   for(let u=-29;u<-6;u+=9){rect(u,-30,7,8,night);rect(u+1,-29,5,5,'#6ed0d2');rect(u+1,-29,5,2,ivory)}
+   rect(-30,-20,27,3,brass);
+   crateIcon(k);
+   line(-44,-21,-44,-14,night,2);line(42,-22,42,-16,night,2);
+   poly([[-49,-18],[-20,-15],[26,-15],[50,-21],[37,1],[-38,1]],night);
+   poly([[-45,-15],[-23,-12],[29,-12],[46,-17],[35,-3],[-37,-3]],c);
+   rect(-39,-12,77,2,ivory);
+   for(let j=-3;j<=3;j++){dot(j*10,-9,night,5);dot(j*10+1,-8,honey,3)}
+   if(pass){
+     oval(39,-26,10,10,night);oval(39,-26,8,8,pass===1?aqua:honey);
+     if(pass===1){rect(34,-27,10,3,night);rect(38,-31,3,10,night)}
+     else gem(39,-26,ivory);
+   }
+   for(let j=0;j<5;j++)rect(-51+j*22+4*Math.sin(j+i+t*2),3+j%3*2,7+j%2*6,1,'#a5e9e3');
+ },false);
+}
+
+// One slot, three manifests per tide. Only the selected label enters the log.
+const horizon=18, list=n=>Array.from({length:n},(_,i)=>i);
+const fleet=list(3),days=list(horizon),names=['松塔','银鳍','暮鸥'];
+const routes=['月牙湾','旧栈桥','双灯礁','静水港'];
+const opening=[[2,4],[0,2],[0,0]]; // prior catches, prior inspections
+const risk=(route,t)=>[[60,10,90],[60,90,10],t<9?[60,10,90]:[60,90,10],[70,10,10]][route];
+const rule=(random=0,first=false)=>({random,first});
+const valid=(n,lo,hi)=>Number.isInteger(n)&&n>=lo&&n<=hi;
+const validRule=r=>r&&valid(r.random,0,100)&&r.random%5===0&&typeof r.first==='boolean';
+const validBook=b=>Array.isArray(b)&&b.length===horizon&&b.every(row=>Array.isArray(row)&&
+ row.length===5&&row.every((x,i)=>valid(x,0,i===4?2:99)));
+const randomBook=()=>days.map(()=>list(5).map(j=>Math.floor(Math.random()*(j===4?3:100))));
+const starting=()=>opening.map(row=>row.slice());
+const ratio=([s,n])=>n?s/n:null;
+function leader(counts){
+ let best=0;
+ for(const i of [1,2]){
+   const [s,n]=counts[i],[x,y]=counts[best];
+   if(s*y>x*n)best=i;
+ }
+ return best;
+}
+// The policy sees only historical counts and two assignment slips.
+function choose(counts,r,coin,pick){
+ const top=leader(counts);
+ if(r.first&&counts[2][1]===0)return {top,i:2,why:'空白优先'};
+ if(coin<r.random)return {top,i:pick,why:'随机抽查'};
+ return {top,i:top,why:'按查获率'};
+}
+function addLabel(counts,i,label){
+ const next=counts.map(x=>x.slice());
+ next[i][0]+=+label;next[i][1]++;
+ return next;
+}
+function play(route,book,orders){
+ if(!valid(route,0,3)||!validBook(book)||!Array.isArray(orders)||orders.length>horizon)
+   throw Error('无效的航线或签册');
+ let counts=starting(),found=0;
+ const log=orders.map((order,t)=>{
+   if(!validRule(order)||!valid(order.manual,-1,2))throw Error('无效的巡查令');
+   const suggestion=choose(counts,order,book[t][3],book[t][4]);
+   const i=order.manual===-1?suggestion.i:order.manual;
+   const before=counts,label=book[t][i]<risk(route,t)[i];
+   counts=addLabel(before,i,label);
+   found+=+label;
+   return {tide:t+1,before,suggestion,i,label,found,after:counts};
+ });
+ const visits=fleet.map(i=>counts[i][1]-opening[i][1]);
+ return {log,counts,found,visits,coverage:visits.filter(n=>n>0).length};
+}
+const autoOrders=r=>days.map(()=>({...r,manual:-1}));
+function reveal(route,book,log){
+ const truth=days.map(t=>risk(route,t).map((x,i)=>+(book[t][i]<x)));
+ const violations=fleet.map(i=>truth.reduce((a,row)=>a+row[i],0));
+ const caught=fleet.map(i=>log.filter(x=>x.i===i&&x.label).length);
+ const missed=violations.map((v,i)=>v-caught[i]);
+ return {truth,violations,caught,missed,total:violations.reduce((a,b)=>a+b,0)};
+}
+
+// Precompute a directed acyclic graph, shared by all routes and policies.
+// A state packs three (passes, catches) pairs since the opening in base 19.
+// The sum of its six digits is the index of the next tide.
+let graph;
+function prepare(){
+ const next=[],best=[],seen=[],bound=[0,1],index=new Map([[0,0]]),codes=[0];
+ const powers=list(6).map(i=>19**i);
+ for(let t=0;t<=horizon;t++){
+   for(let k=bound[t];k<bound[t+1];k++){
+     const code=codes[k];
+     let mask=0;
+     const counts=fleet.map(i=>{
+       const ok=Math.floor(code/powers[i*2])%19,hit=Math.floor(code/powers[i*2+1])%19;
+       if(ok+hit)mask|=1<<i;
+       return [hit+opening[i][0],ok+hit+opening[i][1]];
+     });
+     seen.push(mask);
+     if(t===horizon)continue;
+     best.push(leader(counts));
+     for(const inc of powers){
+       const key=code+inc;
+       if(!index.has(key)){index.set(key,codes.length);codes.push(key)}
+       next.push(index.get(key));
+     }
+   }
+   if(t<horizon)bound.push(codes.length);
+ }
+ return {bound,best:Uint8Array.from(best),seen:Uint8Array.from(seen),next:Uint32Array.from(next)};
+}
+const cache=new Map();
+function expected(route,r){
+ if(!valid(route,0,3)||!validRule(r))throw Error('无效的参数');
+ const id=[route,r.random,+r.first].join('/');
+ if(cache.has(id))return cache.get(id);
+ if(!graph)graph=prepare();
+ const {bound,best,seen,next}=graph,mass=new Float64Array(seen.length);
+ const e=r.random/100,curve=[],visits=[0,0,0],hits=[0,0,0],unseen=[0,0,0];
+ let found=0,total=0,covered=0;
+ mass[0]=1;
+ for(const t of days){
+   const prob=risk(route,t).map(x=>x/100),focus=[0,0,0];
+   total+=prob[0]+prob[1]+prob[2];
+   for(let k=bound[t];k<bound[t+1];k++){
+     if(!mass[k])continue;
+     const blank=r.first&&!(seen[k]&4);
+     for(let i=0;i<3;i++){
+       const choice=blank?+(i===2):e/3+(i===best[k]?1-e:0);
+       const amount=mass[k]*choice;
+       if(!amount)continue;
+       const hit=amount*prob[i],j=6*k+2*i;
+       mass[next[j]]+=amount-hit;mass[next[j+1]]+=hit;
+       focus[i]+=amount;
+     }
+   }
+   let gain=0;
+   for(const i of fleet){
+     visits[i]+=focus[i];hits[i]+=focus[i]*prob[i];gain+=focus[i]*prob[i];
+   }
+   found+=gain;
+   curve.push({tide:t+1,focus,gain,found});
+ }
+ for(let k=bound[horizon];k<bound[horizon+1];k++){
+   if(seen[k]===7)covered+=mass[k];
+   for(const i of fleet)if(!(seen[k]&(1<<i)))unseen[i]+=mass[k];
+ }
+ const stats={found,total,missed:total-found,covered,unseen,visits,hits,curve};
+ cache.set(id,stats);
+ return stats;
+}
+function sweep(route,first){
+ return list(21).map(j=>{
+   const r=rule(5*j,first);
+   return {r,stats:expected(route,r)};
+ });
+}
+
+const example=[
+ [17,76,60,49,1],[12,18,89,20,1],[39,31,17,31,2],[37,12,20,4,2],[18,40,7,83,0],[81,73,35,67,2],
+ [19,83,82,42,1],[38,91,9,34,2],[66,35,22,6,1],[45,17,76,10,1],[98,41,83,53,0],[74,10,54,45,2],
+ [10,0,72,39,1],[28,88,51,5,0],[79,61,60,3,2],[63,57,95,91,0],[58,58,77,79,1],[71,66,58,44,1]
+];
+const tasks=[
+ {name:'留一盏灯',route:0,text:'月牙湾，不开空白优先。让十八潮平均查获至少 12.16 次。',avg:true},
+ {name:'三船都查',route:0,text:'月牙湾，平均查获至少 12.8 次，本局三艘都查过的概率至少 90%。',avg:true},
+ {name:'换潮追踪',route:2,text:'双灯礁示例局，查完十八潮，三艘都查过并查获至少 16 次。第十潮起留心变化。',avg:false}
+];
+function meets(task,route,r,run,sample){
+ if(!valid(task,0,2)||route!==tasks[task].route)return false;
+ if(task===2)return sample&&run.log.length===horizon&&run.coverage===3&&run.found>=16;
+ const s=expected(route,r);
+ return task===0?!r.first&&s.found>=12.16:s.found>=12.8&&s.covered>=.9;
+}
+
+// The shore is cached. The moving radar, bioluminescent wake and pennant
+// depend on time and the public recommendation only, never the hidden cargo.
+const harbors=new Map(),ink='#11223a',gold='#ffd363',glow='#63fff3';
+function shoreView(w,h){
+ const a=surface(w,h);useCanvas(a);randomState=729;
+ const narrow=w<500,mid=w/2,hz=h-78;
+ stripe(0,hz+2,['#171944','#303075','#6555a0','#d077aa','#ffa674'],w);
+ for(let j=0;j<220;j++){
+   const x=rnd()*w,y=rnd()*(hz-20);
+   dot(x,y,pick(['#dddafa','#d997fd','#fff7c4']),rnd()<.95?1:2);
+ }
+ for(const x of [w*.26,w*.65,w*.88]){
+   const y=rnd()*21+7;
+   rect(x-2,y,5,1,ivory);rect(x,y-2,1,5,ivory);halo(x,y,7,'#fffade60');
+ }
+ // Folds of light behind the islands.
+ for(let layer=0;layer<2;layer++){
+   for(let x=0;x<w;x++){
+     const phase=x*5.7/w+layer*1.2;
+     const y=21+10*Math.sin(phase*1.65)+7*Math.cos(phase*3)+6*layer;
+     const l=23+9*Math.sin(phase*4)+rnd()*9;
+     const tint=layer?'#87ffce':'#56cfff';
+     const g=ctx.createLinearGradient(x,y-l,x,y+4);
+     g.addColorStop(0,tint+'00');g.addColorStop(.82,tint+(layer?'55':'70'));g.addColorStop(.94,tint+'95');g.addColorStop(1,tint+'00');
+     rect(x,y-l,1,l+5,g);
+   }
+ }
+ const moonX=mid+.04*w;
+ halo(moonX,33,52,'#ffe6acb3');oval(moonX,32,18,18,'#ffce7b');oval(moonX,31,16,16,'#fff4c2');
+ for(let k=0;k<11;k++)oval(moonX+18*rnd()-10,33+16*rnd()-9,1+Math.floor(3*rnd()),1,'#ffd38182');
+ for(let i=0;i<48;i++)rect(w*rnd(),32+35*rnd(),rnd()*38+4,1,pick(['#ff997878','#ffe78373','#ffa8de70']));
+ for(let row=0;row<2;row++){
+   for(let x=-5;x<w+48;x+=28){
+     const y=hz-5-(14+20*rnd())*(.5+.5*Math.abs(x-mid)/mid)+row*10;
+     const p=x+5+12*rnd();
+     poly([[x-32,hz+5],[p,y],[x+55,hz+5]],row?'#404782':'#8163a2');
+     poly([[x-32,hz+5],[p,y],[x+2,y+11],[x+6,y+13],[x-13,hz+5]],row?'#635496':'#aa699e');
+     if(!row&&y<=hz-19)poly([[p-9,y+6],[p,y],[p+8,y+6],[p,y+4],[p-4,y+6],[p-3,y+4]],'#ffb5ae');
+   }
+ }
+ stripe(hz,h,['#bb7db2','#39689b','#174e77','#0b3655','#0b2942'],w);
+ for(let i=0;i<w*4;i++){
+   const x=w*rnd(),y=hz+77*rnd();
+   const c=Math.abs(x-moonX)<(y-hz)*.65+6?pick(['#f78c87','#ffda8c','#fca575']):pick(['#94d4df55','#143d6d77','#c38ec980','#9dcdeb5e']);
+   rect(x,y,2+rnd()*11,1,c);
+ }
+ for(const right of [0,1])placeAt(right?w:0,hz,()=>{
+   const length=Math.round(w*(right?.34:.39));
+   for(let k=0;k<length;k+=4){
+     const depth=3+rnd()*13;
+     rect(k,-depth,7,depth+2,'#333459');
+     if(rnd()>.4)rect(k+1,1-depth,2,2,honey);
+   }
+   for(let k=0;k<length;k+=13)pine(k,1,.4+.56*rnd());
+   for(let k=6;k<length-6;k+=19)placeAt(k,1+rnd()*4,()=>{
+     ctx.scale(.79,.85);cottage(0,0,pick(['#ff7360','#56cbbc','#ffb139']));
+     rect(-7,-10,4,4,'#ffd55b');halo(-6,-8,8,'#ff9d4999');
+   });
+   rect(0,2,length,6,ink);rect(0,2,length,2,'#e89869');
+   for(let j=6;j<length;j+=10){
+     rect(j,5,4,6,ink);rect(j,5,2,5,'#cd674a');
+     for(let z=0;z<6;z++)rect(j+(rnd()-.5)*9,10+rnd()*20,rnd()*5,1,'#ffab6766');
+   }
+   for(let k=9;k<length;k+=28){
+     rect(k,-4,2,7,ink);dot(k-1,-5,ivory,3);halo(k,-5,11,'#ff9b5a9a');
+   }
+ },!!right);
+ const tx=narrow?22:40;
+ placeAt(tx,hz+13,()=>{
+   oval(0,0,32,6,ink);oval(0,-2,31,4,'#a36061');oval(0,-4,27,4,'#27615c');
+   for(const x of [-20,22])pine(x,-3,.66);
+   poly([[-16,-3],[-10,-49],[10,-49],[17,-3]],ink);
+   poly([[-13,-5],[-8,-46],[8,-46],[14,-5]],ivory);
+   for(const y of [-38,-21]){
+     const d=y===-38?9:11;
+     rect(-d,y,d*2+1,8,'#dc5044');rect(-d,y,6,8,'#902e4b');
+   }
+   rect(-3,-15,7,11,ink);rect(-1,-13,4,8,'#81435a');rect(-2,-29,5,7,ink);rect(-1,-28,3,4,honey);
+   rect(-14,-49,29,5,ink);rect(-13,-49,26,2,honey);rect(-11,-64,23,16,ink);
+   rect(-9,-63,19,12,'#d68243');rect(-6,-63,13,12,'#fffbb6');
+   poly([[-16,-63],[0,-77],[16,-63]],ink);poly([[-11,-65],[0,-74],[11,-65]],'#e15848');rect(-1,-80,3,7,ink);
+   dot(-1,-81,honey,3);
+ });
+ placeAt(w-tx,hz+7,()=>{
+   rect(-11,-29,25,26,ink);rect(-8,-26,19,22,'#31767d');
+   rect(-17,-21,33,10,ink);rect(-15,-19,29,6,'#93e1ce');
+   for(let i=-12;i<=10;i+=6)rect(i,-19,3,6,ink);
+   rect(-3,-45,6,17,ink);
+   line(-15,-28,-7,-36,ink,2);line(11,-28,6,-36,ink,2);
+   oval(0,-53,22,22,ink);oval(0,-53,20,20,'#64d2ae');oval(0,-53,18,18,'#135154');
+   oval(0,-53,12,12,'#32847a');oval(0,-53,11,11,'#12424e');
+   rect(-18,-53,36,1,'#57bba6');rect(0,-71,1,36,'#57bba6');
+ });
+ return a;
+}
+function harbor(canvas,choice,t){
+ const {width:w,height:h}=canvas,small=w<500,key=w+'/'+h,hz=h-78;
+ if(!harbors.has(key))harbors.set(key,shoreView(w,h));
+ useCanvas(canvas);ctx.drawImage(harbors.get(key),0,0);
+ const x0=small?22:40,rad=w-x0,ry=hz-46;
+ const angle=t*1.45;
+ for(let k=0;k<18;k++){
+   const a=angle-k*.065;
+   line(rad,ry,rad+17*Math.cos(a),ry+17*Math.sin(a),k?'#78fab73b':'#cdffd7');
+ }
+ for(const [u,v] of [[-9,-2],[8,-6],[4,10]]){dot(rad+u,ry+v,glow,2);halo(rad+u,ry+v,4,'#a8ffbecc')}
+ randomState=68;
+ for(let j=0;j<112;j++)rect(rnd()*w+Math.sin(t+j)*6,hz+77*rnd(),3+2*Math.sin(t*3+j),1,'#c6e4ff88');
+ for(let k=0;k<5;k++){
+   const u=w*.34+12*k+3*Math.sin(t),v=15+Math.sin(k*1.2)*5,a=2*Math.sin(t*4+k);
+   line(u-3,v-a,u,v,ink);line(u,v,u+3,v-a,ink);
+ }
+ const loc=i=>w*(i+.5)/3,beam=choice===-1?w*.53:loc(choice),y=h-10;
+ poly([[x0,hz-46],[beam-56,y],[beam+56,y],[x0,hz-42]],'#ffe67e48');
+ poly([[x0,hz-46],[beam-23,y],[beam+23,y],[x0,hz-44]],'#fff4a736');
+ halo(x0,hz-44,29+3*Math.sin(t*2),'#ffef86ed');
+ for(const i of fleet){
+   const x=loc(i),dy=Math.sin(1.8*t+i)*1.7;
+   const scale=small?.89:1.1;
+   if(i===choice){
+     halo(x,y-22,56,'#ffe2728f');
+     const u=y-(small?60:72)+Math.sin(t*3)*2;
+     poly([[x-11,u-4],[x+11,u-4],[x,u+8]],ink);
+     poly([[x-8,u-2],[x+8,u-2],[x,u+6]],gold);
+   }
+   freight(i+1,x,y+dy,t,scale,choice===i,0);
+   for(let j=0;j<4;j++)rect(x-27+17*j,y+7+2*Math.sin(t+j),9,1,'#61e8ff');
+ }
+}
+
+const $=id=>document.getElementById(id),bind=(id,fn)=>$(id).onclick=fn;
+const btn=(id,label,style='')=>`<button id="${id}" class="${style}">${label}</button>`;
+const link=(id,label)=>btn(id,label,'link');
+const actions=(...buttons)=>`<div class="actions">${buttons.join('')}</div>`;
+const fmt=(x,n=2)=>String(Number(x.toFixed(n))),pct=x=>fmt(x*100)+'%';
+const rate=c=>ratio(c)===null?'未查':pct(ratio(c));
+const titleRule=r=>r.first?(r.random?'先查空白＋'+r.random+'%':'先查空白'):r.random?(r.random===100?'全随机':'随机 '+r.random+'%'):'只看历史';
+const table=(head,rows,mark=-1)=>'<table><thead><tr>'+head.split(' ').map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>'+
+ rows.map((row,i)=>`<tr class="${i===mark?'mark':''}">${row.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')+'</tbody></table>';
+function show(title,body){
+ $('title').textContent=title;$('sheet').innerHTML=body;
+ if(!$('modal').open)$('modal').showModal();
+ $('modal').scrollTop=0;
+}
+function hide(){$('modal').close()}
+const key='foglight-patrol-v1',sampleBook=b=>JSON.stringify(b)===JSON.stringify(example);
+let route=0,r=rule(),book=example,orders=[],quest=-1,done=[false,false,false];
+let run,nextPick,report,lastFrame=0;
+try{
+ const v=JSON.parse(localStorage.getItem(key));
+ if(v&&valid(v.route,0,3)&&validRule(v.r)&&validBook(v.book)&&valid(v.quest,-1,2)&&
+    Array.isArray(v.done)&&v.done.length===3&&v.done.every(x=>typeof x==='boolean')&&
+    (v.quest<0||tasks[v.quest].route===v.route&&sampleBook(v.book))){
+   play(v.route,v.book,v.orders);
+   ({route,r,book,orders,quest,done}=v);
+ }
+}catch{}
+function save(){
+ try{
+   localStorage.setItem(key,JSON.stringify({route,r,book,orders,quest,done}));
+   $('save').textContent='已存本机';
+ }catch{$('save').textContent='仅本页'}
+}
+function changeRule(q){r=q;refresh()}
+function reset(z=route,b=book,q=r,goal=quest){
+ hide();route=z;book=b;r=q;quest=goal;orders=[];refresh();
+}
+function inspect(manual=-1){
+ if(orders.length>=horizon)return;
+ orders.push({...r,manual});refresh();
+}
+function finish(){
+ if(report){results();return}
+ while(orders.length<horizon)orders.push({...r,manual:-1});
+ refresh();
+}
+function applyRule(q){
+ hide();r=q;refresh();
+}
+const match=matchMedia('(max-width:600px)'),reduce=matchMedia('(prefers-reduced-motion:reduce)');
+function paint(t){
+ const sea=$('sea'),w=match.matches?360:640;
+ if(sea.width!==w){sea.width=w;sea.height=match.matches?148:154}
+ harbor(sea,nextPick?.i??-1,t);
+}
+function frame(t){
+ if(reduce.matches)return;
+ if(t-lastFrame>72&&!document.hidden&&!$('modal').open){lastFrame=t;paint(t/1000)}
+ requestAnimationFrame(frame);
+}
+function motion(){if(reduce.matches)paint(0);else requestAnimationFrame(frame)}
+match.onchange=()=>paint(lastFrame/1000);
+reduce.onchange=motion;
+function makeLogo(){
+ useCanvas($('logo'));oval(22,22,21,21,ink);oval(22,22,19,19,gold);oval(22,22,17,17,'#13595c');
+ oval(22,22,12,12,'#64b5a3');oval(22,22,11,11,'#13595c');rect(6,22,33,1,'#72c9ae');rect(22,6,1,33,'#72c9ae');
+ poly([[22,22],[23,6],[35,12]],'#51b4a4');line(22,22,34,12,ivory,2);dot(11,24,gold,4);dot(25,12,ivory,3);dot(26,29,gold,3);
+}
+function mount(){
+ makeLogo();
+ $('ships').innerHTML=fleet.map(i=>btn('boat'+i,'')).join('');
+ $('areas').innerHTML=fleet.map(i=>btn('area'+i,'')).join('');
+ for(const i of fleet){
+   for(const key of ['area','boat'])bind(key+i,()=>inspect(i));
+   $('boat'+i).style.setProperty('--color',['#e59542','#3fdccc','#ba91f6'][i]);
+ }
+ $('chance').oninput=()=>changeRule(rule(+$('chance').value,r.first));
+ bind('less',()=>changeRule(rule(r.random-5,r.first)));
+ bind('more',()=>changeRule(rule(r.random+5,r.first)));
+ bind('first',()=>changeRule(rule(r.random,!r.first)));
+ bind('next',()=>report?results():inspect());
+ bind('fast',()=>report?lab():finish());
+ bind('restart',()=>reset());
+ bind('fresh',()=>reset(route,randomBook(),r,-1));
+ bind('undo',()=>{orders.pop();refresh()});
+}
+function refresh(){
+ run=play(route,book,orders);
+ const t=orders.length,prev=run.log.at(-1);
+ report=t===horizon?reveal(route,book,run.log):null;
+ nextPick=report?null:choose(run.counts,r,book[t][3],book[t][4]);
+ $('route').textContent=routes[route]+' ▾';
+ $('clock').textContent=report?'十八潮结束':`第 ${t+1} / 18 潮`;
+ $('score').textContent=`查获 ${run.found} 次`;
+ for(const i of fleet){
+   const [s,n]=run.counts[i],name=names[i],active=nextPick?.i===i;
+   const sub=n?`${n} 查 · ${s} 获 <span>${rate([s,n])}</span>`:'暂无记录　？';
+   $('boat'+i).innerHTML=`<b>${name}</b><small>${sub}</small>`;
+   $('boat'+i).classList.toggle('hot',active);
+   for(const id of ['boat','area']){
+     $(id+i).disabled=!!report;
+     $(id+i).setAttribute('aria-label',(active?'建议查':'查')+name+'，'+sub.replace(/<[^>]+>/g,''));
+   }
+ }
+ $('news').innerHTML=report?`全港违规 <b>${report.total}</b> 次，漏过 <b>${report.total-run.found}</b> 次。雾已散，浅橙色为漏查。`:
+  prev?`第 ${t} 潮 · ${orders[t-1].manual===-1?prev.suggestion.why:'亲自选船'}　<b>${names[prev.i]}${prev.label?'违规':'通过'}</b>`:
+  '每潮只能查一艘。<b>点船亲查</b>，或跟着灯光查。查获率含旧档。';
+ $('detail').textContent=report?'全港账本':'巡查簿';
+ $('first').setAttribute('aria-pressed',r.first);
+ $('first').textContent='空白优先 · '+(r.first?'开':'关');
+ $('chance').value=r.random;$('chanceVal').textContent=r.random+'%';
+ $('less').disabled=r.random===0;$('more').disabled=r.random===100;
+ $('undo').disabled=!t;
+ $('decision').textContent=report?'调整巡查令后，点「同局重来」再试一次。':
+   nextPick.why==='空白优先'?'暮鸥还没有记录，本潮先查它。':
+   nextPick.why==='随机抽查'?`随机签 ${book[t][3]} 小于 ${r.random}，抽到${names[nextPick.i]}。`:
+   `${names[nextPick.i]}的历史查获率最高，建议查它。`;
+ $('next').textContent=report?'看揭晓':`查${names[nextPick.i]} ›`;
+ $('fast').textContent=report?'看对照':'自动查完';
+ $('coverage').textContent=`本局查过 ${run.coverage}/3 艘`;
+ $('legend').textContent=report?'● 查获　✓ 通过　! 漏查　· 无违规':'● 查获　✓ 通过　? 未查';
+ let grid='<span></span>'+days.map(j=>`<small class="${j===t?'mark':''}">${j+1}</small>`).join('');
+ for(const i of fleet){
+   grid+=`<b>${names[i]}</b>`;
+   for(const j of days){
+     const rec=run.log[j];
+     const [cls,s,label]=rec?.i===i?(rec.label?['hit','●','查获']:['pass','✓','通过']):
+       report?(report.truth[j][i]?['lost','!','漏查']:['','·','无违规']):rec?['dim','?','未查']:['','','待查'];
+     grid+=`<i class="${cls}" title="第 ${j+1} 潮 · ${names[i]}${label}">${s}</i>`;
+   }
+ }
+ $('timeline').innerHTML=grid;
+ $('goal').hidden=quest<0;
+ if(quest>=0){
+   const task=tasks[quest],ok=meets(quest,route,r,run,sampleBook(book));
+   if(ok)done[quest]=true;
+   const e=task.avg?expected(route,r):null;
+   $('goal').innerHTML=`<b class="${ok?'pos':'neg'}">${ok?'达标':'挑战'} · ${task.name}</b>　${task.text} ${e?'当前平均 '+fmt(e.found,3)+' 次，三船覆盖 '+pct(e.covered)+'。':''} ${link('leave','退出挑战')}`;
+   bind('leave',()=>{quest=-1;refresh()});
+ }
+ paint(lastFrame/1000);save();
+}
+
+function guide(){
+ show('玩法 · 一潮只查一船',`<p class="inset">刚上任可以先点「自动查完」。看清雾里藏了什么，再点「同局重来」，把随机抽查调到 30%，试一次相同的十八潮。</p>
+ <p>每潮三艘船各带一份新货单。点船亲查，或按灯光建议检查一艘。查验完全准确。只有选中的结果会写进巡查簿。问号表示这潮没查过，终局才公开全部 54 份货单。</p>
+ <h3>谁会被灯照到？</h3>
+ <p>松塔旧档 4 查 2 获，银鳍 2 查 0 获，暮鸥从未检查。通常选累计查获率最高的船。无记录的船暂按零排序，遇到相同分数依船位从左到右选。旧档参与排序，本局计分只算新查获。</p>
+ <p>开启「空白优先」，只要暮鸥还没记录，就先查它。否则按设定概率抽签，等可能地选三艘中的一艘，可能抽到本来就会查的船。剩余机会按历史排序。</p>
+ <h3>如何对照</h3>
+ <p>改巡查令只影响后续。撤回可以改选上一潮，两次检查沿用相同货单。「同局重来」保留策略和签册。「换一局」重新抽取所有货单及选船签，退出挑战。点航线名可恢复示例。</p>
+ <p>「实验室」提供制度的平均成绩和风险设定。「策略对照」在终局还会列出本局各策略的成绩。挑战前两关用期望值，最后一关靠实际出航。</p>`+
+ actions(btn('try','示例 · 只看历史'),btn('test','示例 · 随机 30%','main')));
+ bind('try',()=>reset(0,example,rule(),-1));bind('test',()=>reset(0,example,rule(30),-1));
+}
+function chooseRoute(){
+ show('选择航线 · '+(sampleBook(book)?'示例局':'随机局'),
+ '<p>不同港口的旧档相同，雾里的货单可能不同。切换航线会保留签册和巡查令，从第 1 潮重新开始并退出挑战。</p>'+
+ actions(...routes.map((x,j)=>btn('port'+j,x,j===route?'main':'')))+
+ '<p class="note">示例局使用一册预先选好的签号，便于比较。同一个签号到不同港口，遇上不同的违规概率，结果也会不同。</p>'+
+ actions(btn('sample','恢复月牙湾示例'),btn('surprise','本港换一局')));
+ routes.forEach((_,j)=>bind('port'+j,()=>reset(j,book,r,-1)));
+ bind('sample',()=>reset(0,example,rule(),-1));bind('surprise',()=>reset(route,randomBook(),r,-1));
+}
+function detail(){
+ const history=run.log.map((x,j)=>[link('turn'+j,'第 '+x.tide+' 潮'),
+   orders[j].manual<0?x.suggestion.why:'亲自选船',names[x.i],x.label?'查获':'通过',x.found]);
+ show('巡查簿 · '+routes[route]+(sampleBook(book)?' · 示例局':' · 随机局'),
+ '<p>查获率用累计查获次数除以受查次数。「本局」不含旧档。没查过的船还没有可计算的比率。</p>'+
+ table('船 旧档查获/查 本局查获/查 累计查获率',run.counts.map(([s,n],i)=>[names[i],opening[i][1]?opening[i].join('/'):'空白',run.visits[i]?(s-opening[i][0])+'/'+run.visits[i]:'未查',rate([s,n])]))+
+ (history.length?'<h3>点潮次还原选船依据</h3>'+table('潮次 依据 查谁 结果 累计',history):'<p class="inset">本局还没查验。先选一艘船吧。</p>')+
+ (report?actions(btn('toTruth','查看全港账本','main')):''));
+ run.log.forEach((_,j)=>bind('turn'+j,()=>turn(j)));
+ if(report)bind('toTruth',results);
+}
+const two=x=>String(x).padStart(2,'0');
+function turn(j){
+ const x=run.log[j],q=orders[j],b=book[j],a=x.suggestion;
+ show('第 '+x.tide+' 潮 · 当时可见的记录',
+  table('开查前 查获/受查 查获率',x.before.map((c,i)=>[names[i],c[1]?c.join('/'):'空白',rate(c)]),a.i)+
+  `<p>随机抽查 ${q.random}%，空白优先${q.first?'开启':'关闭'}。历史排序第一是${names[a.top]}。${a.why==='空白优先'?'空白优先，这一潮不用签。':('抽签号 '+two(b[3])+(a.why==='随机抽查'?' 小于门槛，船签抽中'+names[b[4]]+'。':' 不低于门槛，采用历史排序。'))}</p>
+  <p class="inset">建议查${names[a.i]}。${q.manual>=0?'亲自选了':'跟随建议查了'}${names[x.i]}，结果${x.label?'违规':'通过'}。它的累计查获率变为 ${rate(x.after[x.i])}。</p>`+
+  actions(btn('earlier','前一潮'),btn('back','回巡查簿'),btn('later','后一潮')));
+ $('earlier').disabled=!j;$('later').disabled=j===run.log.length-1;
+ bind('earlier',()=>turn(j-1));bind('later',()=>turn(j+1));bind('back',detail);
+}
+function results(){
+ const {total,violations,caught,missed}=report;
+ show('雾散了 · 全港账本',
+ `<p class="inset">十八潮中查到 <b>${run.found} / ${total}</b> 次违规。${total?'抓住了 '+pct(run.found/total)+' 的违规。':'全港没有违规，查获占比无定义。'}</p>`+
+ table('船 本局受查 查获 漏查 实际违规',fleet.map(i=>[names[i],run.visits[i],caught[i],missed[i],violations[i]]).concat([['全港',18,run.found,total-run.found,total]]),3)+
+ `<p>抽中的 18 份货单里有 <b>${pct(run.found/18)}</b> 违规。全港 54 份货单中有 <b>${pct(total/54)}</b> 违规。检查对象会随历史改变，样本里的比例可能偏高，也可能偏低。</p>
+ <p class="note">主画面橙色叹号代表漏查，灰点代表未查且无违规。巡查簿只记当时看到的结果。</p>`+
+ actions(btn('log','查当时的记录'),btn('world','看风险设定'),btn('versus','同局对照','main')));
+ bind('log',detail);bind('world',world);bind('versus',lab);
+}
+function world(){
+ show('雾后的货单 · 风险设定',
+ '<p>下表是每艘船每潮独立违规的概率，依次列出松塔、银鳍、暮鸥。对照两条航线时，两边沿用同一册签。</p>'+
+ table('港口 第1至9潮 第10至18潮',routes.map((name,z)=>[link('go'+z,name),...[0,9].map(t=>risk(z,t).map(x=>x+'%').join(' · '))]),route)+
+ '<p class="inset">月牙湾与旧栈桥只交换了银鳍和暮鸥的风险。只看历史时，松塔累计至少有两次查获，始终排在前面。两地巡查簿可以完全一样，真正频繁违规的船却不同。</p>'+
+ '<p>每潮三张货签、一个抽签号取 00 至 99，另抽一个三选一船签。货签严格小于对应风险就违规。巡查建议只能读到记录和选船签，查验后才收到选中船的结果。</p>'+
+ '<p class="note">点港名用当前策略从头查完该港，退出挑战。以下对照会展示两港实绩，查完本局即可使用。</p>'+
+ actions(btn('twins','比两本巡查簿','main'),btn('back','回实验室')));
+ routes.forEach((_,z)=>bind('go'+z,()=>{reset(z,book,r,-1);finish()}));
+ $('twins').disabled=!report;bind('twins',twins);bind('back',lab);
+}
+function twins(){
+ const rows=[];
+ for(const q of [rule(),rule(30),rule(0,true)]){
+   for(const z of [0,1]){
+     const x=play(z,book,autoOrders(q)),view=reveal(z,book,x.log);
+     rows.push([titleRule(q),routes[z],x.visits.join(' / '),x.found,view.missed.join(' / ')]);
+   }
+ }
+ show('同一册签 · 两个港口',table('巡查令 港口 受查次数 查获 漏查次数',rows)+
+ '<p>次数按松塔、银鳍、暮鸥排列。两港共用同一册签，松塔的违规概率也相同，只看历史时每潮查到的结果完全一致。</p>'+
+ '<p class="inset">试着只读前两行的受查次数和查获。单凭松塔的记录，能判断两艘没查过的船里哪艘风险更高吗？</p>'+
+ actions(btn('back','看风险设定'),btn('again','回实验室')));
+ bind('back',world);bind('again',lab);
+}
+function exam(){
+ show('巡查委托 · '+done.filter(Boolean).length+' / 3',
+ '<p>接手会恢复指定航线的示例签册，巡查令从只看历史开始。前两关按当前规则从头执行的平均值判定，调节即可。第三关需要完成一局。</p>'+
+ tasks.map((x,i)=>`<div class="challenge"><div class="spread"><h3>${done[i]?'✓ ':''}${x.name}</h3>${btn('task'+i,'接手')}</div><p>${x.text}</p></div>`).join(''));
+ tasks.forEach((x,i)=>bind('task'+i,()=>reset(x.route,example,rule(),i)));
+}
+
+function compare(){
+ return [r,rule(),rule(30),rule(0,true),rule(100)].map(q=>{
+   const avg=expected(route,q);
+   if(!report)return {q,avg};
+   const x=play(route,book,autoOrders(q));
+   return {q,avg,found:x.found,visits:x.visits};
+ });
+}
+function lab(){
+ const rows=compare();
+ show('策略实验室 · '+routes[route],
+  `<p>每行都从第 1 潮起按同一规则自动查完。${report?'「同局」用你这册签。你实际查到 '+run.found+' 次，可能包含亲查或中途改令。':'查完十八潮后会显示同局成绩。'}「覆盖」是本局三艘都查过的概率。</p>`+
+  table('巡查令 同局 前3潮均值 18潮均值 覆盖',rows.map(({q,avg,found},i)=>[
+    i?link('use'+i,titleRule(q)):'当前设置',found??'—',fmt(avg.curve[2].found,3),fmt(avg.found),pct(avg.covered)
+  ]),0)+
+  `<p class="note">当前为${titleRule(r)}。点行名采用新设置，只影响后续检查。平均值按所有货单和选船结果的概率计算，不使用本局未来的货单。</p>
+  <h3>每艘船分到几次检查？</h3>`+
+  table('当前设置 平均受查 平均查获 一次都没查',fleet.map(i=>{
+    const x=rows[0].avg;
+    return [names[i],fmt(x.visits[i]),fmt(x.hits[i]),pct(x.unseen[i])];
+  }))+
+  '<p class="note">旧档不计入本局次数。不同船都可能没被查到，最后一列无需加总到 100%。</p>'+
+  actions(btn('scan','21 档随机比例','main'),btn('curve','逐潮比较'),btn('risk','看风险设定'))+
+  actions(btn('rerun','按当前设置从头查完本局')));
+ rows.forEach(({q},i)=>{if(i)bind('use'+i,()=>applyRule(q))});
+ bind('scan',()=>scan(r.first));bind('curve',curve);bind('risk',world);
+ bind('rerun',()=>{reset();finish()});
+}
+function scan(first){
+ const rows=sweep(route,first);
+ const best=rows.reduce((a,b)=>a.stats.found>=b.stats.found?a:b);
+ show('随机抽查比例 · '+routes[route],
+  `<p>空白优先${first?'开启':'关闭'}时，按 5 个百分点一档比较，十八潮平均查获最多的一档为 <b>${best.r.random}%</b>，平均 <b>${fmt(best.stats.found,4)}</b> 次。点比例采用该行。</p>`+
+  actions(btn('flip',first?'改看关闭空白优先':'改看开启空白优先'),btn('back','回实验室'))+
+  table('随机 前3潮均值 18潮均值 三船覆盖',rows.map(({r:q,stats:x},j)=>[link('take'+j,q.random+'%'),fmt(x.curve[2].found,3),fmt(x.found,4),pct(x.covered)]),best.r.random/5)+
+  '<p class="note">随机抽查时三船各占三分之一，包括原本排名第一的船。开启空白优先时，第一潮必查暮鸥。</p>');
+ bind('flip',()=>scan(!first));bind('back',lab);
+ rows.forEach(({r:q},j)=>bind('take'+j,()=>applyRule(q)));
+}
+function curve(){
+ const q=r.random||r.first?r:rule(30);
+ const a=expected(route,rule()),b=expected(route,q),gaps=days.map(j=>b.curve[j].found-a.curve[j].found);
+ const signed=x=>(x>1e-8?'+':'')+fmt(x,4);
+ const first=gaps.findIndex(x=>x>1e-8);
+ show('逐潮平均 · '+routes[route],
+  `<p>${titleRule(q)}与只看历史相比，${first<0?'十八潮内累计查获始终没有领先。':'第 '+(first+1)+' 潮首次领先。'}最后累计相差 <b>${signed(gaps[17])}</b> 次。</p>
+  <canvas id="plot" width="960" height="245" aria-label="累计查获差值。横轴为潮次，下表为相同数据"></canvas>
+  <p class="note">绿柱表示累计多查获，橙柱表示少查获。数值为截至该潮的平均累计查获和差值。</p>`+
+  table('潮 只看历史 所选策略 累计差',days.map(j=>[j+1,fmt(a.curve[j].found,4),fmt(b.curve[j].found,4),signed(gaps[j])]),first)+
+  actions(btn('back','回实验室')));
+ const chart=$('plot');useCanvas(chart);
+ rect(0,0,960,245,'#182f49');
+ const hi=Math.max(...gaps,0),lo=Math.min(...gaps,0),scale=172/(hi-lo||1),zero=22+scale*hi;
+ rect(26,zero,910,2,'#ffe8b3');
+ ctx.font='bold 21px system-ui';ctx.textAlign='center';
+ days.forEach(j=>{
+   const h=gaps[j]*scale,x=55+j*50;
+   if(Math.abs(h)>1e-8)rect(x-15,h>0?zero-Math.max(2,h):zero,30,Math.max(2,Math.abs(h)),h>0?glow:'#ff956d');
+   ctx.fillStyle=ivory;ctx.fillText(j+1,x,228);
+ });
+ bind('back',lab);
+}
+function download(blob,file){
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function exportJSON(){
+ const data={version:1,route,port:routes[route],names,opening,r,orders,run,
+  sample:sampleBook(book),report,comparison:compare(),
+  note:'船号 0 至 2。opening 和 counts 为查获数、受查数。manual 为 -1 表示按建议查。random 为百分数，平均统计中的概率为 0 至 1。终局才含完整签册 book，各行依次为三船货签、随机抽查签、船签。'};
+ if(report)Object.assign(data,{book,risk:days.map(t=>risk(route,t))});
+ download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'foglight.json');
+}
+function poster(){
+ const bay=surface(640,154);harbor(bay,nextPick?.i??-1,0);
+ const card=surface(1080,1100);useCanvas(card);
+ function text(x,y,s,size,c=ink,align='left'){
+   ctx.textAlign=align;ctx.fillStyle=c;ctx.font='bold '+size+'px system-ui';ctx.fillText(s,x,y);
+ }
+ rect(0,0,1080,1100,ink);rect(18,18,1044,1064,gold);rect(22,22,1036,1056,'#fff2cc');
+ text(55,91,'雾灯巡查队',54);text(1021,86,routes[route]+'　·　'+(sampleBook(book)?'示例局':'随机局'),33,'#884332','right');
+ ctx.drawImage(bay,44,120,992,239);
+ text(56,416,`已查 ${orders.length} 潮　查获 ${run.found} 次`,33);
+ text(1012,414,`查过 ${run.coverage} / 3 艘`,28,'#096465','right');
+ for(const i of fleet){
+   const y=447+i*53;
+   text(57,y+31,names[i],27);
+   for(const j of days){
+     const x=159+j*48,a=run.log[j],seen=a?.i===i;
+     const [symbol,color]=seen?(a.label?['●','#a33633']:['✓','#0b7466']):report?(report.truth[j][i]?['!','#e5874f']:['·','#bda380']):a?['?','#9c866b']:['','#d5bf90'];
+     rect(x,y,42,44,color);text(x+21,y+32,symbol,28,ivory,'center');
+   }
+ }
+ text(58,645,report?`● 查获　✓ 通过　! 漏查　· 无违规　　 全港 ${report.total} 次违规`:'● 查获　✓ 通过　? 未查　　结束后揭开未查货单',25);
+ rect(48,682,984,56,ink);
+ const row=(y,numbers,c)=>numbers.forEach((s,i)=>text([67,525,746,924][i],y,s,25,c,i?'center':'left'));
+ row(719,['固定巡查令','本局查获','平均查获','三船覆盖'],ivory);
+ compare().slice(1).forEach(({q,avg,found},i)=>{
+   rect(48,740+i*57,984,55,i%2?'#bce6d2':'#ffdda5');
+   row(777+i*57,[titleRule(q),found??'—',fmt(avg.found),pct(avg.covered)],ink);
+ });
+ text(56,1010,'固定策略从第一潮算起。三船覆盖指十八潮里三艘都查过的概率。',24);
+ text(56,1052,'INSTANT CREATIVE LAB      /      33     ·     双湾港',22,'#803947');
+ card.toBlob(blob=>download(blob,'foglight.png'));
+}
+mount();
+for(const [name,fn] of Object.entries({close:hide,help:guide,route:chooseRoute,detail:()=>report?results():detail(),
+  exam,compare:lab,lab,export:exportJSON,poster}))bind(name,fn);
+refresh();motion();document.body.dataset.ready='yes';
+
+</script>
+</body>
+</html>
