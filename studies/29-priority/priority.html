@@ -1,0 +1,1156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双湾通行证 · 效率与公平实验</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#352537;--teal:#08655f;--gold:#ffcf6c;--muted:#765040;--cream:#fff1cc;--edge:#c49358}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#185367,transparent 75%),repeating-linear-gradient(135deg,#0c2337 0 3px,#0e273a 3px 6px);min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,"Noto Sans CJK SC","PingFang SC",sans-serif}
+main{max-width:1240px;margin:auto;padding:13px 20px 22px}
+header,nav,.bar,.logo,footer,.row,.spread,.lineup,.actions{display:flex;align-items:center;gap:10px}
+header,footer,.bar,.spread{justify-content:space-between}
+header,footer{color:var(--cream)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.caption{font-family:"Noto Serif CJK SC","Songti SC",serif;font-weight:900}
+h1{font-size:32px;letter-spacing:4px;text-shadow:0 3px #772f2c,0 5px #121c2c;line-height:1.35}
+h2{font-size:21px}
+h3{font-size:18px;margin:14px 0 6px;color:var(--teal)}
+p{line-height:1.75;margin:8px 0}
+b{font-weight:750}
+small,.small,footer{font-size:14px}
+canvas,img{image-rendering:pixelated;display:block}
+button,select,input{font:inherit;font-weight:700;color:inherit;border-radius:6px;border:2px solid var(--ink);background:#ffdf92;box-shadow:inset 0 2px #fff8d5,inset 0 -3px #db9856,0 2px var(--ink);cursor:pointer;padding:7px 14px;line-height:1.5}
+button:not(:disabled):hover{filter:brightness(1.06);transform:translateY(-1px)}
+button:not(:disabled):active{transform:translateY(2px)}
+:focus-visible{outline:3px solid #008bd3;outline-offset:2px}
+button:disabled{opacity:.63;cursor:default}
+nav button{font-size:15px;background:#11364d;color:#fff1cc;box-shadow:inset 0 1px #396477,0 2px #091b26;border:1px solid #507286}
+#help{min-width:40px;color:var(--gold);font-weight:900}
+.board,article,aside,dialog{border:3px solid #261c2a;box-shadow:0 4px #101a2a,0 0 0 1px #996444;border-radius:10px}
+article,aside,dialog{background:linear-gradient(100deg,#fff1c8,#fff7db 55%,#ffe8b7);box-shadow:inset 0 0 0 2px #d58e45,inset 0 0 0 5px #ffe2a3,0 4px #0b1d28;padding:18px 22px}
+.link{box-shadow:none;background:transparent;padding:3px 0;color:var(--teal);font-size:14px;font-weight:750;border:none;text-decoration:underline;text-underline-offset:4px}
+.hint{color:var(--muted);font-size:14px;font-weight:550}
+.alert{color:#a33d24}
+.row,.lineup{flex-wrap:wrap}
+.lineup{gap:6px}
+.lineup button{font-size:14px;padding:6px 10px}
+.actions{flex-wrap:wrap;gap:8px}
+.actions button{flex:auto;padding:9px 8px}
+.actions button:first-child{flex:2;font-size:17px}
+.actions .primary{background:#ad3923;border-color:#632132;box-shadow:inset 0 2px #e26a38,inset 0 -3px #8c2826,0 2px #461f28}
+footer{margin:18px 0 0;color:#b6d7d9}
+footer button{color:var(--ink);font-size:14px;padding:6px 12px}
+dialog{width:min(730px,95%);padding:0;color:var(--ink);max-height:91dvh;overflow:auto}
+dialog::backdrop{background:#081622b5}
+.bar{padding:12px 20px;background:#13354a;color:#ffebb9;position:sticky;z-index:1;top:0;border-bottom:3px solid #a76536}
+#close{font-size:23px;line-height:1;color:var(--ink);width:37px;height:36px;padding:0}
+#sheet{padding:16px 24px 24px}
+#sheet>h3:first-child{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 12px;font-variant-numeric:tabular-nums}
+td,th{padding:8px 4px;text-align:center;border-bottom:1px solid #dcba87}
+th{background:#f6d496}
+td:first-child,th:first-child{text-align:left;padding-left:9px}
+tr.mark{color:#075d51;background:#c9ecce;font-weight:700}
+.inset{background:#ffdf9e;border-left:4px solid #b0452b;padding:8px 12px;margin:10px 0;border-radius:4px}
+#sheet .actions{margin-top:15px}
+#sheet .row{margin:6px 0}
+select,input{background:#fff9da;padding:6px;box-shadow:none;max-width:100%}
+label{display:block;font-weight:bold;margin:10px 0}
+header{margin-bottom:10px}
+.logo{gap:8px}
+#clock{color:#ffe9b1;font-weight:bold;display:flex;gap:20px;align-items:center;font-size:17px}
+#clock b{color:#ffcc6b}
+.board{overflow:hidden;background:#13354a}
+.scene{position:relative}
+#art{width:100%}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+article,aside{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:17px 21px}
+.tag{font-weight:bold;background:#ffe3aa;border:1px solid #ca9658;color:#723127;border-radius:5px;padding:3px 9px;font-size:14px}
+.primary{color:#fff2ca}
+.link{white-space:nowrap}
+.hint{line-height:1.6}
+#sheet td,#sheet th{padding:6px 4px}
+#sheet p{margin:7px 0}
+#sheet h3{margin:10px 0 5px}
+#sheet label{margin:8px 0}
+#sheet input{width:100px}
+#sheet .lineup{margin:10px 0}
+#sheet .actions button{font-size:15px}
+#sheet .link{padding:0}
+#save{font-size:13px}
+.pos{color:#026756;font-weight:750}
+.neg{color:#a63321;font-weight:750}
+
+main{max-width:1200px}
+#metrics{display:flex;justify-content:space-evenly;align-items:center;background:#102e42;color:#c2e4e9;font-size:15px;font-weight:600;border-top:2px solid #275573;padding:8px 0}
+#metrics b{color:#ffe39a;margin-left:6px;font-size:17px}
+#metrics .good{color:#62ebbb}
+#metrics .bad{color:#ff9976}
+article,aside{padding:14px 19px;gap:8px}
+#reports table,#desk p,#reports p{margin:0}
+#reports th,#reports td{padding:4px 6px}
+#reports td:first-child{font-weight:750}
+#reports td:nth-child(2){font-weight:700}
+#desk p{line-height:1.6}
+#desk h2{color:#73361e}
+#sheet input[type=range],input[type=range]{width:100%;min-width:32px;margin:0;padding:0;accent-color:#0a7069;box-shadow:none;min-height:28px;display:block}
+#sheet label{display:flex;align-items:center;gap:12px}
+#sheet label span{min-width:155px}
+#sheet .lineup .select{background:#0e6b63;color:#fff5d4;box-shadow:inset 0 -3px #094444,0 2px #482735}
+#sheet .lineup button{min-height:36px}
+#graph{width:100%;display:block;border-radius:5px;border:1px solid var(--edge);background:#fff8de}
+#sheet #allocation{width:100%}
+#sheet .mark .link{font-weight:900}
+#sheet .result{font-weight:700;color:var(--teal);font-size:17px}
+#sheet .inset{line-height:1.65}
+#save{white-space:nowrap}
+
+@media(max-width:1020px){
+ main{padding:10px}
+ h1{font-size:26px;letter-spacing:2px}
+ nav{gap:6px}
+ nav button{padding:6px 10px}
+ #seal{width:45px}
+ article,aside{padding:14px 16px;gap:8px}
+ #clock{font-size:15px;gap:10px}
+ .layout{gap:10px;margin-top:10px}
+ .actions button,.actions button:first-child{font-size:15px;padding:8px 6px}
+ h2{font-size:19px}
+}
+@media(max-width:850px){
+ main{max-width:740px}
+ .layout{grid-template-columns:1fr}
+ header{flex-wrap:wrap;gap:5px}
+ #clock{order:3;width:100%;padding:0 6px;justify-content:space-between}
+ footer{flex-wrap:wrap;justify-content:center;gap:10px}
+ footer>.row{justify-content:center}
+}
+@media(max-width:620px){
+ main{padding:6px}
+ h1{font-size:22px;letter-spacing:1px}
+ #seal{width:34px}
+ .logo{gap:4px}
+ header{margin:0 2px 7px}
+ h2{font-size:18px}
+ h3{font-size:16px}
+ nav{gap:5px}
+ nav button{padding:6px;font-size:14px}
+ body{font-size:15px}
+ article,aside{padding:12px;gap:8px}
+ #sheet{padding:12px}
+ #sheet td,#sheet th,#sheet .link{font-size:12px;padding:5px 1px}
+ .hint,.lineup button{font-size:13px}
+ footer{margin:14px 4px 7px;gap:8px}
+ footer button{padding:6px 9px}
+ #sheet .actions button{font-size:14px}
+ #sheet .lineup{gap:6px}
+ #sheet .lineup button{padding:6px 8px}
+}
+@media(max-width:375px){
+ nav button{padding:6px 5px;font-size:13px}
+ h1{font-size:19px}
+ #help{min-width:32px}
+ #sheet{padding:9px}
+ .row{gap:5px}
+ #save{font-size:11px}
+ .tag{font-size:12px;padding:3px 6px}
+ .actions button,.actions button:first-child{font-size:14px;padding:8px 5px}
+ #reports td,#reports th{font-size:13px;padding:5px 3px}
+}
+
+@media(max-width:1020px){
+}
+@media(max-width:620px){
+ #metrics{font-size:13px;gap:4px;padding:5px 0}
+ #metrics span{display:flex;flex-direction:column;align-items:center}
+ #metrics b{margin:0;font-size:15px}
+ #clock{font-size:14px}
+ aside .actions button{font-size:14px}
+ #sheet label{gap:5px}
+ #sheet label span{min-width:132px;font-size:14px}
+ #sheet .result{font-size:15px}
+}
+@media(max-width:375px){
+ #clock,#metrics{font-size:12px}
+ #reports th,#reports td{padding:4px 1px}
+ #sheet label span{min-width:117px;font-size:13px}
+ .actions{gap:5px}
+ .actions button{padding:7px 4px}
+}
+
+
+body{background:radial-gradient(ellipse at 50% 0,#315e73,transparent 75%),repeating-linear-gradient(135deg,#0e2639 0 3px,#102b40 3px 6px)}
+#pins{position:absolute;inset:0}
+.pin{position:absolute;transform:translate(-50%,-50%);font-size:15px;line-height:1.35;min-width:142px;white-space:nowrap;display:flex;justify-content:center;align-items:center;gap:9px;color:ivory;background:#0d2d43ef;border:1px solid #95cacc;box-shadow:0 2px #0d1c31,inset 0 0 0 1px #ffffff0a;padding:5px 10px}
+.pin:not(:disabled):hover{transform:translate(-50%,-54%)}
+.pin:not(:disabled):active{transform:translate(-50%,-48%)}
+.pin[aria-pressed=true]{border-color:#ffde70;box-shadow:0 2px #102b43,inset 0 0 0 1px #fdd667;background:#573728fa}
+.pin small{font-size:14px;color:#79f1d1}
+.pin .late{color:#ffad83}
+.pin[aria-pressed=true] .late{color:#ffd477}
+.pin:before{content:"";position:absolute;bottom:100%;width:100%;height:min(6.5vw,76px);left:0}
+#reports .actions button,#desk .actions button{font-size:16px}
+#reports h2,#desk h2{color:#69371f}
+#reports p,#desk p{margin:0;line-height:1.55}
+#price{font:800 22px system-ui;color:#ac361f}
+.actions .chosen,.lineup .chosen{background:#14605e;box-shadow:inset 0 2px #3b978a,inset 0 -3px #0c4545,0 2px var(--ink);color:ivory}
+#dial,.pair,.choice,.sliders label{display:flex;align-items:center;gap:10px}
+#fee{flex:1}
+#dial button{font-size:20px;width:34px;line-height:1;height:31px;padding:0 0 3px}
+.choice{gap:7px;flex-wrap:wrap}
+.choice button{flex:1;padding:6px;font-size:15px}
+.badge{border-radius:5px;background:#ffe4ac;border:1px solid #d4a16c;color:#78452d;font-size:14px;font-weight:750;padding:4px 9px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center}
+.tiles div{background:#ffdfa1a1;border-radius:5px;padding:4px 2px;font-size:13px;line-height:1.45;color:var(--muted)}
+.tiles b{display:block;font-size:17px;color:var(--ink)}
+#chart{width:100%;display:block;border-radius:5px;background:#fffbe7;border:1px solid #d4ad7c}
+#map{width:100%;border-radius:6px;border:2px solid var(--ink)}
+#sheet label em{font-style:normal;min-width:49px;text-align:right}
+#sheet label span{min-width:102px}
+#sheet .lineup button{padding:5px 9px}
+#sheet .actions button{font-size:15px}
+#sheet .lineup .select{background:#0c6157;color:ivory}
+#sheet .link{font-size:14px}
+#sheet .tiny{font-size:13px}
+#sheet tr.mark{background:#c9ecce}
+#sheet .mini{font-size:14px}
+#sheet .inset{margin:8px 0}
+@media(max-width:1020px){
+ .pin{font-size:14px;min-width:124px;padding:4px 6px}
+ #reports .actions button,#desk .actions button,.choice button{font-size:14px}
+}
+@media(max-width:850px){
+ .pin{font-size:13px;min-width:116px;gap:5px;padding:3px 5px}
+ .pin small{font-size:12px}
+}
+@media(max-width:620px){
+ .pin:before{height:12vw}
+ .pin{font-size:13px;min-width:76px;gap:0;padding:3px;flex-direction:column}
+ #clock{font-size:14px}
+ #price{font-size:20px}
+ #sheet .link,#sheet .tiny{font-size:12px}
+ #sheet .lineup button{padding:5px 6px}
+ #sheet .actions button{font-size:14px}
+ #sheet label span{min-width:95px}
+ .tiles b{font-size:15px}
+ .badge,.tiles div{font-size:12px}
+}
+@media(max-width:375px){
+ .pin{font-size:12px;min-width:66px;padding:2px 3px}
+ .pin small{font-size:11px}
+ #clock,#metrics{font-size:12px}
+ #reports .actions button,#desk .actions button,.choice button{font-size:13px;padding:6px 3px}
+ #sheet .link,#sheet .tiny{font-size:11px}
+ #sheet .actions button{font-size:13px}
+ #sheet .lineup button{font-size:12px}
+ .badge{padding:2px 6px}
+}
+#target{padding:7px 10px;background:#ffe1a6;border-radius:5px;font-size:14px}
+#slots{font-size:15px}
+@media(max-width:620px){#slots,#slots small{font-size:13px}}
+
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <div class="logo"><canvas id="seal" width="56" height="56" aria-hidden="true"></canvas><h1>双湾通行证</h1></div>
+  <div id="clock"></div>
+  <nav><button id="exam">挑战</button><button id="lab">对照</button><button id="help">玩法</button></nav>
+ </header>
+ <div class="board">
+  <div class="scene">
+   <canvas id="art" width="800" height="270" aria-label="西港待命的八艘船，点船名选择通行证"></canvas>
+   <div id="pins"></div>
+  </div>
+  <div id="metrics" aria-live="polite"></div>
+ </div>
+ <div class="layout">
+  <article id="reports"></article>
+  <aside id="desk" aria-live="polite"></aside>
+ </div>
+ <footer>
+  <div class="row"><button id="settings">换航单</button><button id="edit">改货单</button><span id="save"></span></div>
+  <div class="row"><button id="history">航志</button><button id="json">导出数据</button><button id="poster">存海报</button></div>
+ </footer>
+</main>
+<dialog id="modal" aria-labelledby="title">
+ <div class="bar"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
+ <div id="sheet"></div>
+</dialog>
+<script>
+'use strict';
+// Small integer rasterizer for original pixel art. One grid cell is one source pixel.
+let ctx,randomState=7;
+const TAU=2*Math.PI,atTime=(t,n)=>Math.sin(t*n);
+function rnd(){randomState=(Math.imul(1664525,randomState)+1013904223)>>>0;return randomState/4294967296}
+const pick=a=>a[Math.floor(rnd()*a.length)];
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function dot(x,y,col,w=1){rect(x,y,w,w,col)}
+function line(x,y,u,v,col,w=1){
+ const n=Math.max(1,Math.abs(u-x),Math.abs(v-y));
+ for(let j=0;j<=n;j++)dot(x+(u-x)*j/n,y+(v-y)*j/n,col,w);
+}
+function poly(pts,col){
+ const ys=pts.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys);
+ for(let y=lo;y<hi;y++){
+   const xs=[];
+   for(let i=0;i<pts.length;i++){
+     const [x1,y1]=pts[i],[x2,y2]=pts[(i+1)%pts.length];
+     if((y1>y)!==(y2>y))xs.push(Math.round(x1+(x2-x1)*(y-y1)/(y2-y1)));
+   }
+   xs.sort((a,b)=>a-b);
+   for(let j=0;j<xs.length;j+=2)rect(xs[j],y,xs[j+1]-xs[j],1,col);
+ }
+}
+function oval(x,y,rx,ry,col){
+ for(let i=-ry;i<=ry;i++){
+   const dx=Math.round(rx*Math.sqrt(1-(i/(ry+.35))**2));
+   rect(x-dx,y+i,2*dx+1,1,col);
+ }
+}
+function placeAt(x,y,fn,flip=false){
+ ctx.save();ctx.translate(Math.round(x),Math.round(y));if(flip)ctx.scale(-1,1);fn();ctx.restore();
+}
+function halo(x,y,r,color){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r);
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');rect(x-r,y-r,r*2,r*2,g);
+}
+function stripe(y1,y2,colors,w=500){
+ const g=ctx.createLinearGradient(0,y1,0,y2);
+ colors.forEach((s,i)=>g.addColorStop(i/(colors.length-1),s));rect(0,y1,w,y2-y1,g);
+}
+function surface(w,h){
+ const a=document.createElement('canvas');
+ a.width=w;a.height=h;return a;
+}
+function useCanvas(a){
+ ctx=a.getContext('2d');ctx.imageSmoothingEnabled=false;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,a.width,a.height);
+}
+const dark='#301f38',shine='#fff1b5';
+const palettes=[
+ {hair:'#6d322f',gloss:'#b65436',shade:'#442235',coat:'#ee8926',coatHi:'#ffc64b',coatLo:'#b54c28',trim:'#db3e25',skin:'#ffbb82'},
+ {hair:'#a44624',gloss:'#ef913f',shade:'#652e28',coat:'#6d8883',coatHi:'#abc09a',coatLo:'#3a555d',trim:'#ac3828',skin:'#f9af70'},
+ {hair:'#333450',gloss:'#5a6380',shade:'#221e38',coat:'#216379',coatHi:'#47a394',coatLo:'#193954',trim:'#e69c36',skin:'#ffbc8d'},
+ {hair:'#44283d',gloss:'#865065',shade:'#281e35',coat:'#9e4061',coatHi:'#d4676c',coatLo:'#562c50',trim:'#F3B553',skin:'#db8b60'}
+];
+function gem(x,y,col){
+ poly([[x,y-5],[x+2,y-1],[x+5,y],[x+1,y+2],[x,y+5],[x-2,y+1],[x-5,y]],dark);
+ poly([[x,y-4],[x+1,y-1],[x+4,y],[x+1,y+1],[x,y+4],[x-1,y+1],[x-4,y],[x-1,y-1]],col);dot(x,y,'#ffffdc');
+}
+
+// Eight indivisible vessels. Deadlines belong to the harbour's service audit.
+// A captain minimises time valued in shells, plus the fee owed on arrival.
+const range=n=>Array.from({length:n},(_,i)=>i);
+const valid=(n,l,h)=>Number.isInteger(n)&&l<=n&&n<=h;
+const ships=range(8),routes=['北湾','南湾','穿湾'],permits=['无证','垫付','免单'];
+const names=['青禾','松塔','银鳞','晨邮','晚星','杉木','飞鱼','暮邮'];
+const cargo=['急药','木材','鲜鱼','邮件'];
+const medicine=i=>i===0||i===4;
+const tides=['早市急件','平价药船','逆流窄峡','渔市收摊'];
+const goals=['全队最快','药船优先','准时最多','压低最长延误'];
+function manifest(id=0){
+ const rows=[[2,4,21],[16,1,30],[16,2,26],[3,1,27],[3,3,21],[15,1,30],[16,2,26],[4,1,29]];
+ if(id===1){rows[0][1]=1;rows[4][1]=1}
+ if(id===3){
+   rows[2]=[2,4,21];rows[6]=[2,3,21];rows[0]=[12,2,25];rows[4]=[12,2,25];
+   rows[3][2]=30;rows[7][2]=30;
+ }
+ return {id,h:id===2?3:1,boats:rows.map(([cash,value,due])=>({cash,value,due}))};
+}
+const noPass=()=>ships.map(()=>0);
+const countPass=p=>p.filter(Boolean).length;
+const policy=(fee=14,pass=noPass())=>({fee,pass});
+const validSpec=s=>s&&valid(s.id,0,tides.length-1)&&valid(s.h,0,5)&&Array.isArray(s.boats)&&s.boats.length===8&&
+ s.boats.every(b=>b&&valid(b.cash,0,16)&&valid(b.value,1,4)&&valid(b.due,16,36));
+const validPolicy=p=>p&&valid(p.fee,0,16)&&Array.isArray(p.pass)&&p.pass.length===8&&
+ p.pass.every(k=>valid(k,0,2))&&countPass(p.pass)<=2;
+const lastOf=xs=>xs[xs.length-1];
+function flow(s,plan){
+ const counts=[0,0,0];
+ for(const i of plan)counts[i]++;
+ const [u,v,z]=counts,x=u+z,y=v+z;
+ const times=[2*x+18,18+2*y,2*(x+y)+s.h];
+ return {counts,x,y,times,total:u*times[0]+v*times[1]+z*times[2],plan};
+}
+const toll=(p,i,r)=>r===2&&p.pass[i]!==2?p.fee:0;
+const allowed=(s,p,i,r)=>r!==2||p.pass[i]!==0||s.boats[i].cash>=p.fee;
+const privateCost=(s,p,i,r,t)=>s.boats[i].value*t+toll(p,i,r);
+function option(s,p,state,i,r){
+ const from=state.plan[i],b=s.boats[i],plan=state.plan.slice();plan[i]=r;
+ const next=flow(s,plan),minutes=next.times[r],price=toll(p,i,r);
+ const gain=privateCost(s,p,i,from,state.times[from])-privateCost(s,p,i,r,minutes);
+ return {from,to:r,ship:i,minutes,price,gain,can:allowed(s,p,i,r),gap:Math.max(0,price-b.cash),next};
+}
+// Each unit of potential is 1/12 minute, so values 1, 2, 3 and 4 are exact.
+function potential(s,p,r){
+ const {x,y,counts:[u,v,z]}=r;
+ let units=12*(x*(x+1)+y*(y+1)+18*(u+v)+s.h*z);
+ for(const i of ships)units+=12*toll(p,i,r.plan[i])/s.boats[i].value;
+ return units;
+}
+function nextMove(s,p,state){
+ let best=null;
+ for(const i of ships)for(let j=0;j<3;j++){
+   if(j===state.plan[i]||!allowed(s,p,i,j))continue;
+   const o=option(s,p,state,i,j);
+   if(o.gain>0&&(!best||o.gain>best.gain))best=o;
+ }
+ return best;
+}
+function voyage(s,p){
+ if(!validSpec(s)||!validPolicy(p))throw Error('航单或通行证无效');
+ let state=flow(s,ships.map(i=>+(i>=4))),move=null;
+ const steps=[];
+ for(;;){
+   const phi=potential(s,p,state);
+   steps.push({...state,move,phi});
+   const best=nextMove(s,p,state);
+   if(!best)break;
+   const {ship,from,to,gain,next}=best;
+   if(phi-potential(s,p,next)!==gain*12/s.boats[ship].value)throw Error('改道差额不符');
+   move={ship,from,to,gain,change:next.total-state.total};
+   state=next;
+ }
+ return steps;
+}
+function service(s,state){
+ let on=0,med=0,worst=0,delay=0;
+ for(const i of ships){
+   const late=Math.max(0,state.times[state.plan[i]]-s.boats[i].due);
+   if(!late){on++;if(medicine(i))med++}
+   delay+=late;worst=Math.max(worst,late);
+ }
+ return {total:state.total,on,med,worst,delay};
+}
+function settle(s,p,state){
+ let loan=0,waived=0,paid=0,blocked=0;
+ const ledger=ships.map(i=>{
+   const route=state.plan[i],minutes=state.times[route],b=s.boats[i];
+   const late=Math.max(0,minutes-b.due),price=toll(p,i,route);
+   const advance=Math.max(0,price-b.cash);
+   const waive=route===2&&p.pass[i]===2?p.fee:0;
+   const ask=option(s,p,state,i,2),short=!ask.can&&ask.gain>0;
+   loan+=advance;waived+=waive;paid+=price;blocked+=Number(short);
+   return {route,minutes,late,price,advance,waive,short,cost:privateCost(s,p,i,route,minutes)};
+ });
+ return {...service(s,state),loan,waived,paid,blocked,ledger};
+}
+function run(s,p){
+ const trace=voyage(s,p),end=lastOf(trace),stats=settle(s,p,end);
+ return {p,trace,end,stats};
+}
+// Compare policies only after their final ship has settled. Explicit tie-breaks.
+function order(r,goal){
+ const {total,on,med,worst,delay}=r;
+ return [[total,-med,-on,worst,delay],[-med,total,-on,worst,delay],
+   [-on,-med,total,worst,delay],[worst,delay,-med,-on,total]][goal];
+}
+function prefer(a,b,goal){
+ const quality=r=>[...order(r,goal),...(r.p?[countPass(r.p.pass),r.waived,r.loan,r.p.fee]:[])];
+ const x=quality(a),y=quality(b);
+ for(let k=0;k<x.length;k++)if(x[k]!==y[k])return x[k]<y[k];
+ return false;
+}
+function pickBest(rows,goal){
+ return rows.reduce((a,b)=>prefer(b,a,goal)?b:a);
+}
+function permitsList(){
+ const all=[noPass()];
+ for(const i of ships)for(const k of [1,2]){
+   const a=noPass();a[i]=k;all.push(a);
+   for(let j=i+1;j<8;j++)for(const h of [1,2]){
+     const b=a.slice();b[j]=h;all.push(b);
+   }
+ }
+ return all;
+}
+function policies(s){
+ const out=[];
+ for(const pass of permitsList())for(let fee=0;fee<=16;fee++){
+   const p=policy(fee,pass),r=lastOf(voyage(s,p));
+   const {ledger,...score}=settle(s,p,r);
+   out.push({p,...score});
+ }
+ return out;
+}
+// Physical lower bounds, without prices, budgets, or individual route choice.
+function dispatch(s){
+ return range(3**8).map(code=>{
+   const plan=ships.map(i=>Math.floor(code/3**i)%3);
+   return {...service(s,flow(s,plan)),plan};
+ });
+}
+function extremes(rows){
+ return {total:Math.min(...rows.map(r=>r.total)),med:Math.max(...rows.map(r=>r.med)),
+   on:Math.max(...rows.map(r=>r.on)),worst:Math.min(...rows.map(r=>r.worst))};
+}
+function outline(rows){
+ const best=goals.map((_,i)=>pickBest(rows,i));
+ const levels=range(3).map(k=>{
+   const subset=rows.filter(r=>r.med>=k);
+   return subset.length?extremes(subset):null;
+ });
+ return {best,levels};
+}
+
+// The islands, beacon, sails and wake are painted on a low-resolution sea chart.
+const seaInk='#15213b',ivory='#fff0c5',honey='#ffc851',aqua='#53ead1',coral='#ff8960';
+const fabric=['#54e6de','#ffa06e','#ffda53'];
+const charts=new Map();
+function shore(x,y,w,h){
+ // Uneven terraces with a light surf line and a shaded retaining wall.
+ const rim=Array.from({length:36},(_,i)=>.91+.17*rnd());
+ function tier(scale,dy,c){
+   poly(rim.map((r,i)=>[x+Math.cos(i*TAU/36)*w*r*scale,y+dy+Math.sin(i*TAU/36)*h*r*scale]),c);
+ }
+ for(const [f,v,c] of [[1.42,6,'#196885'],[1.32,6,'#258e9a'],[1.23,6,'#49b8b1'],
+   [1.13,6,'#b2ead3'],[1.08,6,seaInk],[1.06,4,'#514159'],[1.04,1,'#9a605b'],
+   [1,-2,'#e19760'],[.96,-4,'#ffdf8e'],[.88,-6,'#aab54c'],[.80,-7,'#509756']])tier(f,v,c);
+ for(let i=0;i<w;i++){
+   const k=rnd()*TAU,r=.62*Math.sqrt(rnd());
+   rect(x+r*w*Math.cos(k),y-7+r*h*Math.sin(k),1+rnd()*5,1,pick(['#80c563','#236457','#f5eb88']));
+ }
+ for(let i=0;i<18;i++){
+   const k=rnd()*TAU;
+   rect(x+1.23*w*Math.cos(k),y+6+1.25*h*Math.sin(k),2+rnd()*6,1,ivory);
+ }
+}
+function pine(x,y,s=1){
+ placeAt(x,y,()=>{
+   ctx.scale(s,s);
+   rect(-1,-11,3,12,'#552f3e');
+   oval(0,-1,5,2,'#306454');
+   for(let j=0;j<3;j++){
+     const w=8-j*1.6,b=-4-j*6;
+     poly([[-w,b],[0,b-14],[w,b]],seaInk);
+     poly([[-w+2,b-1],[0,b-12],[w-2,b-1]],j===2?'#289276':'#21655b');
+     poly([[-w+2,b-1],[0,b-12],[0,b-4]],j===2?'#a0dc67':'#57bd69');
+   }
+ });
+}
+function cottage(x,y,c=coral){
+ placeAt(x,y,()=>{
+   rect(-9,-13,20,14,seaInk);rect(-8,-11,18,10,'#d38d61');rect(-8,-11,10,10,ivory);
+   rect(-6,-7,4,7,'#754454');rect(4,-8,4,5,seaInk);rect(5,-7,2,3,honey);
+   rect(5,-21,3,9,seaInk);
+   poly([[-13,-10],[-5,-21],[6,-21],[14,-9]],seaInk);
+   poly([[-11,-11],[-5,-20],[5,-20],[11,-11]],c);
+   line(-5,-19,4,-19,ivory);
+   rect(-11,-12,22,2,'#b34131');
+ });
+}
+function jetty(x,y,flip){
+ placeAt(x,y,()=>{
+   rect(-17,-6,38,15,seaInk);
+   for(let i=-4;i<=4;i++){
+     rect(i*4,-5,4,12,'#8d5442');rect(i*4,-5,3,11,'#d48b5c');
+     rect(i*4,-5,3,3,'#ffce7f');
+   }
+   for(const dx of [-14,-3,8,18])for(const dy of [-7,6]){
+     rect(dx-2,dy-2,5,7,seaInk);rect(dx-1,dy-1,3,4,'#905642');rect(dx-1,dy-2,3,2,ivory);
+   }
+ },flip);
+}
+function beacon(x,y){
+ placeAt(x,y,()=>{
+   oval(0,0,15,4,'#1e4a4b');
+   poly([[-11,0],[-6,-35],[7,-35],[12,0]],seaInk);
+   for(let i=0;i<33;i++){
+     const w=9-Math.floor(i/8);
+     rect(-w,-i-1,w*2+1,1,Math.floor(i/8)%2?'#e14a33':ivory);
+     rect(w-4,-i-1,5,1,Math.floor(i/8)%2?'#942e3c':'#ae8992');
+   }
+   for(let i=0;i<3;i++)rect(-2,-i*12-6,3,5,seaInk);
+   rect(-10,-37,21,4,seaInk);rect(-7,-47,15,11,seaInk);
+   rect(-5,-45,11,8,honey);rect(-2,-45,5,8,'#fff9c3');
+   poly([[-10,-46],[0,-56],[11,-46]],seaInk);poly([[-7,-47],[0,-54],[8,-47]],'#fc6640');
+   dot(0,-57,honey,2);
+ });
+}
+function mill(x,y){
+ placeAt(x,y,()=>{
+   poly([[-13,0],[-8,-25],[8,-25],[14,0]],seaInk);
+   poly([[-11,-2],[-7,-24],[7,-24],[12,-2]],ivory);
+   poly([[6,-24],[11,-2],[4,-2]],'#ce8261');
+   rect(-3,-10,6,10,'#744451');
+   poly([[-14,-23],[0,-38],[15,-23]],seaInk);poly([[-11,-25],[0,-36],[12,-25]],'#da5631');
+ });
+}
+function rotor(x,y,t){
+ for(let j=0;j<4;j++){
+   const u=t*.42+j*TAU/4,c=Math.cos(u),s=Math.sin(u);
+   const point=(r,m)=>[x+c*r-s*m,y+s*r+c*m];
+   line(x,y,...point(22,0),seaInk,2);
+   poly([point(6,0),point(23,0),point(23,7),point(6,4)],seaInk);
+   poly([point(7,1),point(22,1),point(22,6),point(7,3)],ivory);
+   line(...point(19,1),...point(19,5),'#ee7040',2);
+ }
+ oval(x,y,4,4,seaInk);oval(x,y,2,2,honey);
+}
+function chartPoints(w,h){
+ return [[.115*w,.5*h],[w/2,.26*h],[w/2,.735*h],[w*.885,.5*h]].map(a=>a.map(Math.round));
+}
+function seaChart(w,h){
+ const map=surface(w,h);useCanvas(map);randomState=451;
+ stripe(0,h,['#113452','#185877','#207595','#195470','#102f51'],w);
+ for(let i=0;i<42;i++){
+   const x=rnd()*w,y=rnd()*h;
+   halo(x,y,24+75*rnd(),pick(['#43f0be38','#092b5736','#308ba452']));
+ }
+ for(let i=0;i<3400;i++){
+   const x=rnd()*w,y=rnd()*h,n=1+13*rnd();
+   const col=pick(['#69ebe022','#051d3a30','#95fffa19','#0a355144']);
+   rect(x,y,n,1,col);if(i%5===0)rect(x-4,y+1,n/2,1,col);
+ }
+ const [, [nx,ny],[sx,sy]]=chartPoints(w,h);
+ for(const right of [false,true]){
+   const d=right?-1:1,x=right?w:0;
+   for(const bottom of [false,true]){
+     const y=bottom?h:0;
+     shore(x+d*13,y,56,25);
+     for(let i=0;i<7;i++)pine(x+d*(i*8+3),y+10-i*2,.6+.6*rnd());
+     if(bottom)pine(x+d*26,y-7,1.15);
+   }
+   const cx=x+d*(w*.038),cy=h/2;
+   shore(cx,cy,w*.068,34);
+   for(let i=0;i<7;i++)pine(cx+d*(4*i-16),cy-17+3*Math.cos(i),.7+.5*rnd());
+   jetty(x+d*(w*.115-19),cy,right);
+   cottage(cx-6,cy-7,right?'#52c4be':'#f79236');cottage(cx+8,cy+3);
+   pine(cx-d*14,cy+13,.8);
+   shore(x+d*.16*w,right?35:h-25,18,8);
+   pine(x+d*.16*w,right?33:h-28,.59);
+ }
+ const wide=w>500;
+ for(const [x,y,d] of [[nx,ny-13,-1],[sx,sy+28,1]]){
+   shore(x,y,wide?49:34,16);
+   for(let j=0;j<5;j++)pine(x+d*(j*5+(wide?15:5)),y-3+j%2*5,.65+j%3*.2);
+   if(wide)cottage(x-28*d,y-3,d<0?'#e06936':'#49afb8');
+ }
+ placeAt(nx,ny-14,()=>{if(wide)ctx.scale(.79,.79);beacon(0,0)});
+ mill(sx-(wide?11:9),sy+28);
+ for(let j=0;j<9;j++){
+   const x=(j%2?.63:.37)*w+20*rnd()-10,y=h*.5+17*Math.cos(j);
+   oval(x,y,6,3,'#83dace');oval(x,y-1,5,3,seaInk);
+   oval(x,y-2,4,2,'#6e6c76');rect(x-3,y-4,4,1,'#fbcd8d');
+ }
+ return map;
+}
+
+const links=[[0,1],[1,3],[0,2],[2,3],[1,2]];
+function channel(nodes,j,f){
+ const [a,b]=links[j].map(i=>nodes[i]);
+ const bend=[-1,-1,1,1,0][j]*Math.sin(Math.PI*f)*16;
+ return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f+bend];
+}
+function waterway(nodes,j,lit,hot,t){
+ const c=lit?honey:hot?coral:j===4?'#8599a4':aqua;
+ const length=j===4?14:24;
+ let prev=channel(nodes,j,0);
+ for(let i=1;i<=length;i++){
+   const next=channel(nodes,j,i/length);
+   line(prev[0]-3,prev[1]-3,next[0]-3,next[1]-3,'#0c3352a5',7);
+   prev=next;
+ }
+ for(let i=0;i<length;i++){
+   const p=(i+t*.72%1)/length;
+   line(...channel(nodes,j,p),...channel(nodes,j,Math.min(1,p+.61/length)),c,2);
+ }
+ const [x,y]=channel(nodes,j,.68);
+ if(j===4){
+   if(lit){line(x-4,y-5,x,y,honey,2);line(x,y,x+4,y-5,honey,2)}
+ }else{
+   line(x-5,y-4,x,y,c,2);line(x-5,y+4,x,y,c,2);
+ }
+}
+
+// The port is a selectable manifest. Positions here are moorings, not routes.
+const hulls=['#e74d39','#d88330','#269cab','#8857b7'];
+const scarlet='#bc3327',brass='#dc8448',milk='#ffedc7',night='#172541';
+const backdrops=new Map();
+function harbour(w,h){
+ const map=surface(w,h);useCanvas(map);randomState=628;
+ const wide=w>500,mid=Math.round(w*.5);
+ stripe(0,74,['#537fb1','#a5bade','#ffbf8a','#ffde8b'],w);
+ halo(mid,40,86,'#ffe688c0');oval(mid,42,24,24,'#ffe593');oval(mid,42,22,22,'#fff4b0');
+ for(let j=0;j<50;j++)rect(w*rnd(),rnd()*58,5+rnd()*48,1,pick(['#ffe59b80','#fff7cc99','#ffa88b77']));
+ for(const [u,y] of [[.01,23],[.28,15],[.4,36],[.62,19],[.81,38],[.95,12]]){
+   const x=u*w;
+   for(let k=0;k<12;k++){
+     const d=rnd()*49-21,r=1+Math.round(6*rnd());
+     oval(x+d,y-r*.5,Math.round(1.7*r),r,ivory);
+   }
+   rect(x-39,y,78,4,'#ffc197');rect(x-22,y+4,62,1,'#fff3bc');
+ }
+ for(const j of [0,1]){
+   let points=[[0,73]];
+   for(let x=0;x<=w+20;x+=10){
+     const z=Math.abs(x-mid)/mid;
+     points.push([x,62+7*j-z*31+7*Math.cos(x/21+j*3)+9*rnd()]);
+   }
+   poly([...points,[w,74]],j?'#626e91':'#8d83a4');
+ }
+ stripe(70,h,['#5aabbd','#3f95ad','#216d91','#154566','#152f4f'],w);
+ for(let i=0;i<1800;i++){
+   const x=rnd()*w,y=72+rnd()*(h-74);
+   rect(x,y,rnd()*14+1,1,pick(['#09294340','#8ff0eb44','#437daa7a','#b5eae845']));
+ }
+ for(let k=0;k<410;k++){
+   const v=rnd(),x=mid+(rnd()-.5)*(32+v*97);
+   rect(x,71+v*(h-73),1+12*rnd(),1,v<.42?'#fff094bb':'#ffaf6180');
+ }
+ for(const right of [0,1]){
+   placeAt(right?w:0,0,()=>{
+     const l=Math.round(w*(right?.34:.32));
+     for(let z=0;z<2;z++)for(let x=0;x<l;x+=7){
+       const y=52+z*8+rnd()*7-16*(l-x)/l;
+       rect(x,y,9,70-y,z?'#555071':'#645673');
+       rect(x+1,y+1,4,3,'#fac170');
+     }
+     for(let x=4;x<l-10;x+=20)placeAt(x,66-rnd()*3,()=>{ctx.scale(.92,.84);cottage(0,0,pick(['#cd4c3a','#f09643','#429693']))});
+     rect(0,64,l+3,10,night);rect(0,65,l+2,3,'#b8583c');
+     rect(0,66,l+2,1,honey);
+     for(let x=2;x<l;x+=13){rect(x,69,8,4,'#966252');rect(x,75,16,1,'#da9163')}
+     for(let x=9;x<l;x+=29){rect(x,61,3,8,night);dot(x,60,ivory,3)}
+     const tower=l-14;
+     if(!right)placeAt(tower,65,()=>{ctx.scale(.91,.91);beacon(0,0)});
+     else placeAt(tower,65,()=>{mill(0,0)});
+     // Two loading cranes flanking the harbour.
+     const p=wide?58:27;
+     rect(p-7,24,14,40,night);rect(p-4,26,8,36,'#b35f40');
+     line(p,23,p+50,31,night,4);line(p,23,p+48,31,honey,2);
+     line(p+1,11,p+48,31,night,1);rect(p-1,11,3,15,night);
+     line(p+45,33,p+45,43,night);rect(p+42,41,7,5,night);rect(p+43,42,5,3,brass);
+     rect(p-9,28,17,12,night);rect(p-7,30,13,4,honey);
+     for(let u=0;u<3;u++)line(p-3,42+u*7,p+3,47+u*7,night);
+     for(let z=0;z<22;z++)pine(rnd()*p,65,.5+.6*rnd());
+     for(let i=0;i<65;i++)rect(rnd()*l,75+Math.pow(rnd(),2)*20,rnd()*10+1,1,pick(['#122e5477','#ef9b6499','#f7d39488']));
+   },!!right);
+ }
+ return map;
+}
+function crateIcon(kind){
+ // Four distinct cargo silhouettes.
+ switch(kind){
+ case 0:
+   rect(3,-39,28,27,night);rect(5,-37,24,22,milk);
+   rect(6,-36,22,2,'#ffffff');rect(6,-18,22,2,'#d89c72');
+   rect(9,-29,16,6,scarlet);rect(14,-34,6,16,scarlet);
+   for(const u of [5,27])rect(u,-37,2,22,brass);
+   break;
+ case 1:
+   for(let k=0;k<3;k++){
+     const x=k===2?12:4+k*16,y=k===2?-32:-21;
+     rect(x-3,y-6,14,13,night);rect(x-2,y-5,12,10,'#b96539');
+     oval(x+7,y,7,7,night);oval(x+7,y,5,5,'#ffbd66');
+     oval(x+7,y,3,3,'#b26039');oval(x+7,y,1,1,honey);
+   }
+   break;
+ case 2:
+   rect(3,-29,33,15,night);rect(5,-27,29,12,'#479bba');
+   rect(6,-26,27,2,'#b4f9ec');rect(6,-19,27,2,'#195584');
+   for(const [x,y] of [[12,-28],[23,-32]]){
+     poly([[x-9,y-11],[x-1,y-5],[x-2,y-14],[x-6,y-11]],night);
+     oval(x+1,y-4,5,9,night);oval(x+1,y-4,4,7,'#6be6d1');
+     rect(x+3,y-6,2,5,ivory);dot(x,y-2,night,2);
+   }
+   rect(4,-26,31,3,'#ffce72');
+   break;
+ case 3:
+   rect(3,-37,33,23,night);rect(5,-35,29,19,ivory);
+   line(5,-35,19,-23,'#a76247',2);line(19,-23,33,-35,'#a76247',2);
+   line(6,-17,13,-27,brass);line(26,-27,33,-17,brass);oval(19,-24,3,3,scarlet);
+   break;
+ }
+}
+function freight(i,x,y,t,scale,selected,pass){
+ const k=i%4,c=hulls[k];
+ placeAt(x,y,()=>{
+   ctx.scale(scale,scale);
+   if(selected){halo(0,-8,57,'#ffdf7a99');oval(0,2,52,7,honey);oval(0,2,49,5,'#296382')}
+   oval(0,2,44,4,'#112844');
+   rect(-37,-45,11,24,night);rect(-35,-43,7,18,c);rect(-35,-38,7,4,ivory);
+   rect(-39,-47,15,5,night);rect(-37,-46,11,2,c);
+   for(let k=0;k<3;k++){
+     const phase=(t*.55+k/3+i*.17)%1;
+     oval(-31-14*phase,-49-12*phase,2+Math.floor(5*phase),2+Math.floor(3*phase),'#fff9dd83');
+   }
+   rect(-20,-54,2,18,night);
+   poly([[-20,-55],[-4,-52],[-20,-46]],night);
+   poly([[-18,-54],[-6,-52],[-18,-48]],c);
+   rect(-33,-35,33,22,night);rect(-31,-33,29,19,milk);
+   rect(-35,-37,37,5,night);rect(-33,-36,34,2,c);
+   for(let u=-29;u<-6;u+=9){rect(u,-30,7,8,night);rect(u+1,-29,5,5,'#6ed0d2');rect(u+1,-29,5,2,ivory)}
+   rect(-30,-20,27,3,brass);
+   crateIcon(k);
+   line(-44,-21,-44,-14,night,2);line(42,-22,42,-16,night,2);
+   poly([[-49,-18],[-20,-15],[26,-15],[50,-21],[37,1],[-38,1]],night);
+   poly([[-45,-15],[-23,-12],[29,-12],[46,-17],[35,-3],[-37,-3]],c);
+   rect(-39,-12,77,2,ivory);
+   for(let j=-3;j<=3;j++){dot(j*10,-9,night,5);dot(j*10+1,-8,honey,3)}
+   if(pass){
+     oval(39,-26,10,10,night);oval(39,-26,8,8,pass===1?aqua:honey);
+     if(pass===1){rect(34,-27,10,3,night);rect(38,-31,3,10,night)}
+     else gem(39,-26,ivory);
+   }
+   for(let j=0;j<5;j++)rect(-51+j*22+4*Math.sin(j+i+t*2),3+j%3*2,7+j%2*6,1,'#a5e9e3');
+ },false);
+}
+function berth(w,h,i){
+ return [(i%4+.5)*w/4,h*(i<4?.50:.83)-(w<=500?10:0)];
+}
+function port(canvas,chosen,pass,t){
+ const {width:w,height:h}=canvas;
+ if(!backdrops.has(w))backdrops.set(w,harbour(w,h));
+ useCanvas(canvas);ctx.drawImage(backdrops.get(w),0,0);
+ const wide=w>500;
+ halo(Math.round(w*.32)-14,28,19+5*Math.cos(1.5*t),'#ffdb6da3');
+ rotor(w-Math.round(w*.34)+14,41,t*.75);
+ randomState=64;
+ for(let j=0;j<150;j++){
+   const x=rnd()*w,y=79+rnd()*(h-80);
+   rect(x+3*Math.sin(t+j),y,2+4*(1+Math.sin(1.8*t+j)),1,pick(['#64cddc83','#ffec99b3','#d6ffff87']));
+ }
+ for(let i=0;i<7;i++){
+   const x=w*(i<4?.39:.6)+11*(i%4)+6*Math.sin(t*.7+i),y=20+7*Math.cos(i*6.8);
+   const d=Math.sin(i+3*t)*3;line(x-4,y-d,x,y,night);line(x,y,x+4,y-d,night);
+ }
+ for(const i of ships){
+   const [x,y]=berth(w,h,i);
+   freight(i,x,y+Math.sin(i+t*1.8),t,wide?1:.82,chosen===i,pass[i]);
+ }
+}
+
+const $=id=>document.getElementById(id);
+const button=(id,s,cls='')=>`<button id="${id}" class="${cls}">${s}</button>`;
+const link=(id,s)=>button(id,s,'link');
+const primary=(id,s)=>button(id,s,'primary');
+function table(head,rows,mark=-1){
+ return '<table><thead><tr>'+head.split(' ').map(s=>`<th>${s}</th>`).join('')+'</tr></thead><tbody>'+
+   rows.map((r,i)=>`<tr class="${i===mark?'mark':''}">${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')+'</tbody></table>';
+}
+function show(title,html){
+ $('title').textContent=title;$('sheet').innerHTML=html;
+ if(!$('modal').open)$('modal').showModal();
+ if($('backLab'))bind('backLab',lab);
+ $('modal').scrollTop=0;
+}
+function hide(){$('modal').close()}
+
+const key='dual-bay-priority-v1';
+const pairPass=(k,i=0,j=4)=>ships.map(a=>a===i||a===j?k:0);
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const signed=n=>n>0?'+'+n:String(n);
+const timing=l=>l?'晚 '+l+' 分':'准时';
+const label=i=>`${i+1} 号 · ${names[i]}`;
+const labels=p=>ships.filter(i=>p.pass[i]).map(i=>(i+1)+' 号'+permits[p.pass[i]]).join('、')||'全员无证';
+const objectives=[
+ ['急药到港','两艘药船都准时，免单金额为零，垫款不超过 15 贝。',r=>r.med===2&&!r.waived&&r.loan<=15],
+ ['药价微薄','维持 14 贝收费，让两艘药船都准时。',(r,p)=>p.fee===14&&r.med===2],
+ ['逆流救援','至少一艘药船准时，全队总用时不超过 212 船分钟。',r=>r.med>=1&&r.total<=212],
+ ['鲜鱼抢市','不用免单证，最长延误不超过 3 分钟。',(r,p)=>!p.pass.includes(2)&&r.worst<=3]
+];
+let s=manifest(),p=policy(),chosen=0,done=tides.map(()=>false),trial=false;
+let current,bench=null,frameTime=0;
+try{
+ const g=JSON.parse(localStorage.getItem(key));
+ if(g&&validSpec(g.s)&&validPolicy(g.p)&&valid(g.chosen,0,7)&&typeof g.trial==='boolean'&&
+   (!g.trial||same(g.s,manifest(g.s.id)))&&Array.isArray(g.done)&&g.done.length===tides.length&&g.done.every(v=>typeof v==='boolean')){
+   ({s,p,chosen,done,trial}=g);
+ }
+}catch{}
+function save(){
+ try{
+   localStorage.setItem(key,JSON.stringify({s,p,chosen,done,trial}));
+   $('save').textContent='已存本机';
+ }catch{$('save').textContent='仅本页'}
+}
+function compareAll(){
+ if(!bench)bench={rule:outline(policies(s)),free:outline(dispatch(s))};
+ return bench;
+}
+function bind(id,fn){$(id).onclick=fn}
+function newSpec(spec,challenge=false){
+ s=spec;chosen=0;trial=challenge;bench=null;apply(policy());
+}
+function apply(next){
+ p=next;hide();refresh();
+}
+function setFee(price){
+ p=policy(Math.min(16,Math.max(0,price)),p.pass);
+ refresh();
+}
+function reason(i,r){
+ const l=r.ledger[i],o=option(s,p,current.end,i,2);
+ if(l.short)return `<b class="neg">差 ${o.gap} 贝。</b>若能垫付，穿湾省 ${l.minutes-o.minutes} 分钟，扣掉通行费仍划算 ${o.gain} 贝。`;
+ if(l.route===2)return `穿湾应付 ${l.price} 贝。`+(l.advance?`港口先垫 ${l.advance} 贝，抵港后归还。`:l.waive?`免去 ${l.waive} 贝，无需归还。`:'船长可以自行支付。');
+ return `单独改走穿湾，${o.gain<0?'总成本反而多 '+(-o.gain)+' 贝':'成本相同，船长留在原路'}。`+(o.can?'':'即使能借到钱也不会改道。');
+}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function draw(t=0){
+ const a=$('art'),wide=innerWidth>620,w=wide?800:432;
+ if(a.width!==w){a.width=w;a.height=wide?270:319}
+ port(a,chosen,p.pass,t);
+}
+function animate(ms){
+ if(reduced.matches)return;
+ if(ms-frameTime>=50&&!document.hidden&&!$('modal').open){draw(ms/1000);frameTime=ms}
+ requestAnimationFrame(animate);
+}
+function motion(){
+ if(reduced.matches)draw();else requestAnimationFrame(animate);
+}
+reduced.onchange=motion;
+window.addEventListener('resize',()=>draw());
+function mount(){
+ useCanvas($('seal'));oval(28,28,26,26,night);oval(28,28,24,24,honey);
+ oval(28,28,20,20,'#bc5936');oval(28,28,17,17,'#ffebae');placeAt(28,28,()=>{ctx.scale(3,3);gem(0,0,scarlet)});
+ $('pins').innerHTML=ships.map(i=>`<button id="ship${i}" class="pin" style="left:${(i%4+.5)*25}%;top:${i<4?57:90}%"></button>`).join('');
+ for(const i of ships)bind('ship'+i,()=>{chosen=i;refresh()});
+ $('reports').innerHTML=`<div class="spread"><h2 id="shipName"></h2>${link('inspect','单船验算')}</div>
+ <div class="tiles" id="details"></div><p id="reason"></p>
+ <div class="actions">${permits.map((v,i)=>button('pass'+i,v)).join('')}</div>`;
+ permits.forEach((_,k)=>bind('pass'+k,()=>{
+   const pass=p.pass.slice();pass[chosen]=k;
+   if(countPass(pass)<=2)apply(policy(p.fee,pass));
+ }));
+ $('desk').innerHTML=`<div class="spread"><h2>穿湾费　<span id="price"></span></h2>${link('ledger','逐船账本')}</div>
+ <div id="dial">${button('less','−')}<input id="fee" type="range" min="0" max="16" aria-label="穿湾费">${button('more','＋')}</div>
+ <div class="spread"><span id="slots"></span>${link('fixed','同价对照')}</div>
+ <div class="actions">${button('none','全员无证')}${button('loans','药船垫付')}${button('waivers','药船免单')}</div>
+ <div id="target" hidden></div>`;
+ bind('less',()=>setFee(p.fee-1));bind('more',()=>setFee(p.fee+1));
+ $('fee').oninput=e=>setFee(+e.target.value);
+ ['none','loans','waivers'].forEach((id,k)=>bind(id,()=>apply(policy(p.fee,pairPass(k)))));
+}
+function refresh(){
+ current=run(s,p);
+ const {stats:r}=current,n=countPass(p.pass),i=chosen,l=r.ledger[i],b=s.boats[i];
+ $('clock').innerHTML=`<span>${tides[s.id]}${same(s,manifest(s.id))?'':' · 自定'}</span><span>通行证 <b>${n} / 2</b></span>`;
+ $('metrics').innerHTML=`<span>总用时<b>${r.total} 船分钟</b></span><span>全队准时<b>${r.on} / 8</b></span>
+   <span>药船准时<b class="${r.med===2?'good':'bad'}">${r.med} / 2</b></span><span>最长延误<b>${r.worst} 分</b></span>`;
+ for(const a of ships){
+   const {late}=r.ledger[a],el=$('ship'+a);
+   el.innerHTML=`${a+1} ${names[a]}<small class="${late?'late':''}">${timing(late)}</small>`;
+   el.title=`${cargo[a%4]} · ${permits[p.pass[a]]} · ${routes[r.ledger[a].route]}`;
+   el.setAttribute('aria-pressed',a===i);el.setAttribute('aria-label',el.title+' '+label(a)+' '+timing(late));
+ }
+ $('shipName').innerHTML=`${label(i)} <span class="tag">${cargo[i%4]}</span>`;
+ $('details').innerHTML=`<div>随身现金<b>${b.cash} 贝</b></div><div>每分钟价值<b>${b.value} 贝</b></div><div>${routes[l.route]}用时 / 时限<b>${l.minutes} / ${b.due} 分</b></div>`;
+ const full=n===2&&!p.pass[i];
+ $('reason').innerHTML=reason(i,r)+(full?' <small>两证已发，先收回一张。</small>':'');
+ permits.forEach((_,k)=>{
+   const el=$('pass'+k);
+   el.disabled=!!(full&&k);el.classList.toggle('chosen',p.pass[i]===k);el.setAttribute('aria-pressed',p.pass[i]===k);
+ });
+ $('fee').value=p.fee;$('price').textContent=p.fee+' 贝';
+ $('less').disabled=!p.fee;$('more').disabled=p.fee===16;
+ $('slots').innerHTML=`<b>${labels(p)}</b> <small class="hint">垫 ${r.loan} · 免 ${r.waived} 贝</small>`;
+ $('target').hidden=!trial;
+ if(trial){
+   const [title,goal,check]=objectives[s.id],ok=check(r,p);
+   if(ok)done[s.id]=true;
+   $('target').innerHTML=`<b class="${ok?'pos':'neg'}">${ok?'已达成':'挑战'} · ${title}</b>　${goal} ${link('exitTrial','退出挑战')}`;
+   bind('exitTrial',()=>{trial=false;refresh()});
+ }
+ draw(frameTime/1000);save();
+}
+
+function inspectShip(){
+ const i=chosen,b=s.boats[i],l=current.stats.ledger[i];
+ show(label(i)+' · '+cargo[i%4],`<p>其他七艘维持最终航线。让${names[i]}独自换路，再算一次两道海峡的拥堵。</p>`+
+ table('航线 分钟 应付 总成本 可行性',routes.map((v,j)=>{
+   const o=option(s,p,current.end,i,j);
+   return [v,o.minutes,o.price,privateCost(s,p,i,j,o.minutes),!o.can?'差 '+o.gap+' 贝':o.gap?'垫 '+o.gap+' 贝':j===l.route?'已选':'可走'];
+ }),l.route)+`<p class="inset">${reason(i,current.stats)}</p>
+ <p>船长用 ${b.value} 贝折算一分钟。当前成本为 ${l.minutes} × ${b.value} ＋ ${l.price} ＝ ${l.cost} 贝。现金 ${b.cash} 贝只用于付通行费。垫付要还，仍按原价算。</p>
+ <p class="hint">时限 ${b.due} 分钟由港口考核。船长只在能严格降低成本时改道。表中缺钱的备选路线也列出了假设可走时的成本。</p>`);
+}
+function ledger(){
+ const r=current.stats,base=run(s,policy(p.fee)).stats;
+ show('逐船账本 · '+p.fee+' 贝',`<div class="inset">${labels(p)}。实收 ${r.paid} 贝，含到港归还的 ${r.loan} 贝。按标价免去 ${r.waived} 贝。${r.blocked} 艘想穿湾却付不起。</div>`+
+ table('货船 路线 用时/限 变化 迟到 应付 垫/免',r.ledger.map((l,i)=>{
+   const diff=l.minutes-base.ledger[i].minutes;
+   return [link('select'+i,(i+1)+' '+cargo[i%4]),routes[l.route],l.minutes+'/'+s.boats[i].due,
+     `<b class="${diff>0?'neg':diff<0?'pos':''}">${signed(diff)}</b>`,l.late||'—',l.price,l.advance+'/'+l.waive];
+ }),chosen)+`<p class="hint">变化为相对同价、全员无证时的用时增减，单位为分钟。点货船可回港选中。免去的标价与港口实际少收的钱可能不同。</p>
+ <div class="actions">${button('toFixed','同价对照')}${button('toLog','看改道过程')}</div>`);
+ for(const i of ships)bind('select'+i,()=>{chosen=i;hide();refresh()});
+ bind('toFixed',fixed);bind('toLog',()=>logBook(0));
+}
+function fixedRows(){
+ return [p,policy(p.fee),policy(p.fee,pairPass(1,0,0)),policy(p.fee,pairPass(1)),policy(p.fee,pairPass(2))].map(v=>run(s,v));
+}
+const fixedTitles=['当前方案','全员无证','仅 1 号垫付','药船垫付','药船免单'];
+function fixed(){
+ const rows=fixedRows();
+ show('同价对照 · 每艘 '+p.fee+' 贝',`<p>固定穿湾费与出发位置，只换两张证。点方案直接采用。</p>`+
+ table('方案 总用时 准时 药船 最迟 垫/免',rows.map(({stats:r},i)=>[
+   i?link('alt'+i,fixedTitles[i]):fixedTitles[i],r.total,r.on,r.med,r.worst,r.loan+'/'+r.waived]),0)+
+ `<h3>谁晚到，晚了几分钟？</h3>`+
+ table('船名 当前 无证 只垫1 垫两药 免两药',ships.map(i=>[(i+1)+' '+names[i],...rows.map(({stats:r})=>{
+   const l=r.ledger[i].late;
+   return l?`<b class="neg">${l}</b>`:'—';
+ })]),chosen)+`<p class="hint">横线代表准时。总用时按船分钟合计，最迟为单船最长延误。垫付与免单均按实际穿湾结算。</p>`);
+ for(let j=1;j<rows.length;j++)bind('alt'+j,()=>apply(rows[j].p));
+}
+function paintChart(state){
+ const w=720,h=242,nodes=chartPoints(w,h);
+ if(!charts.has(w))charts.set(w,seaChart(w,h));
+ useCanvas($('map'));ctx.drawImage(charts.get(w),0,0);
+ for(const j of range(5))waterway(nodes,j,j===4,false,.7);
+ function tag(x,y,str,c=milk){
+   ctx.font='bold 23px system-ui';ctx.textAlign='center';
+   const width=Math.ceil(ctx.measureText(str).width)+20;
+   rect(x-width/2,y-18,width,35,'#0d203CE8');ctx.fillStyle=c;ctx.fillText(str,x,y+8);
+ }
+ tag(62,124,'西港');tag(658,124,'东港');
+ tag(208,57,`西峡 ${2*state.x} 分`,aqua);tag(512,57,'18 分');
+ tag(208,184,'18 分');tag(512,184,`东峡 ${2*state.y} 分`,aqua);
+ tag(360,119,`↓ ${s.h} 分`,honey);
+}
+function logBook(k){
+ const state=current.trace[k],m=state.move,n=current.trace.length-1;
+ const detail=m?`${label(m.ship)} 从${routes[m.from]}改走${routes[m.to]}，自己省 ${m.gain} 贝，全队用时变化 ${signed(m.change)} 船分钟。`:'出发前，前四艘走北湾，后四艘走南湾。';
+ show('航志 · 第 '+k+' / '+n+' 步',`<canvas width="720" height="242" id="map" aria-label="北湾和南湾之间有单向捷径"></canvas>
+ <p class="inset">${detail}${k===n?' 已稳定，无船能独自改道获益。':''}</p>
+ <div class="spread">${button('prev','上一步')}<b>${state.total} 船分钟</b>${button('next','下一步')}</div>`+
+ table('路线 船号 当前用时',routes.map((v,j)=>[v,ships.filter(i=>state.plan[i]===j).map(i=>i+1).join('、')||'空',state.times[j]+' 分']))+
+ `<p>西峡 ${state.x} 艘，东峡 ${state.y} 艘，各按每艘 2 分钟计。穿湾要经西峡、捷径和东峡。仅在穿湾收取 ${p.fee} 贝。</p>
+ <p class="hint">每一步是出航前的一次改计划。表中是当前流量下的用时，新船加入后需重算。${link('explain','查看规则')}</p>`);
+ paintChart(state);$('prev').disabled=!k;$('next').disabled=k===n;
+ bind('prev',()=>logBook(k-1));bind('next',()=>logBook(k+1));bind('explain',guide);
+}
+function lab(){
+ const {rule,free}=compareAll();
+ show('换一个目标，通行证给谁？',`<p>在这张航单上，比较 17 档收费 × 129 种发证方式。点目标采用对应方案。</p>`+
+ table('目标 费与证 总用时 准时 药船 最迟',rule.best.map((r,i)=>[
+   link('goal'+i,goals[i]),`${r.p.fee} 贝<br><small class="tiny">${labels(r.p).replace('、','<br>')}</small>`,r.total,r.on,r.med,r.worst
+ ]))+
+ `<p class="hint">每个目标只列一种最优方案。总用时按船分钟合计，准时和药船均为准时船数，最迟为最长延误分钟数。${link('ties','同分规则')}</p>
+ <h3>要求药船准时，会失去什么？</h3>
+ <p>左数为调价发证的极限，右数为直接指定航线的极限。各列独立取最优，可能来自不同方案。</p>`+
+ table('药船准时 最少用时 最多准时 最长延误下限',range(3).map(k=>{
+   const a=rule.levels[k],b=free.levels[k];
+   return [link('limit'+k,k?'至少 '+k+' 艘':'不限'),...['total','on','worst'].map(v=>[a,b].map(z=>z?z[v]:'—').join(' / '))];
+ }))+`<p class="hint">横线代表无解。点第一列，查看最多能让哪些船准时。直接指定仅比较 6,561 种分配，不要求船长愿意遵守。</p>`);
+ goals.forEach((g,j)=>bind('goal'+j,()=>apply(rule.best[j].p)));
+ for(let k=0;k<=2;k++)bind('limit'+k,()=>witness(k));
+ bind('ties',()=>show('同分规则',`<p>从左到右依次比较，准时船数越多越好，用时和延误越少越好。</p>
+ <p>全队最快　总用时 → 药船准时 → 全队准时 → 最长延误 → 累计延误。</p>
+ <p>药船优先　药船准时 → 总用时 → 全队准时 → 最长延误 → 累计延误。</p>
+ <p>准时最多　全队准时 → 药船准时 → 总用时 → 最长延误 → 累计延误。</p>
+ <p>压低最长延误　最长延误 → 累计延误 → 药船准时 → 全队准时 → 总用时。</p>
+ <p>仍相同则依次选发证少、免单少、垫款少、费率低的方案，最后取枚举中先遇到的。</p>${button('backLab','回到对照')}`));
+}
+
+function witnesses(k){
+ const ok=r=>r.med>=k;
+ const a=policies(s).filter(ok),b=dispatch(s).filter(ok);
+ const best=a.length?pickBest(a,2):null;
+ const rule=best?run(s,best.p):null;
+ const free=b.length?pickBest(b,2):null;
+ return {rule,free};
+}
+function incentive(pricing,state){
+ const denied=ships.filter(i=>!allowed(s,pricing,i,state.plan[i]));
+ if(denied.length)return `<p>若按左列规则收费，右列的 ${denied.map(i=>i+1).join('、')} 号船付不起穿湾费。</p>`;
+ const m=nextMove(s,pricing,state);
+ if(!m)return '<p>按左列规则收费时，右列也没有船愿意单独改道。起始分配会影响最终结果。</p>';
+ const late=ships.filter(i=>state.times[state.plan[i]]<=s.boats[i].due&&m.next.times[m.next.plan[i]]>s.boats[i].due);
+ return `<p>若按左列规则收费，允许右列船长改道，${label(m.ship)} 会先改走${routes[m.to]}，自己省 ${m.gain} 贝。${late.length?'原本准时的 '+late.map(i=>i+1).join('、')+' 号船随即晚到。':''}</p>`;
+}
+function witness(k){
+ const {rule,free}=witnesses(k);
+ const head=rule?`调价发证可达 ${rule.stats.on} 艘准时，收费 ${rule.p.fee} 贝，${labels(rule.p)}。`:'没有符合要求的收费发证方案。';
+ const line=free?`直接指定航线可达 ${free.on} 艘准时。`:'即使直接指定航线，也达不到这个要求。';
+ const plan=free&&flow(s,free.plan);
+ const arrival=(st,i)=>{
+   if(!st)return '—';
+   const j=st.plan[i],m=st.times[j];
+   return `<b class="${m<=s.boats[i].due?'pos':'neg'}">${routes[j]} ${m} 分</b>`;
+ };
+ show('药船准时至少 '+k+' 艘',`<p class="inset">${head}${line}</p>`+
+ (free?table('船名 时限 调价发证 直接指定',ships.map(i=>[names[i],s.boats[i].due,arrival(rule?.end,i),arrival(plan,i)]))+
+ `<p>总用时分别为 ${rule?rule.stats.total:'—'} / ${free.total} 船分钟。绿色表示准时，红色表示晚到。同分方案可能换人。</p>${rule?incentive(rule.p,plan):''}`:'')+
+ `<div class="actions">${button('backLab','回到对照')}${rule?button('useRule','采用收费方案'):''}</div>`);
+ if(rule)bind('useRule',()=>apply(rule.p));
+}
+
+function settings(challenges){
+ const hints=['药船赶早市，船长身上只有两三枚贝。','药船每分钟只值 1 贝，交付时限不变。','捷径逆流，航程从 1 分钟延长到 3 分钟。','鲜鱼的交货时限提前，鱼船手头也紧了。'];
+ show(challenges?'港务挑战 · '+done.filter(Boolean).length+' / 4':'换一张航单',
+ `<p>选择后恢复该航单的初始数据，收费 14 贝，收回两证。${challenges?'达标会自动点亮。':'自定货单会被替换。'}</p>`+
+ tides.map((t,i)=>`<div class="inset"><div class="spread"><b>${challenges?(done[i]?'✓ ':'')+objectives[i][0]:t}</b>${button('start'+i,challenges?'挑战':'启用')}</div>
+ <p>${challenges?objectives[i][1]:hints[i]}</p></div>`).join(''));
+ tides.forEach((_,i)=>bind('start'+i,()=>newSpec(manifest(i),challenges)));
+}
+function editor(){
+ const b=s.boats[chosen],rows=[['cash','现金',0,16,b.cash,'贝'],['value','每分钟价值',1,4,b.value,'贝'],['due','时限',16,36,b.due,'分'],['h','捷径用时',0,5,s.h,'分']];
+ show(label(chosen)+' · 改货单',`<p>前三项只改这艘船，捷径用时影响全队。应用后保留收费和通行证，退出挑战。</p>`+
+ rows.map(([id,title,min,max,v,unit])=>`<label><span>${title}</span><input type="range" id="${id}" min="${min}" max="${max}" value="${v}"><em><b id="${id}Out">${v}</b> ${unit}</em></label>`).join('')+
+ `<p class="hint">试试只把时限提前。查看准时船数和改道记录，哪些会变？</p>
+ <div class="actions">${primary('update','应用修改')}${button('restore','恢复整张航单')}</div>`);
+ for(const [id] of rows)$(id).oninput=e=>$(id+'Out').textContent=e.target.value;
+ bind('restore',()=>newSpec(manifest(s.id)));
+ bind('update',()=>{
+   s.boats[chosen]={cash:+$('cash').value,value:+$('value').value,due:+$('due').value};
+   s.h=+$('h').value;bench=null;trial=false;apply(p);
+ });
+}
+function guide(){
+ show('玩法 · 谁先过湾？',`<h3>先点一艘船，给它发证</h3>
+ <p>每艘船上方的货物分别是急药、木材、鲜鱼或邮件。点 1 号，选「垫付」，看 5 号会晚多久。再替 5 号垫付，看看哪几艘开始晚到。</p>
+ <p>最多同时发两张证。垫付补齐现金缺口，到港要还。免单免去整笔通行费。选「无证」收回单张证。右侧或下方的三个快捷方案会直接替换全部证件。船长不穿湾就不结算。</p>
+ <h3>船长看成本，港口看时限</h3>
+ <p>船长比较用时乘每分钟价值，再加应付通行费。现金不够且无证就不能穿湾。港口另外统计是否按时交货，恰好赶上也算准时。总用时为八艘船各自航行分钟数的和。</p>
+ <p>每次改规则都从北湾四艘、南湾四艘重新出发。每次只让省钱最多的一艘改计划，同分选小船号，再依北湾、南湾、穿湾排序。无人能独自省钱时停下。点「航志」逐步查看两道海峡的拥堵。</p>
+ <p>点「对照」比较目标，或用「改货单」试新条件。进度只保存在本机，浏览器禁用保存时仅本页可用。导出的数据可用于复核。</p>
+ <div class="actions">${button('howLog','看航线')}${button('howFixed','对比两种证')}</div>`);
+ bind('howLog',()=>logBook(0));bind('howFixed',fixed);
+}
+function download(blob,file){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file;
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+function exportData(){
+ const data={version:1,manifest:s,names,cargo:ships.map(i=>cargo[i%4]),routes,permits,
+   units:{time:'分钟',money:'贝',total:'船分钟',phi:'1/12 分钟',ship:'数组下标从 0 开始'},
+   current,fixed:fixedRows().map(({p,stats},i)=>({title:fixedTitles[i],p,stats})),limits:compareAll()};
+ download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'priority.json');
+}
+function poster(){
+ const card=surface(1080,1100),art=surface(800,270),deep='#102d43',gold='#ffda7e';
+ port(art,-1,p.pass,0);useCanvas(card);
+ function write(x,y,str,size,color=deep,align='left'){
+   ctx.textAlign=align;ctx.fillStyle=color;ctx.font='bold '+size+'px system-ui';ctx.fillText(str,x,y);
+ }
+ rect(0,0,1080,1100,deep);rect(24,24,1032,1052,gold);rect(28,28,1024,1044,'#fff0c9');
+ write(64,105,'双湾通行证',56);write(1010,98,tides[s.id]+(same(s,manifest(s.id))?'':' · 自定')+'　穿湾费 '+p.fee+' 贝',30,deep,'right');
+ ctx.imageSmoothingEnabled=false;ctx.drawImage(art,40,142,1000,338);
+ write(68,540,'同价对照',35);write(1009,539,'当前方案　'+labels(p),27,'#9b3526','right');
+ const columns=[82,385,548,690,830,963];
+ function row(y,fields,c){
+   fields.forEach((v,j)=>write(columns[j],y,v,28,c,j?'center':'left'));
+ }
+ rect(54,570,972,63,deep);
+ row(612,['方案','总用时','准时','药船准时','最长延误','垫 / 免'],milk);
+ fixedRows().forEach(({stats:r},i)=>{
+   if(i%2===0)rect(54,634+64*i,972,62,i?'#f6dcaa':'#a6e3cb');
+   row(677+i*64,[fixedTitles[i],r.total,r.on+'/8',r.med+'/2',r.worst+' 分',r.loan+'/'+r.waived],i?deep:'#095047');
+ });
+ write(69,1006,'总用时按船分钟合计。垫款到港归还，免单按实际穿湾的标价计算。',25);
+ write(69,1047,'INSTANT CREATIVE LAB     /     29     ·     双湾实验',21,'#795247');
+ card.toBlob(blob=>download(blob,'priority.png'));
+}
+mount();
+for(const [id,fn] of Object.entries({close:hide,inspect:inspectShip,ledger,fixed,lab,help:guide,
+   history:()=>logBook(0),exam:()=>settings(true),settings:()=>settings(false),edit:editor,json:exportData,poster}))bind(id,fn);
+refresh();motion();document.body.dataset.ready='yes';
+
+</script>
+</body>
+</html>
