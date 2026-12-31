@@ -9,11 +9,13 @@
 
 ## 海岸作品集
 
-[下载仓库](https://github.com/Resker666/instant-creative-lab/archive/refs/heads/main.zip) 并解压，双击 [index.html](index.html) 可离线体验二十五轮作品。第二十五轮《回声电报局》里，七座岛说往西，两座岛说往东。你愿意花一枚白贝，查查这七封电报有几个来源吗？下载 [relay.html](studies/25-relay/relay.html) 可用新版浏览器单独打开。
+[下载仓库](https://github.com/Resker666/instant-creative-lab/archive/refs/heads/main.zip) 并解压，双击 [index.html](index.html) 可离线体验二十六轮作品。第二十六轮《逐潮预报台》里，东闸原本快 8 分钟。把消息告诉全港，会有几艘船改道？下载 [forecast.html](studies/26-forecast/forecast.html) 可用新版浏览器单独打开。
 
-[第一轮 · 五项基线](REVIEW.md)　[第二轮 · 三秒潮汐](studies/02-tide/README.md)　[第三轮 · 雾港引航](studies/03-fog-port/README.md)　[第四轮 · 归航灯塔](studies/04-beacon/README.md)　[第五轮 · 海风来信](studies/05-red-scarf/README.md)　[第六轮 · 雾中回信](studies/06-reply/README.md)　[第七轮 · 候潮岛](studies/07-watch/README.md)　[第八轮 · 群岛夜邮](studies/08-passage/README.md)　[第九轮 · 潮汐商会](studies/09-trade/README.md)　[第十轮 · 灯下之约](studies/10-pact/README.md)　[第十一轮 · 群岛回声](studies/11-echo/README.md)　[第十二轮 · 群岛春秋](studies/12-seasons/README.md)　[第十三轮 · 潮汐学堂](studies/13-academy/README.md)　[第十四轮 · 灯塔传书](studies/14-legacy/README.md)　[第十五轮 · 海风工坊](studies/15-works/README.md)　[第十六轮 · 潮纹译馆](studies/16-glyph/README.md)　[第十七轮 · 白贝集市](studies/17-market/README.md)　[第十八轮 · 白帆钱庄](studies/18-bank/README.md)　[第十九轮 · 四岛清算所](studies/19-links/README.md)　[第二十轮 · 群岛互保社](studies/20-mutual/README.md)　[第二十一轮 · 四岛续保夜](studies/21-renew/README.md)　[第二十二轮 · 雾港旧船行](studies/22-hulls/README.md)　[第二十三轮 · 深蓝拍卖行](studies/23-wreck/README.md)　[第二十四轮 · 双灯海峡](studies/24-strait/README.md)　[第二十五轮 · 回声电报局](studies/25-relay/README.md)
+[第一轮 · 五项基线](REVIEW.md)　[第二轮 · 三秒潮汐](studies/02-tide/README.md)　[第三轮 · 雾港引航](studies/03-fog-port/README.md)　[第四轮 · 归航灯塔](studies/04-beacon/README.md)　[第五轮 · 海风来信](studies/05-red-scarf/README.md)　[第六轮 · 雾中回信](studies/06-reply/README.md)　[第七轮 · 候潮岛](studies/07-watch/README.md)　[第八轮 · 群岛夜邮](studies/08-passage/README.md)　[第九轮 · 潮汐商会](studies/09-trade/README.md)　[第十轮 · 灯下之约](studies/10-pact/README.md)　[第十一轮 · 群岛回声](studies/11-echo/README.md)　[第十二轮 · 群岛春秋](studies/12-seasons/README.md)　[第十三轮 · 潮汐学堂](studies/13-academy/README.md)　[第十四轮 · 灯塔传书](studies/14-legacy/README.md)　[第十五轮 · 海风工坊](studies/15-works/README.md)　[第十六轮 · 潮纹译馆](studies/16-glyph/README.md)　[第十七轮 · 白贝集市](studies/17-market/README.md)　[第十八轮 · 白帆钱庄](studies/18-bank/README.md)　[第十九轮 · 四岛清算所](studies/19-links/README.md)　[第二十轮 · 群岛互保社](studies/20-mutual/README.md)　[第二十一轮 · 四岛续保夜](studies/21-renew/README.md)　[第二十二轮 · 雾港旧船行](studies/22-hulls/README.md)　[第二十三轮 · 深蓝拍卖行](studies/23-wreck/README.md)　[第二十四轮 · 双灯海峡](studies/24-strait/README.md)　[第二十五轮 · 回声电报局](studies/25-relay/README.md)　[第二十六轮 · 逐潮预报台](studies/26-forecast/README.md)
 
-[![回声电报局，九座岛同时发来了航道报告](studies/25-relay/poster.png)](studies/25-relay/README.md)
+[![逐潮预报台，两座船闸前停着十二艘船](studies/26-forecast/poster.png)](studies/26-forecast/README.md)
+
+[第二十六轮玩法与预报反馈实验](studies/26-forecast/README.md) · [六潮结算海报](studies/26-forecast/card.png) · [预报与分流对照数据](studies/26-forecast/checks.json) · [第二十六轮独立试验单](studies/26-forecast/TRIAL.md)
 
 [第二十五轮玩法与信息同源实验](studies/25-relay/README.md) · [六航收支海报](studies/25-relay/card.png) · [查证与选航对照数据](studies/25-relay/checks.json) · [第二十五轮独立试验单](studies/25-relay/TRIAL.md)
 

@@ -1,0 +1,452 @@
+{
+  "conditionsPerRate": 5103,
+  "targetsChecked": 331695,
+  "gridResults": [
+    {
+      "rate": 0,
+      "size": 5103,
+      "publicGain": 0,
+      "publicReversal": 0,
+      "publicSlower": 0,
+      "publicFaster": 0,
+      "publicReversalAndFaster": 0,
+      "publicPositiveExpectationCases": 0,
+      "guidedGain": 0,
+      "forcedGain": 26.891632373113854
+    },
+    {
+      "rate": 25,
+      "size": 5103,
+      "publicGain": 14.27366255144033,
+      "publicReversal": 0.3705998681793721,
+      "publicSlower": 0.1891179728596766,
+      "publicFaster": 0.6187673214017796,
+      "publicReversalAndFaster": 0.17104545322652193,
+      "publicPositiveExpectationCases": 3340,
+      "guidedGain": 17.35528120713306,
+      "forcedGain": 26.891632373113854
+    },
+    {
+      "rate": 50,
+      "size": 5103,
+      "publicGain": 4.857926709778561,
+      "publicReversal": 0.7170904369978444,
+      "publicSlower": 0.4055641289437586,
+      "publicFaster": 0.5117975945522242,
+      "publicReversalAndFaster": 0.2850199943660592,
+      "publicPositiveExpectationCases": 2312,
+      "guidedGain": 22.862433862433864,
+      "forcedGain": 26.891632373113854
+    },
+    {
+      "rate": 75,
+      "size": 5103,
+      "publicGain": -28.247207524985303,
+      "publicReversal": 0.9132721916077629,
+      "publicSlower": 0.6248157014572081,
+      "publicFaster": 0.3069394855622612,
+      "publicReversalAndFaster": 0.26014301764271247,
+      "publicPositiveExpectationCases": 1390,
+      "guidedGain": 24.962081128747794,
+      "forcedGain": 26.891632373113854
+    },
+    {
+      "rate": 100,
+      "size": 5103,
+      "publicGain": -85.04174015285126,
+      "publicReversal": 0.9621791103272584,
+      "publicSlower": 0.8097197726827357,
+      "publicFaster": 0.13247109543405838,
+      "publicReversalAndFaster": 0.13247109543405838,
+      "publicPositiveExpectationCases": 676,
+      "guidedGain": 26.891632373113854,
+      "forcedGain": 26.891632373113854
+    }
+  ],
+  "firstTideListenerSets": {
+    "stable": 592,
+    "periodTwo": 3504
+  },
+  "examples": [
+    {
+      "seed": 31,
+      "controls": [
+        {
+          "gain": 0,
+          "moved": 0,
+          "reverse": 0,
+          "worse": 0,
+          "better": 0,
+          "cost": 1891,
+          "hurt": 0
+        },
+        {
+          "gain": -163,
+          "moved": 27,
+          "reverse": 6,
+          "worse": 4,
+          "better": 2,
+          "cost": 2054,
+          "hurt": 49
+        },
+        {
+          "gain": 98,
+          "moved": 8,
+          "reverse": 0,
+          "worse": 0,
+          "better": 5,
+          "cost": 1793,
+          "hurt": 23
+        },
+        {
+          "gain": 104,
+          "moved": 9,
+          "reverse": 0,
+          "worse": 0,
+          "better": 5,
+          "cost": 1787,
+          "hurt": 23
+        }
+      ],
+      "publicFirst": {
+        "before": {
+          "east": 4,
+          "n": [
+            8,
+            4
+          ],
+          "times": [
+            28,
+            20
+          ],
+          "total": 304,
+          "fast": 1
+        },
+        "after": {
+          "east": 10,
+          "n": [
+            2,
+            10
+          ],
+          "times": [
+            16,
+            32
+          ],
+          "total": 352,
+          "fast": 0
+        },
+        "moved": 6,
+        "gain": -48,
+        "personal": -4,
+        "reverse": true,
+        "mode": 1,
+        "target": 12,
+        "compulsory": false,
+        "invited": [
+          0,
+          2,
+          3,
+          5,
+          6,
+          7,
+          9,
+          10
+        ],
+        "actual": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "saved": [
+          -4,
+          -12,
+          -4,
+          -4,
+          -12,
+          12,
+          -4,
+          12,
+          -12,
+          -4,
+          -4,
+          -12
+        ]
+      },
+      "guidedFirst": {
+        "before": {
+          "east": 4,
+          "n": [
+            8,
+            4
+          ],
+          "times": [
+            28,
+            20
+          ],
+          "total": 304,
+          "fast": 1
+        },
+        "after": {
+          "east": 6,
+          "n": [
+            6,
+            6
+          ],
+          "times": [
+            24,
+            24
+          ],
+          "total": 288,
+          "fast": null
+        },
+        "moved": 2,
+        "gain": 16,
+        "personal": 4,
+        "reverse": false,
+        "mode": 2,
+        "target": 6,
+        "compulsory": false,
+        "invited": [
+          0,
+          2
+        ],
+        "actual": [
+          1,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1
+        ],
+        "saved": [
+          4,
+          -4,
+          4,
+          4,
+          -4,
+          4,
+          4,
+          4,
+          -4,
+          4,
+          4,
+          -4
+        ]
+      },
+      "sequence": [
+        4,
+        10,
+        1
+      ],
+      "cycleStart": 1,
+      "period": 2
+    },
+    {
+      "seed": 259,
+      "controls": [
+        {
+          "gain": 0,
+          "moved": 0,
+          "reverse": 0,
+          "worse": 0,
+          "better": 0,
+          "cost": 1821,
+          "hurt": 0
+        },
+        {
+          "gain": 19,
+          "moved": 32,
+          "reverse": 5,
+          "worse": 3,
+          "better": 3,
+          "cost": 1802,
+          "hurt": 41
+        },
+        {
+          "gain": 218,
+          "moved": 14,
+          "reverse": 2,
+          "worse": 0,
+          "better": 5,
+          "cost": 1603,
+          "hurt": 23
+        },
+        {
+          "gain": 228,
+          "moved": 16,
+          "reverse": 2,
+          "worse": 0,
+          "better": 5,
+          "cost": 1593,
+          "hurt": 23
+        }
+      ],
+      "publicFirst": {
+        "before": {
+          "east": 4,
+          "n": [
+            8,
+            4
+          ],
+          "times": [
+            36,
+            14
+          ],
+          "total": 344,
+          "fast": 1
+        },
+        "after": {
+          "east": 9,
+          "n": [
+            3,
+            9
+          ],
+          "times": [
+            21,
+            19
+          ],
+          "total": 234,
+          "fast": 1
+        },
+        "moved": 5,
+        "gain": 110,
+        "personal": 17,
+        "reverse": false,
+        "mode": 1,
+        "target": 12,
+        "compulsory": false,
+        "invited": [
+          1,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "actual": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "saved": [
+          -5,
+          17,
+          -5,
+          -5,
+          17,
+          15,
+          17,
+          17,
+          15,
+          15,
+          17,
+          -5
+        ]
+      },
+      "guidedFirst": {
+        "before": {
+          "east": 4,
+          "n": [
+            8,
+            4
+          ],
+          "times": [
+            36,
+            14
+          ],
+          "total": 344,
+          "fast": 1
+        },
+        "after": {
+          "east": 8,
+          "n": [
+            4,
+            8
+          ],
+          "times": [
+            24,
+            18
+          ],
+          "total": 240,
+          "fast": 1
+        },
+        "moved": 4,
+        "gain": 104,
+        "personal": 18,
+        "reverse": false,
+        "mode": 2,
+        "target": 11,
+        "compulsory": false,
+        "invited": [
+          1,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "actual": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "saved": [
+          -4,
+          18,
+          -4,
+          -4,
+          18,
+          12,
+          18,
+          18,
+          12,
+          12,
+          12,
+          -4
+        ]
+      },
+      "sequence": [
+        4,
+        9
+      ],
+      "cycleStart": 1,
+      "period": 1
+    }
+  ]
+}
