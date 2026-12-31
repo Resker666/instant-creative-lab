@@ -1,0 +1,513 @@
+{
+  "methods": [
+    "密封一价",
+    "密封二价",
+    "公开竞价"
+  ],
+  "demo": {
+    "lot": {
+      "k": 0,
+      "value": 22,
+      "first": 1,
+      "signals": [
+        28,
+        17,
+        16,
+        21
+      ]
+    },
+    "initial": {
+      "bid": 28,
+      "won": 6083,
+      "value": 146113,
+      "cost": 170324,
+      "loss": 5643,
+      "gain": -24211
+    },
+    "meanIfWon": 24.019892,
+    "winRate": 0.251707,
+    "loseIfWon": 0.927667,
+    "expectedProfit": -1.001821,
+    "prices": [
+      28,
+      21,
+      22
+    ],
+    "totals": [
+      {
+        "wins": 1,
+        "losses": 1,
+        "mine": -6,
+        "income": 217,
+        "profit": -30,
+        "underwater": 8
+      },
+      {
+        "wins": 1,
+        "losses": 0,
+        "mine": 1,
+        "income": 191,
+        "profit": -4,
+        "underwater": 3
+      },
+      {
+        "wins": 1,
+        "losses": 0,
+        "mine": 0,
+        "income": 199,
+        "profit": -12,
+        "underwater": 4
+      }
+    ]
+  },
+  "conditional": [
+    {
+      "seed": 94,
+      "spread": 6,
+      "info": {
+        "clock": 0,
+        "first": 1,
+        "signal": 28,
+        "exits": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "total": 24167,
+      "mean": 27,
+      "bestBids": [
+        21,
+        24,
+        23
+      ]
+    },
+    {
+      "seed": 94,
+      "spread": 6,
+      "info": {
+        "clock": 17,
+        "first": 1,
+        "signal": 28,
+        "exits": [
+          null,
+          null,
+          16,
+          null
+        ]
+      },
+      "total": 144,
+      "mean": 22,
+      "bestBids": [
+        20,
+        22,
+        21
+      ]
+    },
+    {
+      "seed": 94,
+      "spread": 6,
+      "info": {
+        "clock": 18,
+        "first": 1,
+        "signal": 28,
+        "exits": [
+          null,
+          17,
+          16,
+          null
+        ]
+      },
+      "total": 11,
+      "mean": 22,
+      "bestBids": [
+        20,
+        22,
+        21
+      ]
+    },
+    {
+      "seed": 13,
+      "spread": 6,
+      "info": {
+        "clock": 0,
+        "first": 0,
+        "signal": 27,
+        "exits": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "total": 26364,
+      "mean": 26.5,
+      "bestBids": [
+        20,
+        22,
+        21
+      ]
+    },
+    {
+      "seed": 13,
+      "spread": 6,
+      "info": {
+        "clock": 25,
+        "first": 0,
+        "signal": 27,
+        "exits": [
+          null,
+          null,
+          null,
+          24
+        ]
+      },
+      "total": 645,
+      "mean": 27.418605,
+      "bestBids": [
+        25,
+        25,
+        25
+      ]
+    },
+    {
+      "seed": 94,
+      "spread": 0,
+      "info": {
+        "clock": 22,
+        "first": 1,
+        "signal": 22,
+        "exits": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "total": 1,
+      "mean": 22,
+      "bestBids": [
+        22,
+        22,
+        22
+      ]
+    },
+    {
+      "seed": 2,
+      "spread": 2,
+      "info": {
+        "clock": 0,
+        "first": 1,
+        "signal": 25,
+        "exits": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "total": 625,
+      "mean": 25,
+      "bestBids": [
+        22,
+        24,
+        23
+      ]
+    },
+    {
+      "seed": 3,
+      "spread": 4,
+      "info": {
+        "clock": 0,
+        "first": 2,
+        "signal": 35,
+        "exits": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "total": 1458,
+      "mean": 31.5,
+      "bestBids": [
+        30,
+        32,
+        31
+      ]
+    },
+    {
+      "seed": 4,
+      "spread": 8,
+      "info": {
+        "clock": 0,
+        "first": 3,
+        "signal": 10,
+        "exits": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "total": 34391,
+      "mean": 15,
+      "bestBids": [
+        11,
+        14,
+        13
+      ]
+    },
+    {
+      "seed": 5,
+      "spread": 8,
+      "info": {
+        "clock": 0,
+        "first": 0,
+        "signal": 27,
+        "exits": [
+          null,
+          null,
+          null,
+          null
+        ]
+      },
+      "total": 68782,
+      "mean": 25.5,
+      "bestBids": [
+        18,
+        21,
+        20
+      ]
+    }
+  ],
+  "exact": [
+    {
+      "spread": 0,
+      "n": 1,
+      "bidderBias": 0,
+      "winnerBias": 0,
+      "results": [
+        {
+          "loss": 0,
+          "profit": 0,
+          "lossRate": 0,
+          "averageProfit": 0
+        },
+        {
+          "loss": 0,
+          "profit": 0,
+          "lossRate": 0,
+          "averageProfit": 0
+        },
+        {
+          "loss": 0,
+          "profit": 0,
+          "lossRate": 0,
+          "averageProfit": 0
+        }
+      ]
+    },
+    {
+      "spread": 2,
+      "n": 625,
+      "bidderBias": 0,
+      "winnerBias": 1.4336,
+      "results": [
+        {
+          "loss": 544,
+          "profit": -896,
+          "lossRate": 0.8704,
+          "averageProfit": -1.4336
+        },
+        {
+          "loss": 328,
+          "profit": -312,
+          "lossRate": 0.5248,
+          "averageProfit": -0.4992
+        },
+        {
+          "loss": 480,
+          "profit": -712,
+          "lossRate": 0.768,
+          "averageProfit": -1.1392
+        }
+      ]
+    },
+    {
+      "spread": 4,
+      "n": 6561,
+      "bidderBias": 0,
+      "winnerBias": 2.663009,
+      "results": [
+        {
+          "loss": 5936,
+          "profit": -17472,
+          "lossRate": 0.90474,
+          "averageProfit": -2.663009
+        },
+        {
+          "loss": 3936,
+          "profit": -5904,
+          "lossRate": 0.599909,
+          "averageProfit": -0.899863
+        },
+        {
+          "loss": 4912,
+          "profit": -11088,
+          "lossRate": 0.748666,
+          "averageProfit": -1.689986
+        }
+      ]
+    },
+    {
+      "spread": 6,
+      "n": 28561,
+      "bidderBias": 0,
+      "winnerBias": 3.874374,
+      "results": [
+        {
+          "loss": 26160,
+          "profit": -110656,
+          "lossRate": 0.915934,
+          "averageProfit": -3.874374
+        },
+        {
+          "loss": 17928,
+          "profit": -37128,
+          "lossRate": 0.627709,
+          "averageProfit": -1.299954
+        },
+        {
+          "loss": 20976,
+          "profit": -61464,
+          "lossRate": 0.734428,
+          "averageProfit": -2.152025
+        }
+      ]
+    },
+    {
+      "spread": 8,
+      "n": 83521,
+      "bidderBias": 0,
+      "winnerBias": 5.080399,
+      "results": [
+        {
+          "loss": 76960,
+          "profit": -424320,
+          "lossRate": 0.921445,
+          "averageProfit": -5.080399
+        },
+        {
+          "loss": 53632,
+          "profit": -141984,
+          "lossRate": 0.642138,
+          "averageProfit": -1.69998
+        },
+        {
+          "loss": 60576,
+          "profit": -215968,
+          "lossRate": 0.725279,
+          "averageProfit": -2.585793
+        }
+      ]
+    }
+  ],
+  "audit": {
+    "first": 2301,
+    "last": 2428,
+    "lots": 1024,
+    "spread": 6,
+    "settlements": 125952,
+    "study": [
+      {
+        "strategy": "照估价出",
+        "results": [
+          {
+            "wins": 261,
+            "losses": 240,
+            "mine": -1015,
+            "income": 26717,
+            "profit": -4010,
+            "underwater": 933
+          },
+          {
+            "wins": 261,
+            "losses": 182,
+            "mine": -389,
+            "income": 24229,
+            "profit": -1522,
+            "underwater": 675
+          },
+          {
+            "wins": 261,
+            "losses": 202,
+            "mine": -600,
+            "income": 25083,
+            "profit": -2376,
+            "underwater": 775
+          }
+        ]
+      },
+      {
+        "strategy": "估价减三",
+        "results": [
+          {
+            "wins": 87,
+            "losses": 70,
+            "mine": -131,
+            "income": 26237,
+            "profit": -3530,
+            "underwater": 902
+          },
+          {
+            "wins": 87,
+            "losses": 43,
+            "mine": 15,
+            "income": 23498,
+            "profit": -791,
+            "underwater": 586
+          },
+          {
+            "wins": 87,
+            "losses": 50,
+            "mine": -51,
+            "income": 24372,
+            "profit": -1665,
+            "underwater": 695
+          }
+        ]
+      },
+      {
+        "strategy": "按期望出",
+        "results": [
+          {
+            "wins": 17,
+            "losses": 0,
+            "mine": 35,
+            "income": 26105,
+            "profit": -3398,
+            "underwater": 875
+          },
+          {
+            "wins": 61,
+            "losses": 9,
+            "mine": 87,
+            "income": 23374,
+            "profit": -667,
+            "underwater": 544
+          },
+          {
+            "wins": 36,
+            "losses": 4,
+            "mine": 44,
+            "income": 24092,
+            "profit": -1385,
+            "underwater": 634
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>深蓝拍卖行 · 赢家诅咒实验</title>
+<style>
+__STYLE__
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <div class="logo"><canvas id="seal" width="56" height="56" aria-hidden="true"></canvas><h1>深蓝拍卖行</h1></div>
+  <div id="clock"></div>
+  <nav><button id="ledger">账簿</button><button id="compare">对照</button><button id="help">玩法</button></nav>
+ </header>
+ <div class="board">
+  <div class="scene">
+   <canvas id="art" width="720" height="192" aria-label="潜艇照亮沉船，落槌后开启宝箱"></canvas>
+   <div class="placard" id="label"></div>
+   <div id="inspect"></div>
+  </div>
+  <div id="crew"></div>
+ </div>
+ <div class="layout">
+  <article id="lot"></article>
+  <aside id="desk" aria-live="polite"></aside>
+ </div>
+ <footer>
+  <div class="row"><button id="settings"></button><button id="lab">误差实验</button><span id="save"></span></div>
+  <div class="row"><button id="reset">从头再来</button><button id="auto">自动竞拍</button><button id="poster">存海报</button></div>
+ </footer>
+</main>
+<dialog id="modal" aria-labelledby="title">
+ <div class="bar"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
+ <div id="sheet"></div>
+</dialog>
+<script>
+'use strict';
+__CODE__
+</script>
+</body>
+</html>

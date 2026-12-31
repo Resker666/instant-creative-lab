@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>深蓝拍卖行 · 赢家诅咒实验</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#352537;--teal:#08655f;--gold:#ffcf6c;--muted:#765040;--cream:#fff1cc;--edge:#c49358}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#17465b,transparent 75%),repeating-linear-gradient(135deg,#0c2438 0 3px,#0e293d 3px 6px);min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,"Noto Sans CJK SC","PingFang SC",sans-serif}
+main{max-width:1240px;margin:auto;padding:13px 20px 22px}
+header,nav,.bar,.logo,footer,.row,.spread,.lineup,.actions{display:flex;align-items:center;gap:10px}
+header,footer,.bar,.spread{justify-content:space-between}
+header,footer{color:var(--cream)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.caption{font-family:"Noto Serif CJK SC","Songti SC",serif;font-weight:900}
+h1{font-size:32px;letter-spacing:4px;text-shadow:0 3px #772f2c,0 5px #121c2c;line-height:1.35}
+h2{font-size:21px}
+h3{font-size:18px;margin:14px 0 6px;color:var(--teal)}
+p{line-height:1.75;margin:8px 0}
+b{font-weight:750}
+small,.small,footer{font-size:14px}
+canvas,img{image-rendering:pixelated;display:block}
+button,select,input{font:inherit;font-weight:700;color:inherit;border-radius:6px;border:2px solid var(--ink);background:#ffdf92;box-shadow:inset 0 2px #fff8d5,inset 0 -3px #db9856,0 2px var(--ink);cursor:pointer;padding:7px 14px;line-height:1.5}
+button:not(:disabled):hover{filter:brightness(1.06);transform:translateY(-1px)}
+button:not(:disabled):active{transform:translateY(2px)}
+:focus-visible{outline:3px solid #008bd3;outline-offset:2px}
+button:disabled{opacity:.63;cursor:default}
+nav button{font-size:15px;background:#17415a;color:#fff1cc;box-shadow:inset 0 1px #396477,0 2px #091b26;border:1px solid #507286}
+#help{min-width:40px;color:var(--gold);font-weight:900}
+.board,article,aside,dialog{border:3px solid #261c2a;box-shadow:0 4px #101a2a,0 0 0 1px #996444;border-radius:10px}
+article,aside,dialog{background:linear-gradient(100deg,#fff1c8,#fff7db 55%,#ffe8b7);box-shadow:inset 0 0 0 2px #d58e45,inset 0 0 0 5px #ffe2a3,0 4px #0b1d28;padding:18px 22px}
+.link{box-shadow:none;background:transparent;padding:3px 0;color:var(--teal);font-size:14px;font-weight:750;border:none;text-decoration:underline;text-underline-offset:4px}
+.hint{color:var(--muted);font-size:14px;font-weight:550}
+.alert{color:#a33d24}
+.row,.lineup{flex-wrap:wrap}
+.lineup{gap:6px}
+.lineup button{font-size:14px;padding:6px 10px}
+.actions{flex-wrap:wrap;gap:8px}
+.actions button{flex:auto;padding:9px 8px}
+.actions button:first-child{flex:2;font-size:17px}
+.actions .primary{background:#ad3923;border-color:#632132;box-shadow:inset 0 2px #e26a38,inset 0 -3px #8c2826,0 2px #461f28}
+footer{margin:18px 0 0;color:#b6d7d9}
+footer button{color:var(--ink);font-size:14px;padding:6px 12px}
+dialog{width:min(730px,95%);padding:0;color:var(--ink);max-height:91dvh;overflow:auto}
+dialog::backdrop{background:#081622b5}
+.bar{padding:12px 20px;background:#13354a;color:#ffebb9;position:sticky;z-index:1;top:0;border-bottom:3px solid #a76536}
+#close{font-size:23px;line-height:1;color:var(--ink);width:37px;height:36px;padding:0}
+#sheet{padding:16px 24px 24px}
+#sheet>h3:first-child{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 12px;font-variant-numeric:tabular-nums}
+td,th{padding:8px 4px;text-align:center;border-bottom:1px solid #dcba87}
+th{background:#f6d496}
+td:first-child,th:first-child{text-align:left;padding-left:9px}
+tr.mark{color:#075d51;background:#c9ecce;font-weight:700}
+.inset{background:#ffdf9e;border-left:4px solid #b0452b;padding:8px 12px;margin:10px 0;border-radius:4px}
+#sheet .actions{margin-top:15px}
+#sheet .row{margin:6px 0}
+select,input{background:#fff9da;padding:6px;box-shadow:none;max-width:100%}
+label{display:block;font-weight:bold;margin:10px 0}
+body{background:radial-gradient(ellipse at 50% 10%,#235967,transparent 70%),repeating-linear-gradient(135deg,#0d2838 0 4px,#102c3c 4px 8px)}
+header{margin-bottom:10px}
+.logo{gap:8px}
+#clock{color:#ffe9b1;font-weight:bold;display:flex;gap:20px;align-items:center;font-size:17px}
+#clock b{color:#ffcc6b}
+.board{overflow:hidden;background:#13354a}
+.scene{position:relative}
+#art{width:100%}
+.placard,#inspect{position:absolute;top:6%;font-weight:800}
+.placard{left:1.6%;background:#14263ee8;color:var(--cream);padding:6px 14px;border:2px solid #ffc570;box-shadow:0 2px #291627;border-radius:6px}
+.placard b{letter-spacing:2px;color:#ffcf72}
+#inspect{right:1.6%}
+#inspect button{color:#40202a;background:#ffdf84}
+#inspect .revealed{color:#fff6dd;background:#0c5b59;box-shadow:inset 0 2px #2d988d,0 2px #10243b}
+#crew{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid #e6ac67}
+#crew button{border:none;border-radius:0;background:linear-gradient(#204859,#102e46);color:#fff3ce;box-shadow:inset -2px 0 #0e2339;padding:10px 4px;display:flex;align-items:center;justify-content:center;gap:12px}
+#crew button[data-lit=true]{background:linear-gradient(#137a71,#105b55);box-shadow:inset 0 0 0 3px #ffce70;color:#fff9da}
+#crew button[data-lit=true] b:before{content:'◆ ';color:#ffd080;font-size:14px}
+#crew img{width:57px;height:60px;object-fit:cover;object-position:top}
+#crew span{text-align:left}
+#crew b,#crew small{display:block}
+#crew small{color:#b2f3e5;font-weight:600;margin-top:4px}
+#crew button[data-lit=true] small{color:#ffe09b}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+article,aside{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:17px 21px}
+article p,aside p{margin:0;line-height:1.6}
+.controls,#modes{display:flex;align-items:center;gap:8px}
+#modes button{flex:1;padding:7px 4px;font-size:16px}
+#modes [aria-pressed=true]{background:#08675f;color:#fff4c8;box-shadow:inset 0 2px #4ab29d,inset 0 -3px #0a534b,0 2px #2d2242}
+.controls button{font-size:21px;height:43px;width:44px;padding:3px}
+.controls input{width:0;min-width:0;flex:1;padding:0;accent-color:#08675f;height:38px}
+.controls output{color:var(--teal);font-size:32px;min-width:2.5ch;text-align:center;font-weight:850;line-height:1.25}
+.tag{font-weight:bold;background:#ffe3aa;border:1px solid #ca9658;color:#723127;border-radius:5px;padding:3px 9px;font-size:14px}
+.primary{color:#fff2ca}
+.link{white-space:nowrap}
+.hint{line-height:1.6}
+#sheet td,#sheet th{padding:6px 4px}
+#sheet p{margin:7px 0}
+#sheet h3{margin:10px 0 5px}
+#sheet label{margin:8px 0}
+#sheet input{width:100px}
+#sheet .lineup{margin:10px 0}
+#lot table{margin:0}
+#lot td,#lot th{padding:4px 3px}
+#sheet .actions button{font-size:15px}
+#sheet .link{padding:0}
+#save{font-size:13px}
+.pos{color:#026756;font-weight:750}
+.neg{color:#a63321;font-weight:750}
+.mini{font-size:14px}
+.note{color:#4a352c;background:#ffe3a2;padding:6px 9px;border-radius:5px}
+@media(max-width:980px){
+ main{padding:10px 12px 18px}
+ h1{font-size:28px;letter-spacing:2px}
+ #seal{width:44px}
+ .logo{gap:5px}
+ #clock{font-size:16px;gap:11px}
+ nav{gap:7px}
+ nav button{padding:6px 10px}
+ #crew button{gap:7px}
+ #crew img{width:49px;height:51px}
+ #crew b{font-size:15px}
+ #crew small{font-size:13px}
+ article,aside{padding:14px}
+ .layout{gap:10px}
+ #modes button{font-size:15px}
+ .actions button{font-size:15px}
+ .controls{gap:5px}
+ article p,aside p{font-size:15px}
+}
+@media(max-width:830px){
+ h1{font-size:25px}
+ #seal{width:40px}
+ #clock{font-size:15px}
+ .layout{grid-template-columns:1fr}
+ #crew b{font-size:16px}
+ #crew small{font-size:13px}
+ #crew button{gap:6px}
+ #sheet{padding:14px}
+ .placard,#inspect button{font-size:14px;padding:5px 9px}
+ .controls output{font-size:26px}
+ footer{flex-wrap:wrap}
+}
+@media(max-width:700px){
+ header{flex-wrap:wrap;gap:6px}
+ #clock{order:3;width:100%;justify-content:center;gap:18px;font-size:14px}
+ nav button{font-size:14px}
+ #crew button{flex-direction:column;gap:2px;padding:7px 2px 10px}
+ #crew span{text-align:center}
+ #crew img{width:42px;height:44px}
+ #crew small{margin-top:2px}
+ #crew b{font-size:14px}
+ #crew button[data-lit=true] b:before{font-size:11px}
+ .layout{margin-top:10px}
+ .bar{padding:10px 13px}
+ #sheet td,#sheet th{font-size:13px;padding:6px 2px}
+ .placard,#inspect{top:5%}
+ .placard,#inspect button{font-size:12px;padding:4px 6px}
+}
+@media(max-width:540px){
+ main{padding:6px}
+ h1{font-size:21px;letter-spacing:1px}
+ #seal{width:32px}
+ .logo{gap:3px}
+ header{margin:0 2px 7px}
+ h2{font-size:18px}
+ h3{font-size:16px}
+ nav{gap:5px}
+ nav button{padding:6px}
+ body{font-size:15px}
+ .placard{line-height:1.35}
+ .placard b{letter-spacing:1px}
+ #inspect button{max-width:91px}
+ #crew img{width:39px;height:40px}
+ #crew small{font-size:12px}
+ article,aside{padding:12px;gap:8px}
+ #modes{gap:6px}
+ #modes button{font-size:14px;padding:6px 2px}
+ .actions button,.actions button:first-child{font-size:15px}
+ #sheet .actions button{font-size:14px}
+ .controls button{width:38px;height:38px}
+ #sheet{padding:11px}
+ #sheet td,#sheet th,#lot td,#lot th{font-size:12px}
+ #sheet .link{font-size:12px}
+ .hint,.mini{font-size:13px}
+ footer{margin:14px 4px 7px}
+ footer button{padding:6px 9px}
+}
+@media(max-width:375px){
+ nav button{padding:6px 5px;font-size:13px}
+ h1{font-size:19px}
+ #help{min-width:32px}
+ .placard,#inspect button{font-size:11px;padding:3px 5px}
+ #inspect button{max-width:82px}
+ #crew small{font-size:11px}
+ #sheet td,#sheet th{font-size:11px}
+ #sheet{padding:9px}
+ .hint{font-size:12px}
+ .row{gap:5px}
+ #save{font-size:11px}
+ .link{font-size:13px}
+ .tag{font-size:12px;padding:3px 6px}
+}
+#ranges{display:grid;gap:6px;font-size:14px}
+.band{display:grid;grid-template-columns:80px 1fr 52px;gap:10px;align-items:center}
+.band>div{height:13px;position:relative;background:#e7c995;border-radius:2px}
+.band i{position:absolute;background:#15817b;height:100%;border-radius:2px}
+.band.last{color:#943621;font-weight:700}
+.band.last i{background:#ad3923}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);background:#163c50;border-radius:6px;color:#ffedc2;padding:6px}
+.metrics div{text-align:center;padding:5px}
+.metrics b{display:block;color:#ffcd6b;font-size:22px}
+#sheet .lineup button[aria-pressed=true]{color:var(--cream);background:var(--teal);box-shadow:none}
+#sheet .controls input{width:0}
+#sheet .controls output{min-width:3ch}
+#sheet .actions{margin-bottom:4px}
+#crew button[data-lit=true]{padding-left:0;padding-right:0}
+@media(max-width:540px){
+ .metrics small{font-size:12px}
+ .metrics div{padding:3px 0}
+ .metrics b{font-size:19px}
+ .mini{font-size:13px}
+ .band{font-size:13px;grid-template-columns:72px 1fr 45px;gap:5px}
+ #crew button[data-lit=true] b:before{content:''}
+ #crew button[data-lit=true] b{color:#ffdf90}
+ .actions button{padding:9px 6px}
+}
+@media(max-width:375px){
+ .metrics small{font-size:11px}
+ .lineup button{font-size:13px;padding:6px}
+ .mini{font-size:12px}
+ .actions{gap:6px}
+}
+#levels button{min-width:40px}
+.chart{display:flex;justify-content:center;gap:3px;text-align:center;margin:14px 0 4px}
+.chart>div{flex:1;max-width:72px}
+.chart>div>div{height:110px;display:flex;gap:2px;align-items:end;background:#f1d29869;border-bottom:1px solid #ae7438;padding:0 2px}
+.chart i{flex:1;background:#137e7c}
+.chart i+i{background:#bd4226}
+.legend{font-size:14px;text-align:center;font-weight:700;color:#086665}
+.legend span{color:#ad3821}
+.legend:before,.legend span:before{content:"";display:inline-block;background:currentColor;width:11px;height:11px;margin-right:5px}
+@media(max-width:540px){
+ .chart{gap:1px}
+ .chart>div>div{padding:0 1px;gap:1px;height:85px}
+ .chart small{font-size:11px}
+}
+
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <div class="logo"><canvas id="seal" width="56" height="56" aria-hidden="true"></canvas><h1>深蓝拍卖行</h1></div>
+  <div id="clock"></div>
+  <nav><button id="ledger">账簿</button><button id="compare">对照</button><button id="help">玩法</button></nav>
+ </header>
+ <div class="board">
+  <div class="scene">
+   <canvas id="art" width="720" height="192" aria-label="潜艇照亮沉船，落槌后开启宝箱"></canvas>
+   <div class="placard" id="label"></div>
+   <div id="inspect"></div>
+  </div>
+  <div id="crew"></div>
+ </div>
+ <div class="layout">
+  <article id="lot"></article>
+  <aside id="desk" aria-live="polite"></aside>
+ </div>
+ <footer>
+  <div class="row"><button id="settings"></button><button id="lab">误差实验</button><span id="save"></span></div>
+  <div class="row"><button id="reset">从头再来</button><button id="auto">自动竞拍</button><button id="poster">存海报</button></div>
+ </footer>
+</main>
+<dialog id="modal" aria-labelledby="title">
+ <div class="bar"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
+ <div id="sheet"></div>
+</dialog>
+<script>
+'use strict';
+// Small integer rasterizer for original pixel art. One grid cell is one source pixel.
+let ctx,randomState=7;
+const TAU=2*Math.PI,atTime=(t,n)=>Math.sin(t*n);
+function rnd(){randomState=(Math.imul(1664525,randomState)+1013904223)>>>0;return randomState/4294967296}
+const pick=a=>a[Math.floor(rnd()*a.length)];
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function dot(x,y,col,w=1){rect(x,y,w,w,col)}
+function line(x,y,u,v,col,w=1){
+ const n=Math.max(1,Math.abs(u-x),Math.abs(v-y));
+ for(let j=0;j<=n;j++)dot(x+(u-x)*j/n,y+(v-y)*j/n,col,w);
+}
+function poly(pts,col){
+ const ys=pts.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys);
+ for(let y=lo;y<hi;y++){
+   const xs=[];
+   for(let i=0;i<pts.length;i++){
+     const [x1,y1]=pts[i],[x2,y2]=pts[(i+1)%pts.length];
+     if((y1>y)!==(y2>y))xs.push(Math.round(x1+(x2-x1)*(y-y1)/(y2-y1)));
+   }
+   xs.sort((a,b)=>a-b);
+   for(let j=0;j<xs.length;j+=2)rect(xs[j],y,xs[j+1]-xs[j],1,col);
+ }
+}
+function oval(x,y,rx,ry,col){
+ for(let i=-ry;i<=ry;i++){
+   const dx=Math.round(rx*Math.sqrt(1-(i/(ry+.35))**2));
+   rect(x-dx,y+i,2*dx+1,1,col);
+ }
+}
+function placeAt(x,y,fn,flip=false){
+ ctx.save();ctx.translate(Math.round(x),Math.round(y));if(flip)ctx.scale(-1,1);fn();ctx.restore();
+}
+function halo(x,y,r,color){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r);
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');rect(x-r,y-r,r*2,r*2,g);
+}
+function stripe(y1,y2,colors,w=500){
+ const g=ctx.createLinearGradient(0,y1,0,y2);
+ colors.forEach((s,i)=>g.addColorStop(i/(colors.length-1),s));rect(0,y1,w,y2-y1,g);
+}
+function surface(w,h){
+ const a=document.createElement('canvas');
+ a.width=w;a.height=h;return a;
+}
+function useCanvas(a){
+ ctx=a.getContext('2d');ctx.imageSmoothingEnabled=false;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,a.width,a.height);
+}
+const dark='#301f38',shine='#fff1b5';
+const palettes=[
+ {hair:'#6d322f',gloss:'#b65436',shade:'#442235',coat:'#ee8926',coatHi:'#ffc64b',coatLo:'#b54c28',trim:'#db3e25',skin:'#ffbb82'},
+ {hair:'#a44624',gloss:'#ef913f',shade:'#652e28',coat:'#6d8883',coatHi:'#abc09a',coatLo:'#3a555d',trim:'#ac3828',skin:'#f9af70'},
+ {hair:'#333450',gloss:'#5a6380',shade:'#221e38',coat:'#216379',coatHi:'#47a394',coatLo:'#193954',trim:'#e69c36',skin:'#ffbc8d'},
+ {hair:'#44283d',gloss:'#865065',shade:'#281e35',coat:'#9e4061',coatHi:'#d4676c',coatLo:'#562c50',trim:'#F3B553',skin:'#db8b60'}
+];
+function gem(x,y,col){
+ poly([[x,y-5],[x+2,y-1],[x+5,y],[x+1,y+2],[x,y+5],[x-2,y+1],[x-5,y]],dark);
+ poly([[x,y-4],[x+1,y-1],[x+4,y],[x+1,y+1],[x,y+4],[x-1,y+1],[x-4,y],[x-1,y-1]],col);dot(x,y,'#ffffdc');
+}
+function hairLock(x,y,w,h,p){
+ oval(x,y,w,h,dark);oval(x,y,w-1,h-2,p.shade);
+ oval(x-1,y-1,w-2,h-3,p.hair);
+ line(x-w+2,y-1,x-w+3,y-3,p.gloss,2);rect(x-w+4,y-4,3,2,p.gloss);
+}
+function beanie(){
+ oval(55,30,34,26,dark);
+ oval(54,30,32,24,'#b34b28');oval(51,28,29,22,'#f38c21');
+ oval(49,25,25,19,'#ffb42c');
+ poly([[20,30],[26,17],[38,9],[51,7],[38,13],[29,23],[27,31]],'#ffe170');
+ for(let i=-3;i<=3;i++){
+   line(52+i*5,12+Math.abs(i)*2,52+i*9,32,'#ce6621',1);
+   line(52+i*5-1,12+Math.abs(i)*2,52+i*9-1,32,'#ffe277');
+ }
+ oval(48,6,9,6,dark);oval(48,6,7,5,'#df7629');oval(46,4,5,3,'#ffcf49');rect(43,2,5,2,shine);
+ poly([[18,32],[23,27],[48,23],[72,25],[88,32],[91,47],[86,49],[65,43],[36,43],[19,50],[16,47]],dark);
+ poly([[20,33],[24,29],[48,25],[71,27],[86,33],[89,46],[65,41],[35,41],[19,47]],'#e47b23');
+ poly([[20,33],[24,29],[48,25],[66,27],[73,32],[73,41],[54,39],[35,40],[19,46]],'#ffbf34');
+ for(let i=0;i<16;i++){
+   const x=21+i*4,y=Math.round(27+.008*(x-49)**2);
+   rect(x,y,2,10,i<12?'#f09a23':'#ba522c');rect(x+2,y,1,9,i<12?'#ffe164':'#ffae30');
+ }
+ line(23,29,46,25,shine);line(46,25,59,26,'#ffe073');
+ // Little enamel fish pin.
+ oval(73,35,8,5,dark);oval(73,35,6,3,'#fff4ca');dot(70,34,dark,2);
+ poly([[77,35],[84,30],[84,41]],dark);poly([[78,35],[83,32],[83,39]],'#f28555');
+}
+function cap(i,p){
+ if(!i)return beanie();
+ if(i===1){
+   for(let j=0;j<5;j++){
+     const x=25+j*14,y=23-Math.round(9*Math.sin(j*.77));
+     oval(x,y,13,11,dark);oval(x,y,11,9,'#dfaf7d');
+   }
+   for(let j=0;j<5;j++){
+     const x=25+j*14,y=21-Math.round(9*Math.sin(j*.77));
+     oval(x,y,11,8,'#ffe5ac');oval(x-2,y-2,7,5,'#fff8db');
+   }
+   poly([[20,24],[54,18],[85,23],[85,34],[51,29],[20,36]],dark);
+   poly([[22,25],[54,20],[83,24],[83,32],[51,27],[22,34]],'#ffeabd');
+   for(let j=0;j<7;j++)hairLock(26+j*9,35+Math.round(Math.cos(j)*3),8,9,p);
+   hairLock(34,44,7,8,p);hairLock(73,43,8,9,p);
+ }else if(i===2){
+   poly([[14,44],[19,18],[24,24],[37,9],[50,11],[56,2],[73,12],[81,10],[95,40],[81,56],[76,39],[67,50],[65,33],[46,50],[51,34],[28,50]],dark);
+   poly([[17,42],[21,23],[25,28],[39,12],[54,14],[57,6],[71,16],[80,13],[91,40],[82,51],[76,32],[69,45],[66,29],[50,45],[54,30],[26,48]],p.hair);
+   poly([[19,37],[25,27],[41,14],[48,16],[32,28],[41,26],[29,35]],p.gloss);
+   for(let j=0;j<4;j++)rect(44+5*j,19+j%2*2,3,3,p.gloss);
+   gem(79,34,'#ffca5b');gem(84,26,'#fff6b5');
+ }else{
+   oval(75,18,16,15,dark);oval(75,18,14,12,p.hair);oval(72,14,9,7,p.gloss);
+   poly([[17,39],[26,18],[45,9],[65,10],[84,22],[92,41],[76,32],[42,26]],dark);
+   poly([[19,37],[28,19],[45,11],[66,12],[83,23],[90,39],[75,30],[42,24]],'#1b817e');
+   line(26,25,49,13,'#8ed3ae',2);line(49,13,67,15,'#72c9a9',2);
+   poly([[17,54],[19,37],[35,24],[60,20],[81,31],[86,56],[68,40],[60,34],[44,44],[29,47],[21,57]],p.shade);
+   poly([[18,50],[23,36],[37,25],[57,23],[48,34],[30,43]],p.hair);
+   line(28,36,46,26,p.gloss,3);line(68,30,80,42,p.gloss,2);
+   for(let j=0;j<3;j++)gem(77+j*4,23+j*5,'#ffbd5f');
+ }
+}
+function eye(x,y,i,blink,expression){
+ placeAt(x,y,()=>{
+   const smile=expression==='happy',sad=expression==='sad';
+   line(-5,sad?-5:-7,4,sad?-9:-7,'#693033',2);
+   if(blink||smile){
+     line(-5,4,-2,smile?1:4,dark,2);rect(-1,smile?1:4,4,2,dark);line(2,smile?1:4,5,4,dark,2);
+   }else{
+     oval(0,3,5,6,ivorySkin(i));rect(-4,-2,8,11,dark);rect(-5,-1,10,7,dark);
+     rect(-6,-3,11,2,dark);rect(-2,5,5,3,['#994535','#677539','#33628a','#93574b'][i]);
+     dot(-3,-1,'#ffffff',3);dot(2,4,'#fffbe0',1);
+   }
+   rect(-7,11,12,3,i===3?'#bc5549':'#f27558');
+   if(i===1)for(let a=0;a<3;a++)dot(-5+4*a,10+a%2*3,'#a74a2d');
+   if(i===2){
+     line(-10,-6,9,-6,dark,2);line(-10,-6,-9,7,dark,2);line(-9,7,-5,11,dark,2);
+     rect(-4,11,10,2,dark);line(6,11,10,7,dark,2);rect(10,-6,2,14,dark);
+     line(5,-4,8,-1,'#fff4cf');
+   }
+ });
+}
+function ivorySkin(i){return i===3?'#ffc792':'#fff0cf'}
+function portrait(a,i,t=0,expression='calm'){
+ useCanvas(a);const p=palettes[i],blink=(t+i*.67)%4.37<.125&&t>.16;
+ randomState=27+i;
+ // Hood, collar and shoulders.
+ oval(54,51,39,39,dark);oval(54,52,37,36,p.shade);
+ for(let j=0;j<4;j++){
+   hairLock(23-(j%2)*3,49+8*j,9,13,p);hairLock(86+j%2*4,49+8*j,10,14,p);
+ }
+ poly([[6,136],[10,111],[17,98],[39,88],[72,88],[94,99],[102,110],[108,136]],dark);
+ poly([[9,136],[13,112],[18,101],[38,91],[74,91],[93,102],[99,112],[105,136]],p.coatLo);
+ poly([[10,136],[14,111],[20,101],[41,93],[74,94],[92,104],[94,136]],p.coat);
+ poly([[10,136],[14,111],[20,101],[39,94],[23,108],[18,136]],p.coatHi);
+ line(25,121,23,135,p.coatLo,2);line(86,119,89,135,dark,2);
+ rect(53,104,4,32,dark);rect(54,108,1,28,'#ffe281');
+ if(i===1){
+   for(let x of [27,78])rect(x,98,7,38,'#ffe4b2');
+   rect(27,114,57,22,'#fff1c5');line(27,115,83,115,'#e5ac6a',2);
+   for(let x of [31,78])dot(x,113,dark,3);
+ }else{
+   for(let j=0;j<2;j++){dot(60,118+j*11,dark,5);dot(61,118+j*11,'#ffd574',3)}
+   rect(70,119,14,3,p.coatLo);rect(71,118,12,2,p.coatHi);
+ }
+ // Scarf with folded tip.
+ poly([[32,87],[78,86],[85,99],[68,108],[82,134],[65,137],[51,111],[28,100]],dark);
+ poly([[34,87],[76,86],[82,97],[65,106],[78,131],[66,134],[53,109],[30,99]],p.trim);
+ line(38,96,62,104,'#ffad5d',2);line(64,122,71,119,'#ffe98c',2);
+ // Face and ears.
+ for(let x of [24,84]){oval(x,64,7,8,dark);oval(x,64,5,6,'#d97853');oval(x,64,3,4,'#9e493e')}
+ oval(54,60,31,31,dark);oval(54,60,29,29,'#ce6046');oval(52,60,27,27,p.skin);
+ oval(49,61,22,23,i===3?'#eea36e':'#ffcb90');
+ for(let j=0;j<2;j++)eye(41+26*j,57,i,blink,expression);
+ if(i===2)rect(52,57,6,2,dark);
+ rect(52,68,3,2,'#cd664a');dot(52,67,ivorySkin(i),2);
+ const smile=expression==='happy',sad=expression==='sad';
+ if(smile){oval(54,76,6,4,dark);rect(50,74,9,2,'#fff8db');rect(51,78,7,2,'#e4685b')}
+ else if(sad){rect(50,76,9,2,'#743138');dot(49,77,dark,2)}
+ else{rect(50,77,9,2,'#833537');dot(48,76,dark,2);dot(59,76,dark,2)}
+ if(i===0||i===3){
+   for(const x of [23,84]){
+     for(let n=0;n<(i===0?5:2);n++)hairLock(x+n%2*3-1,75+n*8,7,7,p);
+     if(i===0){rect(x-5,110,11,4,p.trim);oval(x,119,5,6,dark);oval(x,119,4,5,p.hair)}
+     else {line(x,70,x,77,'#ffcf73');gem(x,80,'#65d9bb')}
+   }
+ }
+ if(i===0){
+   poly([[19,56],[20,29],[83,28],[88,59],[75,50],[66,41],[64,52],[56,45],[42,51],[43,45],[31,55],[26,73]],p.shade);
+   poly([[25,53],[30,34],[65,34],[52,43],[45,47],[47,41],[34,51]],p.hair);
+   rect(33,44,5,2,p.gloss);
+ }
+ cap(i,p);
+ if(i===2)gem(36,109,'#ffe48c');
+ if(i===3)for(let x=20;x<88;x+=10)gem(x,130,'#ffb564');
+}
+function cloud(x,y,size,shade,mid,glow){
+ placeAt(x,y,()=>{
+   for(let j=0;j<8;j++){
+     const u=Math.floor((j-4)*size*.49),r=Math.round((.4+.4*rnd())*size),h=Math.round((.09+(.45-Math.abs(j-4)*.09)*rnd())*size);
+     oval(u,-h,r,h+1,glow);oval(u,-h-2,r,h+1,mid);
+     if(h>4)oval(u,-h-4,r-3,h,shade);
+   }
+   for(let j=0;j<12;j++)rect((rnd()-.5)*size*5,rnd()*7,size*rnd(),1,mid);
+ });
+}
+function ridge(base,high,tone){
+ let z=0;
+ for(let x=0;x<500;x++){
+   z=z*.91+(rnd()-.5)*2;
+   const h=high*(.7+.21*Math.sin(x*.044+base)+.18*Math.sin(x*.158+high)+.08*Math.sin(x*.278));
+   const top=Math.round(base-h+z);
+   rect(x,top,1,139-top,tone);
+ }
+}
+function shoreTree(x,y,h){
+ const size=Math.floor(h*.22);rect(x-1,y-h,2,h,'#372638');
+ for(let j=0;j<3;j++){
+   const w=Math.max(2,Math.floor(size*(1-j*.22))),top=y-h+Math.floor((2-j)*h*.24);
+   poly([[x,top],[x+w,top+Math.floor(h*.45)],[x-w,top+Math.floor(h*.45)]],'#253042');
+   poly([[x,top],[x+w,top+Math.floor(h*.45)],[x+1,top+Math.floor(h*.37)]],'#5a3e4b');
+ }
+}
+function hut(x,y,roof){
+ placeAt(x,y,()=>{
+   rect(-10,-11,21,12,'#b56d51');rect(4,-11,7,12,'#ffbb77');
+   rect(-12,-12,24,3,'#45223c');rect(-9,-15,20,3,roof);
+   rect(-6,-18,14,3,roof);rect(-6,-20,13,2,'#ff9e51');rect(-7,-21,3,6,dark);
+   poly([[4,-10],[8,-17],[12,-10]],'#ffbb77');
+   for(let u of [-7,0,7]){rect(u,-8,3,6,dark);rect(u,-7,2,3,shine)}
+   rect(-10,0,22,2,dark);
+ });
+}
+function tower(){
+ placeAt(88,124,()=>{
+   poly([[-12,0],[-7,-55],[7,-55],[12,0]],'#47253e');
+   for(let i=0;i<5;i++){
+     const y=-i*10-4,r=10-i;
+     rect(-r,y-10,r*2,11,i%2?'#8b2a38':'#ce886f');
+     rect(-r+5,y-10,r,11,i%2?'#cf3e2e':'#ffdaa0');
+     rect(r-3,y-10,4,11,i%2?'#ff7441':'#fff5b4');
+     if(i%2===0)rect(1,y-7,2,4,dark);
+   }
+   rect(-2,-12,5,9,dark);rect(-11,-56,23,4,dark);rect(-10,-57,21,1,'#ff9963');
+   for(let i=-10;i<=10;i+=4)rect(i,-61,1,5,dark);
+   rect(-10,-61,21,1,dark);rect(-6,-69,13,13,dark);
+   rect(-5,-68,11,10,'#ffa33f');rect(-3,-68,7,10,'#fff79f');
+   rect(-8,-70,17,2,dark);poly([[-8,-70],[0,-78],[9,-70]],'#952737');
+   line(1,-77,9,-70,'#ffac65');rect(0,-81,1,5,dark);
+   dot(0,-82,'#ffd778',2);
+   for(const a of [-3,4])rect(a,-69,1,12,'#8e5639');
+   halo(1,-63,18,'#ffb74398');
+ });
+}
+
+const faces=new Map(),rooms=new Map();
+const younger=[
+ {hair:'#1f5361',gloss:'#38858a',shade:'#243046',coat:'#287b88',coatHi:'#5cc6b2',coatLo:'#1f485d',trim:'#c94c35',skin:'#ffc680'},
+ {hair:'#873434',gloss:'#b25442',shade:'#4b2938',coat:'#65925d',coatHi:'#b3cf6b',coatLo:'#335352',trim:'#e98a32',skin:'#ffbb83'},
+ {hair:'#44305e',gloss:'#71548b',shade:'#271f40',coat:'#90496b',coatHi:'#db6777',coatLo:'#592e56',trim:'#eaa843',skin:'#ffbb82'},
+ {hair:'#b7462d',gloss:'#de6737',shade:'#642538',coat:'#415f8d',coatHi:'#6a9ecc',coatLo:'#2a3762',trim:'#df8037',skin:'#ffa274'}
+];
+function crewFace(i,young,blink=false,smile=false){
+ const key=[i,young,blink,smile].join('/');
+ if(faces.has(key))return faces.get(key);
+ const a=surface(110,136),j=young?[2,3,0,1][i]:i,original=palettes[j];
+ palettes[j]=young?younger[i]:{...original,hair:'#958089',gloss:'#dfc7b4',shade:'#594353'};
+ portrait(a,j,blink?4.41-j*.67:1,smile?'happy':'calm');
+ palettes[j]=original;
+ if(!young){
+   for(const x of [28,73]){
+     line(x,69,x+5,70,'#b85648');line(x+1,72,x+5,73,'#d7795b');
+   }
+   rect(51,84,7,1,'#e0885a');
+ }else if(i===0){
+   // A sailor's cap with a little enamel anchor.
+   poly([[13,31],[10,15],[19,7],[41,2],[76,2],[95,9],[98,20],[89,32],[69,24],[45,26],[28,32]],dark);
+   poly([[14,27],[12,16],[21,9],[39,5],[73,4],[92,11],[96,18],[87,28],[71,20],[41,23],[28,29]],'#e5ac6a');
+   poly([[16,23],[14,15],[32,8],[72,5],[89,11],[92,17],[61,15],[31,18]],'#fff4cd');
+   poly([[15,25],[35,18],[67,15],[92,19],[89,27],[66,22],[41,24],[19,32]],'#18364b');
+   line(21,28,40,22,'#6aa5a1',2);
+   oval(57,16,10,10,dark);oval(57,16,8,8,'#247775');
+   oval(57,11,2,2,'#ffcf63');line(57,14,57,22,'#ffdb68',2);
+   line(51,17,57,22,'#ffce54',2);line(63,17,57,22,'#ffce54',2);rect(53,15,10,2,'#fff4a4');
+ }else if(i===1){
+   for(let k=0;k<4;k++)gem(22+k*6,26-k*3,'#fff29f');
+ }else if(i===2){
+   for(let k=0;k<2;k++){
+     oval(40+26*k,32,12,11,dark);oval(40+26*k,32,10,9,'#a55a38');
+     oval(40+26*k,32,8,7,'#42748b');line(35+26*k,32,40+26*k,27,'#b6f3df',2);
+   }
+ }else{
+   poly([[19,30],[27,23],[54,21],[84,25],[87,35],[53,29],[19,37]],'#247486');
+   gem(66,26,'#ffca56');
+ }
+ faces.set(key,a);return a;
+}
+
+// The salvage value is common to all bidders. Estimates have independent, symmetric errors.
+const ids=[0,1,2,3],rivals=[1,2,3],rounds=8,low=12,high=32,ceiling=40;
+const names=['潮生','小满','北辰','南星'];
+const methods=['密封一价','密封二价','公开竞价'];
+const titles=['珊瑚湾','鲸落礁','银沙岬','月牙屿','海松滩','白螺沟','蓝钟峡','灯塔湾'];
+const range=n=>Array.from({length:n},(_,i)=>i);
+const sum=xs=>xs.reduce((s,x)=>s+x,0);
+const valid=(n,l,h)=>Number.isInteger(n)&&n>=l&&n<=h;
+function config(seed=94,spread=6){
+ if(!valid(seed,1,9999)||![0,2,4,6,8].includes(spread))throw Error('海图或误差有误');
+ return {seed,spread};
+}
+function fleet(c){
+ config(c.seed,c.spread);
+ let x=Math.imul(c.seed,2654435761)>>>0;
+ function draw(n){
+   x^=x<<13;x^=x>>>17;x^=x<<5;
+   return Math.floor((x>>>0)*n/4294967296);
+ }
+ return range(rounds).map(k=>{
+   const value=low+draw(high-low+1),first=(k+c.seed-1)%4;
+   const signals=ids.map(()=>value+draw(2*c.spread+1)-c.spread);
+   return {k,value,first,signals};
+ });
+}
+const priority=(i,first)=>(i+4-first)%4;
+function priceFor(mode,top,second){
+ return mode===0?top:mode===1?second:Math.min(top,second+1);
+}
+function settle(lot,mode,bid){
+ if(!valid(mode,0,2)||!valid(bid,0,ceiling))throw Error('竞价记录错误');
+ const {k,value,signals,first}=lot;
+ const bids=[bid,...signals.slice(1)];
+ const order=ids.slice().sort((i,j)=>bids[j]-bids[i]||priority(i,first)-priority(j,first));
+ const [winner,next]=order,top=bids[winner],second=bids[next];
+ const price=priceFor(mode,top,second),profit=value-price;
+ return {k,mode,value,signals,first,bids,winner,top,second,price,profit,mine:winner===0?profit:0};
+}
+function replay(c,plan){
+ if(!Array.isArray(plan)||plan.length>rounds)throw Error('场次有误');
+ const lots=fleet(c);
+ return plan.map((r,k)=>settle(lots[k],r.mode,r.bid));
+}
+// At the current clock price the public sees only earlier exits, never active ceilings.
+function evidence(lot,clock=0){
+ if(!valid(clock,0,ceiling))throw Error('当前价格有误');
+ const exits=lot.signals.map((s,i)=>i&&s<clock?s:null);
+ return {clock,first:lot.first,signal:lot.signals[0],exits};
+}
+function advance(lot,clock,bid,single=false){
+ if(!valid(clock,0,ceiling)||!valid(bid,clock+1,ceiling))throw Error('上限必须高于当前价');
+ const stop=Math.min(bid,...rivals.filter(i=>lot.signals[i]>=clock).map(i=>lot.signals[i]+1));
+ const info=evidence(lot,single?clock+1:stop);
+ return {info,won:rivals.every(i=>info.exits[i]!==null)};
+}
+function totals(path){
+ const wins=path.filter(d=>d.winner===0);
+ return {wins:wins.length,losses:wins.filter(d=>d.profit<0).length,
+   mine:sum(wins.map(d=>d.profit)),income:sum(path.map(d=>d.price)),
+   profit:sum(path.map(d=>d.profit)),underwater:path.filter(d=>d.profit<0).length};
+}
+// Count all consistent worlds without iterating the entire three-dimensional signal cube.
+// For a given rival maximum m, split by whether the player would win an m-way price tie.
+function worlds(spread,info){
+ const {signal,first,clock,exits}=info,groups=[];
+ let total=0,worth=0;
+ for(let v=Math.max(low,signal-spread);v<=Math.min(high,signal+spread);v++){
+   const a=v-spread,b=v+spread;
+   const bounds=rivals.map(i=>exits[i]===null?[Math.max(clock,a),b]:[Math.max(a,exits[i]),Math.min(b,exits[i])]);
+   if(bounds.some(([l,h])=>l>h))continue;
+   const upTo=(m,tie=false)=>bounds.reduce((acc,[l,h],j)=>{
+     const excluded=tie&&priority(j+1,first)<priority(0,first);
+     return acc*Math.max(0,Math.min(h,m-Number(excluded))-l+1);
+   },1);
+   let prev=0;
+   for(let m=a;m<=b;m++){
+     const all=upTo(m),tie=upTo(m,true);
+     if(tie>prev)groups.push({v,m,need:m,n:tie-prev});
+     if(all>tie)groups.push({v,m,need:m+1,n:all-tie});
+     prev=all;
+   }
+   total+=prev;worth+=prev*v;
+ }
+ if(!total)throw Error('不存在与证据一致的船况');
+ return {groups,total,worth};
+}
+function stats(sample,mode,bid){
+ let won=0,value=0,cost=0,loss=0;
+ for(const {v,m,need,n} of sample.groups)if(bid>=need){
+   const price=priceFor(mode,bid,m);
+   won+=n;value+=n*v;cost+=n*price;
+   if(v<price)loss+=n;
+ }
+ return {bid,won,value,cost,loss,gain:value-cost};
+}
+function best(sample,mode,clock=0){
+ let winner=stats(sample,mode,clock);
+ for(let bid=clock+1;bid<=ceiling;bid++){
+   const a=stats(sample,mode,bid);
+   if(a.gain>winner.gain)winner=a;
+ }
+ return winner;
+}
+function automatic(c,mode,strategy=0,n=rounds){
+ return fleet(c).slice(0,n).map(lot=>{
+   const base=lot.signals[0];
+   const bid=strategy===2?best(worlds(c.spread,evidence(lot)),mode).bid:Math.max(0,base-3*strategy);
+   return settle(lot,mode,bid);
+ });
+}
+
+// Distribution of price minus value when everyone bids their private estimate.
+// At an error threshold reached by j out of n possible errors, all four may be
+// below it. Second price also allows one higher bid. For a one-coin ascending
+// clock that exception requires the other three to be strictly below it.
+function distribution(spread){
+ const n=2*spread+1,total=n**4;
+ return range(3).map(mode=>{
+   let previous=0,profit=0,loss=0;
+   const counts=range(n).map(i=>{
+     const j=i+1,extra=mode===0?0:4*(n-j)*(mode===1?j:i)**3;
+     const cumulative=j**4+extra,count=cumulative-previous;
+     previous=cumulative;
+     profit+=(spread-i)*count;
+     if(i>spread)loss+=count;
+     return count;
+   });
+   return {total,counts,profit,loss};
+ });
+}
+
+// A flooded treasure deck. The closed scene only receives a lot index, never the value.
+const W=720,H=192,ink='#121d37',honey='#ffbc4b',sun='#fff49f',oak='#995036',wine='#632844';
+const reefs=['#c44645','#178571','#913f76','#d47728'];
+function rock(x,y,w,h,c){
+ poly([[x-w,y],[x-w*.8,y-h*.65],[x-w*.32,y-h],[x+w*.48,y-h*.88],[x+w*.84,y-h*.56],[x+w,y]],c);
+}
+function coral(x,y,s,light,shade,twist=1){
+ placeAt(x,y,()=>{
+   ctx.scale(s*twist,s);
+   for(const [ox,oy,u,v] of [[0,0,0,-18],[0,-16,-5,-24],[-5,-23,-5,-35],
+    [-2,-9,9,-16],[9,-15,9,-28],[9,-17,17,-21],[17,-20,17,-28],
+    [-2,-5,-15,-14],[-15,-14,-15,-21],[-15,-16,-22,-18],[-22,-18,-22,-25],[0,-16,3,-30]]){
+     line(ox-2,oy,u-2,v,shade,5);line(ox-1,oy,u-1,v,light,3);
+   }
+ });
+}
+function grass(x,y,size,bright,shade){
+ for(let k=0;k<6;k++){
+   const h=size*(.3+.7*rnd()),lean=(rnd()-.5)*h*.82;
+   for(let j=0;j<h;j++){
+     const u=x+lean*j/h+Math.sin(j*.22+k)*3;
+     rect(u,y-j,4-j/h*2,2,shade);rect(u,y-j,1,2,bright);
+   }
+ }
+}
+function ocean(){
+ const a=surface(W,H);useCanvas(a);randomState=521;
+ stripe(0,H,['#23d8dd','#1195af','#116184','#124069','#141f46'],W);
+ for(let k=0;k<29;k++){
+   const x=rnd()*820,v=rnd()*58+7;
+   poly([[x,0],[x+v,0],[x-80+v,184],[x-120,184]],pick(['#9efaf31c','#a4f9ed11','#62eff31c']));
+ }
+ for(let j=0;j<900;j++){
+   const x=rnd()*W,y=Math.pow(rnd(),2)*25;
+   rect(x,y,2+rnd()*27,1,pick(['#ffffff72','#2588bc66','#077bab52','#a0fff864']));
+ }
+ for(let k=0;k<2;k++)for(let j=0;j<34;j++){
+   const x=rnd()*W,h=rnd()*34+73+k*7+Math.abs(x-360)*.09;
+   rock(x,200,25+rnd()*50,h,k?'#163c6570':'#10738d65');
+ }
+ // Ruined pillars and arch at the edge of the reef.
+ for(const flip of [false,true])placeAt(flip?W:0,0,()=>{
+   for(const [x,y] of [[21,42],[58,58],[164,93],[197,81]]){
+     rect(x-9,y,18,136,'#145077');rect(x-10,y-7,21,10,'#185779');
+     rect(x-12,y-7,26,3,'#287e8f');rect(x-5,y+4,3,92,'#1b6080');
+     for(let j=0;j<5;j++)rect(x-8,y+8+j*19,16,1,'#153960');
+   }
+   poly([[0,63],[50,88],[91,113],[135,124],[189,144],[233,144],[260,179],[0,191]],'#132c54');
+   for(let j=0;j<25;j++){
+     const x=rnd()*211;
+     rock(x,183,12+rnd()*34,90-.35*x+rnd()*24,pick(['#14416a','#184873','#163059']));
+   }
+   for(let j=0;j<15;j++){
+     const x=rnd()*197+16,y=94+x*.36;
+     coral(x,y,.45+rnd()*.74,'#226290','#123158');
+   }
+ },flip);
+ for(let x=0;x<W;x++){
+   const y=156+4*Math.sin(x/38)+Math.cos(x/19)*2;
+   rect(x,y,1,H-y,'#26708a');
+   rect(x,y,1,7,'#4298a0');
+   rect(x,y+9+Math.cos(x/33)*5,1,35,'#1d4f73');
+ }
+ for(let k=0;k<1500;k++){
+   const x=rnd()*W,y=155+rnd()*39;
+   rect(x,y,1+rnd()*8,1,pick(['#67cfbf80','#152550a5','#078799a1','#ffda9e62']));
+ }
+ for(let k=0;k<200;k++)dot(rnd()*W,28+rnd()*124,'#84edff94',1);
+ rooms.set('water',a);return a;
+}
+function foreground(){
+ const a=surface(W,H);useCanvas(a);randomState=582;
+ for(const flip of [false,true])placeAt(flip?W:0,0,()=>{
+   for(let k=0;k<10;k++){
+     const x=rnd()*186;
+     grass(x,157+x*.16,37+rnd()*37,'#14b599','#146878');
+   }
+   for(let k=0;k<25;k++){
+     const x=rnd()*217;
+     rock(x,211,21+rnd()*45,89-.28*x+rnd()*17,pick(['#101f44','#113657','#0f2849']));
+   }
+   for(const [x,y,s] of [[15,125,1.1],[69,154,.9],[149,178,.72],[208,195,.56]]){
+     coral(x,y,s,'#ee654f','#9d3153');coral(x+19,y+12,s*.75,'#ffb146','#aa3550',-1);
+   }
+   for(let k=0;k<13;k++){
+     const x=rnd()*200,y=157+x*.2;
+     grass(x,y,25+rnd()*23,'#32bea9','#087387');
+   }
+   for(let j=0;j<13;j++){
+     const x=j*16,y=143+j*4;
+     rock(x,207,24+rnd()*17,209-y,ink);
+     for(let k=0;k<6;k++)rect(x-6+rnd()*16,y+4+rnd()*9,2+rnd()*6,2,'#1c3a55');
+   }
+   for(const x of [27,42,104,119,172]){
+     const y=Math.round(170+x*.12);
+     for(let j=0;j<3;j++){
+       const h=10+rnd()*14;
+       rect(x+6*j,y-h,6,h,'#68479a');rect(x+6*j,y-h,2,h,'#a866b2');
+       oval(x+6*j+2,y-h,4,3,'#d982c0');oval(x+6*j+2,y-h,2,1,'#542f70');
+     }
+   }
+ },flip);
+ rooms.set('edge',a);return a;
+}
+function beam(x,y,u,v,w){
+ line(x-w/2,y,u-w/2,v,ink,w+2);line(x-w/2+1,y+1,u-w/2+1,v+1,oak,w-1);
+ line(x-w/2+1,y+1,u-w/2+1,v+1,'#d47d3b',2);
+}
+function wreck(k){
+ const a=surface(W,H);useCanvas(a);randomState=686+k*31;
+ oval(356,165,183,11,'#0a1a3bab');
+ // Masts tilted in opposite directions, torn canvas and slack rigging.
+ line(213,114,343,26,ink);line(337,28,513,98,ink);line(387,99,443,55,ink);
+ for(let x=277;x<=418;x++){
+   const f=(x-277)/141,y=42+Math.sin(Math.PI*f)*23-7*f;
+   rect(x,y,1,2,'#253349');
+   if(x%17===0)line(x,y,x+4,y+5,ink);
+ }
+ beam(325,20,372,127,8);beam(460,58,421,125,6);
+ beam(270,44,407,22,5);
+ const red=reefs[k%4];
+ poly([[277,47],[401,27],[420,71],[401,69],[390,53],[389,75],[370,81],[364,74],[340,85],[333,59],[330,79],[311,94],[306,77],[290,89]],ink);
+ poly([[281,47],[398,29],[416,68],[402,67],[388,48],[387,73],[370,79],[363,71],[341,82],[332,53],[328,78],[312,90],[305,73],[291,85]],red);
+ line(282,51,399,32,'#ffb553',2);line(283,55,398,36,'#ffca75');
+ poly([[281,47],[305,45],[320,81],[313,88],[305,73],[291,85]],'#39194760');
+ poly([[364,38],[381,34],[387,73],[370,79]],'#29194255');
+ line(337,47,362,47,'#f9d989',2);
+ poly([[349,41],[356,51],[367,54],[356,58],[352,70],[346,59],[334,56],[346,51]],'#ffe3a6');
+ poly([[351,48],[355,55],[351,62],[347,55]],red);
+ for(let k=0;k<26;k++){
+   const x=273+rnd()*136,y=44-(x-270)*.16;
+   rect(x,y,2+rnd()*4,4+rnd()*13,'#185446');rect(x,y,2,6,'#68a453');
+ }
+ // Stern cabin, gallery windows and collapsed handrails.
+ rect(199,83,88,46,ink);rect(202,84,82,31,oak);
+ for(let j=0;j<5;j++){
+   const x=206+15*j;
+   rect(x,86,12,24,ink);rect(x+2,88,8,19,'#15435b');rect(x+3,88,3,15,'#1e7075');
+   rect(x+5,87,2,21,ink);rect(x+1,96,10,2,ink);
+ }
+ poly([[184,70],[256,60],[294,79],[292,87],[193,85]],ink);
+ poly([[189,73],[255,63],[287,79],[194,81]],'#704034');
+ line(193,78,286,81,'#db9442',2);rect(189,82,105,3,'#c67a35');
+ for(let j=0;j<35;j++){
+   const x=192+rnd()*91;rect(x,73+rnd()*7,3+rnd()*7,2+rnd()*7,'#245440');
+ }
+ rect(212,61,5,15,ink);rect(212,47,3,18,ink);
+ poly([[215,47],[249,50],[240,54],[257,58],[215,61]],red);
+ for(let j=0;j<12;j++){
+   const x=285+j*17;
+   if(j===3||j===7)continue;
+   beam(x,100+Math.round(10*Math.sin(j*.35)),x+4,126,3);
+ }
+ beam(276,98,332,106,3);beam(437,101,538,80,5);beam(466,99,563,59,4);
+ line(561,62,510,122,ink,2);
+ // The broken keel and gilt strakes.
+ poly([[173,90],[234,104],[296,113],[412,111],[541,80],[518,117],[537,119],[501,140],[452,163],[387,175],[238,165],[210,151]],ink);
+ poly([[179,96],[239,109],[299,117],[416,115],[533,86],[512,117],[528,121],[497,137],[451,158],[383,170],[242,160],[214,148]],'#703339');
+ poly([[188,107],[290,128],[412,128],[517,101],[501,125],[412,150],[312,151],[207,135]],'#99572f');
+ for(const [x,y,u,v] of [[178,94,294,116],[293,116,409,114],[409,114,536,84],[208,135,322,150],[414,146,515,118]]){
+   line(x,y,u,v,ink,5);line(x,y+1,u,v+1,'#d18642',3);line(x,y,u,v,'#fbc057');
+ }
+ for(let i=0;i<10;i++){
+   const x=224+i*30,y=Math.round(132-16*Math.pow((x-351)/136,2));
+   oval(x,y,8,8,ink);oval(x,y,6,6,'#e8a646');oval(x,y,5,5,'#142846');dot(x-2,y-3,'#2c7493',3);
+ }
+ for(const [x,y] of [[255,145],[460,139],[205,114],[514,98]]){
+   poly([[x,y],[x+10,y+6],[x+6,y+9],[x+19,y+14],[x+3,y+11],[x+5,y+7]],ink);
+ }
+ for(let i=0;i<90;i++){
+   const x=188+rnd()*330,y=111+6*Math.sin(x/36)-Math.abs(x-355)*.058;
+   if(i%2)rect(x,y,3,rnd()*17,'#1e6150');
+ }
+ for(let i=0;i<32;i++){
+   const x=180+rnd()*340;
+   rock(x,170,14+rnd()*15,6+rnd()*9,ink);
+   grass(x,169,12+rnd()*14,'#339979','#0b575e');
+ }
+ coral(272,167,.91,'#e94d54','#813052');coral(451,157,.66,'#dd8278','#843359');
+ rooms.set('boat'+k,a);return a;
+}
+function sub(x,y,t){
+ placeAt(x,y,()=>{
+   const wave=Math.round(5*Math.sin(5*t));
+   rect(-60,-4,29,9,ink);rect(-56,-3,5,6,honey);
+   for(const s of [-1,1])oval(-57,s*(6+wave),4,6+wave,'#ef7630');
+   rect(-10,-31,16,19,ink);rect(-7,-28,10,8,honey);rect(-4,-37,5,10,ink);rect(-6,-38,13,6,ink);dot(4,-37,'#ec8054',4);
+   oval(-6,0,39,24,ink);oval(-6,-1,36,20,'#d0652e');oval(-5,-5,34,15,honey);
+   rect(-37,-2,61,5,'#f48531');rect(-25,-17,27,3,'#fff798');
+   for(const x of [-29,-21,-13]){dot(x,0,ink,3);dot(x,1,honey)}
+   oval(10,-1,21,21,ink);oval(10,-1,18,18,'#eba14c');oval(10,-1,15,15,ink);
+   oval(10,-1,13,13,'#107087');oval(8,-4,10,9,'#3bbfc1');oval(5,-7,4,3,'#e6ffee');
+   rect(-28,19,6,6,ink);rect(11,17,6,7,ink);rect(-34,24,57,4,ink);
+   rect(29,4,9,10,ink);rect(34,5,5,7,sun);
+   halo(38,8,21,'#fff086ae');
+ });
+}
+function chest(value,t){
+ const open=value!==null;
+ placeAt(358,166,()=>{
+   oval(0,0,66,7,'#09192abc');
+   if(open){
+     rect(-43,-71,86,44,ink);rect(-39,-68,78,39,honey);rect(-35,-64,70,35,'#682234');
+     halo(0,-43,70,'#ffbf39dc');halo(0,-45,47,'#fff086cc');
+     for(let i=0;i<value;i++){
+       const x=(i%8)*10-36,y=-32-6*Math.floor(i/8)+Math.round(2*Math.cos(i));
+       oval(x,y,6,5,'#bd5015');oval(x,y-2,6,4,honey);oval(x,y-3,5,2,sun);
+     }
+     for(let k=0;k<7;k++)gem(-43+k*14,-42-15*Math.sin(2*t+k*3),sun);
+   }else{
+     oval(0,-31,43,21,ink);oval(0,-31,39,17,'#9d4e32');
+     rect(-43,-37,86,9,ink);rect(-39,-38,78,9,'#b76630');rect(-34,-44,68,6,'#d88439');
+   }
+   rect(-43,-31,86,32,ink);rect(-40,-28,80,25,oak);
+   for(let j=0;j<3;j++)rect(-38,-25+j*8,76,2,'#65283a');
+   for(const x of [-32,23]){
+     rect(x-2,open?-30:-47,13,open?29:46,ink);rect(x,open?-30:-45,9,open?27:42,honey);
+     for(let j=0;j<3;j++)dot(x+3,-24+9*j,oak,3);
+   }
+   rect(-43,-35,86,10,ink);rect(-42,-32,84,5,honey);rect(-40,-32,80,2,sun);
+   rect(-11,-34,22,19,ink);rect(-8,-31,16,13,'#f9982b');rect(-7,-30,14,9,honey);
+   oval(0,-26,3,3,ink);rect(-1,-26,3,7,ink);
+   if(!open)gem(34,-35,Math.sin(2*t)>.4?milkColor:honey);
+ });
+}
+const milkColor='#ffffde';
+function fish(x,y,s,col,flip){
+ placeAt(x,y,()=>{
+   ctx.scale(s,s);
+   poly([[-6,0],[-13,-5],[-12,5]],col);oval(0,0,8,4,col);
+   rect(-2,-4,2,8,milkColor);dot(4,-1,ink,2);
+ },flip);
+}
+function paint(canvas,k,value,t){
+ const bg=rooms.get('water')||ocean(),ship=rooms.get('boat'+k)||wreck(k),edge=rooms.get('edge')||foreground();
+ useCanvas(canvas);ctx.drawImage(bg,0,0);
+ for(let j=0;j<4;j++){
+   const x=356+75*j+Math.round(8*Math.cos(t*.45+j));
+   poly([[x,0],[x+11,0],[x-80,117],[x-123,117]],'#d6ffff0d');
+ }
+ randomState=259;
+ for(let j=0;j<19;j++){
+   const x=456+rnd()*217+9*Math.sin(.8*t+j),y=35+rnd()*48+3*Math.cos(t+j);
+   fish(x,y,.34+rnd()*.4,j%3?'#1a536e':'#f2bb67',true);
+ }
+ ctx.drawImage(ship,0,0);
+ const x=129+Math.round(6*Math.cos(t*.57)),y=71+Math.round(3*Math.sin(t*1.2));
+ poly([[x+33,y+7],[395,121],[337,173],[x+32,y+11]],'#fff69a39');
+ sub(x,y,t);
+ for(let j=0;j<50;j++){
+   const u=(j%2?65:534)+rnd()*55+3*Math.cos(j+t),v=135-(rnd()*122+t*12)%129;
+   const r=1+Math.round(rnd()*2);
+   oval(u,v,r,r,'#c4ffff85');oval(u,v,r-1,r-1,'#186795');dot(u-1,v-1,milkColor);
+ }
+ chest(value,t);
+ for(let j=0;j<7;j++)fish(590+j*14+Math.round(17*Math.cos(.55*t)),105+10*Math.cos(j*1.7)+3*Math.sin(j+t*1.6),.7+.17*(j%3),j%2?'#ff9450':'#ffd054',true);
+ ctx.drawImage(edge,0,0);
+}
+
+const $=id=>document.getElementById(id);
+const signed=x=>x>0?'+'+x:String(x);
+const money=x=>`<b class="${x<0?'neg':'pos'}">${signed(x)}</b>`;
+const button=(id,s,cls='')=>`<button id="${id}" class="${cls}">${s}</button>`;
+const link=(id,s)=>button(id,s,'link');
+const primary=(id,s)=>button(id,s,'primary');
+function table(head,rows,mark=-1){
+ return '<table><thead><tr>'+head.split(' ').map(s=>`<th>${s}</th>`).join('')+'</tr></thead><tbody>'+
+   rows.map((r,i)=>`<tr class="${i===mark?'mark':''}">${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')+'</tbody></table>';
+}
+function show(title,html){
+ $('title').textContent=title;$('sheet').innerHTML=html;
+ if(!$('modal').open)$('modal').showModal();
+ $('modal').scrollTop=0;
+}
+function hide(){$('modal').close()}
+const key='tide-wreck-v1';
+const portraits=ids.map(i=>crewFace(i,true).toDataURL());
+const priorities=first=>ids.map(i=>names[(first+i)%4]).join(' › ');
+const decimal=x=>x.toFixed(2),percent=x=>(100*x).toFixed(1)+'%';
+const span=(l,h)=>l===h?String(l):l+'–'+h;
+const rules=[
+ '最高报价者得船，按自己的报价付款。',
+ '最高报价者得船，只付第二高的报价。并列最高时付并列价。',
+ '每次加 1 枚，超过对手上限时他会退场。你可以随时调整上限。'
+];
+const strategies=['照估价出','估价减三','按期望出'];
+function blank(c){
+ return {c,plan:[],mode:0,bid:fleet(c)[0].signals[0],clock:0,revealed:false};
+}
+function restore(){
+ try{
+   const {c,plan,mode,bid,clock,revealed}=JSON.parse(localStorage.getItem(key));
+   const verified=config(c.seed,c.spread),h=replay(verified,plan);
+   if(!valid(mode,0,2)||!valid(clock,0,ceiling)||!valid(bid,clock,ceiling)||typeof revealed!=='boolean')throw Error();
+   if(revealed){
+     if(clock||!h.length||h.at(-1).mode!==mode||h.at(-1).bids[0]!==bid)throw Error();
+   }else if(h.length===rounds||clock&&(mode!==2||clock>Math.max(...fleet(verified)[h.length].signals.slice(1))))throw Error();
+   return {c:verified,plan:plan.map(({mode,bid})=>({mode,bid})),mode,bid,clock,revealed};
+ }catch{return blank(config())}
+}
+let game=restore(),lot,path,closed,info,sample;
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(game));$('save').textContent='本机已保存'}
+ catch{$('save').textContent='仅本页有效'}
+}
+function render(){
+ const {c,plan,mode,clock,revealed}=game;
+ path=replay(c,plan);
+ closed=revealed?path.at(-1):null;
+ lot=fleet(c)[path.length-Number(revealed)];
+ info=evidence(lot,clock);
+ sample=worlds(c.spread,info);
+ const {k}=lot,score=totals(path);
+ $('clock').innerHTML=`<span>第 <b>${k+1} / 8</b> 场</span><span>得船 <b>${score.wins}</b></span><span>盈亏 <b>${signed(score.mine)} 枚</b></span>`;
+ $('settings').textContent=`海图 ${c.seed} · 误差 ±${c.spread} ⚙`;
+ $('poster').disabled=!path.length;
+ $('auto').disabled=path.length===rounds||clock>0;
+ $('label').innerHTML=`<b>0${k+1}</b>　${titles[k]}`;
+ $('inspect').innerHTML=closed?button('receipt','净值 '+closed.value+' 枚','revealed'):button('clue','估价 ±'+c.spread);
+ $('crew').innerHTML=ids.map(i=>{
+   const winner=closed&&closed.winner===i,exit=info.exits[i];
+   const state=closed?'出价 '+closed.bids[i]:!i?'估价 '+info.signal:exit!==null?exit+' 止步':mode===2?'仍在场':'密封中';
+   return `<button data-lit="${closed?!!winner:!i}" id="person${i}"><img src="${portraits[i]}" alt=""><span><b>${names[i]}${i?'':'·你'}</b><small>${state}${winner?' · 得船':''}</small></span></button>`;
+ }).join('');
+ paint($('art'),k,closed?closed.value:null,1.2);
+ if(closed)result();
+ else bidding();
+ save();
+}
+function bidding(){
+ const {c,mode,bid,clock}=game,open=mode===2;
+ const exits=rivals.filter(i=>info.exits[i]!==null).sort((a,b)=>info.exits[a]-info.exits[b]);
+ const message=exits.length?exits.map(i=>names[i]+'在 '+info.exits[i]+' 枚止步').join('，')+'。':'对手都按自己的估价出价。';
+ const interval=span(sample.groups[0].v,sample.groups.at(-1).v);
+ $('lot').innerHTML=`<div class="spread"><h2>${open?'当前价 · '+clock+' 枚':'打捞权竞拍'}</h2>${link('estimate','看估价范围 ↗')}</div>
+ <div id="modes">${methods.map((m,i)=>`<button id="mode${i}" aria-pressed="${i===mode}" ${clock&&i!==mode?'disabled':''}>${m}</button>`).join('')}</div>
+ <p>${rules[mode]}</p>
+ <p class="note mini" id="rangeNote">${message}净值可能为 <b>${interval} 枚</b>。</p>
+ <p class="hint">同价优先　${priorities(lot.first)}</p>`;
+ $('desk').innerHTML=`<div class="spread"><h2>${open?'跟价上限':'我的报价'} <small>· 枚</small></h2><span class="tag">我的估价 ${info.signal} ± ${c.spread}</span></div>
+ <div class="controls">${button('minus','−')}<input type="range" id="bid" aria-label="出价上限" min="${clock}" max="40" value="${bid}">${button('plus','＋')}<output id="amount" for="bid"></output></div>
+ <div class="spread mini"><span id="odds"></span>${link('forecast','赢了还值多少？')}</div>
+ <div class="actions">${open?primary('follow','跟到有人退')+button('step','跟 1 枚')+button('stop',clock?'止步 '+clock:'放弃')+button('sign','直接落槌'):primary('sign','密封出价')+button('stop','放弃本场')}</div>
+ <p class="hint">${open?'到上限会暂停。止步就以当前价结算，直接落槌则用上限结算。':'落槌后开箱。得船的盈亏等于净值减去成交价，没拍到就不花钱。'}</p>`;
+ quote(bid);
+}
+function quote(n){
+ game.bid=Math.max(game.clock,Math.min(ceiling,n));
+ const {bid,clock,mode}=game;
+ $('bid').value=bid;$('amount').textContent=bid;
+ $('minus').disabled=bid===clock;$('plus').disabled=bid===ceiling;
+ if(mode===2)$('follow').disabled=$('step').disabled=bid===clock;
+ const a=stats(sample,mode,bid);
+ $('odds').innerHTML=`按此价投标，胜率 <b>${percent(a.won/sample.total)}</b>`;
+ save();
+}
+function sign(bid){
+ game.plan.push({mode:game.mode,bid});
+ Object.assign(game,{bid,clock:0,revealed:true});
+ render();
+}
+function follow(single){
+ const step=advance(lot,game.clock,game.bid,single);
+ if(step.won)sign(game.bid);
+ else{game.clock=step.info.clock;render()}
+}
+function byPrice(d,bid){
+ return table('规则 得船 成交 买家盈亏 我的盈亏',methods.map((m,i)=>{
+   const r=settle(d,i,bid);
+   return [m,names[r.winner],r.price,money(r.profit),money(r.mine)];
+ }),d.mode);
+}
+function result(){
+ const d=closed,end=path.length===rounds,s=totals(path);
+ $('lot').innerHTML=`<div class="spread"><h2>同一组报价，换个规则</h2>${link('test','试改报价 ↗')}</div>${byPrice(d,d.bids[0])}
+ <p class="hint">最高 ${d.top} 枚，次高 ${d.second} 枚。公开竞价比次高多 1 枚，最多付到最高价。</p>`;
+ $('desk').innerHTML=`<div class="spread"><h2>${d.winner?names[d.winner]+'得船':'你拍到了！'}　${money(d.profit)} 枚</h2><span class="tag">${methods[d.mode]}</span></div>
+ <p>净值 <b>${d.value}</b> 枚，成交 <b>${d.price}</b> 枚。${d.profit<0?'买家多付了 '+(-d.profit)+' 枚。':d.profit?'买家赚了 '+d.profit+' 枚。':'买家刚好回本。'}${d.winner?'你本场收支为零。':''}</p>
+ <p class="note mini">${end?`八场结束。你拍到 ${s.wins} 艘，亏了 ${s.losses} 场，合计 ${signed(s.mine)} 枚。`:`你的估价是 ${info.signal} 枚，${info.signal===d.value?'正好猜中。':(info.signal>d.value?'高估':'低估')+'了 '+Math.abs(info.signal-d.value)+' 枚。'}四人中最高估价为 ${Math.max(...d.signals)} 枚。`}</p>
+ <div class="actions">${end?primary('review','全局对照')+button('again','再玩一局'):primary('next','下一艘 · '+titles[d.k+1])+button('review','累计对照')}${button('detail','看底牌')}</div>`;
+}
+function ranges(){
+ const e=game.c.spread;
+ function band(name,l,h,last=false){
+   l=Math.max(l,low);h=Math.min(h,high);
+   return `<div class="band ${last?'last':''}"><span>${name}</span><div><i style="left:${100*(l-low)/21}%;width:${100*(h-l+1)/21}%"></i></div><b>${span(l,h)}</b></div>`;
+ }
+ const bs=ids.map(i=>{
+   const s=i?info.exits[i]:info.signal;
+   return s===null?band(names[i]+' ≥ '+info.clock,info.clock-e,high):band(names[i]+' '+s,s-e,s+e);
+ });
+ return `<div id="ranges">${bs.join('')}${band('合在一起',sample.groups[0].v,sample.groups.at(-1).v,true)}</div>`;
+}
+function forecast(){
+ const {mode,bid,clock,c}=game,a=stats(sample,mode,bid),optimal=best(sample,mode,clock);
+ const avg=x=>a.won?decimal(x/a.won):'—';
+ const row=(label,v)=>`<div><small>${label}</small><b>${v}</b></div>`;
+ show('赢了还值多少？',`<h3>${titles[lot.k]} · 可能的净值</h3>${ranges()}
+ <p class="hint">净值在 12 至 32 枚之间。估价最多偏差 ${c.spread} 枚。${mode===2?'仍在场的对手估价至少等于当前价，退场者的估价已知。':'密封时，看不到其他人的估价。'}</p>
+ <h3>${methods[mode]} · 固定出 ${bid} 枚</h3>
+ <div class="metrics">${row('当前平均净值',decimal(sample.worth/sample.total))}${row('赢时平均净值',avg(a.value))}${row('赢时平均付款',avg(a.cost))}${row('拍到的概率',percent(a.won/sample.total))}${row('赢后亏钱概率',a.won?percent(a.loss/a.won):'—')}${row('每场期望盈亏',decimal(a.gain/sample.total))}</div>
+ <p>符合线索的 <b>${sample.total}</b> 种等可能情况中，你赢了 <b>${a.won}</b> 种，其中 <b>${a.loss}</b> 种亏钱。${a.won&&a.won<sample.total&&a.value/a.won<sample.worth/sample.total?'对手估得低时你更容易赢。这些船往往也更便宜。':''}</p>
+ <p class="inset">若现在一次定价，出 <b>${optimal.bid}</b> 枚的期望盈亏最高，约为 <b>${decimal(optimal.gain/sample.total)}</b> 枚。</p>
+ <p class="hint">按当前线索逐一比较 ${clock} 到 40 枚，未赢按零收益，期望相同取较低价。${mode===2?'未计入继续观察退场再调价的机会。':''}结果来自估价模型，单场可能亏钱。</p>
+ <div class="actions">${primary('applyBid','改为 '+optimal.bid+' 枚')+button('keep','保留原价')}</div>`);
+}
+function trial(d){
+ show('只改我的出价',`<h3>${titles[d.k]} · 净值 ${d.value} 枚</h3>
+ <p>${rivals.map(i=>names[i]+'出 '+d.bids[i]).join('，')}。你原来出 ${d.bids[0]} 枚。</p>
+ <div class="controls"><input aria-label="试改报价" id="trial" type="range" min="0" max="40" value="${d.bids[0]}"><output id="tryBid"></output></div>
+ <div id="trialResult"></div><p class="hint">同价优先　${priorities(d.first)}。可从零重新试价，账簿保持原样。</p>`);
+ const update=()=>{
+   const b=Number($('trial').value);
+   $('tryBid').textContent=b;$('trialResult').innerHTML=byPrice(d,b);
+ };
+ $('trial').oninput=update;update();
+}
+function detail(d){
+ show(`第 ${d.k+1} 场 · ${titles[d.k]}`,`<p>${methods[d.mode]}，净值 <b>${d.value}</b> 枚。${names[d.winner]}花了 ${d.price} 枚，盈亏 ${money(d.profit)} 枚。</p>
+ ${table('商人 估价 估价偏差 出价 个人盈亏',ids.map(i=>[names[i],d.signals[i],signed(d.signals[i]-d.value),d.bids[i],money(i===d.winner?d.profit:0)]),d.winner)}
+ <p class="hint">同价优先　${priorities(d.first)}</p>${byPrice(d,d.bids[0])}
+ <div class="actions">${primary('try'+d.k,'试改报价')+button('records','回到账簿')}</div>`);
+}
+function ledger(){
+ show('潜水日志',path.length?`<p>海图 ${game.c.seed}　·　点击场次查看底牌和三种成交价。</p>
+ ${table('场次 我的报价 得船 成交 净值 我的盈亏',path.map(d=>[link('log'+d.k,(d.k+1)+' '+titles[d.k]),d.bids[0],names[d.winner],d.price,d.value,money(d.mine)]))}
+ <div class="actions">${primary('review','累计对照')+button('json','导出记录')+button('poster2','存海报')}</div>`:'<p>第一场落槌后，这里会记下净值、四人报价和成交价。</p>');
+}
+function controls(){
+ return methods.map((m,i)=>totals(replay(game.c,game.plan.map(p=>({mode:i,bid:p.bid})))));
+}
+function compare(){
+ if(!path.length)return show('累计对照','<p>先拍完一场，就能比较同一批船换个规则会怎样。</p>');
+ const row=(label,s)=>[label,s.wins,s.losses,money(s.mine),s.income,s.underwater];
+ const header='规则 得船 我亏 我盈亏 卖方收入 买家亏';
+ show('累计对照 · 前 '+path.length+' 场',`<h3>固定你和对手的最终报价</h3>
+ ${table(header,[row('实际',totals(path)),...controls().map((s,i)=>row(methods[i],s))],0)}
+ <p>保持报价不变，每场的赢家相同，付款可能不同。公开竞价按你的最终上限重算，不回到中途重新决定。</p>
+ <h3>每场从头换一种出价方式</h3>
+ <div class="lineup">${strategies.map((s,i)=>button('strat'+i,s)).join('')}</div><div id="strategies"></div>
+ <p class="hint">“我亏”和“买家亏”分别数你和全部买家亏钱的场次。“我盈亏”是你的总盈亏，卖方收入是总成交额。按期望出只用开拍时的线索，每种规则分别选价。</p>
+ <div class="actions">${primary('records','查看账簿')+button('json','导出记录')}</div>`);
+ function choose(j){
+   strategies.forEach((s,i)=>$('strat'+i).setAttribute('aria-pressed',i===j));
+   $('strategies').innerHTML=table(header,methods.map((m,i)=>row(m,totals(automatic(game.c,i,j,path.length)))));
+ }
+ strategies.forEach((s,i)=>$('strat'+i).onclick=()=>choose(i));choose(0);
+}
+function settings(reset=false){
+ const {seed,spread}=game.c;
+ show(reset?'同图重来':'航行设置',reset?`<p>回到海图 ${seed} 的第一艘船，保留相同的净值和线索。当前账簿会清空。</p>
+ <div class="actions">${primary('restart','确定重来')+button('keep','取消')}</div>`:`<label>海图编号　<input type="number" id="seed" min="1" max="9999" value="${seed}">　${link('dice','换一张')}</label>
+ <label>估价误差　<select id="spread">${[0,2,4,6,8].map(e=>`<option value="${e}" ${e===spread?'selected':''}>±${e} 枚</option>`).join('')}</select></label>
+ <p>同一张海图的八艘船净值固定。调小误差，看看谁还会为沉船多付钱。</p>
+ <p class="hint" id="warn">海图范围 1 至 9999。开始后清空当前账簿。</p>
+ <div class="actions">${primary('start','开始新航程')+button('keep','取消')}</div>`);
+}
+function auto(){
+ show('自动竞拍',`<p>用<b>${methods[game.mode]}</b>拍完剩下的 ${rounds-path.length} 艘船，保留已结束的记录。每场只根据开拍时的线索出价一次。</p>
+ <p class="hint">按期望出会比较 0 至 40 枚的平均收益，同收益取低价。选中就会立即拍完。</p>
+ <div class="actions">${strategies.map((s,i)=>button('run'+i,s)).join('')}</div>`);
+}
+function help(){
+ show('拍下八艘沉船',`<h3>你是潜水商人潮生</h3>
+ <p>目标是让八场总盈亏尽可能高。四人争同一艘船的打捞权，开箱净值已经扣除打捞成本。得船赚净值减成交价，其余人收支为零。没有资金限制。</p>
+ <p>净值从 12 到 32 等可能抽取。每个人各自加上一个独立、均匀的整数误差（当前 ±${game.c.spread} 枚）得到估价。三位对手把估价当作出价上限。</p>
+ ${methods.map((m,i)=>`<h3>${m}</h3><p>${rules[i]}</p>`).join('')}
+ <p>公开竞价时，跟到有人退会在首次退场或到达上限时停下。最后一位对手退场就自动成交。止步仍参与当前价的并列裁决。各场按预告顺序打破平局。出 0 就是放弃。</p>
+ <h3>赢家诅咒</h3><p>估得最乐观的人更容易得船。试着点击“赢了还值多少？”，比较拍前和获胜条件下的平均净值，然后再出价。对照页可用相同报价逐场换规则。</p>`);
+}
+function download(name,blob){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='深蓝拍卖行-'+game.c.seed+'-'+name;
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+function poster(){
+ const a=surface(1080,990),bg=surface(W,H),d=path.at(-1),s=totals(path);
+ paint(bg,d.k,d.value,1.2);
+ useCanvas(a);rect(0,0,1080,990,'#102b42');
+ function print(str,x,y,size,col=shine,align='left'){
+   ctx.textAlign=align;ctx.font=`bold ${size}px "Noto Sans CJK SC",sans-serif`;ctx.fillStyle=col;ctx.fillText(str,x,y);
+ }
+ print('深蓝拍卖行',44,61,43,honey);
+ print(`海图 ${game.c.seed}    /    误差 ±${game.c.spread}    /    ${path.length} 场结算`,1036,57,24,shine,'right');
+ ctx.drawImage(bg,0,87,1080,288);
+ rect(32,399,1016,557,'#fff0c2');
+ print(`潮生   ·   得船 ${s.wins} 艘，亏损 ${s.losses} 场`,62,460,30,ink);
+ print(`盈亏 ${signed(s.mine)} 枚`,1014,462,37,s.mine<0?'#a1332a':'#096855','right');
+ function row(y,data,color){
+   data.forEach((v,i)=>print(v,[119,270,410,514,620,723,830,960][i],y,22,color,'center'));
+ }
+ rect(52,486,976,47,'#12565a');
+ row(518,['拍品','规则','估价','出价','得船','成交','净值','我盈亏'],shine);
+ path.forEach((r,i)=>{
+   if(i%2)rect(52,534+i*43,976,43,'#f8da9d');
+   row(564+i*43,[titles[i],methods[r.mode],r.signals[0],r.bids[0],names[r.winner],r.price,r.value,signed(r.mine)],ink);
+ });
+ const vals=controls().map((t,i)=>methods[i]+' '+signed(t.mine));
+ print('同报价换规则    /    '+vals.join('      '),540,925,24,'#80402b','center');
+ a.toBlob(b=>download('打捞日志.png',b));
+}
+function restart(c){game=blank(c);hide();render()}
+function next(){
+ game.bid=fleet(game.c)[game.plan.length].signals[0];
+ game.revealed=false;render();
+}
+const commands={
+ close:hide,keep:hide,help,lab,ledger,records:ledger,compare,review:compare,auto,
+ settings:()=>settings(),reset:()=>settings(true),restart:()=>restart(game.c),
+ again:()=>settings(),clue:forecast,estimate:forecast,forecast,
+ test:()=>trial(closed),receipt:()=>detail(closed),detail:()=>detail(closed),
+ applyBid:()=>{quote(best(sample,game.mode,game.clock).bid);hide()},
+ minus:()=>quote(game.bid-1),plus:()=>quote(game.bid+1),
+ sign:()=>sign(game.bid),stop:()=>sign(game.clock),follow:()=>follow(false),step:()=>follow(true),
+ next,poster,poster2:poster,
+ json:()=>download('记录.json',new Blob([JSON.stringify({
+   config:game.c,players:names,rules:methods,plan:game.plan,path,fixedBids:controls()
+ },null,2)],{type:'application/json'})),
+ dice:()=>{$('seed').value=1+Math.floor(Math.random()*9999)},
+ start:()=>{
+   const seed=$('seed').valueAsNumber;
+   if(valid(seed,1,9999))restart(config(seed,Number($('spread').value)));
+   else $('warn').textContent='请输入 1 至 9999 的整数。';
+ }
+};
+methods.forEach((m,i)=>{
+ commands['mode'+i]=()=>{if(!game.clock){game.mode=i;render()}};
+ commands['run'+i]=()=>{
+   const path=automatic(game.c,game.mode,i).slice(game.plan.length);
+   path.forEach(r=>game.plan.push({mode:r.mode,bid:r.bids[0]}));
+   game.bid=game.plan.at(-1).bid;game.revealed=true;hide();render();
+ };
+});
+ids.forEach(i=>commands['person'+i]=()=>closed?detail(closed):forecast());
+range(rounds).forEach(i=>{
+ commands['log'+i]=()=>detail(path[i]);
+ commands['try'+i]=()=>trial(path[i]);
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(b&&!b.disabled&&Object.hasOwn(commands,b.id))commands[b.id]();
+});
+document.addEventListener('input',e=>{if(e.target.id==='bid')quote(Number(e.target.value))});
+useCanvas($('seal'));
+for(const [r,c] of [[26,ink],[23,honey],[20,sun],[17,'#a54c26'],[14,honey]])oval(28,28,r,r,c);
+poly([[28,13],[39,28],[28,43],[17,28]],ink);
+poly([[28,17],[35,28],[28,39],[21,28]],'#28bfb4');gem(11,13,shine);
+render();
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+let lastFrame=0;
+function frame(t){
+ if(t-lastFrame>=65&&!document.hidden&&!$('modal').open&&!still.matches){
+   paint($('art'),lot.k,closed?closed.value:null,t*.001);lastFrame=t;
+ }
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+document.body.dataset.ready='yes';
+
+function lab(){
+ const errors=[0,2,4,6,8];
+ show('赢家的估价偏高吗？',`<p>假设四人都按估价出价。调一调误差，看看谁更容易成为赢家。</p>
+ <div class="lineup" id="levels">${errors.map(e=>button('error'+e,'±'+e)).join('')}</div>
+ <div id="experiment" aria-live="polite"></div>
+ <p class="hint">表格计算所有误差组合。公开竞价按固定上限付款规则结算。这里调节误差不会改变当前海图和账簿。</p>`);
+ function draw(e){
+   errors.forEach(v=>$('error'+v).setAttribute('aria-pressed',v===e));
+   const rows=distribution(e),{counts,total,profit}=rows[0],scale=Math.max(...counts);
+   const bars=counts.map((count,i)=>`<div title="偏差 ${signed(i-e)} 枚，赢家占 ${percent(count/total)}">
+     <div><i style="height:${100*total/counts.length/scale}%"></i><i style="height:${100*count/scale}%"></i></div>
+     <small>${signed(i-e)}</small></div>`).join('');
+   $('experiment').innerHTML=`<h3>估价比净值多几枚？</h3>
+   <div class="chart">${bars}</div>
+   <div class="legend">任何一位商人　<span>每场的赢家</span></div>
+   <p class="inset">在 <b>${total}</b> 种等可能组合里，单个商人的平均偏差是 0 枚。${e?`赢家平均高估 <b>${decimal(-profit/total)}</b> 枚。`:'所有人都知道准确净值，谁赢都刚好回本。'}</p>
+   ${table('规则 赢家亏钱次数 亏钱概率 平均盈亏',rows.map((r,i)=>[methods[i],r.loss,percent(r.loss/total),decimal(r.profit/total)]))}`;
+ }
+ errors.forEach(e=>$('error'+e).onclick=()=>draw(e));draw(game.c.spread);
+}
+
+</script>
+</body>
+</html>
