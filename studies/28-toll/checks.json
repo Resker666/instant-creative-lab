@@ -1,0 +1,496 @@
+{
+  "grid": {
+    "scenarios": 1800,
+    "splits": 117900,
+    "priceRules": 162948,
+    "trajectories": 325896,
+    "improvable": 771,
+    "robustHalf": 1800,
+    "robustWhole": 1700,
+    "fastestNotRobust": 835,
+    "richestSlower": 761,
+    "equalRefundNeedsHigherFee": 771,
+    "peerRefundMatchesRetention": 1800,
+    "initialChoiceMatters": 1307
+  },
+  "examples": [
+    {
+      "n": 8,
+      "price": 0,
+      "policy": 0,
+      "counts": [
+        0,
+        0,
+        8
+      ],
+      "minutes": 264,
+      "gross": 0,
+      "port": 0,
+      "returned": 0,
+      "fleet": 264,
+      "fromShortcut": 264,
+      "stableTotals": [
+        264
+      ]
+    },
+    {
+      "n": 8,
+      "price": 0,
+      "policy": 1,
+      "counts": [
+        0,
+        0,
+        8
+      ],
+      "minutes": 264,
+      "gross": 0,
+      "port": 0,
+      "returned": 0,
+      "fleet": 264,
+      "fromShortcut": 264,
+      "stableTotals": [
+        264
+      ]
+    },
+    {
+      "n": 8,
+      "price": 0,
+      "policy": 2,
+      "counts": [
+        0,
+        0,
+        8
+      ],
+      "minutes": 264,
+      "gross": 0,
+      "port": 0,
+      "returned": 0,
+      "fleet": 264,
+      "fromShortcut": 264,
+      "stableTotals": [
+        264
+      ]
+    },
+    {
+      "n": 8,
+      "price": 4.5,
+      "policy": 0,
+      "counts": [
+        2,
+        2,
+        4
+      ],
+      "minutes": 220,
+      "gross": 18,
+      "port": 18,
+      "returned": 0,
+      "fleet": 238,
+      "fromShortcut": 220,
+      "stableTotals": [
+        220
+      ]
+    },
+    {
+      "n": 8,
+      "price": 4.5,
+      "policy": 1,
+      "counts": [
+        2,
+        2,
+        4
+      ],
+      "minutes": 220,
+      "gross": 18,
+      "port": 0,
+      "returned": 18,
+      "fleet": 220,
+      "fromShortcut": 220,
+      "stableTotals": [
+        220
+      ]
+    },
+    {
+      "n": 8,
+      "price": 4.5,
+      "policy": 2,
+      "counts": [
+        2,
+        2,
+        4
+      ],
+      "minutes": 220,
+      "gross": 18,
+      "port": 0,
+      "returned": 18,
+      "fleet": 220,
+      "fromShortcut": 220,
+      "stableTotals": [
+        220
+      ]
+    },
+    {
+      "n": 8,
+      "price": 7,
+      "policy": 0,
+      "counts": [
+        4,
+        4,
+        0
+      ],
+      "minutes": 208,
+      "gross": 0,
+      "port": 0,
+      "returned": 0,
+      "fleet": 208,
+      "fromShortcut": 210,
+      "stableTotals": [
+        208,
+        209,
+        209,
+        210
+      ]
+    },
+    {
+      "n": 8,
+      "price": 7,
+      "policy": 1,
+      "counts": [
+        3,
+        3,
+        2
+      ],
+      "minutes": 210,
+      "gross": 14,
+      "port": 0,
+      "returned": 14,
+      "fleet": 210,
+      "fromShortcut": 210,
+      "stableTotals": [
+        210
+      ]
+    },
+    {
+      "n": 8,
+      "price": 7,
+      "policy": 2,
+      "counts": [
+        4,
+        4,
+        0
+      ],
+      "minutes": 208,
+      "gross": 0,
+      "port": 0,
+      "returned": 0,
+      "fleet": 208,
+      "fromShortcut": 210,
+      "stableTotals": [
+        208,
+        209,
+        209,
+        210
+      ]
+    },
+    {
+      "n": 8,
+      "price": 7.5,
+      "policy": 0,
+      "counts": [
+        4,
+        4,
+        0
+      ],
+      "minutes": 208,
+      "gross": 0,
+      "port": 0,
+      "returned": 0,
+      "fleet": 208,
+      "fromShortcut": 208,
+      "stableTotals": [
+        208
+      ]
+    },
+    {
+      "n": 8,
+      "price": 7.5,
+      "policy": 1,
+      "counts": [
+        3,
+        3,
+        2
+      ],
+      "minutes": 210,
+      "gross": 15,
+      "port": 0,
+      "returned": 15,
+      "fleet": 210,
+      "fromShortcut": 210,
+      "stableTotals": [
+        210
+      ]
+    },
+    {
+      "n": 8,
+      "price": 7.5,
+      "policy": 2,
+      "counts": [
+        4,
+        4,
+        0
+      ],
+      "minutes": 208,
+      "gross": 0,
+      "port": 0,
+      "returned": 0,
+      "fleet": 208,
+      "fromShortcut": 208,
+      "stableTotals": [
+        208
+      ]
+    },
+    {
+      "n": 8,
+      "price": 8,
+      "policy": 0,
+      "counts": [
+        4,
+        4,
+        0
+      ],
+      "minutes": 208,
+      "gross": 0,
+      "port": 0,
+      "returned": 0,
+      "fleet": 208,
+      "fromShortcut": 208,
+      "stableTotals": [
+        208
+      ]
+    },
+    {
+      "n": 8,
+      "price": 8,
+      "policy": 1,
+      "counts": [
+        4,
+        4,
+        0
+      ],
+      "minutes": 208,
+      "gross": 0,
+      "port": 0,
+      "returned": 0,
+      "fleet": 208,
+      "fromShortcut": 210,
+      "stableTotals": [
+        208,
+        209,
+        209,
+        210
+      ]
+    },
+    {
+      "n": 8,
+      "price": 8,
+      "policy": 2,
+      "counts": [
+        4,
+        4,
+        0
+      ],
+      "minutes": 208,
+      "gross": 0,
+      "port": 0,
+      "returned": 0,
+      "fleet": 208,
+      "fromShortcut": 208,
+      "stableTotals": [
+        208
+      ]
+    },
+    {
+      "n": 6,
+      "price": 0,
+      "policy": 0,
+      "counts": [
+        0,
+        0,
+        6
+      ],
+      "minutes": 150,
+      "gross": 0,
+      "port": 0,
+      "returned": 0,
+      "fleet": 150,
+      "fromShortcut": 150,
+      "stableTotals": [
+        150
+      ]
+    },
+    {
+      "n": 6,
+      "price": 0,
+      "policy": 1,
+      "counts": [
+        0,
+        0,
+        6
+      ],
+      "minutes": 150,
+      "gross": 0,
+      "port": 0,
+      "returned": 0,
+      "fleet": 150,
+      "fromShortcut": 150,
+      "stableTotals": [
+        150
+      ]
+    },
+    {
+      "n": 6,
+      "price": 0,
+      "policy": 2,
+      "counts": [
+        0,
+        0,
+        6
+      ],
+      "minutes": 150,
+      "gross": 0,
+      "port": 0,
+      "returned": 0,
+      "fleet": 150,
+      "fromShortcut": 150,
+      "stableTotals": [
+        150
+      ]
+    },
+    {
+      "n": 6,
+      "price": 7,
+      "policy": 0,
+      "counts": [
+        2,
+        2,
+        2
+      ],
+      "minutes": 138,
+      "gross": 14,
+      "port": 14,
+      "returned": 0,
+      "fleet": 152,
+      "fromShortcut": 140,
+      "stableTotals": [
+        138,
+        139,
+        139,
+        140
+      ]
+    },
+    {
+      "n": 6,
+      "price": 7,
+      "policy": 1,
+      "counts": [
+        1,
+        1,
+        4
+      ],
+      "minutes": 140,
+      "gross": 28,
+      "port": 0,
+      "returned": 28,
+      "fleet": 140,
+      "fromShortcut": 140,
+      "stableTotals": [
+        140
+      ]
+    },
+    {
+      "n": 6,
+      "price": 7,
+      "policy": 2,
+      "counts": [
+        2,
+        2,
+        2
+      ],
+      "minutes": 138,
+      "gross": 14,
+      "port": 0,
+      "returned": 14,
+      "fleet": 138,
+      "fromShortcut": 140,
+      "stableTotals": [
+        138,
+        139,
+        139,
+        140
+      ]
+    },
+    {
+      "n": 6,
+      "price": 8,
+      "policy": 0,
+      "counts": [
+        2,
+        2,
+        2
+      ],
+      "minutes": 138,
+      "gross": 16,
+      "port": 16,
+      "returned": 0,
+      "fleet": 154,
+      "fromShortcut": 138,
+      "stableTotals": [
+        138
+      ]
+    },
+    {
+      "n": 6,
+      "price": 8,
+      "policy": 1,
+      "counts": [
+        1,
+        1,
+        4
+      ],
+      "minutes": 140,
+      "gross": 32,
+      "port": 0,
+      "returned": 32,
+      "fleet": 140,
+      "fromShortcut": 140,
+      "stableTotals": [
+        140
+      ]
+    },
+    {
+      "n": 6,
+      "price": 8,
+      "policy": 2,
+      "counts": [
+        2,
+        2,
+        2
+      ],
+      "minutes": 138,
+      "gross": 16,
+      "port": 0,
+      "returned": 16,
+      "fleet": 138,
+      "fromShortcut": 138,
+      "stableTotals": [
+        138
+      ]
+    }
+  ],
+  "solutions": [
+    7,
+    4.5,
+    8,
+    7.5,
+    4.5
+  ]
+}
