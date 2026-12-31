@@ -1,0 +1,492 @@
+{
+  "policies": [
+    "顺次出航",
+    "遇锁独航",
+    "逐船通报",
+    "全员独航",
+    "先投票"
+  ],
+  "checks": {
+    "complete": 7984,
+    "prefixes": 25616,
+    "visibleHistories": 1768,
+    "posteriorChecks": 7072,
+    "policyChecks": 20480
+  },
+  "rates": [
+    {
+      "rate": 60,
+      "worlds": 1024,
+      "weight": 2000000000,
+      "better": 0.240494592,
+      "same": 0.349504,
+      "worse": 0.410001408,
+      "outcomes": [
+        {
+          "correct": 5.889686016,
+          "allWrong": 0.16,
+          "allRight": 0.36,
+          "majority": 0.687407616,
+          "known": 3.69506816
+        },
+        {
+          "correct": 5.800653312,
+          "allWrong": 0.0256,
+          "allRight": 0.1296,
+          "majority": 0.724695552,
+          "known": 6.60147712
+        },
+        {
+          "correct": 6.01496832,
+          "allWrong": 0.0581632,
+          "allRight": 0.2581632,
+          "majority": 0.710650368,
+          "known": 9
+        },
+        {
+          "correct": 5.4,
+          "allWrong": 0.000262144,
+          "allRight": 0.010077696,
+          "majority": 0.73343232,
+          "known": 9
+        },
+        {
+          "correct": 6.60089088,
+          "allWrong": 0.26656768,
+          "allRight": 0.73343232,
+          "majority": 0.73343232,
+          "known": 9
+        }
+      ]
+    },
+    {
+      "rate": 70,
+      "worlds": 1024,
+      "weight": 2000000000,
+      "better": 0.135412704,
+      "same": 0.454756,
+      "worse": 0.409831296,
+      "outcomes": [
+        {
+          "correct": 7.115076192,
+          "allWrong": 0.09,
+          "allRight": 0.49,
+          "majority": 0.840320992,
+          "known": 3.37209296
+        },
+        {
+          "correct": 6.956633544,
+          "allWrong": 0.0081,
+          "allRight": 0.2401,
+          "majority": 0.890485624,
+          "known": 6.06823372
+        },
+        {
+          "correct": 7.29095934,
+          "allWrong": 0.01765395,
+          "allRight": 0.41765395,
+          "majority": 0.873556516,
+          "known": 9
+        },
+        {
+          "correct": 6.3,
+          "allWrong": 0.000019683,
+          "allRight": 0.040353607,
+          "majority": 0.90119134,
+          "known": 9
+        },
+        {
+          "correct": 8.11072206,
+          "allWrong": 0.09880866,
+          "allRight": 0.90119134,
+          "majority": 0.90119134,
+          "known": 9
+        }
+      ]
+    },
+    {
+      "rate": 80,
+      "worlds": 1024,
+      "weight": 2000000000,
+      "better": 0.055668736,
+      "same": 0.612416,
+      "worse": 0.331915264,
+      "outcomes": [
+        {
+          "correct": 8.058236928,
+          "allWrong": 0.04,
+          "allRight": 0.64,
+          "majority": 0.939696128,
+          "known": 2.92082176
+        },
+        {
+          "correct": 7.872823296,
+          "allWrong": 0.0016,
+          "allRight": 0.4096,
+          "majority": 0.974422016,
+          "known": 5.33932032
+        },
+        {
+          "correct": 8.18989056,
+          "allWrong": 0.0029312,
+          "allRight": 0.6029312,
+          "majority": 0.965279744,
+          "known": 9
+        },
+        {
+          "correct": 7.2,
+          "allWrong": 5.12e-7,
+          "allRight": 0.134217728,
+          "majority": 0.98041856,
+          "known": 9
+        },
+        {
+          "correct": 8.82376704,
+          "allWrong": 0.01958144,
+          "allRight": 0.98041856,
+          "majority": 0.98041856,
+          "known": 9
+        }
+      ]
+    },
+    {
+      "rate": 90,
+      "worlds": 1024,
+      "weight": 2000000000,
+      "better": 0.012055248,
+      "same": 0.800884,
+      "worse": 0.187060752,
+      "outcomes": [
+        {
+          "correct": 8.676218304,
+          "allWrong": 0.01,
+          "allRight": 0.81,
+          "majority": 0.987712704,
+          "known": 2.43751376
+        },
+        {
+          "correct": 8.533862928,
+          "allWrong": 0.0001,
+          "allRight": 0.6561,
+          "majority": 0.998053488,
+          "known": 4.59853132
+        },
+        {
+          "correct": 8.72053308,
+          "allWrong": 0.00011395,
+          "allRight": 0.80011395,
+          "majority": 0.996577992,
+          "known": 9
+        },
+        {
+          "correct": 8.1,
+          "allWrong": 1e-9,
+          "allRight": 0.387420489,
+          "majority": 0.99910908,
+          "known": 9
+        },
+        {
+          "correct": 8.99198172,
+          "allWrong": 0.00089092,
+          "allRight": 0.99910908,
+          "majority": 0.99910908,
+          "known": 9
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "seed": 266,
+      "rate": 70,
+      "truth": 1,
+      "reports": [
+        -1,
+        -1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "results": [
+        {
+          "actions": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "correct": 0,
+          "ignored": 7,
+          "known": 2,
+          "conflict": 7
+        },
+        {
+          "actions": [
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "correct": 7,
+          "ignored": 2,
+          "known": 7,
+          "conflict": 0
+        },
+        {
+          "actions": [
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "correct": 6,
+          "ignored": 4,
+          "known": 9,
+          "conflict": 1
+        },
+        {
+          "actions": [
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "correct": 7,
+          "ignored": 0,
+          "known": 9,
+          "conflict": 0
+        },
+        {
+          "actions": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "correct": 9,
+          "ignored": null,
+          "known": 9,
+          "conflict": 2
+        }
+      ],
+      "order": {
+        "hist": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4,
+          10,
+          21
+        ],
+        "total": 36,
+        "low": {
+          "reports": [
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "correct": 0
+        },
+        "high": {
+          "reports": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "correct": 9
+        }
+      }
+    },
+    {
+      "seed": 33,
+      "rate": 70,
+      "truth": 1,
+      "reports": [
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        1,
+        1,
+        -1,
+        -1
+      ],
+      "results": [
+        {
+          "actions": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "correct": 9,
+          "ignored": 7,
+          "known": 2,
+          "conflict": 5
+        },
+        {
+          "actions": [
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "correct": 4,
+          "ignored": 0,
+          "known": 9,
+          "conflict": 0
+        },
+        {
+          "actions": [
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "correct": 5,
+          "ignored": 1,
+          "known": 9,
+          "conflict": 1
+        },
+        {
+          "actions": [
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            1,
+            1,
+            -1,
+            -1
+          ],
+          "correct": 4,
+          "ignored": 0,
+          "known": 9,
+          "conflict": 0
+        },
+        {
+          "actions": [
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "correct": 0,
+          "ignored": null,
+          "known": 9,
+          "conflict": 4
+        }
+      ],
+      "order": {
+        "hist": [
+          35,
+          20,
+          12,
+          8,
+          16,
+          0,
+          0,
+          4,
+          10,
+          21
+        ],
+        "total": 126,
+        "low": {
+          "reports": [
+            -1,
+            -1,
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            -1
+          ],
+          "correct": 0
+        },
+        "high": {
+          "reports": [
+            1,
+            1,
+            1,
+            1,
+            -1,
+            -1,
+            -1,
+            -1,
+            -1
+          ],
+          "correct": 9
+        }
+      }
+    }
+  ]
+}

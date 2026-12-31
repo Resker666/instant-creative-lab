@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双灯海峡 · 信息瀑布实验</title>
+<style>
+__STYLE__
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <div class="logo"><canvas id="seal" width="56" height="56" aria-hidden="true"></canvas><h1>双灯海峡</h1></div>
+  <div id="clock"></div>
+  <nav><button id="ledger">航迹</button><button id="lab">实验</button><button id="help">玩法</button></nav>
+ </header>
+ <div class="board">
+  <div class="scene">
+   <canvas id="art" width="720" height="202" aria-label="西侧青灯、东侧金灯，船队陆续进入两条航道"></canvas>
+   <div class="channel" id="west"></div>
+   <div class="channel" id="east"></div>
+  </div>
+  <div id="fleet"></div>
+ </div>
+ <div class="layout">
+  <article id="evidence"></article>
+  <aside id="desk" aria-live="polite"></aside>
+ </div>
+ <footer>
+  <div class="row"><button id="settings"></button><span id="save"></span></div>
+  <div class="row"><button id="reset">重新出航</button><button id="auto">自动出航</button><button id="poster">存海报</button></div>
+ </footer>
+</main>
+<dialog id="modal" aria-labelledby="title">
+ <div class="bar"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
+ <div id="sheet"></div>
+</dialog>
+<script>
+'use strict';
+__CODE__
+</script>
+</body>
+</html>

@@ -9,11 +9,13 @@
 
 ## 海岸作品集
 
-[下载仓库](https://github.com/Resker666/instant-creative-lab/archive/refs/heads/main.zip) 并解压，双击 [index.html](index.html) 可离线体验二十三轮作品。第二十三轮《深蓝拍卖行》里，你估值 28 枚的沉船，北辰只肯出 16 枚。他一退场，你能在开箱前猜出宝藏的净值吗？下载 [wreck.html](studies/23-wreck/wreck.html) 可用新版浏览器单独打开。
+[下载仓库](https://github.com/Resker666/instant-creative-lab/archive/refs/heads/main.zip) 并解压，双击 [index.html](index.html) 可离线体验二十四轮作品。第二十四轮《双灯海峡》里，九份海况报告中有七份指对了方向，九艘船却一起走错了。你有两面独航旗，打算让哪艘船单独判断？下载 [strait.html](studies/24-strait/strait.html) 可用新版浏览器单独打开。
 
-[第一轮 · 五项基线](REVIEW.md)　[第二轮 · 三秒潮汐](studies/02-tide/README.md)　[第三轮 · 雾港引航](studies/03-fog-port/README.md)　[第四轮 · 归航灯塔](studies/04-beacon/README.md)　[第五轮 · 海风来信](studies/05-red-scarf/README.md)　[第六轮 · 雾中回信](studies/06-reply/README.md)　[第七轮 · 候潮岛](studies/07-watch/README.md)　[第八轮 · 群岛夜邮](studies/08-passage/README.md)　[第九轮 · 潮汐商会](studies/09-trade/README.md)　[第十轮 · 灯下之约](studies/10-pact/README.md)　[第十一轮 · 群岛回声](studies/11-echo/README.md)　[第十二轮 · 群岛春秋](studies/12-seasons/README.md)　[第十三轮 · 潮汐学堂](studies/13-academy/README.md)　[第十四轮 · 灯塔传书](studies/14-legacy/README.md)　[第十五轮 · 海风工坊](studies/15-works/README.md)　[第十六轮 · 潮纹译馆](studies/16-glyph/README.md)　[第十七轮 · 白贝集市](studies/17-market/README.md)　[第十八轮 · 白帆钱庄](studies/18-bank/README.md)　[第十九轮 · 四岛清算所](studies/19-links/README.md)　[第二十轮 · 群岛互保社](studies/20-mutual/README.md)　[第二十一轮 · 四岛续保夜](studies/21-renew/README.md)　[第二十二轮 · 雾港旧船行](studies/22-hulls/README.md)　[第二十三轮 · 深蓝拍卖行](studies/23-wreck/README.md)
+[第一轮 · 五项基线](REVIEW.md)　[第二轮 · 三秒潮汐](studies/02-tide/README.md)　[第三轮 · 雾港引航](studies/03-fog-port/README.md)　[第四轮 · 归航灯塔](studies/04-beacon/README.md)　[第五轮 · 海风来信](studies/05-red-scarf/README.md)　[第六轮 · 雾中回信](studies/06-reply/README.md)　[第七轮 · 候潮岛](studies/07-watch/README.md)　[第八轮 · 群岛夜邮](studies/08-passage/README.md)　[第九轮 · 潮汐商会](studies/09-trade/README.md)　[第十轮 · 灯下之约](studies/10-pact/README.md)　[第十一轮 · 群岛回声](studies/11-echo/README.md)　[第十二轮 · 群岛春秋](studies/12-seasons/README.md)　[第十三轮 · 潮汐学堂](studies/13-academy/README.md)　[第十四轮 · 灯塔传书](studies/14-legacy/README.md)　[第十五轮 · 海风工坊](studies/15-works/README.md)　[第十六轮 · 潮纹译馆](studies/16-glyph/README.md)　[第十七轮 · 白贝集市](studies/17-market/README.md)　[第十八轮 · 白帆钱庄](studies/18-bank/README.md)　[第十九轮 · 四岛清算所](studies/19-links/README.md)　[第二十轮 · 群岛互保社](studies/20-mutual/README.md)　[第二十一轮 · 四岛续保夜](studies/21-renew/README.md)　[第二十二轮 · 雾港旧船行](studies/22-hulls/README.md)　[第二十三轮 · 深蓝拍卖行](studies/23-wreck/README.md)　[第二十四轮 · 双灯海峡](studies/24-strait/README.md)
 
-[![深蓝拍卖行，潜艇的探照灯打在一只未开封的宝箱上](studies/23-wreck/poster.png)](studies/23-wreck/README.md)
+[![双灯海峡，白鹭和海棠已经向西，第三艘船潮生等待指令](studies/24-strait/poster.png)](studies/24-strait/README.md)
+
+[第二十四轮玩法与信息瀑布实验](studies/24-strait/README.md) · [九船航迹海报](studies/24-strait/card.png) · [五种走法对照数据](studies/24-strait/checks.json) · [第二十四轮独立试验单](studies/24-strait/TRIAL.md)
 
 [第二十三轮玩法与赢家诅咒实验](studies/23-wreck/README.md) · [八场打捞日志](studies/23-wreck/card.png) · [三种拍卖对照数据](studies/23-wreck/checks.json) · [第二十三轮独立试验单](studies/23-wreck/TRIAL.md)
 

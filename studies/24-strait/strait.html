@@ -1,0 +1,1180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双灯海峡 · 信息瀑布实验</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#352537;--teal:#08655f;--gold:#ffcf6c;--muted:#765040;--cream:#fff1cc;--edge:#c49358}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#393a6d,transparent 75%),repeating-linear-gradient(135deg,#121d38 0 3px,#121f3c 3px 6px);min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,"Noto Sans CJK SC","PingFang SC",sans-serif}
+main{max-width:1240px;margin:auto;padding:13px 20px 22px}
+header,nav,.bar,.logo,footer,.row,.spread,.lineup,.actions{display:flex;align-items:center;gap:10px}
+header,footer,.bar,.spread{justify-content:space-between}
+header,footer{color:var(--cream)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.caption{font-family:"Noto Serif CJK SC","Songti SC",serif;font-weight:900}
+h1{font-size:32px;letter-spacing:4px;text-shadow:0 3px #772f2c,0 5px #121c2c;line-height:1.35}
+h2{font-size:21px}
+h3{font-size:18px;margin:14px 0 6px;color:var(--teal)}
+p{line-height:1.75;margin:8px 0}
+b{font-weight:750}
+small,.small,footer{font-size:14px}
+canvas,img{image-rendering:pixelated;display:block}
+button,select,input{font:inherit;font-weight:700;color:inherit;border-radius:6px;border:2px solid var(--ink);background:#ffdf92;box-shadow:inset 0 2px #fff8d5,inset 0 -3px #db9856,0 2px var(--ink);cursor:pointer;padding:7px 14px;line-height:1.5}
+button:not(:disabled):hover{filter:brightness(1.06);transform:translateY(-1px)}
+button:not(:disabled):active{transform:translateY(2px)}
+:focus-visible{outline:3px solid #008bd3;outline-offset:2px}
+button:disabled{opacity:.63;cursor:default}
+nav button{font-size:15px;background:#17415a;color:#fff1cc;box-shadow:inset 0 1px #396477,0 2px #091b26;border:1px solid #507286}
+#help{min-width:40px;color:var(--gold);font-weight:900}
+.board,article,aside,dialog{border:3px solid #261c2a;box-shadow:0 4px #101a2a,0 0 0 1px #996444;border-radius:10px}
+article,aside,dialog{background:linear-gradient(100deg,#fff1c8,#fff7db 55%,#ffe8b7);box-shadow:inset 0 0 0 2px #d58e45,inset 0 0 0 5px #ffe2a3,0 4px #0b1d28;padding:18px 22px}
+.link{box-shadow:none;background:transparent;padding:3px 0;color:var(--teal);font-size:14px;font-weight:750;border:none;text-decoration:underline;text-underline-offset:4px}
+.hint{color:var(--muted);font-size:14px;font-weight:550}
+.alert{color:#a33d24}
+.row,.lineup{flex-wrap:wrap}
+.lineup{gap:6px}
+.lineup button{font-size:14px;padding:6px 10px}
+.actions{flex-wrap:wrap;gap:8px}
+.actions button{flex:auto;padding:9px 8px}
+.actions button:first-child{flex:2;font-size:17px}
+.actions .primary{background:#ad3923;border-color:#632132;box-shadow:inset 0 2px #e26a38,inset 0 -3px #8c2826,0 2px #461f28}
+footer{margin:18px 0 0;color:#b6d7d9}
+footer button{color:var(--ink);font-size:14px;padding:6px 12px}
+dialog{width:min(730px,95%);padding:0;color:var(--ink);max-height:91dvh;overflow:auto}
+dialog::backdrop{background:#081622b5}
+.bar{padding:12px 20px;background:#13354a;color:#ffebb9;position:sticky;z-index:1;top:0;border-bottom:3px solid #a76536}
+#close{font-size:23px;line-height:1;color:var(--ink);width:37px;height:36px;padding:0}
+#sheet{padding:16px 24px 24px}
+#sheet>h3:first-child{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 12px;font-variant-numeric:tabular-nums}
+td,th{padding:8px 4px;text-align:center;border-bottom:1px solid #dcba87}
+th{background:#f6d496}
+td:first-child,th:first-child{text-align:left;padding-left:9px}
+tr.mark{color:#075d51;background:#c9ecce;font-weight:700}
+.inset{background:#ffdf9e;border-left:4px solid #b0452b;padding:8px 12px;margin:10px 0;border-radius:4px}
+#sheet .actions{margin-top:15px}
+#sheet .row{margin:6px 0}
+select,input{background:#fff9da;padding:6px;box-shadow:none;max-width:100%}
+label{display:block;font-weight:bold;margin:10px 0}
+header{margin-bottom:10px}
+.logo{gap:8px}
+#clock{color:#ffe9b1;font-weight:bold;display:flex;gap:20px;align-items:center;font-size:17px}
+#clock b{color:#ffcc6b}
+.board{overflow:hidden;background:#13354a}
+.scene{position:relative}
+#art{width:100%}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+article,aside{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:17px 21px}
+.tag{font-weight:bold;background:#ffe3aa;border:1px solid #ca9658;color:#723127;border-radius:5px;padding:3px 9px;font-size:14px}
+.primary{color:#fff2ca}
+.link{white-space:nowrap}
+.hint{line-height:1.6}
+#sheet td,#sheet th{padding:6px 4px}
+#sheet p{margin:7px 0}
+#sheet h3{margin:10px 0 5px}
+#sheet label{margin:8px 0}
+#sheet input{width:100px}
+#sheet .lineup{margin:10px 0}
+#sheet .actions button{font-size:15px}
+#sheet .link{padding:0}
+#save{font-size:13px}
+.pos{color:#026756;font-weight:750}
+.neg{color:#a63321;font-weight:750}
+.mini{font-size:14px}
+article p,aside p{margin:0;line-height:1.58}
+.channel{position:absolute;bottom:5%;border-radius:6px;background:#121a35ed;border:2px solid currentColor;box-shadow:0 3px #190f29;color:#7fffec;padding:5px 13px;font-weight:bold}
+#west{left:1.6%}
+#east{right:1.6%;color:#ffcc69}
+#fleet{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));border-top:3px solid #e6ac67}
+#fleet button{border:none;border-radius:0;background:linear-gradient(#263858,#172843);color:#d5daee;box-shadow:inset -2px 0 #0e2339;padding:8px 0;line-height:1.7;font-size:15px}
+#fleet button small{display:block;font-size:13px;color:#bed0e3}
+#fleet button b{color:#fff0c5}
+#fleet button.current{background:linear-gradient(#994327,#923337);box-shadow:inset 0 0 0 3px #ffce70;color:#fff5cc}
+#fleet .current small{color:#ffdd8f}
+#fleet .left{background:#12494e;color:#8ffbe6}
+#fleet .right{background:#614045;color:#ffca72}
+#fleet .bad small{color:#ffbead}
+#fleet .good small{color:#9fffc9}
+#fleet .digit{font-size:12px;display:inline-block;margin-right:5px;opacity:.88}
+.meter{display:flex;overflow:hidden;border:2px solid #40263a;height:18px;border-radius:5px;background:#ef9947;box-shadow:inset 0 3px #ffc65e}
+.meter div{background:#168583;box-shadow:inset 0 3px #5dccc0;border-right:2px solid var(--ink)}
+.blue{color:#006860}.amber{color:#963c14}
+.odds{font-size:18px}
+.note{background:#ffe4aa;border-radius:5px;padding:6px 10px}
+.possibilities{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.possibilities div{background:#ffebbb;border:1px solid #d7a766;border-radius:6px;padding:7px 4px;text-align:center}
+#solo{background:#12675f;color:#ffefc2;box-shadow:inset 0 2px #32a097,inset 0 -3px #09453e,0 2px #231930;font-size:17px}
+#solo:disabled{opacity:.6}
+#sheet .lineup button[aria-pressed=true],.chosen{background:#136a67;color:#ffeaba;box-shadow:inset 0 2px #228a80,0 2px #301737}
+#sheet .flag{background:#c5e8d6;color:#135d5b}
+.route{display:flex;gap:4px;align-items:center;flex:1}
+.route b,.report{flex:1;text-align:center;font-size:15px;padding:6px 0;border-radius:5px;background:#b8e6dc;color:#075a57}
+.route .e,.report.e{background:#ffce85;color:#903813}
+.route .changed{outline:2px solid #b03b24;outline-offset:-2px}
+.report{display:flex;flex-direction:column;align-items:center;padding:6px 0;border:2px solid var(--ink);box-shadow:0 2px var(--ink)}
+.report small{font-size:12px}
+.report.pick{outline:3px solid #ad341c;outline-offset:-3px}
+.caption{font-size:17px}
+#sheet .route{margin:8px 0}
+#sheet .route button{min-width:0}
+#sheet .route b{font-size:16px}
+#sheet .chart .meter{height:10px;border:none;margin:2px 0 6px}
+#sheet .chart .meter div{border:none}
+#sheet .chart{margin:14px 0}
+#sheet .chart .spread{font-size:14px}
+.summaryRows{font-size:14px}
+.summaryRows>div{display:flex;align-items:center;gap:10px;margin:6px 0}
+.summaryRows .route b{font-size:13px;padding:3px 1px}
+.summaryRows span{width:60px}
+#sheet .report{font-size:17px}
+@media(max-width:980px){
+ main{padding:10px 12px 18px}
+ h1{font-size:28px;letter-spacing:2px}
+ #seal{width:44px}
+ #clock{font-size:16px;gap:11px}
+ nav{gap:6px}
+ nav button{padding:6px 10px}
+ article,aside{padding:14px}
+ .layout{gap:10px}
+ .actions button{font-size:15px}
+ article p,aside p,.possibilities{font-size:15px}
+ #fleet button{font-size:14px}
+}
+@media(max-width:830px){
+ h1{font-size:24px}
+ #seal{width:40px}
+ #clock{font-size:14px}
+ .layout{grid-template-columns:1fr}
+ #sheet{padding:14px}
+ footer{flex-wrap:wrap}
+ .channel{font-size:14px;padding:5px 9px}
+}
+@media(max-width:700px){
+ header{flex-wrap:wrap;gap:6px}
+ #clock{order:3;width:100%;justify-content:center;gap:18px;font-size:14px}
+ #fleet button{line-height:1.6;font-size:14px}
+ #fleet button small{font-size:12px}
+ #fleet .digit{display:block;font-size:10px;margin:0}
+ .layout{margin-top:10px}
+ .bar{padding:10px 13px}
+ #sheet td,#sheet th{font-size:13px;padding:6px 2px}
+ .channel{font-size:12px;padding:3px 6px}
+}
+@media(max-width:540px){
+ main{padding:6px}
+ h1{font-size:22px;letter-spacing:1px}
+ #seal{width:34px}
+ .logo{gap:4px}
+ header{margin:0 2px 7px}
+ h2{font-size:18px}
+ h3{font-size:16px}
+ nav{gap:5px}
+ nav button{padding:6px;font-size:14px}
+ body{font-size:15px}
+ article,aside{padding:12px;gap:8px}
+ .actions button,.actions button:first-child,#solo{font-size:15px;padding:9px 5px}
+ .possibilities{gap:5px;font-size:14px}
+ #sheet{padding:12px}
+ #sheet td,#sheet th,#sheet .link{font-size:12px}
+ .hint,.mini{font-size:13px}
+ .odds{font-size:16px}
+ footer{margin:14px 4px 7px;gap:8px}
+ footer button{padding:6px 9px}
+ #fleet button{padding:5px 0}
+ #fleet button small{font-size:11px}
+ .report small{font-size:11px}
+ .route{gap:3px}
+ .channel{bottom:4%;font-size:11px;padding:2px 4px;line-height:1.3}
+ .channel span,#fleet em{display:none}
+}
+@media(max-width:375px){
+ nav button{padding:6px 5px;font-size:13px}
+ h1{font-size:19px}
+ #help{min-width:32px}
+ #sheet td,#sheet th{font-size:11px}
+ #sheet{padding:9px}
+ .hint{font-size:12px}
+ .row{gap:5px}
+ #save{font-size:11px}
+ .link{font-size:13px}
+ .tag{font-size:12px;padding:3px 6px}
+ #fleet button{font-size:12px}
+ #fleet button small{font-size:10px}
+ .lineup button{padding:6px}
+ .possibilities{font-size:13px}
+ .report small{font-size:10px}
+}
+
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <div class="logo"><canvas id="seal" width="56" height="56" aria-hidden="true"></canvas><h1>双灯海峡</h1></div>
+  <div id="clock"></div>
+  <nav><button id="ledger">航迹</button><button id="lab">实验</button><button id="help">玩法</button></nav>
+ </header>
+ <div class="board">
+  <div class="scene">
+   <canvas id="art" width="720" height="202" aria-label="西侧青灯、东侧金灯，船队陆续进入两条航道"></canvas>
+   <div class="channel" id="west"></div>
+   <div class="channel" id="east"></div>
+  </div>
+  <div id="fleet"></div>
+ </div>
+ <div class="layout">
+  <article id="evidence"></article>
+  <aside id="desk" aria-live="polite"></aside>
+ </div>
+ <footer>
+  <div class="row"><button id="settings"></button><span id="save"></span></div>
+  <div class="row"><button id="reset">重新出航</button><button id="auto">自动出航</button><button id="poster">存海报</button></div>
+ </footer>
+</main>
+<dialog id="modal" aria-labelledby="title">
+ <div class="bar"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
+ <div id="sheet"></div>
+</dialog>
+<script>
+'use strict';
+// Small integer rasterizer for original pixel art. One grid cell is one source pixel.
+let ctx,randomState=7;
+const TAU=2*Math.PI,atTime=(t,n)=>Math.sin(t*n);
+function rnd(){randomState=(Math.imul(1664525,randomState)+1013904223)>>>0;return randomState/4294967296}
+const pick=a=>a[Math.floor(rnd()*a.length)];
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function dot(x,y,col,w=1){rect(x,y,w,w,col)}
+function line(x,y,u,v,col,w=1){
+ const n=Math.max(1,Math.abs(u-x),Math.abs(v-y));
+ for(let j=0;j<=n;j++)dot(x+(u-x)*j/n,y+(v-y)*j/n,col,w);
+}
+function poly(pts,col){
+ const ys=pts.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys);
+ for(let y=lo;y<hi;y++){
+   const xs=[];
+   for(let i=0;i<pts.length;i++){
+     const [x1,y1]=pts[i],[x2,y2]=pts[(i+1)%pts.length];
+     if((y1>y)!==(y2>y))xs.push(Math.round(x1+(x2-x1)*(y-y1)/(y2-y1)));
+   }
+   xs.sort((a,b)=>a-b);
+   for(let j=0;j<xs.length;j+=2)rect(xs[j],y,xs[j+1]-xs[j],1,col);
+ }
+}
+function oval(x,y,rx,ry,col){
+ for(let i=-ry;i<=ry;i++){
+   const dx=Math.round(rx*Math.sqrt(1-(i/(ry+.35))**2));
+   rect(x-dx,y+i,2*dx+1,1,col);
+ }
+}
+function placeAt(x,y,fn,flip=false){
+ ctx.save();ctx.translate(Math.round(x),Math.round(y));if(flip)ctx.scale(-1,1);fn();ctx.restore();
+}
+function halo(x,y,r,color){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r);
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');rect(x-r,y-r,r*2,r*2,g);
+}
+function stripe(y1,y2,colors,w=500){
+ const g=ctx.createLinearGradient(0,y1,0,y2);
+ colors.forEach((s,i)=>g.addColorStop(i/(colors.length-1),s));rect(0,y1,w,y2-y1,g);
+}
+function surface(w,h){
+ const a=document.createElement('canvas');
+ a.width=w;a.height=h;return a;
+}
+function useCanvas(a){
+ ctx=a.getContext('2d');ctx.imageSmoothingEnabled=false;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,a.width,a.height);
+}
+const dark='#301f38',shine='#fff1b5';
+const palettes=[
+ {hair:'#6d322f',gloss:'#b65436',shade:'#442235',coat:'#ee8926',coatHi:'#ffc64b',coatLo:'#b54c28',trim:'#db3e25',skin:'#ffbb82'},
+ {hair:'#a44624',gloss:'#ef913f',shade:'#652e28',coat:'#6d8883',coatHi:'#abc09a',coatLo:'#3a555d',trim:'#ac3828',skin:'#f9af70'},
+ {hair:'#333450',gloss:'#5a6380',shade:'#221e38',coat:'#216379',coatHi:'#47a394',coatLo:'#193954',trim:'#e69c36',skin:'#ffbc8d'},
+ {hair:'#44283d',gloss:'#865065',shade:'#281e35',coat:'#9e4061',coatHi:'#d4676c',coatLo:'#562c50',trim:'#F3B553',skin:'#db8b60'}
+];
+function gem(x,y,col){
+ poly([[x,y-5],[x+2,y-1],[x+5,y],[x+1,y+2],[x,y+5],[x-2,y+1],[x-5,y]],dark);
+ poly([[x,y-4],[x+1,y-1],[x+4,y],[x+1,y+1],[x,y+4],[x-1,y+1],[x-4,y],[x-1,y-1]],col);dot(x,y,'#ffffdc');
+}
+function hairLock(x,y,w,h,p){
+ oval(x,y,w,h,dark);oval(x,y,w-1,h-2,p.shade);
+ oval(x-1,y-1,w-2,h-3,p.hair);
+ line(x-w+2,y-1,x-w+3,y-3,p.gloss,2);rect(x-w+4,y-4,3,2,p.gloss);
+}
+function beanie(){
+ oval(55,30,34,26,dark);
+ oval(54,30,32,24,'#b34b28');oval(51,28,29,22,'#f38c21');
+ oval(49,25,25,19,'#ffb42c');
+ poly([[20,30],[26,17],[38,9],[51,7],[38,13],[29,23],[27,31]],'#ffe170');
+ for(let i=-3;i<=3;i++){
+   line(52+i*5,12+Math.abs(i)*2,52+i*9,32,'#ce6621',1);
+   line(52+i*5-1,12+Math.abs(i)*2,52+i*9-1,32,'#ffe277');
+ }
+ oval(48,6,9,6,dark);oval(48,6,7,5,'#df7629');oval(46,4,5,3,'#ffcf49');rect(43,2,5,2,shine);
+ poly([[18,32],[23,27],[48,23],[72,25],[88,32],[91,47],[86,49],[65,43],[36,43],[19,50],[16,47]],dark);
+ poly([[20,33],[24,29],[48,25],[71,27],[86,33],[89,46],[65,41],[35,41],[19,47]],'#e47b23');
+ poly([[20,33],[24,29],[48,25],[66,27],[73,32],[73,41],[54,39],[35,40],[19,46]],'#ffbf34');
+ for(let i=0;i<16;i++){
+   const x=21+i*4,y=Math.round(27+.008*(x-49)**2);
+   rect(x,y,2,10,i<12?'#f09a23':'#ba522c');rect(x+2,y,1,9,i<12?'#ffe164':'#ffae30');
+ }
+ line(23,29,46,25,shine);line(46,25,59,26,'#ffe073');
+ // Little enamel fish pin.
+ oval(73,35,8,5,dark);oval(73,35,6,3,'#fff4ca');dot(70,34,dark,2);
+ poly([[77,35],[84,30],[84,41]],dark);poly([[78,35],[83,32],[83,39]],'#f28555');
+}
+function cap(i,p){
+ if(!i)return beanie();
+ if(i===1){
+   for(let j=0;j<5;j++){
+     const x=25+j*14,y=23-Math.round(9*Math.sin(j*.77));
+     oval(x,y,13,11,dark);oval(x,y,11,9,'#dfaf7d');
+   }
+   for(let j=0;j<5;j++){
+     const x=25+j*14,y=21-Math.round(9*Math.sin(j*.77));
+     oval(x,y,11,8,'#ffe5ac');oval(x-2,y-2,7,5,'#fff8db');
+   }
+   poly([[20,24],[54,18],[85,23],[85,34],[51,29],[20,36]],dark);
+   poly([[22,25],[54,20],[83,24],[83,32],[51,27],[22,34]],'#ffeabd');
+   for(let j=0;j<7;j++)hairLock(26+j*9,35+Math.round(Math.cos(j)*3),8,9,p);
+   hairLock(34,44,7,8,p);hairLock(73,43,8,9,p);
+ }else if(i===2){
+   poly([[14,44],[19,18],[24,24],[37,9],[50,11],[56,2],[73,12],[81,10],[95,40],[81,56],[76,39],[67,50],[65,33],[46,50],[51,34],[28,50]],dark);
+   poly([[17,42],[21,23],[25,28],[39,12],[54,14],[57,6],[71,16],[80,13],[91,40],[82,51],[76,32],[69,45],[66,29],[50,45],[54,30],[26,48]],p.hair);
+   poly([[19,37],[25,27],[41,14],[48,16],[32,28],[41,26],[29,35]],p.gloss);
+   for(let j=0;j<4;j++)rect(44+5*j,19+j%2*2,3,3,p.gloss);
+   gem(79,34,'#ffca5b');gem(84,26,'#fff6b5');
+ }else{
+   oval(75,18,16,15,dark);oval(75,18,14,12,p.hair);oval(72,14,9,7,p.gloss);
+   poly([[17,39],[26,18],[45,9],[65,10],[84,22],[92,41],[76,32],[42,26]],dark);
+   poly([[19,37],[28,19],[45,11],[66,12],[83,23],[90,39],[75,30],[42,24]],'#1b817e');
+   line(26,25,49,13,'#8ed3ae',2);line(49,13,67,15,'#72c9a9',2);
+   poly([[17,54],[19,37],[35,24],[60,20],[81,31],[86,56],[68,40],[60,34],[44,44],[29,47],[21,57]],p.shade);
+   poly([[18,50],[23,36],[37,25],[57,23],[48,34],[30,43]],p.hair);
+   line(28,36,46,26,p.gloss,3);line(68,30,80,42,p.gloss,2);
+   for(let j=0;j<3;j++)gem(77+j*4,23+j*5,'#ffbd5f');
+ }
+}
+function eye(x,y,i,blink,expression){
+ placeAt(x,y,()=>{
+   const smile=expression==='happy',sad=expression==='sad';
+   line(-5,sad?-5:-7,4,sad?-9:-7,'#693033',2);
+   if(blink||smile){
+     line(-5,4,-2,smile?1:4,dark,2);rect(-1,smile?1:4,4,2,dark);line(2,smile?1:4,5,4,dark,2);
+   }else{
+     oval(0,3,5,6,ivorySkin(i));rect(-4,-2,8,11,dark);rect(-5,-1,10,7,dark);
+     rect(-6,-3,11,2,dark);rect(-2,5,5,3,['#994535','#677539','#33628a','#93574b'][i]);
+     dot(-3,-1,'#ffffff',3);dot(2,4,'#fffbe0',1);
+   }
+   rect(-7,11,12,3,i===3?'#bc5549':'#f27558');
+   if(i===1)for(let a=0;a<3;a++)dot(-5+4*a,10+a%2*3,'#a74a2d');
+   if(i===2){
+     line(-10,-6,9,-6,dark,2);line(-10,-6,-9,7,dark,2);line(-9,7,-5,11,dark,2);
+     rect(-4,11,10,2,dark);line(6,11,10,7,dark,2);rect(10,-6,2,14,dark);
+     line(5,-4,8,-1,'#fff4cf');
+   }
+ });
+}
+function ivorySkin(i){return i===3?'#ffc792':'#fff0cf'}
+function portrait(a,i,t=0,expression='calm'){
+ useCanvas(a);const p=palettes[i],blink=(t+i*.67)%4.37<.125&&t>.16;
+ randomState=27+i;
+ // Hood, collar and shoulders.
+ oval(54,51,39,39,dark);oval(54,52,37,36,p.shade);
+ for(let j=0;j<4;j++){
+   hairLock(23-(j%2)*3,49+8*j,9,13,p);hairLock(86+j%2*4,49+8*j,10,14,p);
+ }
+ poly([[6,136],[10,111],[17,98],[39,88],[72,88],[94,99],[102,110],[108,136]],dark);
+ poly([[9,136],[13,112],[18,101],[38,91],[74,91],[93,102],[99,112],[105,136]],p.coatLo);
+ poly([[10,136],[14,111],[20,101],[41,93],[74,94],[92,104],[94,136]],p.coat);
+ poly([[10,136],[14,111],[20,101],[39,94],[23,108],[18,136]],p.coatHi);
+ line(25,121,23,135,p.coatLo,2);line(86,119,89,135,dark,2);
+ rect(53,104,4,32,dark);rect(54,108,1,28,'#ffe281');
+ if(i===1){
+   for(let x of [27,78])rect(x,98,7,38,'#ffe4b2');
+   rect(27,114,57,22,'#fff1c5');line(27,115,83,115,'#e5ac6a',2);
+   for(let x of [31,78])dot(x,113,dark,3);
+ }else{
+   for(let j=0;j<2;j++){dot(60,118+j*11,dark,5);dot(61,118+j*11,'#ffd574',3)}
+   rect(70,119,14,3,p.coatLo);rect(71,118,12,2,p.coatHi);
+ }
+ // Scarf with folded tip.
+ poly([[32,87],[78,86],[85,99],[68,108],[82,134],[65,137],[51,111],[28,100]],dark);
+ poly([[34,87],[76,86],[82,97],[65,106],[78,131],[66,134],[53,109],[30,99]],p.trim);
+ line(38,96,62,104,'#ffad5d',2);line(64,122,71,119,'#ffe98c',2);
+ // Face and ears.
+ for(let x of [24,84]){oval(x,64,7,8,dark);oval(x,64,5,6,'#d97853');oval(x,64,3,4,'#9e493e')}
+ oval(54,60,31,31,dark);oval(54,60,29,29,'#ce6046');oval(52,60,27,27,p.skin);
+ oval(49,61,22,23,i===3?'#eea36e':'#ffcb90');
+ for(let j=0;j<2;j++)eye(41+26*j,57,i,blink,expression);
+ if(i===2)rect(52,57,6,2,dark);
+ rect(52,68,3,2,'#cd664a');dot(52,67,ivorySkin(i),2);
+ const smile=expression==='happy',sad=expression==='sad';
+ if(smile){oval(54,76,6,4,dark);rect(50,74,9,2,'#fff8db');rect(51,78,7,2,'#e4685b')}
+ else if(sad){rect(50,76,9,2,'#743138');dot(49,77,dark,2)}
+ else{rect(50,77,9,2,'#833537');dot(48,76,dark,2);dot(59,76,dark,2)}
+ if(i===0||i===3){
+   for(const x of [23,84]){
+     for(let n=0;n<(i===0?5:2);n++)hairLock(x+n%2*3-1,75+n*8,7,7,p);
+     if(i===0){rect(x-5,110,11,4,p.trim);oval(x,119,5,6,dark);oval(x,119,4,5,p.hair)}
+     else {line(x,70,x,77,'#ffcf73');gem(x,80,'#65d9bb')}
+   }
+ }
+ if(i===0){
+   poly([[19,56],[20,29],[83,28],[88,59],[75,50],[66,41],[64,52],[56,45],[42,51],[43,45],[31,55],[26,73]],p.shade);
+   poly([[25,53],[30,34],[65,34],[52,43],[45,47],[47,41],[34,51]],p.hair);
+   rect(33,44,5,2,p.gloss);
+ }
+ cap(i,p);
+ if(i===2)gem(36,109,'#ffe48c');
+ if(i===3)for(let x=20;x<88;x+=10)gem(x,130,'#ffb564');
+}
+function cloud(x,y,size,shade,mid,glow){
+ placeAt(x,y,()=>{
+   for(let j=0;j<8;j++){
+     const u=Math.floor((j-4)*size*.49),r=Math.round((.4+.4*rnd())*size),h=Math.round((.09+(.45-Math.abs(j-4)*.09)*rnd())*size);
+     oval(u,-h,r,h+1,glow);oval(u,-h-2,r,h+1,mid);
+     if(h>4)oval(u,-h-4,r-3,h,shade);
+   }
+   for(let j=0;j<12;j++)rect((rnd()-.5)*size*5,rnd()*7,size*rnd(),1,mid);
+ });
+}
+function ridge(base,high,tone){
+ let z=0;
+ for(let x=0;x<500;x++){
+   z=z*.91+(rnd()-.5)*2;
+   const h=high*(.7+.21*Math.sin(x*.044+base)+.18*Math.sin(x*.158+high)+.08*Math.sin(x*.278));
+   const top=Math.round(base-h+z);
+   rect(x,top,1,139-top,tone);
+ }
+}
+function shoreTree(x,y,h){
+ const size=Math.floor(h*.22);rect(x-1,y-h,2,h,'#372638');
+ for(let j=0;j<3;j++){
+   const w=Math.max(2,Math.floor(size*(1-j*.22))),top=y-h+Math.floor((2-j)*h*.24);
+   poly([[x,top],[x+w,top+Math.floor(h*.45)],[x-w,top+Math.floor(h*.45)]],'#253042');
+   poly([[x,top],[x+w,top+Math.floor(h*.45)],[x+1,top+Math.floor(h*.37)]],'#5a3e4b');
+ }
+}
+function hut(x,y,roof){
+ placeAt(x,y,()=>{
+   rect(-10,-11,21,12,'#b56d51');rect(4,-11,7,12,'#ffbb77');
+   rect(-12,-12,24,3,'#45223c');rect(-9,-15,20,3,roof);
+   rect(-6,-18,14,3,roof);rect(-6,-20,13,2,'#ff9e51');rect(-7,-21,3,6,dark);
+   poly([[4,-10],[8,-17],[12,-10]],'#ffbb77');
+   for(let u of [-7,0,7]){rect(u,-8,3,6,dark);rect(u,-7,2,3,shine)}
+   rect(-10,0,22,2,dark);
+ });
+}
+function tower(){
+ placeAt(88,124,()=>{
+   poly([[-12,0],[-7,-55],[7,-55],[12,0]],'#47253e');
+   for(let i=0;i<5;i++){
+     const y=-i*10-4,r=10-i;
+     rect(-r,y-10,r*2,11,i%2?'#8b2a38':'#ce886f');
+     rect(-r+5,y-10,r,11,i%2?'#cf3e2e':'#ffdaa0');
+     rect(r-3,y-10,4,11,i%2?'#ff7441':'#fff5b4');
+     if(i%2===0)rect(1,y-7,2,4,dark);
+   }
+   rect(-2,-12,5,9,dark);rect(-11,-56,23,4,dark);rect(-10,-57,21,1,'#ff9963');
+   for(let i=-10;i<=10;i+=4)rect(i,-61,1,5,dark);
+   rect(-10,-61,21,1,dark);rect(-6,-69,13,13,dark);
+   rect(-5,-68,11,10,'#ffa33f');rect(-3,-68,7,10,'#fff79f');
+   rect(-8,-70,17,2,dark);poly([[-8,-70],[0,-78],[9,-70]],'#952737');
+   line(1,-77,9,-70,'#ffac65');rect(0,-81,1,5,dark);
+   dot(0,-82,'#ffd778',2);
+   for(const a of [-3,4])rect(a,-69,1,12,'#8e5639');
+   halo(1,-63,18,'#ffb74398');
+ });
+}
+
+// A message is -1 for the west channel, +1 for the east channel.
+const size=9,limit=2,rates=[60,70,80,90];
+const vessels=['白鹭','海棠','潮生','飞燕','北辰','青禾','云雀','小满','南星'];
+const policies=['顺次出航','遇锁独航','逐船通报','全员独航','先投票'];
+const list=n=>Array.from({length:n},(_,i)=>i);
+const count=(xs,f)=>xs.filter(f).length;
+const valid=(n,l,h)=>Number.isInteger(n)&&n>=l&&n<=h;
+const direction=x=>x===-1||x===1;
+const eastChance=(d,p)=>1/(1+((100-p)/p)**d);
+const locked=d=>Math.abs(d)>=2;
+
+function chart(seed,rate){
+ if(!valid(seed,1,9999)||!rates.includes(rate))throw Error('海图设置有误');
+ let x=Math.imul(seed,2654435761)>>>0;
+ function draw(){
+   x^=x<<13;x^=x>>>17;x^=x<<5;
+   return (x>>>0)/4294967296;
+ }
+ const truth=draw()<.5?-1:1;
+ const reports=list(size).map(()=>draw()*100<rate?truth:-truth);
+ return {seed,rate,truth,reports};
+}
+function decide(d,report,solo){
+ // One private observation has weight one. A tie goes to the private observation.
+ return solo?report:Math.sign(d+report)||report;
+}
+function sail(d,report,solo,share=false){
+ const action=decide(d,report,solo);
+ const fixed=decide(d,-1,solo)===decide(d,1,solo);
+ const learned=share?report:fixed?0:action;
+ return {before:d,action,solo,fixed,learned,after:d+learned};
+}
+// Only inspect a report after its captain sets sail. No private data in the log.
+function play(reports,plan){
+ if(!Array.isArray(plan)||plan.length>size)throw Error('航程长度有误');
+ const log=[];
+ let d=0,flags=limit;
+ for(const [k,flag] of plan.entries()){
+   if(!valid(flag,0,1)||flag&&(!locked(d)||!flags))throw Error('独航旗用法有误');
+   if(!direction(reports[k]))throw Error('缺少报告');
+   const row=sail(d,reports[k],flag===1);
+   flags-=flag;d=row.after;log.push(row);
+ }
+ return {log,d,flags};
+}
+function summary(truth,reports,log){
+ const correct=count(log,r=>r.action===truth);
+ return {actions:log.map(r=>r.action),correct,
+   ignored:count(log,r=>r.fixed),known:count(log,r=>r.learned!==0),
+   conflict:count(log,(r,i)=>r.action!==reports[i])};
+}
+// The voting benchmark waits for all nine reports. It has no sequential public log.
+function control(truth,reports,policy){
+ if(!valid(policy,0,4)||reports.length!==size||!direction(truth)||!reports.every(direction))throw Error('对照参数有误');
+ if(policy===4){
+   const choice=Math.sign(reports.reduce((s,x)=>s+x,0));
+   return {actions:Array(size).fill(choice),correct:truth===choice?size:0,ignored:null,
+     known:size,conflict:count(reports,x=>x!==choice)};
+ }
+ let d=0,flags=limit;
+ const log=reports.map(report=>{
+   const solo=policy===3||policy===1&&locked(d)&&flags>0;
+   if(solo)flags--;
+   const r=sail(d,report,solo,policy===2);
+   d=r.after;return r;
+ });
+ return summary(truth,reports,log);
+}
+const comparisons=(truth,reports)=>policies.map((_,i)=>control(truth,reports,i));
+// Count all 2 x 2^9 worlds. Each sequence gets an integer probability weight.
+function census(rate){
+ if(!rates.includes(rate))throw Error('报告准确率有误');
+ const rows=policies.map(()=>({correct:0,allWrong:0,allRight:0,majority:0,known:0}));
+ let total=0,better=0,worse=0,same=0;
+ for(const truth of [-1,1])for(let code=0;code<2**size;code++){
+   const reports=list(size).map(k=>code>>k&1?1:-1);
+   const w=reports.reduce((v,x)=>v*(x===truth?rate/10:10-rate/10),1);
+   total+=w;
+   const results=comparisons(truth,reports);
+   const diff=results[1].correct-results[0].correct;
+   if(diff>0)better+=w;else if(diff<0)worse+=w;else same+=w;
+   results.forEach((r,i)=>{
+     const s=rows[i];s.correct+=w*r.correct;s.known+=w*r.known;
+     if(r.correct===0)s.allWrong+=w;
+     if(r.correct===size)s.allRight+=w;
+     if(r.correct>size/2)s.majority+=w;
+   });
+ }
+ return {rate,total,better,worse,same,rows};
+}
+
+// Enumerate distinct orderings without changing the number of reports on either side.
+function reorders(truth,reports){
+ const east=count(reports,x=>x===1),hist=list(size+1).map(()=>0);
+ let low,high,total=0;
+ for(let mask=0;mask<2**size;mask++){
+   const xs=list(size).map(i=>mask>>i&1?1:-1);
+   if(count(xs,x=>x===1)!==east)continue;
+   const {correct}=control(truth,xs,0);
+   total++;hist[correct]++;
+   if(!low||low.correct>correct)low={reports:xs,correct};
+   if(!high||high.correct<correct)high={reports:xs,correct};
+ }
+ return {hist,total,low,high};
+}
+
+// Twilight on the strait. No hidden state or future reports reach the drawing code.
+const W=720,H=202,seaY=98,ink='#161933',gold='#ffbb52',foam='#fffeda';
+const westLight='#67fff1',eastLight='#ffbd55';
+const sails=['#21988f','#b24d62','#d84e36','#3988b7','#7e4593','#277c70','#d4832a','#b33356','#398595'];
+const layers=new Map();
+function background(name,fn,w=W,h=H){
+ if(!layers.has(name)){
+   const a=surface(w,h);useCanvas(a);fn();layers.set(name,a);
+ }
+ return layers.get(name);
+}
+function cloud(x,y,w,h,shade,lit){
+ for(let i=0;i<15;i++){
+   const rx=Math.floor((.04+rnd()*.18)*w);
+   const dx=(rnd()-.5)*w;
+   const ry=Math.round(h*(.2+rnd()*.5)*(1-Math.abs(dx)/w));
+   oval(Math.round(x+dx),Math.round(y-ry),rx,ry,lit);
+   oval(Math.round(x+dx),Math.round(y-ry-1),rx,ry,shade);
+ }
+ rect(x-w*.53,y,w,1,lit);
+}
+function ridge(y,h,c,lit,step){
+ let x=-30;
+ while(x<W){
+   const peak=y-h*(.16+rnd()*.84),w=step*(.4+rnd()*.9);
+   poly([[x-w,y],[x-w*.4,peak+7],[x-w*.33,peak+8],[x,peak],[x+w*.5,peak+12],[x+w,y]],c);
+   poly([[x-w*.39,peak+7],[x,peak],[x-5,peak+5],[x-3,peak+6],[x-w*.21,peak+5]],lit);
+   x+=w*.88;
+ }
+}
+function dusk(){
+ randomState=449;
+ stripe(0,seaY+1,['#172350','#484182','#9664a6','#d77893','#ffaf7a','#ffe694'],W);
+ for(let i=0;i<240;i++){
+   const x=rnd()*W,y=rnd()*72;
+   if(i%21===0)gem(x,y,'#fff8e3');else dot(x,y,pick(['#ffc583','#cebcf0','#e2b4ff','#fff9dc']));
+ }
+ halo(363,36,55,'#ffb77169');oval(363,36,21,20,'#fff4b4');
+ oval(363,36,18,18,'#fffcd7');
+ for(let i=0;i<13;i++)oval(367+Math.round(rnd()*9),24+Math.round(rnd()*22),2,1,'#ffeeb3');
+ for(const [x,y,w,h] of [[50,31,90,7],[650,32,105,10],[202,26,77,8],[530,21,64,6],[326,51,61,5],[411,55,67,5],[85,60,131,15],[589,64,155,18],[19,76,190,12],[706,83,202,16]]){
+   cloud(x,y,w,h,y<48?'#825991':'#d37091',y<48?'#cc87ba':'#ffbf86');
+ }
+ for(let j=0;j<105;j++){
+   rect(rnd()*W,52+rnd()*44,4+rnd()*48,1,pick(['#ffe09288','#ffba8788','#ffa08277']));
+ }
+ ridge(98,27,'#ae6487','#ffb77f',54);ridge(100,23,'#804c7d','#e28b9d',44);
+ ridge(100,16,'#4d4679','#99639c',42);
+ for(let i=0;i<105;i++)rect(rnd()*W,96-rnd()*3,1+rnd()*2,1,'#ffe9ad');
+ stripe(seaY,H,['#87669e','#525692','#2b547f','#1f4069','#132c54'],W);
+ for(let j=0;j<2100;j++){
+   const x=rnd()*W,y=seaY+rnd()*(H-seaY);
+   const col=pick(['#25296177','#549cc788','#bea1df55','#51498199']);
+   rect(x,y,rnd()*13+1,1,col);
+ }
+ for(let j=0;j<280;j++){
+   const y=rnd()*102,u=rnd()-.5;
+   rect(350+u*(75+y*1.6),y+seaY,rnd()*24+2,1,pick(['#ed93a285','#ffa28770','#ffe18077']));
+ }
+}
+function pine(x,y,h,color){
+ rect(x-1,y-h,2,h,color);
+ for(let j=1;j<6;j++){
+   const r=h*j/24,yy=y-h+j*h/6;
+   poly([[x-r,yy],[x,yy-h*.32],[x+r,yy]],color);
+ }
+}
+function house(x,y,w,h,red){
+ rect(x,y-h,w,h,ink);rect(x+2,y-h+1,w-4,h-1,'#5b4562');
+ rect(x+w*.6,y-h+2,w*.4-2,h-1,'#a65359');
+ rect(x+3,y-h+3,3,4,gold);rect(x+9,y-h+3,3,4,foam);
+ poly([[x-3,y-h],[x+3,y-h-8],[x+w-3,y-h-8],[x+w+3,y-h]],ink);
+ poly([[x,y-h-2],[x+4,y-h-7],[x+w-4,y-h-7],[x+w,y-h-2]],red);
+ rect(x+w-7,y-h-12,3,7,ink);
+}
+function cliffs(right){
+ placeAt(right?W:0,0,()=>{
+   const edge=right?'#b25858':'#2a7588';
+   poly([[0,85],[34,92],[62,83],[87,91],[119,91],[124,99],[145,100],[159,116],[190,125],[143,136],[0,145]],'#202044');
+   for(let i=0;i<32;i++){
+     const x=Math.floor(rnd()*148),y=87+Math.max(0,x-110)*.58+rnd()*7;
+     const h=16+rnd()*18;
+     poly([[x,y],[x+13,y-3],[x+25,y+11],[x+24,y+h*.7],[x+15,y+h],[x-6,y+h*.6]],'#353456');
+     poly([[x+13,y-3],[x+25,y+11],[x+24,y+h*.6],[x+17,y+14]],'#54416b');
+     rect(x+5,y-2,12,2,edge);
+   }
+   for(let i=0;i<25;i++){
+     const x=rnd()*76;
+     pine(x,95,(rnd()*.5+.45)*(68-x*.4),pick(['#29284e','#232445','#333059']));
+   }
+   house(44,98,26,14,edge);house(67,99,30,18,'#cf6550');house(121,107,24,14,edge);
+   for(let i=0;i<28;i++){
+     const x=rnd()*180,y=126+16*(1-x/185)+rnd()*11;
+     oval(x,y,5+Math.round(rnd()*12),3,'#181e3a');rect(x,y+3,10+rnd()*15,1,'#768db7');
+   }
+   for(let j=0;j<24;j++)pine(rnd()*67,151,10+rnd()*37,ink);
+ },right);
+}
+function tower(x,right){
+ const red=right?'#d94c39':'#168087',shade=right?'#822f4d':'#17526d',light=right?eastLight:westLight;
+ placeAt(x,104,()=>{
+   // Tapered stone tower with a lit side facing the channel.
+   poly([[-20,0],[-11,-54],[11,-54],[20,0]],ink);
+   for(let y=-52;y<0;y++){
+     const w=9+Math.floor((y+52)*.15),band=(y<-38||y>-26&&y<-12);
+     rect(-w,y,w*2,1,band?shade:'#93789a');
+     rect(-w*.4,y,w*1.4,1,band?red:'#ffcf9c');
+     rect(w*.52,y,w*.48,1,band?(right?'#ff8750':'#40ceb6'):shine);
+   }
+   rect(-6,-14,11,14,ink);rect(-4,-12,7,11,'#803a3d');rect(-3,-11,5,5,gold);
+   for(const y of [-46,-31,-22]){
+     rect(2,y,5,7,ink);rect(3,y+1,3,5,gold);
+   }
+   rect(-21,-57,42,6,ink);rect(-19,-56,38,2,'#d07c59');
+   rect(-11,-77,22,20,ink);rect(-9,-74,18,15,light);
+   rect(-5,-73,10,12,foam);
+   rect(-16,-79,32,4,ink);
+   poly([[-15,-79],[0,-91],[16,-79]],ink);
+   poly([[-10,-80],[0,-88],[11,-80]],red);
+   line(1,-87,9,-80,gold);rect(-1,-95,2,7,ink);dot(-1,-96,gold,3);
+   for(let j=-19;j<=19;j+=6)rect(j,-63,1,7,ink);
+   rect(-20,-63,40,1,ink);rect(-23,-1,46,5,ink);rect(-25,4,50,3,'#55405f');
+   halo(0,-67,35,light+'9a');
+ },right);
+}
+function shore(){
+ randomState=4331;cliffs(false);cliffs(true);
+ tower(102,false);tower(618,true);
+ for(const right of [false,true])placeAt(right?W:0,0,()=>{
+   for(let i=0;i<55;i++){
+     const x=rnd()*166,y=152+x*.25+rnd()*25;
+     oval(x,y,Math.round(7+rnd()*20),Math.round(8+rnd()*19),ink);
+   }
+   for(let i=0;i<29;i++)pine(rnd()*143,203,19+rnd()*43,'#111931');
+   for(let j=0;j<130;j++){
+     const x=rnd()*155,y=191+x*.07-rnd()*15;
+     rect(x,y,3,2,pick(['#f48466','#247c88','#40466d','#d0545e']));
+   }
+ },right);
+}
+function pennant(x,y,color){
+ rect(x-1,y,2,17,ink);
+ poly([[x+1,y],[x+25,y+1],[x+17,y+5],[x+24,y+10],[x+1,y+9]],color);
+ rect(x+2,y+1,9,2,shine);
+}
+function flagship(k){
+ const c=sails[k];
+ placeAt(85,121,()=>{
+   line(-51,-3,-76,-35,ink,3);line(-75,-35,-17,-105,ink);
+   line(-17,-105,57,-31,ink);line(35,-88,61,-10,ink);
+   rect(-19,-109,5,94,ink);rect(-17,-110,2,94,'#d67e43');
+   rect(33,-88,4,69,ink);rect(34,-86,2,56,'#d67e43');
+   pennant(-17,-108,'#ed5441');pennant(35,-94,c);
+   poly([[-70,-39],[-24,-89],[-28,-38]],ink);
+   poly([[-65,-42],[-26,-84],[-32,-42]],'#ffc67e');
+   poly([[-61,-43],[-28,-80],[-40,-45]],foam);
+   for(const [x,y,w,h] of [[33,-79,39,43],[-18,-92,54,27],[-17,-62,63,34]]){
+     rect(x-w/2-4,y-2,w+8,4,ink);rect(x-w/2-3,y-1,w+6,1,'#eda452');
+     for(let i=0;i<h;i++){
+       const f=i/h,u=Math.round(x-w/2-7*Math.sin(f*3)-3*f);
+       rect(u-2,y+i,w+4,1,ink);
+       rect(u,y+i,w,1,'#e07949');rect(u,y+i,w-5,1,'#ffcd77');
+       rect(u+1,y+i,w-12,1,i>=h-5?c:'#fff0b6');
+       if(i<h-5)rect(u+2,y+i,5,1,foam);
+     }
+     line(x-w/2-4,y+h,x+w/2-3,y+h,ink,2);
+   }
+   poly([[-23,-58],[-10,-46],[-23,-34],[-36,-46]],c);gem(-23,-46,foam);
+   rect(28,-30,31,17,ink);rect(31,-28,24,10,'#814352');
+   for(let x=33;x<55;x+=6)rect(x,-26,4,6,gold);
+   rect(25,-34,37,5,ink);rect(26,-33,35,2,c);
+   poly([[-71,-28],[-36,-21],[31,-21],[68,-27],[50,-2],[29,2],[-43,2]],ink);
+   poly([[-65,-24],[-41,-18],[30,-18],[62,-23],[48,-5],[29,-1],[-42,-1]],'#703242');
+   poly([[-64,-24],[-34,-19],[30,-19],[60,-23],[53,-16],[-49,-12]],'#bb5340');
+   line(-68,-26,-34,-20,gold,2);rect(-35,-20,68,2,gold);line(32,-20,63,-25,gold,2);
+   rect(-41,-5,85,2,'#e48843');
+   for(let x=-36;x<=46;x+=13){oval(x,-11,4,4,ink);dot(x-1,-12,gold,3)}
+   for(const x of [-53,61]){
+     rect(x-2,-38,4,19,ink);rect(x-5,-35,10,11,ink);rect(x-3,-34,6,8,gold);
+     halo(x,-30,16,'#ffa339aa');rect(x-2,-33,4,6,foam);
+   }
+ });
+}
+function little(k){
+ placeAt(20,28,()=>{
+   rect(-2,-25,2,23,ink);rect(-1,-26,10,4,sails[k]);
+   poly([[-2,-23],[-16,-9],[-3,-9]],ink);poly([[-4,-20],[-13,-10],[-4,-10]],shine);
+   poly([[1,-22],[12,-21],[15,-9],[1,-7]],ink);poly([[1,-21],[11,-20],[13,-10],[1,-9]],'#ffdf96');
+   rect(2,-17,9,4,sails[k]);
+   poly([[-19,-8],[-8,-6],[17,-8],[12,0],[-11,0]],ink);
+   rect(-11,-5,23,2,'#c65a3b');rect(-7,-5,5,2,gold);dot(11,-9,shine,2);
+ });
+}
+function lights(t){
+ for(const sign of [-1,1]){
+   const x=W/2+sign*258,col=sign<0?westLight:eastLight;
+   const y=75+Math.sin(.73*t+sign)*11;
+   poly([[x,36],[x-sign*216,y-19],[x-sign*216,y+17],[x,39]],col+'30');
+   poly([[x,37],[x-sign*194,y-10],[x-sign*194,y+9]],col+'22');
+   halo(x,37,25+4*Math.sin(t*2),col+'a0');dot(x-2,35,foam,5);
+ }
+}
+function water(t){
+ randomState=196;
+ for(let i=0;i<185;i++){
+   const a=rnd(),x=rnd()*W,y=seaY+rnd()*100;
+   rect(x+4*Math.sin(t*1.9+i),y,1+a*10,1,i%4?'#899ed9':'#f6dbbb');
+ }
+ for(const side of [-1,1]){
+   const col=side<0?westLight:eastLight;
+   for(let j=0;j<90;j++){
+     const dy=rnd()*91;
+     rect(360+side*(132+dy*.52)+(rnd()-.5)*(17+dy*.46)+4*Math.cos(t+j),dy+104,2+rnd()*12,1,col+'90');
+   }
+ }
+}
+function paint(canvas,actions,k,t,progress=1){
+ const sky=background('sky',dusk),isles=background('isles',shore);
+ const ships=actions.map((_,i)=>background('small'+i,()=>little(i),40,32));
+ const arriving=progress<1;
+ const large=k<size?background('big'+k,()=>flagship(k),170,128):null;
+ const leaving=arriving?background('big'+(k-1),()=>flagship(k-1),170,128):null;
+ useCanvas(canvas);ctx.drawImage(sky,0,0);water(t);ctx.drawImage(isles,0,0);
+ lights(t);
+ for(let i=0;i<4;i++){
+   const x=Math.round(256+14*i+7*Math.cos(t*.54+i*.4)),y=Math.round(39+4*Math.sin(t+i));
+   const wing=Math.round(3*Math.sin(t*3+i));
+   line(x-4,y-wing,x,y,ink);line(x,y,x+4,y-wing,ink);
+ }
+ const n=[0,0];let transit;
+ actions.forEach((side,i)=>{
+   const rank=n[side===1?1:0]++,row=Math.floor(rank/3),col=rank%3;
+   const x=360+side*(161-37*col+row*1),y=129+30*row+Math.round(Math.sin(i+t*1.6));
+   if(i===k-1&&arriving){transit={side,x,y};return}
+   placeAt(x,y,()=>{
+     oval(0,1,18,2,'#1a2c56');rect(-18,1,28,1,side<0?westLight:eastLight);
+     ctx.drawImage(ships[i],-17,-25,34,27);
+   },side===1);
+ });
+ const middle=178+Math.round(2*Math.sin(1.6*t));
+ if(large){
+   placeAt(360,middle+Math.round((1-progress)*145),()=>{
+     oval(0,3,65,3,'#162451');
+     ctx.scale(.91,.91);ctx.drawImage(large,-85,-121);
+     for(let i=0;i<9;i++)rect(-65+i*14+2*Math.cos(i+t*2),2+i%3,5+i*1.2,1,foam);
+     halo(61,-30,16,'#ffb34178');halo(-53,-30,16,'#ffb34178');
+   });
+ }else{
+   placeAt(360,middle,()=>{
+     rect(-2,-39,4,40,ink);oval(0,0,16,4,ink);oval(0,-2,15,3,'#db6c3a');
+     oval(0,-26,12,12,ink);oval(0,-26,10,10,gold);gem(0,-26,foam);
+   });
+ }
+ if(transit){
+   const {side,x,y}=transit,p=progress,scale=.91-.71*p;
+   placeAt(360+(x-360)*p,middle+(y-middle)*p-10*Math.sin(p*Math.PI),()=>{
+     ctx.scale(scale,scale);ctx.drawImage(leaving,-85,-121);
+     rect(-59,1,129,2,foam);
+   },side===1);
+ }
+}
+
+const $=id=>document.getElementById(id);
+const button=(id,s,cls='')=>`<button id="${id}" class="${cls}">${s}</button>`;
+const link=(id,s)=>button(id,s,'link');
+const primary=(id,s)=>button(id,s,'primary');
+function table(head,rows,mark=-1){
+ return '<table><thead><tr>'+head.split(' ').map(s=>`<th>${s}</th>`).join('')+'</tr></thead><tbody>'+
+   rows.map((r,i)=>`<tr class="${i===mark?'mark':''}">${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')+'</tbody></table>';
+}
+function show(title,html){
+ $('title').textContent=title;$('sheet').innerHTML=html;
+ if(!$('modal').open)$('modal').showModal();
+ $('modal').scrollTop=0;
+}
+function hide(){$('modal').close()}
+const key='tide-strait-v1',indices=list(size);
+const side=x=>x<0?'西':'东',full=x=>side(x)+'航道',cls=x=>x<0?'blue':'amber';
+const label=x=>`<b class="${cls(x)}">${side(x)}</b>`;
+const pct=x=>x>0&&x<.0005?'＜0.1%':x<1&&x>.9995?'＞99.9%':(x*100).toFixed(1)+'%';
+const avg=x=>x.toFixed(2);
+const fresh=(seed=266,rate=70)=>({seed,rate,plan:[0,0]});
+function restore(){
+ try{
+   const {seed,rate,plan}=JSON.parse(localStorage.getItem(key));
+   const {reports}=chart(seed,rate);
+   play(reports,plan);
+   if(plan.length<2)throw Error();
+   return {seed,rate,plan};
+ }catch{return fresh()}
+}
+let game=restore(),voyage,state,k,done,actions,score,startTime=null;
+const still=matchMedia('(prefers-reduced-motion: reduce)');
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(game));$('save').textContent='本机已保存'}
+ catch{$('save').textContent='仅本页有效'}
+}
+function render(animate=false){
+ const {seed,rate,plan}=game;
+ voyage=chart(seed,rate);
+ state=play(voyage.reports,plan);
+ k=plan.length;done=k===size;
+ actions=state.log.map(r=>r.action);
+ score=done?summary(voyage.truth,voyage.reports,state.log):null;
+ $('clock').innerHTML=`<span>已出航 <b>${k} / 9</b></span><span>独航旗 <b>${state.flags} 面</b></span>`;
+ $('settings').textContent=`海图 ${seed} · 准确率 ${rate}% ⚙`;
+ $('auto').disabled=done;$('poster').disabled=!done;
+ for(const s of [-1,1]){
+   $(s<0?'west':'east').innerHTML=`${side(s)}<span>航道</span> · ${count(actions,x=>x===s)} 艘${done?(voyage.truth===s?' ✓':' ×'):''}`;
+ }
+ $('fleet').innerHTML=indices.map(i=>{
+   const row=state.log[i],act=actions[i];
+   const status=row?(done?(act===voyage.truth?'走对':'走错'):row.solo?'独航':row.fixed?'跟随':'线索'):i===k?'待令':'等候';
+   const style=row?(act<0?'left':'right')+(done?(act===voyage.truth?' good':' bad'):''):i===k?'current':'';
+   return `<button id="boat${i}" class="${style}" aria-label="第 ${i+1} 艘 ${vessels[i]} ${row?full(act):''} ${status}"><span class="digit">0${i+1}</span><b>${vessels[i]}</b><small>${row?side(act)+' ':''}${status}</small></button>`;
+ }).join('');
+ startTime=animate&&!still.matches?performance.now():null;
+ paint($('art'),actions,k,1.2,startTime===null?1:0);
+ if(done)outcome();else command();
+ save();
+}
+function bars(d,rate){
+ const p=eastChance(d,rate);
+ return `<div class="spread odds"><b class="blue">西 ${pct(1-p)}</b><b class="amber">东 ${pct(p)}</b></div>
+ <div class="meter"><div style="width:${100*(1-p)}%"></div></div>`;
+}
+function command(){
+ const {log,d,flags}=state;
+ const stuck=locked(d),west=count(log,r=>r.learned===-1),east=count(log,r=>r.learned===1);
+ const latest=log.at(-1);
+ const where=full(Math.sign(d));
+ $('evidence').innerHTML=`<div class="spread"><h2>哪条航道安全？</h2>${link('why','查看推算 ↗')}</div>
+ ${bars(d,game.rate)}
+ <p>从 ${k} 艘船的选择中，能推断出 <b>${west+east}</b> 份报告。西 ${west} 份，东 ${east} 份。</p>
+ <p class="hint note">${vessels[k-1]}驶向${full(latest.action)}。${latest.fixed?'它会跟着前船走，没有透露新线索。':latest.solo?'它独自判断，透露了一份新报告。':'它的选择透露了一份指向'+side(latest.learned)+'的报告。'}</p>`;
+ const option=s=>`<div>报告指${label(s)}　→　走${label(decide(d,s,false))}</div>`;
+ $('desk').innerHTML=`<div class="spread"><h2>第 ${k+1} 艘 · ${vessels[k]}</h2><span class="tag">${stuck?'方向锁定':'自主判断'}</span></div>
+ <p>${stuck?'照常出航，无论收到哪份报告都会走'+where+'。':'两边线索相差不足两份，船长会按自己的报告走。'}</p>
+ <div class="possibilities">${option(-1)+option(1)}</div>
+ <div class="actions">${primary('go','照常出航')+button('solo','举独航旗 · '+flags)}</div>
+ <p class="hint">${flags?'独航旗让这艘船只看自己的报告。方向锁定时可用。':'旗已用完。点「自动出航」可以直接看结局。'}</p>`;
+ $('solo').disabled=!stuck||!flags;
+}
+function step(flag){
+ if(done||flag&&(!locked(state.d)||!state.flags))return;
+ game.plan.push(flag);render(true);
+}
+function finish(useFlags){
+ const {reports}=voyage;
+ while(game.plan.length<size){
+   const s=play(reports,game.plan);
+   game.plan.push(Number(useFlags&&locked(s.d)&&s.flags>0));
+ }
+ hide();render();
+}
+function route(xs,old){
+ return `<div class="route">${xs.map((s,i)=>`<b class="${s===1?'e':''} ${old&&s!==old[i]?'changed':''}">${side(s)}</b>`).join('')}</div>`;
+}
+function outcome(){
+ const {truth,reports}=voyage;
+ const all=comparisons(truth,reports);
+ $('evidence').innerHTML=`<div class="spread"><h2>安全航道在${side(truth)} · ${score.correct} 艘走对</h2>${link('reports','逐船复盘 ↗')}</div>
+ <div class="summaryRows"><div><span>私人报告</span>${route(reports)}</div><div><span>实际航向</span>${route(actions,reports)}</div></div>
+ <p class="hint">${score.conflict?`红框内的 ${score.conflict} 艘船没有按自己的报告走。`:'九艘船的航向都与各自的报告相同。'}九份报告中有 ${all[3].correct} 份指对了方向。</p>`;
+ $('desk').innerHTML=`<div class="spread"><h2>如果重来一次</h2><span class="tag">用旗 ${limit-state.flags} 面</span></div>
+ <p>同一批报告，全程照常出航会有 <b>${all[0].correct}</b> 艘走对。遇到锁定就举旗，直到用完两面，会有 <b>${all[1].correct}</b> 艘走对。</p>
+ <div class="actions">${primary('remix','改动报告')+button('compare','五种对照')+button('again','换海图')}</div>
+ <p class="hint">试着交换第一艘和最后一艘的报告。后面有几艘会改道？</p>`;
+}
+function why(){
+ const {d,log}=state,p=game.rate;
+ const e=eastChance(d,p);
+ const lead=Math.max(e,1-e);
+ const opposite=lead*(1-p/100)+(1-lead)*p/100;
+ const next=locked(d)&&state.flags?`<p>此船照常走，选对的概率为 <b>${pct(lead)}</b>。若独航，选对的概率为 <b>${p}%</b>。${k===size-1?'这是最后一艘，已经没有后船能利用新线索。':Math.abs(d)===2?'有 '+pct(opposite)+' 的机会让下一艘解除锁定。':'两边相差超过两份，独航一次还不能解除锁定。'}</p>`:'';
+ const west=count(log,r=>r.learned===-1),east=count(log,r=>r.learned===1);
+ show('前船的选择值几份报告？',`<h3>西 ${west} 份，东 ${east} 份</h3>
+ ${bars(d,p)}
+ <p>出发前两边各有一半可能安全。每份报告独立，准确率 ${p}%。一份指东的报告让东与西的可能性之比乘以 ${p} / ${100-p}。一份指西的报告正好抵消它。</p>
+ <p class="inset">${d===0?'两边的证据抵消了。':`${side(d)}边多 ${Math.abs(d)} 份报告，安全的概率约为 ${pct(Math.max(e,1-e))}。`}
+ ${locked(d)?'即使下一份报告指向另一边，也还扳不回来。因此普通船的选择不会带来新线索。':'再来一份报告就足以让船长按它的方向走。平手时他听自己的。'}</p>
+ <h3>下一艘船的两种可能</h3>
+ ${table('私人报告 西安全 东安全 照常走 独航走',[-1,1].map(s=>{
+   const q=eastChance(d+s,p);
+   return [label(s),pct(1-q),pct(q),label(decide(d,s,false)),label(s)];
+ }))}
+ ${next}
+ <p class="hint">中间两列结合了前船线索和假设收到的报告。独航时船长看不到前船。你发旗前看不到这份报告。</p>
+ <div class="actions">${button('history','回看航迹')+primary('closeWhy','继续指挥')}</div>`);
+}
+function ledger(){
+ const rows=state.log.map((r,i)=>{
+   const kind=r.solo?'独航':r.fixed?'跟随':'自判';
+   const result=done?[label(voyage.reports[i]),r.action===voyage.truth?'对':'错']:[];
+   return [link('row'+i,(i+1)+' '+vessels[i]),kind,label(r.action),r.learned?label(r.learned):'—',pct(eastChance(r.after,game.rate)),...result];
+ });
+ show(done?'九艘船的报告':'已出航的船',`<p>${done?'安全航道在'+side(voyage.truth)+'。最后两列显示原始报告和航向是否正确。':'所有船都出航后才会公布私人报告和安全航道。'}</p>
+ ${table('船名 方式 航向 推知 东安全'+(done?' 报告 结果':''),rows)}
+ <p class="hint">“推知”是从航向推出来的报告。横线表示无法推知。“东安全”只使用截至这艘船的公开线索。点击船名查看详情。</p>
+ <div class="actions">${done?primary('compare2','五种对照')+button('json','导出记录')+button('card','存海报'):primary('explain','查看推算')}</div>`);
+}
+function boat(i){
+ const r=state.log[i];
+ if(!r)return i===k?why():show('第 '+(i+1)+' 艘 · '+vessels[i],'<p>还在等候。轮到这艘船时，才能根据前船的选择推演它的方向。</p>');
+ const {rate}=game;
+ const reason=r.solo?'独航旗让它看不到前船，航向直接透露自己的报告。':r.fixed?'朝两边的报告都会让它走同一条航道。观察它的航向无法推断这份报告。':'若证据相抵，船长听自己的。航向透露了它的报告。';
+ show(`第 ${i+1} 艘 · ${vessels[i]}`,`<h3>${r.solo?'独航':r.fixed?'跟随':'自判'} · 进入${full(r.action)}</h3>
+ <p>${reason}</p>${table('假定报告 船长选择',[-1,1].map(s=>[label(s),label(decide(r.before,s,r.solo))]))}
+ <p>东航道安全的概率从 ${pct(eastChance(r.before,rate))} 变到 ${pct(eastChance(r.after,rate))}。</p>
+ ${done?`<p class="inset">实际报告指${side(voyage.reports[i])}，安全航道在${side(voyage.truth)}。这艘船走${r.action===voyage.truth?'对':'错'}了。</p>`:''}
+ <div class="actions">${button('history','全部航迹')}</div>`);
+}
+function compare(){
+ const all=comparisons(voyage.truth,voyage.reports);
+ const row=(name,r)=>[name,r.correct,r.known,r.conflict,r.actions.map(side).join('')];
+ show('同一批报告，五种走法',`<h3>海图 ${game.seed} · ${full(voyage.truth)}安全</h3>
+ ${table('方式 走对 推知 逆报告 九船航向',[row('本局',score),...all.map((r,i)=>row(policies[i],r))],0)}
+ <p class="hint">“推知”统计能从行动或通报获知的报告数。“逆报告”统计航向和自己报告相反的船数。</p>
+ <p><b>顺次出航</b>只看前船的航向和自己的报告。<b>遇锁独航</b>在方向锁定时立刻让下一艘独航，最多两次。</p>
+ <p><b>逐船通报</b>让每艘船选择之后公开原始报告，后船合并所有已知报告。<b>全员独航</b>只用自己的报告。<b>先投票</b>等九份报告全部公开，全队一起走多数选的方向。</p>
+ <div class="actions">${primary('edit','改动报告')+button('study','看全部可能')+button('saveJson','导出记录')}</div>`);
+}
+function remix(){
+ const {truth,reports}=voyage;
+ let trial=reports.slice(),chosen=null,mode=0;
+ show('如果前两艘换个方向',`<div class="lineup">${button('swap','交换两份')+button('flip','反转一份')+link('original','恢复原样')}</div>
+ <p id="guide"></p><div class="route" id="reportsEdit"></div><div id="changed"></div>
+ <p class="hint">固定安全航道和其余报告。两组都按顺次出航重算，全程不用旗。红框标出改道的船，试验不会改动本局。</p>
+ <div class="actions">${primary('move','交换第 1 和第 9 艘')+button('compare2','五种对照')}</div>`);
+ const base=control(truth,reports,0);
+ function update(){
+   $('swap').setAttribute('aria-pressed',mode===0);$('flip').setAttribute('aria-pressed',mode===1);
+   $('guide').textContent=mode?'点选一艘船，反转它的报告。':chosen===null?'依次点两艘船，交换报告。报告总数与方向分布都不变。':'已选第 '+(chosen+1)+' 艘，再选一艘。';
+   $('reportsEdit').innerHTML=trial.map((s,i)=>button('r'+i,`<small>${i+1}</small>${side(s)}`,'report '+(s===1?'e ':'')+(chosen===i?'pick':''))).join('');
+   indices.forEach(i=>$('r'+i).onclick=()=>{
+     if(mode)trial[i]*=-1;
+     else if(chosen===null)chosen=i;
+     else{[trial[i],trial[chosen]]=[trial[chosen],trial[i]];chosen=null}
+     update();
+   });
+   const orders=reorders(truth,trial);
+   const after=control(truth,trial,0),delta=count(after.actions,(a,i)=>a!==base.actions[i]);
+   $('changed').innerHTML=`<h3>原航向 · ${base.correct} 艘走对</h3>${route(base.actions)}
+   <h3>新航向 · ${after.correct} 艘走对</h3>${route(after.actions,base.actions)}
+   <p class="inset">安全航道在${side(truth)}。有 <b>${delta}</b> 艘改道，能推知的报告从 ${base.known} 份变为 ${after.known} 份。</p>
+   <h3>把上面的报告重新排队</h3>
+   <p>共 ${orders.total} 种方向排列。${orders.hist[0]} 种全队走错，${orders.hist[size]} 种全队走对。</p>
+   <div class="lineup">${button('low','最少 '+orders.low.correct+' 艘走对')+button('high','最多 '+orders.high.correct+' 艘走对')}</div>`;
+   for(const id of ['low','high'])$(id).onclick=()=>{chosen=null;trial=orders[id].reports.slice();update()};
+ }
+ $('swap').onclick=()=>{mode=0;chosen=null;update()};
+ $('flip').onclick=()=>{mode=1;chosen=null;update()};
+ $('original').onclick=()=>{chosen=null;trial=reports.slice();update()};
+ $('move').onclick=()=>{chosen=null;[trial[0],trial[8]]=[trial[8],trial[0]];update()};
+ update();
+}
+function lab(){
+ show('九艘船的全部可能',`<h3>私人报告有多可靠？</h3>
+ <div class="lineup">${rates.map(p=>button('p'+p,p+'%')).join('')}</div>
+ <div id="statistics" aria-live="polite"></div>
+ <p class="hint">按真实方向和报告序列共 1,024 种情况加权。两边等可能安全，各船报告独立。选项只影响本表。</p>
+ ${done?`<div class="actions">${button('compare2','回到本局对照')}</div>`:''}`);
+ function choose(p){
+   rates.forEach(q=>$('p'+q).setAttribute('aria-pressed',p===q));
+   const {total:n,rows,better,worse}=census(p);
+   const risk=r=>r.allWrong/n;
+   const riskText=x=>x<.000001?'低于 0.0001%':(x*100).toFixed(x<.001?4:2)+'%';
+   $('statistics').innerHTML=`<h3>平均有几艘走对？</h3>
+   <div class="chart">${rows.map((r,i)=>`<div class="spread"><b>${policies[i]}</b><b>${avg(r.correct/n)} / 9</b></div><div class="meter"><div style="width:${100*r.correct/n/size}%"></div></div>`).join('')}</div>
+   ${table('方式 全队走错 多数走对 全队走对',rows.map((r,i)=>[policies[i],riskText(risk(r)),pct(r.majority/n),pct(r.allRight/n)]))}
+   <p class="inset">遇锁独航把全队走错的概率从 <b>${riskText(risk(rows[0]))}</b> 降到 <b>${riskText(risk(rows[1]))}</b>，平均走对的船也从 ${avg(rows[0].correct/n)} 艘降到 ${avg(rows[1].correct/n)} 艘。</p>
+   <p>和顺次出航相比，遇锁独航在 ${pct(better/n)} 的情况下让更多船走对，在 ${pct(worse/n)} 的情况下让更少船走对。其余情况持平。</p>
+   <p class="hint">顺次出航不用旗。遇锁独航最多派两艘独航。逐船通报在每艘出发后公开报告。全员独航各看各的报告。先投票让全队走多数报告指向的一边。</p>`;
+ }
+ rates.forEach(p=>$('p'+p).onclick=()=>choose(p));choose(game.rate);
+}
+function help(){
+ show('守灯人手册',`<h3>让尽可能多的船走对</h3>
+ <p>九艘船要穿过海峡，西边亮青灯，东边亮金灯。只有一边安全，两边机会相同。前两艘已经出发。作为守灯人，你有两面独航旗，决定要不要让下一艘船单独判断。</p>
+ <p>每位船长都收到一份独立报告，准确率 ${game.rate}%。只有船长看得见自己的报告。你和后船知道前船往哪走，等第九艘出航才知道哪边安全。</p>
+ <h3>为什么会锁定方向？</h3>
+ <p>照常出航时，船长把前船透露的线索和自己的报告合起来，多的一边胜出。平手听自己的。若某边已经领先两份，一份相反的报告也扳不回来。后来的人跟着走，他们的选择就不再透露新信息。这叫信息瀑布。</p>
+ <p>举旗让下一艘船只按自己的报告走。它的航向给全队增加一份线索，有时能打破锁定，有时会加深锁定。方向未锁定时，每艘都自然按自己的报告走，无需用旗。</p>
+ <h3>点击船名看当时的选择</h3><p>“线索”表示能推知报告，“跟随”表示不能，“独航”表示本次用旗。结局可以交换报告顺序、比较五种做法或导出记录。</p>`);
+}
+function restart(seed,rate){game=fresh(seed,rate);hide();render()}
+function settings(){
+ show('选择海图',`<label>海图编号　<input type="number" min="1" max="9999" id="seed" value="${game.seed}">　${link('dice','随机一张')}</label>
+ <label>报告准确率　<select id="rate">${rates.map(p=>`<option value="${p}" ${p===game.rate?'selected':''}>${p}%</option>`).join('')}</select></label>
+ <div class="lineup">${button('demo','示例 · 266')+button('other','示例 · 33')}</div>
+ <p id="warn" class="hint">编号从 1 到 9999。两张示例使用 70% 准确率。开始新航程会替换当前进度。</p>
+ <div class="actions">${primary('start','开始新航程')+button('cancel','取消')}</div>`);
+ function fill(seed){$('seed').value=seed;$('rate').value='70'}
+ $('demo').onclick=()=>fill(266);$('other').onclick=()=>fill(33);
+ $('dice').onclick=()=>{$('seed').value=Math.floor(Math.random()*9999)+1};
+ $('start').onclick=()=>{
+   const seed=$('seed').valueAsNumber;
+   if(!valid(seed,1,9999))$('warn').textContent='请输入 1 至 9999 的整数。';
+   else restart(seed,Number($('rate').value));
+ };
+}
+function download(file,blob){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='双灯海峡-'+game.seed+'-'+file;
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+function report(){
+ if(!done)return;
+ download('航迹.json',new Blob([JSON.stringify({voyage,plan:game.plan,log:state.log,score,
+   policies,comparisons:comparisons(voyage.truth,voyage.reports)},null,2)],{type:'application/json'}));
+}
+function poster(){
+ if(!done)return;
+ const a=surface(1080,1030),bg=surface(W,H);
+ paint(bg,actions,size,1.2);useCanvas(a);rect(0,0,1080,1030,'#14213e');
+ function print(str,x,y,sz,col=shine,align='left'){
+   ctx.textAlign=align;ctx.font=`bold ${sz}px "Noto Sans CJK SC",sans-serif`;ctx.fillStyle=col;ctx.fillText(str,x,y);
+ }
+ print('双灯海峡',44,60,44,gold);
+ print(`海图 ${game.seed}    /    报告准确率 ${game.rate}%    /    独航旗用了 ${limit-state.flags} 面`,1036,57,24,shine,'right');
+ ctx.drawImage(bg,0,84,1080,303);
+ rect(35,410,1010,589,'#fff0c2');
+ print(full(voyage.truth)+'安全',65,469,32,ink);
+ print(`${score.correct} 艘走对　·　推知 ${score.known} 份报告`,1016,469,30,'#075856','right');
+ function row(y,data,color){
+   data.forEach((v,i)=>print(v,[135,280,414,553,690,824,960][i],y,21,color,'center'));
+ }
+ rect(54,490,972,44,'#164c55');
+ row(520,['出航顺序','方式','私人报告','航向','推知','东安全','结果'],shine);
+ state.log.forEach((r,i)=>{
+   if(i%2)rect(54,535+i*41,972,41,'#ffdc9d');
+   const ok=r.action===voyage.truth;
+   row(564+i*41,[i+1+'  '+vessels[i],r.solo?'独航':r.fixed?'跟随':'自判',side(voyage.reports[i]),side(r.action),
+     r.learned?side(r.learned):'—',pct(eastChance(r.after,game.rate)),ok?'对':'错'],ok?'#075856':'#a13c27');
+ });
+ const all=comparisons(voyage.truth,voyage.reports);
+ print('同图走对的船数',540,941,22,ink,'center');
+ print(all.map((r,i)=>policies[i]+' '+r.correct).join('    /    '),540,976,23,'#753948','center');
+ a.toBlob(b=>download('九船航迹.png',b));
+}
+const commands={
+ close:hide,closeWhy:hide,cancel:hide,help,settings,again:settings,go:()=>step(0),solo:()=>step(1),
+ ledger,history:ledger,reports:ledger,why,explain:why,lab,study:lab,compare,compare2:compare,
+ remix,edit:remix,json:report,saveJson:report,poster,card:poster,
+ reset:()=>show('重新出航',`<p>海图、报告与出航顺序保持不变，回到第三艘船待令时。当前进度会清空。</p>
+ <div class="actions">${primary('confirm','同图重来')+button('cancel','取消')}</div>`),
+ confirm:()=>restart(game.seed,game.rate),
+ auto:()=>show('让余下的船出发',`<p>保留之前的选择。还剩 ${size-k} 艘船和 ${state.flags} 面旗。遇锁独航会在方向锁定时立即举旗，直到旗用完。</p>
+ <div class="actions">${primary('run0','不再用旗')+button('run1','遇锁独航')}</div>`),
+ run0:()=>finish(false),run1:()=>finish(true)
+};
+indices.forEach(i=>{commands['boat'+i]=commands['row'+i]=()=>boat(i)});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(b&&!b.disabled&&Object.hasOwn(commands,b.id))commands[b.id]();
+});
+useCanvas($('seal'));
+for(const [r,c] of [[26,ink],[23,gold],[20,ink],[17,'#295577']])oval(28,28,r,r,c);
+for(let i=0;i<4;i++)placeAt(28,28,()=>{
+ ctx.rotate(Math.PI/2*i);
+ poly([[0,-23],[6,0],[0,3],[-6,0]],i===0?'#ec5636':shine);
+ poly([[0,-23],[6,0],[0,3]],i===0?'#b82e2b':'#e58f48');
+});
+oval(28,28,6,6,ink);oval(28,28,4,4,westLight);
+render();
+let lastFrame=0;
+function frame(t){
+ if(t-lastFrame>=(startTime===null?72:24)&&!document.hidden&&!$('modal').open&&!still.matches){
+   const p=startTime===null?1:Math.min(1,Math.max(0,(t-startTime)/620));
+   paint($('art'),actions,k,t/1000,p);
+   if(p===1)startTime=null;
+   lastFrame=t;
+ }
+ requestAnimationFrame(frame);
+}
+still.addEventListener('change',()=>{if(still.matches){startTime=null;paint($('art'),actions,k,1.2)}});
+requestAnimationFrame(frame);
+document.body.dataset.ready='yes';
+
+</script>
+</body>
+</html>
