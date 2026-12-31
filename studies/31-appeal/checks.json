@@ -1,0 +1,525 @@
+{
+  "unit": 10000,
+  "counts": {
+    "policies": 302379,
+    "decisions": 2419032,
+    "strategies": 6450752,
+    "rollPairs": 960000
+  },
+  "intervals": [
+    {
+      "mode": 0,
+      "truth": [
+        [
+          0,
+          35
+        ]
+      ],
+      "deterrence": [
+        [
+          4,
+          48
+        ]
+      ],
+      "both": [
+        [
+          4,
+          35
+        ]
+      ]
+    },
+    {
+      "mode": 1,
+      "truth": [
+        [
+          0,
+          48
+        ]
+      ],
+      "deterrence": [
+        [
+          6,
+          48
+        ]
+      ],
+      "both": [
+        [
+          6,
+          48
+        ]
+      ]
+    },
+    {
+      "mode": 2,
+      "truth": [
+        [
+          0,
+          48
+        ]
+      ],
+      "deterrence": [
+        [
+          4,
+          48
+        ]
+      ],
+      "both": [
+        [
+          4,
+          48
+        ]
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "p": {
+        "fine": 0,
+        "mode": 0,
+        "comp": 0,
+        "alarm": 20,
+        "miss": 25
+      },
+      "stats": {
+        "real": 2,
+        "fake": 6,
+        "wrong": 4000,
+        "hit": 45000,
+        "leak": 15000,
+        "waived": 16000,
+        "late": 0,
+        "reviews": 0,
+        "fees": 686000,
+        "fines": 0,
+        "filing": 0,
+        "payout": 0,
+        "leakPay": 0,
+        "revenue": 686000
+      },
+      "filingCosts": [
+        6.8,
+        11.5,
+        12.5,
+        13.5,
+        4.8,
+        11.5,
+        12.5,
+        13.5
+      ]
+    },
+    {
+      "p": {
+        "fine": 6,
+        "mode": 0,
+        "comp": 0,
+        "alarm": 20,
+        "miss": 25
+      },
+      "stats": {
+        "real": 2,
+        "fake": 0,
+        "wrong": 4000,
+        "hit": 0,
+        "leak": 0,
+        "waived": 16000,
+        "late": 0,
+        "reviews": 0,
+        "fees": 896000,
+        "fines": 24000,
+        "filing": 0,
+        "payout": 0,
+        "leakPay": 0,
+        "revenue": 920000
+      },
+      "filingCosts": [
+        8,
+        16,
+        17,
+        18,
+        6,
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "p": {
+        "fine": 36,
+        "mode": 0,
+        "comp": 0,
+        "alarm": 20,
+        "miss": 25
+      },
+      "stats": {
+        "real": 1,
+        "fake": 0,
+        "wrong": 2000,
+        "hit": 0,
+        "leak": 0,
+        "waived": 8000,
+        "late": 0,
+        "reviews": 0,
+        "fees": 1008000,
+        "fines": 72000,
+        "filing": 0,
+        "payout": 0,
+        "leakPay": 0,
+        "revenue": 1080000
+      },
+      "filingCosts": [
+        14,
+        38.5,
+        39.5,
+        40.5,
+        12,
+        38.5,
+        39.5,
+        40.5
+      ]
+    },
+    {
+      "p": {
+        "fine": 40,
+        "mode": 0,
+        "comp": 0,
+        "alarm": 20,
+        "miss": 25
+      },
+      "stats": {
+        "real": 1,
+        "fake": 0,
+        "wrong": 2000,
+        "hit": 0,
+        "leak": 0,
+        "waived": 8000,
+        "late": 0,
+        "reviews": 0,
+        "fees": 1008000,
+        "fines": 80000,
+        "filing": 0,
+        "payout": 0,
+        "leakPay": 0,
+        "revenue": 1088000
+      },
+      "filingCosts": [
+        14.8,
+        41.5,
+        42.5,
+        43.5,
+        12.8,
+        41.5,
+        42.5,
+        43.5
+      ]
+    },
+    {
+      "p": {
+        "fine": 46,
+        "mode": 0,
+        "comp": 0,
+        "alarm": 20,
+        "miss": 25
+      },
+      "stats": {
+        "real": 0,
+        "fake": 0,
+        "wrong": 0,
+        "hit": 0,
+        "leak": 0,
+        "waived": 0,
+        "late": 0,
+        "reviews": 0,
+        "fees": 1120000,
+        "fines": 0,
+        "filing": 0,
+        "payout": 0,
+        "leakPay": 0,
+        "revenue": 1120000
+      },
+      "filingCosts": [
+        16,
+        46,
+        47,
+        48,
+        14,
+        46,
+        47,
+        48
+      ]
+    },
+    {
+      "p": {
+        "fine": 40,
+        "mode": 1,
+        "comp": 0,
+        "alarm": 20,
+        "miss": 25
+      },
+      "stats": {
+        "real": 2,
+        "fake": 0,
+        "wrong": 1000,
+        "hit": 0,
+        "leak": 0,
+        "waived": 19000,
+        "late": 0,
+        "reviews": 4000,
+        "fees": 854000,
+        "fines": 40000,
+        "filing": 8000,
+        "payout": 0,
+        "leakPay": 0,
+        "revenue": 902000
+      },
+      "filingCosts": [
+        7.9,
+        33.625,
+        35.375,
+        37.125,
+        5.5,
+        33.625,
+        35.375,
+        37.125
+      ]
+    },
+    {
+      "p": {
+        "fine": 40,
+        "mode": 2,
+        "comp": 0,
+        "alarm": 20,
+        "miss": 25
+      },
+      "stats": {
+        "real": 2,
+        "fake": 0,
+        "wrong": 400,
+        "hit": 0,
+        "leak": 0,
+        "waived": 19600,
+        "late": 2000,
+        "reviews": 4000,
+        "fees": 845600,
+        "fines": 16000,
+        "filing": 8000,
+        "payout": 0,
+        "leakPay": 0,
+        "revenue": 869600
+      },
+      "filingCosts": [
+        7.88,
+        41.2,
+        42.5,
+        43.5,
+        4.68,
+        41.2,
+        42.5,
+        43.5
+      ]
+    },
+    {
+      "p": {
+        "fine": 6,
+        "mode": 1,
+        "comp": 2,
+        "alarm": 20,
+        "miss": 25
+      },
+      "stats": {
+        "real": 2,
+        "fake": 0,
+        "wrong": 1000,
+        "hit": 0,
+        "leak": 0,
+        "waived": 19000,
+        "late": 0,
+        "reviews": 4000,
+        "fees": 854000,
+        "fines": 6000,
+        "filing": 8000,
+        "payout": 6000,
+        "leakPay": 0,
+        "revenue": 862000
+      },
+      "filingCosts": [
+        5.9,
+        14.125,
+        15.875,
+        17.625,
+        3.5,
+        14.125,
+        15.875,
+        17.625
+      ]
+    },
+    {
+      "p": {
+        "fine": 6,
+        "mode": 1,
+        "comp": 3,
+        "alarm": 20,
+        "miss": 25
+      },
+      "stats": {
+        "real": 2,
+        "fake": 2,
+        "wrong": 1000,
+        "hit": 11250,
+        "leak": 8750,
+        "waived": 19000,
+        "late": 0,
+        "reviews": 19000,
+        "fees": 731500,
+        "fines": 73500,
+        "filing": 38000,
+        "payout": 20250,
+        "leakPay": 11250,
+        "revenue": 822750
+      },
+      "filingCosts": [
+        5.75,
+        13.9375,
+        15.6875,
+        17.4375,
+        3.35,
+        13.9375,
+        15.6875,
+        17.4375
+      ]
+    },
+    {
+      "p": {
+        "fine": 6,
+        "mode": 2,
+        "comp": 0,
+        "alarm": 0,
+        "miss": 0
+      },
+      "stats": {
+        "real": 2,
+        "fake": 0,
+        "wrong": 0,
+        "hit": 0,
+        "leak": 0,
+        "waived": 20000,
+        "late": 0,
+        "reviews": 0,
+        "fees": 840000,
+        "fines": 0,
+        "filing": 0,
+        "payout": 0,
+        "leakPay": 0,
+        "revenue": 840000
+      },
+      "filingCosts": [
+        4,
+        21,
+        22,
+        23,
+        2,
+        21,
+        22,
+        23
+      ]
+    },
+    {
+      "p": {
+        "fine": 0,
+        "mode": 1,
+        "comp": 16,
+        "alarm": 50,
+        "miss": 50
+      },
+      "stats": {
+        "real": 2,
+        "fake": 6,
+        "wrong": 2500,
+        "hit": 22500,
+        "leak": 37500,
+        "waived": 17500,
+        "late": 0,
+        "reviews": 40000,
+        "fees": 350000,
+        "fines": 0,
+        "filing": 80000,
+        "payout": 240000,
+        "leakPay": 120000,
+        "revenue": 190000
+      },
+      "filingCosts": [
+        2.75,
+        5.75,
+        7.25,
+        8.75,
+        -0.25,
+        5.75,
+        7.25,
+        8.75
+      ]
+    },
+    {
+      "p": {
+        "fine": 48,
+        "mode": 2,
+        "comp": 16,
+        "alarm": 50,
+        "miss": 50
+      },
+      "stats": {
+        "real": 2,
+        "fake": 0,
+        "wrong": 1000,
+        "hit": 0,
+        "leak": 0,
+        "waived": 19000,
+        "late": 5000,
+        "reviews": 10000,
+        "fees": 854000,
+        "fines": 48000,
+        "filing": 20000,
+        "payout": 144000,
+        "leakPay": 0,
+        "revenue": 778000
+      },
+      "filingCosts": [
+        6.9,
+        30.6,
+        33,
+        34,
+        1.9,
+        30.6,
+        33,
+        34
+      ]
+    }
+  ],
+  "solutions": [
+    [
+      {
+        "fine": 4,
+        "mode": 0,
+        "comp": 0,
+        "alarm": 20,
+        "miss": 25
+      }
+    ],
+    [
+      {
+        "fine": 40,
+        "mode": 1,
+        "comp": 0,
+        "alarm": 20,
+        "miss": 25
+      }
+    ],
+    [
+      {
+        "fine": 6,
+        "mode": 1,
+        "comp": 2,
+        "alarm": 20,
+        "miss": 25
+      }
+    ]
+  ]
+}

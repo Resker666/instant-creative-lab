@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>蓝印申诉庭 · 双湾港</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#352537;--teal:#08655f;--gold:#ffcf6c;--muted:#765040;--cream:#fff1cc;--edge:#c49358}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#226562,transparent 75%),repeating-linear-gradient(135deg,#0d2634 0 3px,#112c3a 3px 6px);min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,"Noto Sans CJK SC","PingFang SC",sans-serif}
+main{max-width:1200px;margin:auto;padding:13px 20px 22px}
+header,nav,.bar,.logo,footer,.row,.spread,.lineup,.actions{display:flex;align-items:center;gap:10px}
+header,footer,.bar,.spread{justify-content:space-between}
+header,footer{color:var(--cream)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.caption{font-family:"Noto Serif CJK SC","Songti SC",serif;font-weight:900}
+h1{font-size:32px;letter-spacing:4px;text-shadow:0 3px #772f2c,0 5px #121c2c;line-height:1.35}
+h2{font-size:21px}
+h3{font-size:18px;margin:14px 0 6px;color:var(--teal)}
+p{line-height:1.75;margin:8px 0}
+b{font-weight:750}
+small,.small,footer{font-size:14px}
+canvas,img{image-rendering:pixelated;display:block}
+button,select,input{font:inherit;font-weight:700;color:inherit;border-radius:6px;border:2px solid var(--ink);background:#ffdf92;box-shadow:inset 0 2px #fff8d5,inset 0 -3px #db9856,0 2px var(--ink);cursor:pointer;padding:7px 14px;line-height:1.5}
+button:not(:disabled):hover{filter:brightness(1.06);transform:translateY(-1px)}
+button:not(:disabled):active{transform:translateY(2px)}
+:focus-visible{outline:3px solid #008bd3;outline-offset:2px}
+button:disabled{opacity:.63;cursor:default}
+nav button{font-size:15px;background:#11364d;color:#fff1cc;box-shadow:inset 0 1px #396477,0 2px #091b26;border:1px solid #507286}
+#help{min-width:40px;color:var(--gold);font-weight:900}
+.board,article,aside,dialog{border:3px solid #261c2a;box-shadow:0 4px #101a2a,0 0 0 1px #996444;border-radius:10px}
+article,aside,dialog{background:linear-gradient(100deg,#fff1c8,#fff7db 55%,#ffe8b7);box-shadow:inset 0 0 0 2px #d58e45,inset 0 0 0 5px #ffe2a3,0 4px #0b1d28;padding:18px 22px}
+.link{box-shadow:none;background:transparent;padding:3px 0;color:var(--teal);font-size:14px;font-weight:750;border:none;text-decoration:underline;text-underline-offset:4px}
+.hint{color:var(--muted);font-size:14px;font-weight:550}
+.alert{color:#a33d24}
+.actions{flex-wrap:wrap;gap:8px}
+.actions button{flex:auto;padding:9px 8px}
+footer{margin:18px 0 0;color:#b6d7d9}
+footer button{color:var(--ink);font-size:14px;padding:6px 12px}
+dialog{width:min(730px,95%);padding:0;color:var(--ink);max-height:91dvh;overflow:auto}
+dialog::backdrop{background:#081622b5}
+.bar{padding:12px 20px;background:#13354a;color:#ffebb9;position:sticky;z-index:1;top:0;border-bottom:3px solid #a76536}
+#close{font-size:23px;line-height:1;color:var(--ink);width:37px;height:36px;padding:0}
+#sheet{padding:16px 24px 24px}
+#sheet>h3:first-child{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 12px;font-variant-numeric:tabular-nums}
+td,th{padding:8px 4px;text-align:center;border-bottom:1px solid #dcba87}
+th{background:#f6d496}
+td:first-child,th:first-child{text-align:left;padding-left:9px}
+tr.mark{color:#075d51;background:#c9ecce;font-weight:700}
+.inset{background:#ffdf9e;border-left:4px solid #b0452b;padding:8px 12px;margin:10px 0;border-radius:4px}
+#sheet .actions{margin-top:15px}
+#sheet .row{margin:6px 0}
+select,input{background:#fff9da;padding:6px;box-shadow:none;max-width:100%}
+label{display:block;font-weight:bold;margin:10px 0}
+header{margin-bottom:10px}
+.logo{gap:8px}
+.board{overflow:hidden;background:#13354a}
+#art{width:100%}
+article,aside{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:17px 21px}
+.link{white-space:nowrap}
+.hint{line-height:1.6}
+#sheet td,#sheet th{padding:6px 4px}
+#sheet p{margin:7px 0}
+#sheet h3{margin:10px 0 5px}
+#sheet label{margin:8px 0}
+#sheet .actions button{font-size:15px}
+#sheet .link{padding:0}
+#save{font-size:13px}
+
+main{max-width:1200px}
+header{margin:0 0 10px}
+.dial{display:flex;align-items:center;gap:8px;margin:6px 0}
+.dial label{min-width:126px;font-weight:bold;margin:0}
+.dial b,#initial{color:#a92e1c}
+.dial button{min-width:35px;height:33px;padding:0 5px;font-size:19px}
+input[type=range]{flex:1;min-width:20px;padding:0;margin:0;width:100%;accent-color:#a33024;box-shadow:none;height:32px}
+.primary{background:#ad3525;color:#fff2ca;border-color:#602539;box-shadow:inset 0 2px #de6747,inset 0 -3px #8c2229,0 2px #481827}
+.actions button{flex:1}
+.actions button.chosen{background:#156461;box-shadow:inset 0 2px #499589,inset 0 -3px #0b434c,0 2px var(--ink);color:#fff4d4}
+
+nav button{color:#ffedca;background:#153b46;border-color:#729393}
+#rule{color:#ffdf9e;font-weight:700}
+#court{display:grid;grid-template-columns:1.65fr 1fr;background:#11283a;align-items:center}
+#record{color:#efdcb6;display:flex;flex-direction:column;justify-content:space-evenly;gap:10px;padding:16px 22px;align-self:stretch;background:linear-gradient(120deg,#193a4b,#102836)}
+#record h2{color:#ffe19d;font-size:24px}
+#record p{margin:0;line-height:1.65}
+#stamp{padding:3px 8px;border:1px solid currentColor;color:#8bf5d9;border-radius:4px;font-weight:bold;transform:rotate(3deg)}
+#stamp.red{color:#ffae88}
+#record button:not(.primary){color:var(--ink)}
+#balance{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#balance div{background:#0f2332;border:1px solid #446273;border-radius:5px;padding:6px 10px;color:#bbdade;font-size:14px}
+#balance .chosen{border-color:#f0c27a;background:#2f484c}
+#balance b{font-size:21px;color:#ffe1a8;display:block}
+#metrics{display:flex;justify-content:space-evenly;align-items:center;gap:5px;color:#d7ecea;background:#0e2330;border-top:2px solid #315263;font-size:15px;font-weight:600;padding:9px 0}
+#metrics b{color:#ffdc8b;font-size:17px;margin-left:5px}
+#metrics .bad{color:#ffa681}
+#metrics .good{color:#8ff3d2}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+article,aside{padding:14px 19px;gap:8px}
+article h2,aside h2{color:#663320}
+#manifest{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#manifest button{padding:5px 2px;background:#fff6d6;border:1px solid #b08357;box-shadow:0 2px #c78f59}
+#manifest .chosen{color:white;border-color:#163e45;background:#185c5f;box-shadow:0 2px #173435}
+#manifest small{font-size:13px;display:block}
+#manifest .chosen small{color:#ffe392}
+#detail,#result{font-size:14px;font-weight:650;color:var(--muted)}
+.actions button{padding:8px 4px}
+#goal{border-radius:6px;margin:10px 0;padding:8px 12px;background:var(--cream)}
+#goal .link{margin-left:10px}
+#sheet .actions{margin:10px 0}
+#sheet .dial label{min-width:152px}
+#sheet .dial{margin:2px 0}
+#sheet .link{font-size:14px}
+#sheet table{font-variant-numeric:tabular-nums}
+#sheet .track{display:flex;border:1px solid #a07757;border-radius:5px;overflow:hidden;margin:5px 0 12px}
+.track div{height:18px}
+#sheet .breakdown{margin-top:10px}
+.pos{color:#006b58;font-weight:800}
+.neg{color:#a72c1e;font-weight:800}
+#sheet .note{color:#734330;font-size:14px}
+#sheet .challenge{background:#ffdf9f;padding:12px 16px;margin:10px 0;border-radius:6px}
+#sheet .challenge h3{margin:0}
+#sheet .challenge p{margin:6px 0 0}
+@media(max-width:1060px){
+ main{padding:10px}
+ h1{font-size:27px;letter-spacing:2px}
+ #seal{width:42px}
+ #rule{font-size:15px}
+ #court{grid-template-columns:1.45fr 1fr}
+ #record{padding:12px 16px;gap:6px}
+ #record h2{font-size:20px}
+ #record p{font-size:15px}
+ article,aside{padding:12px 15px}
+ .layout{gap:10px;margin-top:10px}
+ .actions button{font-size:15px;padding:7px 4px}
+ h2{font-size:19px}
+ #balance div{padding:5px 8px}
+ #balance b{font-size:18px}
+ #metrics{font-size:14px}
+ nav{gap:6px}
+ nav button{padding:6px 10px}
+}
+@media(max-width:890px){
+ main{max-width:720px}
+ header{flex-wrap:wrap;gap:6px}
+ #rule{order:3;width:100%;text-align:center;font-size:14px}
+ .layout,#court{grid-template-columns:1fr}
+ .layout{margin-top:10px;gap:9px}
+ #metrics b{font-size:15px}
+ #metrics span{display:flex;flex-direction:column;align-items:center}
+ #record{gap:9px}
+ #balance b{display:inline;margin-left:10px}
+ #record p{line-height:1.5}
+}
+@media(max-width:620px){
+ main{padding:6px}
+ h1{font-size:22px;letter-spacing:1px}
+ #seal{width:34px}
+ .logo{gap:4px}
+ header{margin:0 2px 7px}
+ #rule{font-size:13px}
+ nav{gap:5px}
+ nav button{padding:6px;font-size:14px}
+ body{font-size:15px}
+ #record{padding:10px 12px}
+ #record h2{font-size:18px}
+ #record p{font-size:14px}
+ #balance div{font-size:12px;display:flex;align-items:center;justify-content:space-between}
+ #balance b{font-size:15px;margin-left:3px}
+ #metrics{font-size:12px;gap:2px;padding:6px 2px}
+ #metrics b{margin:0}
+ article,aside{padding:11px 12px;gap:7px}
+ h2{font-size:18px}
+ h3{font-size:16px}
+ #sheet{padding:12px}
+ #sheet td,#sheet th,#sheet .link{font-size:12px;padding:5px 1px}
+ #sheet .actions button,.hint,#detail,#result,.link{font-size:13px}
+ .dial{gap:6px}
+ .dial label{min-width:102px}
+ #sheet .dial label{min-width:123px;font-size:13px}
+ #sheet .dial{gap:4px}
+ #manifest button{font-size:14px}
+ #manifest small{font-size:12px}
+ footer{margin:14px 4px 7px;gap:8px}
+ footer button{padding:6px 9px}
+ .row{gap:5px}
+}
+@media(max-width:375px){
+ nav button{padding:6px 5px;font-size:13px}
+ h1{font-size:19px}
+ #help{min-width:32px}
+ #sheet{padding:9px}
+ #save,#metrics{font-size:11px}
+ #balance div{flex-direction:column}
+ .actions{gap:5px}
+ #sheet .actions button,#detail,#result{font-size:12px}
+ #sheet td,#sheet th,#sheet .link{font-size:11px}
+ .actions button{font-size:14px}
+ #manifest{gap:5px}
+ #manifest button{font-size:13px}
+ #manifest small{font-size:11px}
+ #sheet .dial label{min-width:112px}
+}
+
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <div class="logo"><canvas id="seal" width="48" height="48" aria-hidden="true"></canvas><h1>蓝印申诉庭</h1></div>
+  <div id="rule">双湾港　·　急药免单　普通船缴 14 贝</div>
+  <nav><button id="exam">挑战</button><button id="lab">对照</button><button id="help">玩法</button></nav>
+ </header>
+ <section class="board">
+  <div id="court">
+   <canvas id="art" width="500" height="218" aria-label="双湾港的申诉庭，船长与判官面前的天平指向成本较低的一边"></canvas>
+   <div id="record">
+    <div class="spread"><h2 id="who"></h2><span id="stamp"></span></div>
+    <div id="balance"></div><p id="reason"></p>
+    <div class="actions"><button id="inspect">单船算账</button><button class="primary" id="trial">同案重审</button></div>
+   </div>
+  </div>
+  <div id="metrics" aria-live="polite"></div>
+ </section>
+ <div id="goal" hidden></div>
+ <div class="layout">
+  <article>
+   <div class="spread"><h2>港口新规</h2><button id="options" class="link">初检设置</button></div>
+   <div id="modes" class="actions"></div>
+   <div id="dials"></div>
+   <div class="spread"><span id="detail"></span><button id="limits" class="link">罚款区间</button></div>
+  </article>
+  <aside>
+   <div class="spread"><h2>八位船长的选择</h2><button class="link" id="ledger">全港账本</button></div>
+   <div id="manifest"></div>
+   <div class="spread"><span id="result"></span><button class="link" id="outcomes">查看判决</button></div>
+  </aside>
+ </div>
+ <footer>
+  <div class="row"><button id="reset">恢复默认</button><span id="save"></span></div>
+  <div class="row"><button id="json">导出数据</button><button id="poster">存海报</button></div>
+ </footer>
+</main>
+<dialog id="modal" aria-labelledby="title">
+ <div class="bar"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
+ <div id="sheet"></div>
+</dialog>
+<script>
+'use strict';
+// Small integer rasterizer for original pixel art. One grid cell is one source pixel.
+let ctx,randomState=7;
+const TAU=2*Math.PI,atTime=(t,n)=>Math.sin(t*n);
+function rnd(){randomState=(Math.imul(1664525,randomState)+1013904223)>>>0;return randomState/4294967296}
+const pick=a=>a[Math.floor(rnd()*a.length)];
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function dot(x,y,col,w=1){rect(x,y,w,w,col)}
+function line(x,y,u,v,col,w=1){
+ const n=Math.max(1,Math.abs(u-x),Math.abs(v-y));
+ for(let j=0;j<=n;j++)dot(x+(u-x)*j/n,y+(v-y)*j/n,col,w);
+}
+function poly(pts,col){
+ const ys=pts.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys);
+ for(let y=lo;y<hi;y++){
+   const xs=[];
+   for(let i=0;i<pts.length;i++){
+     const [x1,y1]=pts[i],[x2,y2]=pts[(i+1)%pts.length];
+     if((y1>y)!==(y2>y))xs.push(Math.round(x1+(x2-x1)*(y-y1)/(y2-y1)));
+   }
+   xs.sort((a,b)=>a-b);
+   for(let j=0;j<xs.length;j+=2)rect(xs[j],y,xs[j+1]-xs[j],1,col);
+ }
+}
+function oval(x,y,rx,ry,col){
+ for(let i=-ry;i<=ry;i++){
+   const dx=Math.round(rx*Math.sqrt(1-(i/(ry+.35))**2));
+   rect(x-dx,y+i,2*dx+1,1,col);
+ }
+}
+function placeAt(x,y,fn,flip=false){
+ ctx.save();ctx.translate(Math.round(x),Math.round(y));if(flip)ctx.scale(-1,1);fn();ctx.restore();
+}
+function halo(x,y,r,color){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r);
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');rect(x-r,y-r,r*2,r*2,g);
+}
+function stripe(y1,y2,colors,w=500){
+ const g=ctx.createLinearGradient(0,y1,0,y2);
+ colors.forEach((s,i)=>g.addColorStop(i/(colors.length-1),s));rect(0,y1,w,y2-y1,g);
+}
+function surface(w,h){
+ const a=document.createElement('canvas');
+ a.width=w;a.height=h;return a;
+}
+function useCanvas(a){
+ ctx=a.getContext('2d');ctx.imageSmoothingEnabled=false;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,a.width,a.height);
+}
+const dark='#301f38',shine='#fff1b5';
+const palettes=[
+ {hair:'#6d322f',gloss:'#b65436',shade:'#442235',coat:'#ee8926',coatHi:'#ffc64b',coatLo:'#b54c28',trim:'#db3e25',skin:'#ffbb82'},
+ {hair:'#a44624',gloss:'#ef913f',shade:'#652e28',coat:'#6d8883',coatHi:'#abc09a',coatLo:'#3a555d',trim:'#ac3828',skin:'#f9af70'},
+ {hair:'#333450',gloss:'#5a6380',shade:'#221e38',coat:'#216379',coatHi:'#47a394',coatLo:'#193954',trim:'#e69c36',skin:'#ffbc8d'},
+ {hair:'#44283d',gloss:'#865065',shade:'#281e35',coat:'#9e4061',coatHi:'#d4676c',coatLo:'#562c50',trim:'#F3B553',skin:'#db8b60'}
+];
+function gem(x,y,col){
+ poly([[x,y-5],[x+2,y-1],[x+5,y],[x+1,y+2],[x,y+5],[x-2,y+1],[x-5,y]],dark);
+ poly([[x,y-4],[x+1,y-1],[x+4,y],[x+1,y+1],[x,y+4],[x-1,y+1],[x-4,y],[x-1,y-1]],col);dot(x,y,'#ffffdc');
+}
+function hairLock(x,y,w,h,p){
+ oval(x,y,w,h,dark);oval(x,y,w-1,h-2,p.shade);
+ oval(x-1,y-1,w-2,h-3,p.hair);
+ line(x-w+2,y-1,x-w+3,y-3,p.gloss,2);rect(x-w+4,y-4,3,2,p.gloss);
+}
+function beanie(){
+ oval(55,30,34,26,dark);
+ oval(54,30,32,24,'#b34b28');oval(51,28,29,22,'#f38c21');
+ oval(49,25,25,19,'#ffb42c');
+ poly([[20,30],[26,17],[38,9],[51,7],[38,13],[29,23],[27,31]],'#ffe170');
+ for(let i=-3;i<=3;i++){
+   line(52+i*5,12+Math.abs(i)*2,52+i*9,32,'#ce6621',1);
+   line(52+i*5-1,12+Math.abs(i)*2,52+i*9-1,32,'#ffe277');
+ }
+ oval(48,6,9,6,dark);oval(48,6,7,5,'#df7629');oval(46,4,5,3,'#ffcf49');rect(43,2,5,2,shine);
+ poly([[18,32],[23,27],[48,23],[72,25],[88,32],[91,47],[86,49],[65,43],[36,43],[19,50],[16,47]],dark);
+ poly([[20,33],[24,29],[48,25],[71,27],[86,33],[89,46],[65,41],[35,41],[19,47]],'#e47b23');
+ poly([[20,33],[24,29],[48,25],[66,27],[73,32],[73,41],[54,39],[35,40],[19,46]],'#ffbf34');
+ for(let i=0;i<16;i++){
+   const x=21+i*4,y=Math.round(27+.008*(x-49)**2);
+   rect(x,y,2,10,i<12?'#f09a23':'#ba522c');rect(x+2,y,1,9,i<12?'#ffe164':'#ffae30');
+ }
+ line(23,29,46,25,shine);line(46,25,59,26,'#ffe073');
+ // Little enamel fish pin.
+ oval(73,35,8,5,dark);oval(73,35,6,3,'#fff4ca');dot(70,34,dark,2);
+ poly([[77,35],[84,30],[84,41]],dark);poly([[78,35],[83,32],[83,39]],'#f28555');
+}
+function cap(i,p){
+ if(!i)return beanie();
+ if(i===1){
+   for(let j=0;j<5;j++){
+     const x=25+j*14,y=23-Math.round(9*Math.sin(j*.77));
+     oval(x,y,13,11,dark);oval(x,y,11,9,'#dfaf7d');
+   }
+   for(let j=0;j<5;j++){
+     const x=25+j*14,y=21-Math.round(9*Math.sin(j*.77));
+     oval(x,y,11,8,'#ffe5ac');oval(x-2,y-2,7,5,'#fff8db');
+   }
+   poly([[20,24],[54,18],[85,23],[85,34],[51,29],[20,36]],dark);
+   poly([[22,25],[54,20],[83,24],[83,32],[51,27],[22,34]],'#ffeabd');
+   for(let j=0;j<7;j++)hairLock(26+j*9,35+Math.round(Math.cos(j)*3),8,9,p);
+   hairLock(34,44,7,8,p);hairLock(73,43,8,9,p);
+ }else if(i===2){
+   poly([[14,44],[19,18],[24,24],[37,9],[50,11],[56,2],[73,12],[81,10],[95,40],[81,56],[76,39],[67,50],[65,33],[46,50],[51,34],[28,50]],dark);
+   poly([[17,42],[21,23],[25,28],[39,12],[54,14],[57,6],[71,16],[80,13],[91,40],[82,51],[76,32],[69,45],[66,29],[50,45],[54,30],[26,48]],p.hair);
+   poly([[19,37],[25,27],[41,14],[48,16],[32,28],[41,26],[29,35]],p.gloss);
+   for(let j=0;j<4;j++)rect(44+5*j,19+j%2*2,3,3,p.gloss);
+   gem(79,34,'#ffca5b');gem(84,26,'#fff6b5');
+ }else{
+   oval(75,18,16,15,dark);oval(75,18,14,12,p.hair);oval(72,14,9,7,p.gloss);
+   poly([[17,39],[26,18],[45,9],[65,10],[84,22],[92,41],[76,32],[42,26]],dark);
+   poly([[19,37],[28,19],[45,11],[66,12],[83,23],[90,39],[75,30],[42,24]],'#1b817e');
+   line(26,25,49,13,'#8ed3ae',2);line(49,13,67,15,'#72c9a9',2);
+   poly([[17,54],[19,37],[35,24],[60,20],[81,31],[86,56],[68,40],[60,34],[44,44],[29,47],[21,57]],p.shade);
+   poly([[18,50],[23,36],[37,25],[57,23],[48,34],[30,43]],p.hair);
+   line(28,36,46,26,p.gloss,3);line(68,30,80,42,p.gloss,2);
+   for(let j=0;j<3;j++)gem(77+j*4,23+j*5,'#ffbd5f');
+ }
+}
+function eye(x,y,i,blink,expression){
+ placeAt(x,y,()=>{
+   const smile=expression==='happy',sad=expression==='sad';
+   line(-5,sad?-5:-7,4,sad?-9:-7,'#693033',2);
+   if(blink||smile){
+     line(-5,4,-2,smile?1:4,dark,2);rect(-1,smile?1:4,4,2,dark);line(2,smile?1:4,5,4,dark,2);
+   }else{
+     oval(0,3,5,6,ivorySkin(i));rect(-4,-2,8,11,dark);rect(-5,-1,10,7,dark);
+     rect(-6,-3,11,2,dark);rect(-2,5,5,3,['#994535','#677539','#33628a','#93574b'][i]);
+     dot(-3,-1,'#ffffff',3);dot(2,4,'#fffbe0',1);
+   }
+   rect(-7,11,12,3,i===3?'#bc5549':'#f27558');
+   if(i===1)for(let a=0;a<3;a++)dot(-5+4*a,10+a%2*3,'#a74a2d');
+   if(i===2){
+     line(-10,-6,9,-6,dark,2);line(-10,-6,-9,7,dark,2);line(-9,7,-5,11,dark,2);
+     rect(-4,11,10,2,dark);line(6,11,10,7,dark,2);rect(10,-6,2,14,dark);
+     line(5,-4,8,-1,'#fff4cf');
+   }
+ });
+}
+function ivorySkin(i){return i===3?'#ffc792':'#fff0cf'}
+function portrait(a,i,t=0,expression='calm'){
+ useCanvas(a);const p=palettes[i],blink=(t+i*.67)%4.37<.125&&t>.16;
+ randomState=27+i;
+ // Hood, collar and shoulders.
+ oval(54,51,39,39,dark);oval(54,52,37,36,p.shade);
+ for(let j=0;j<4;j++){
+   hairLock(23-(j%2)*3,49+8*j,9,13,p);hairLock(86+j%2*4,49+8*j,10,14,p);
+ }
+ poly([[6,136],[10,111],[17,98],[39,88],[72,88],[94,99],[102,110],[108,136]],dark);
+ poly([[9,136],[13,112],[18,101],[38,91],[74,91],[93,102],[99,112],[105,136]],p.coatLo);
+ poly([[10,136],[14,111],[20,101],[41,93],[74,94],[92,104],[94,136]],p.coat);
+ poly([[10,136],[14,111],[20,101],[39,94],[23,108],[18,136]],p.coatHi);
+ line(25,121,23,135,p.coatLo,2);line(86,119,89,135,dark,2);
+ rect(53,104,4,32,dark);rect(54,108,1,28,'#ffe281');
+ if(i===1){
+   for(let x of [27,78])rect(x,98,7,38,'#ffe4b2');
+   rect(27,114,57,22,'#fff1c5');line(27,115,83,115,'#e5ac6a',2);
+   for(let x of [31,78])dot(x,113,dark,3);
+ }else{
+   for(let j=0;j<2;j++){dot(60,118+j*11,dark,5);dot(61,118+j*11,'#ffd574',3)}
+   rect(70,119,14,3,p.coatLo);rect(71,118,12,2,p.coatHi);
+ }
+ // Scarf with folded tip.
+ poly([[32,87],[78,86],[85,99],[68,108],[82,134],[65,137],[51,111],[28,100]],dark);
+ poly([[34,87],[76,86],[82,97],[65,106],[78,131],[66,134],[53,109],[30,99]],p.trim);
+ line(38,96,62,104,'#ffad5d',2);line(64,122,71,119,'#ffe98c',2);
+ // Face and ears.
+ for(let x of [24,84]){oval(x,64,7,8,dark);oval(x,64,5,6,'#d97853');oval(x,64,3,4,'#9e493e')}
+ oval(54,60,31,31,dark);oval(54,60,29,29,'#ce6046');oval(52,60,27,27,p.skin);
+ oval(49,61,22,23,i===3?'#eea36e':'#ffcb90');
+ for(let j=0;j<2;j++)eye(41+26*j,57,i,blink,expression);
+ if(i===2)rect(52,57,6,2,dark);
+ rect(52,68,3,2,'#cd664a');dot(52,67,ivorySkin(i),2);
+ const smile=expression==='happy',sad=expression==='sad';
+ if(smile){oval(54,76,6,4,dark);rect(50,74,9,2,'#fff8db');rect(51,78,7,2,'#e4685b')}
+ else if(sad){rect(50,76,9,2,'#743138');dot(49,77,dark,2)}
+ else{rect(50,77,9,2,'#833537');dot(48,76,dark,2);dot(59,76,dark,2)}
+ if(i===0||i===3){
+   for(const x of [23,84]){
+     for(let n=0;n<(i===0?5:2);n++)hairLock(x+n%2*3-1,75+n*8,7,7,p);
+     if(i===0){rect(x-5,110,11,4,p.trim);oval(x,119,5,6,dark);oval(x,119,4,5,p.hair)}
+     else {line(x,70,x,77,'#ffcf73');gem(x,80,'#65d9bb')}
+   }
+ }
+ if(i===0){
+   poly([[19,56],[20,29],[83,28],[88,59],[75,50],[66,41],[64,52],[56,45],[42,51],[43,45],[31,55],[26,73]],p.shade);
+   poly([[25,53],[30,34],[65,34],[52,43],[45,47],[47,41],[34,51]],p.hair);
+   rect(33,44,5,2,p.gloss);
+ }
+ cap(i,p);
+ if(i===2)gem(36,109,'#ffe48c');
+ if(i===3)for(let x=20;x<88;x+=10)gem(x,130,'#ffb564');
+}
+
+// The islands, beacon, sails and wake are painted on a low-resolution sea chart.
+const seaInk='#15213b',ivory='#fff0c5',honey='#ffc851',aqua='#53ead1',coral='#ff8960';
+const fabric=['#54e6de','#ffa06e','#ffda53'];
+const charts=new Map();
+function shore(x,y,w,h){
+ // Uneven terraces with a light surf line and a shaded retaining wall.
+ const rim=Array.from({length:36},(_,i)=>.91+.17*rnd());
+ function tier(scale,dy,c){
+   poly(rim.map((r,i)=>[x+Math.cos(i*TAU/36)*w*r*scale,y+dy+Math.sin(i*TAU/36)*h*r*scale]),c);
+ }
+ for(const [f,v,c] of [[1.42,6,'#196885'],[1.32,6,'#258e9a'],[1.23,6,'#49b8b1'],
+   [1.13,6,'#b2ead3'],[1.08,6,seaInk],[1.06,4,'#514159'],[1.04,1,'#9a605b'],
+   [1,-2,'#e19760'],[.96,-4,'#ffdf8e'],[.88,-6,'#aab54c'],[.80,-7,'#509756']])tier(f,v,c);
+ for(let i=0;i<w;i++){
+   const k=rnd()*TAU,r=.62*Math.sqrt(rnd());
+   rect(x+r*w*Math.cos(k),y-7+r*h*Math.sin(k),1+rnd()*5,1,pick(['#80c563','#236457','#f5eb88']));
+ }
+ for(let i=0;i<18;i++){
+   const k=rnd()*TAU;
+   rect(x+1.23*w*Math.cos(k),y+6+1.25*h*Math.sin(k),2+rnd()*6,1,ivory);
+ }
+}
+function pine(x,y,s=1){
+ placeAt(x,y,()=>{
+   ctx.scale(s,s);
+   rect(-1,-11,3,12,'#552f3e');
+   oval(0,-1,5,2,'#306454');
+   for(let j=0;j<3;j++){
+     const w=8-j*1.6,b=-4-j*6;
+     poly([[-w,b],[0,b-14],[w,b]],seaInk);
+     poly([[-w+2,b-1],[0,b-12],[w-2,b-1]],j===2?'#289276':'#21655b');
+     poly([[-w+2,b-1],[0,b-12],[0,b-4]],j===2?'#a0dc67':'#57bd69');
+   }
+ });
+}
+function cottage(x,y,c=coral){
+ placeAt(x,y,()=>{
+   rect(-9,-13,20,14,seaInk);rect(-8,-11,18,10,'#d38d61');rect(-8,-11,10,10,ivory);
+   rect(-6,-7,4,7,'#754454');rect(4,-8,4,5,seaInk);rect(5,-7,2,3,honey);
+   rect(5,-21,3,9,seaInk);
+   poly([[-13,-10],[-5,-21],[6,-21],[14,-9]],seaInk);
+   poly([[-11,-11],[-5,-20],[5,-20],[11,-11]],c);
+   line(-5,-19,4,-19,ivory);
+   rect(-11,-12,22,2,'#b34131');
+ });
+}
+function jetty(x,y,flip){
+ placeAt(x,y,()=>{
+   rect(-17,-6,38,15,seaInk);
+   for(let i=-4;i<=4;i++){
+     rect(i*4,-5,4,12,'#8d5442');rect(i*4,-5,3,11,'#d48b5c');
+     rect(i*4,-5,3,3,'#ffce7f');
+   }
+   for(const dx of [-14,-3,8,18])for(const dy of [-7,6]){
+     rect(dx-2,dy-2,5,7,seaInk);rect(dx-1,dy-1,3,4,'#905642');rect(dx-1,dy-2,3,2,ivory);
+   }
+ },flip);
+}
+function beacon(x,y){
+ placeAt(x,y,()=>{
+   oval(0,0,15,4,'#1e4a4b');
+   poly([[-11,0],[-6,-35],[7,-35],[12,0]],seaInk);
+   for(let i=0;i<33;i++){
+     const w=9-Math.floor(i/8);
+     rect(-w,-i-1,w*2+1,1,Math.floor(i/8)%2?'#e14a33':ivory);
+     rect(w-4,-i-1,5,1,Math.floor(i/8)%2?'#942e3c':'#ae8992');
+   }
+   for(let i=0;i<3;i++)rect(-2,-i*12-6,3,5,seaInk);
+   rect(-10,-37,21,4,seaInk);rect(-7,-47,15,11,seaInk);
+   rect(-5,-45,11,8,honey);rect(-2,-45,5,8,'#fff9c3');
+   poly([[-10,-46],[0,-56],[11,-46]],seaInk);poly([[-7,-47],[0,-54],[8,-47]],'#fc6640');
+   dot(0,-57,honey,2);
+ });
+}
+
+// All probabilities use counts out of 10,000 equally likely pairs of rolls.
+const unit=10000,toll=14,trip=18,appealFee=2;
+const seq=n=>Array.from({length:n},(_,i)=>i);
+const valid=(n,l,h)=>Number.isInteger(n)&&l<=n&&n<=h;
+const ships=seq(8),medicine=i=>i===0||i===4;
+const names=['青禾','松塔','银鳞','晨邮','晚星','杉木','飞鱼','暮邮'];
+const goods=['急药','木材','鲜鱼','邮件'];
+const values=[4,1,2,3,2,1,2,3],due=[21,null,null,null,22,null,null,null];
+const modes=[
+ {name:'不受理',time:0,accuracy:0},
+ {name:'快速复检',time:1,accuracy:75},
+ {name:'专家复检',time:3,accuracy:90}
+];
+const paths={pay:'直接缴费',clear:'初检放行',accept:'接受处罚',reverse:'撤销处罚',uphold:'维持处罚'};
+const policy=(fine=6,mode=0,comp=0,alarm=20,miss=25)=>({fine,mode,comp,alarm,miss});
+const validPolicy=p=>p&&valid(p.fine,0,48)&&valid(p.mode,0,2)&&valid(p.comp,0,16)&&
+ [p.alarm,p.miss].every(x=>valid(x,0,50)&&x%5===0);
+const change=(p,mode)=>({...p,mode});
+function decision(p,i){
+ const type=modes[p.mode],v=values[i],drug=medicine(i);
+ const flag=drug?p.alarm:100-p.miss;
+ const reverse=p.mode?(drug?type.accuracy:100-type.accuracy):0;
+ const charge=toll+p.fine;
+ const effort=appealFee+v*type.time;
+ // After a flag the captain knows the cargo, but has not seen the second roll.
+ const benefit=reverse*(charge+p.comp)-100*effort;
+ const appeal=p.mode!==0&&benefit>0;
+ const risk=100*charge-(appeal?benefit:0);
+ const cost=v*unit+flag*risk;
+ return {i,v,drug,flag,reverse,charge,effort,benefit,appeal,cost,files:cost<toll*unit};
+}
+function receipt(p,d,path){
+ const filing=path!=='pay',review=path==='reverse'||path==='uphold';
+ const penalty=path==='accept'||path==='uphold',rescued=path==='reverse';
+ const minutes=trip+Number(filing)+(review?modes[p.mode].time:0);
+ const fee=penalty||!filing?toll:0,fine=penalty?p.fine:0;
+ const appeal=review?appealFee:0,comp=rescued?p.comp:0;
+ const net=fee+fine+appeal-comp,cost=net+(minutes-trip)*d.v;
+ return {path,minutes,fee,fine,appeal,comp,net,cost,penalty,
+   late:d.drug?Math.max(0,minutes-due[d.i]):0};
+}
+function branches(p,d){
+ const rows=[];
+ const add=(path,w)=>{if(w)rows.push({w,...receipt(p,d,path)})};
+ add('clear',(100-d.flag)*100);
+ if(d.appeal){
+   add('reverse',d.flag*d.reverse);
+   add('uphold',d.flag*(100-d.reverse));
+ }else add('accept',d.flag*100);
+ return rows;
+}
+function inspect(p,i,rolls){
+ if(!validPolicy(p)||!valid(i,0,7)||!Array.isArray(rolls)||rolls.length!==2||!rolls.every(k=>valid(k,0,99)))
+   throw Error('签号或查验令有误');
+ const d=decision(p,i);
+ const path=!d.files?'pay':rolls[0]>=d.flag?'clear':!d.appeal?'accept':rolls[1]<d.reverse?'reverse':'uphold';
+ return receipt(p,d,path);
+}
+function settle(p,i){
+ const d=decision(p,i),hypothetical=branches(p,d);
+ const actual=d.files?hypothetical:[{w:unit,...receipt(p,d,'pay')}];
+ return {...d,hypothetical,actual};
+}
+function run(p){
+ if(!validPolicy(p))throw Error('无效的查验令');
+ const ledger=ships.map(i=>settle(p,i));
+ const stats={real:0,fake:0,wrong:0,hit:0,leak:0,waived:0,late:0,reviews:0,
+   fees:0,fines:0,filing:0,payout:0,leakPay:0,revenue:0};
+ for(const d of ledger){
+   if(d.files)stats[d.drug?'real':'fake']++;
+   for(const b of d.actual){
+     const w=b.w;
+     if(b.penalty)stats[d.drug?'wrong':'hit']+=w;
+     else if(d.files)stats[d.drug?'waived':'leak']+=w;
+     if(b.late)stats.late+=w;
+     if(b.appeal)stats.reviews+=w;
+     stats.fees+=w*b.fee;stats.fines+=w*b.fine;stats.filing+=w*b.appeal;
+     stats.payout+=w*b.comp;stats.revenue+=w*b.net;
+     if(!d.drug)stats.leakPay+=w*b.comp;
+   }
+ }
+ return {p,ledger,stats};
+}
+// Contiguous integer ranges, including valid singleton and empty results.
+function intervals(flags){
+ const groups=[];
+ flags.forEach((ok,i)=>{
+   if(ok){if(i&&flags[i-1])groups[groups.length-1][1]=i;else groups.push([i,i])}
+ });
+ return groups;
+}
+function scan(p){
+ return modes.map((_,mode)=>{
+   const rows=seq(49).map(fine=>{
+     const v=ships.map(i=>decision({...p,mode,fine},i).files);
+     const real=+v[0]+Number(v[4]),fake=v.filter(Boolean).length-real;
+     return {fine,real,fake};
+   });
+   return {mode,truth:intervals(rows.map(r=>r.real===2)),deterrence:intervals(rows.map(r=>!r.fake)),
+     both:intervals(rows.map(r=>!r.fake&&r.real===2)),rows};
+ });
+}
+const challenges=[
+ {title:'第一道门',desc:'不受理申诉。两艘药船都申请，普通船都缴费。找出最低加罚额。',
+   start:policy(0),win:(p,s)=>!p.mode&&s.real===2&&!s.fake&&p.fine===4},
+ {title:'迟到的清白',desc:'加罚固定 40 贝，暂不赔偿。让两艘药船都申请，没人冒报，药船不迟到，每百航误罚不超过 10 艘次。',
+   start:policy(40),win:(p,s)=>p.fine===40&&!p.comp&&s.real===2&&!s.fake&&!s.late&&s.wrong<=1000},
+ {title:'赔偿的边界',desc:'加罚固定 6 贝，用快速复检。让两艘药船都申请且无人冒报，给出最高的整数赔偿。',
+   start:policy(6,1,10),win:(p,s)=>p.fine===6&&p.mode===1&&s.real===2&&!s.fake&&p.comp===2}
+];
+function achieved(id,p,s){
+ return valid(id,0,2)&&p.alarm===20&&p.miss===25&&challenges[id].win(p,s);
+}
+
+// The view behind the two desks is cached. Moving details use the same pixel grid.
+const plum='#221f35',cedar='#8b3d32',leaf='#247a78',gold='#f7b949',wax='#c7322b',navy='#1c3651';
+const faces=new Map();
+let room;
+function panel(x,y,w,h){
+ rect(x,y,w,h,plum);rect(x+2,y+2,w-4,h-4,'#713237');rect(x+2,y+2,w-4,2,'#b5563a');
+ rect(x+4,y+6,w-8,h-9,'#532937');
+}
+function library(){
+ const a=surface(500,218);useCanvas(a);randomState=871;
+ stripe(0,115,['#16476c','#4a95af','#f4b68a','#ffde94'],500);
+ halo(308,61,72,'#ffdc65d1');oval(308,62,23,23,'#ffdc80');oval(308,61,20,20,'#fff4c7');
+ for(let k=0;k<42;k++)rect(95+rnd()*290,26+rnd()*60,8+42*rnd(),1,pick(['#ffde9b80','#ffce9788','#ffeeb099']));
+ for(const [x,y] of [[141,60],[205,47],[323,68],[381,35]]){
+   for(let j=0;j<13;j++){
+     const dx=rnd()*68-34,r=Math.round(2+rnd()*6);
+     oval(x+dx,y,r*2,r,'#ffe9be');rect(x+dx-2*r,y,4*r,8,'#f5ba91');
+   }
+   rect(x-35,y+6,75,2,'#ffe2a8');
+ }
+ for(let j=0;j<2;j++){
+   const pts=[[80,124]];
+   for(let x=80;x<=420;x+=9)pts.push([x,89+j*12+Math.sin(x/17)*8-rnd()*15]);
+   poly([...pts,[420,124]],j?'#476586':'#90789c');
+ }
+ stripe(106,163,['#488ea1','#387695','#154c77'],500);
+ for(let i=0;i<600;i++){
+   const x=rnd()*300+90,y=107+55*rnd();
+   rect(x,y,rnd()*9+2,1,Math.abs(x-307)<25?pick(['#ffcc63','#ffebac','#ec9554']):pick(['#9ee0d0','#246d87','#42899b']));
+ }
+ for(const right of [false,true])placeAt(right?500:0,0,()=>{
+   rect(80,95,108,18,'#245262');
+   for(let j=0;j<19;j++)pine(98+j*4,102,.47+.4*rnd());
+   for(let j=0;j<4;j++)cottage(113+j*20,109,pick(['#bb4442','#d97936','#278080']));
+   rect(70,108,127,6,navy);rect(70,108,127,2,gold);
+   for(let j=80;j<197;j+=8)rect(j,112,3,6,plum);
+   if(!right)placeAt(186,109,()=>{ctx.scale(.78,.78);beacon(0,0)});
+   // Curved arch, layered bookcases and drawn-back curtains.
+   for(let x=96;x<=250;x++){
+     const y=96-Math.sqrt(1-((x-250)/154)**2)*84;
+     rect(x,0,1,y,plum);rect(x,0,1,y-5,'#964837');rect(x,y-6,1,2,honey);rect(x,0,1,y-12,'#452535');
+   }
+   panel(-6,-5,118,175);
+   for(let row=0;row<4;row++){
+     const y=34+row*37;
+     for(let x=1;x<103;){
+       const w=5+Math.floor(rnd()*8),h=17+Math.floor(14*rnd());
+       rect(x,y-h,w,h,plum);rect(x+1,y-h+1,w-2,h-2,pick(['#943e35','#b4573c','#42726b','#3f5268','#ce7e45']));
+       rect(x+1,y-h+3,w-2,2,gold);rect(x+2,y-7,w-4,1,'#fdd9a3');
+       if(rnd()<.4)rect(x+2,y-h+6,w-4,5,ivory);
+       x+=w;
+     }
+     rect(0,y,108,8,plum);rect(0,y,108,4,cedar);rect(0,y,108,1,'#d77047');
+   }
+   for(const x of [1,103,133]){
+     rect(x,0,11,161,plum);rect(x+2,0,6,157,cedar);rect(x+2,1,2,157,'#c16545');
+   }
+   poly([[105,0],[186,0],[175,24],[160,47],[131,79],[150,151],[93,151],[108,82]],plum);
+   poly([[109,0],[179,0],[167,29],[151,51],[127,79],[144,148],[99,148],[111,82]],'#155467');
+   poly([[115,0],[160,0],[151,32],[138,57],[120,76]],'#29878b');
+   poly([[130,0],[155,0],[136,34],[122,66]],'#50a49a');
+   poly([[118,83],[126,84],[133,146],[110,146]],'#238280');
+   line(156,39,129,72,honey,2);line(129,72,113,73,gold,3);gem(120,76,ivory);
+   line(117,79,109,112,honey,2);
+ },right);
+ rect(0,153,500,14,plum);rect(0,154,500,5,cedar);rect(0,154,500,1,honey);
+ // Front edge of the bench.
+ stripe(168,208,['#e29658','#b96039','#a14230'],500);
+ for(let i=0;i<135;i++)rect(rnd()*500,168+rnd()*40,rnd()*50,1,pick(['#f19b5377','#6e2b3880']));
+ rect(0,206,500,12,plum);rect(0,208,500,6,cedar);rect(0,208,500,1,gold);
+ for(let i=0;i<500;i+=26)gem(i,214,gold);
+ return a;
+}
+function person(i,t,exp){
+ const blink=(t+i*.67)%4.37<.125&&t>.16,id=[i,blink,exp].join('/');
+ if(!faces.has(id)){
+   const a=surface(110,137);portrait(a,i,t,exp);
+   if(i===2){
+     poly([[16,39],[12,15],[39,8],[55,0],[71,8],[98,15],[92,39]],plum);
+     poly([[19,37],[15,18],[38,11],[55,4],[70,11],[95,18],[89,37]],navy);
+     rect(17,18,75,3,'#39928b');rect(19,30,71,5,plum);rect(20,31,69,2,gold);
+     oval(54,22,11,11,plum);oval(54,22,9,9,gold);oval(54,22,7,7,leaf);gem(54,22,ivory);
+   }
+   faces.set(id,a);
+ }
+ return faces.get(id);
+}
+function lamp(x,y,t){
+ placeAt(x,y,()=>{
+   halo(0,0,46+2*Math.cos(t*3),'#ffb44088');
+   rect(-2,-42,4,28,plum);
+   poly([[-16,-14],[0,-23],[16,-14],[11,13],[0,20],[-11,13]],plum);
+   poly([[-13,-12],[13,-12],[9,11],[0,15],[-9,11]],'#f46d2d');
+   rect(-8,-10,17,19,gold);rect(-5,-9,11,17,ivory);
+   rect(-10,-11,2,22,cedar);rect(9,-11,2,22,cedar);rect(-13,-16,26,2,honey);
+   rect(-10,10,21,3,cedar);rect(-1,19,3,10,gold);gem(0,30,honey);
+ });
+}
+function scales(tilt,t){
+ placeAt(250,182,()=>{
+   rect(-26,-7,52,10,plum);rect(-23,-5,46,5,'#ad572f');rect(-22,-5,44,2,honey);
+   rect(-17,-13,34,7,plum);rect(-14,-11,28,4,gold);
+   rect(-6,-113,12,101,plum);rect(-3,-109,6,96,'#b56535');rect(-3,-109,2,94,honey);
+   for(const y of [-99,-32,-18]){rect(-9,y,18,6,plum);rect(-8,y+1,16,3,gold)}
+   for(const dir of [-1,1]){
+     const x=dir*58,y=-102+dir*(tilt+Math.sin(t*1.8)*1.4);
+     line(-2,-104,x-2,y-2,plum,6);line(-1,-103,x-1,y-1,honey,3);
+     oval(x,y,5,5,plum);oval(x,y,3,3,gold);
+     for(const d of [-1,1]){line(x-1,y+3,x-1+d*21,y+52,plum,3);line(x,y+4,x+d*21,y+51,honey)}
+     poly([[x-26,y+50],[x+26,y+50],[x+16,y+64],[x-16,y+64]],plum);
+     poly([[x-22,y+53],[x+22,y+53],[x+14,y+61],[x-14,y+61]],'#b66232');
+     rect(x-22,y+53,44,3,honey);rect(x-15,y+56,30,2,'#ed8c32');
+     if(dir===-1){
+       rect(x-12,y+34,24,17,plum);rect(x-10,y+36,20,13,ivory);
+       rect(x-8,y+38,16,2,'#5e8194');rect(x-8,y+42,9,2,'#5e8194');oval(x+6,y+45,3,3,wax);
+     }else for(let j=0;j<4;j++){
+       const u=x-7+(j%2)*5,v=y+46-j*4;
+       rect(u-3,v-1,20,6,plum);rect(u-1,v,16,4,'#da8627');rect(u-1,v,16,2,honey);
+     }
+   }
+   oval(0,-103,11,11,plum);oval(0,-103,9,9,gold);oval(0,-103,7,7,leaf);gem(0,-103,ivory);
+   poly([[-7,-117],[0,-134],[7,-117],[0,-109]],plum);
+   gem(0,-119,honey);
+ });
+}
+function scene(canvas,d,t){
+ if(!room)room=library();
+ const captain=[0,3,1,0,3,1,0,3][d.i];
+ const visitor=person(captain,t,d.drug&&!d.files?'sad':'calm'),judge=person(2,t,'calm');
+ useCanvas(canvas);ctx.drawImage(room,0,0);
+ halo(186,76,14+Math.cos(t*1.5)*4,'#ffd685ac');
+ for(let j=0;j<5;j++){
+   const x=214+16*j+7*Math.sin(t*.4+j),y=31+4*Math.sin(j*1.8),a=2*Math.cos(t*3+j);
+   line(x-4,y-a,x,y,navy);line(x,y,x+4,y-a,navy);
+ }
+ lamp(36,35,t);lamp(464,35,t+2);
+ ctx.drawImage(visitor,28,34+Math.round(Math.cos(2*t)),110,137);
+ ctx.drawImage(judge,359,34+Math.round(Math.sin(t*2)),110,137);
+ scales(d.files?-8:8,t);
+ for(const x of [28,375]){
+   rect(x,174,92,25,plum);rect(x+2,176,88,21,'#ab5634');
+   rect(x+4,174,84,20,plum);rect(x+6,175,80,18,'#267272');
+   rect(x+9,177,74,14,navy);gem(x+46,184,gold);
+ }
+ rect(137,171,58,22,plum);rect(139,172,54,19,ivory);rect(143,175,43,2,'#ba8145');
+ for(let j=0;j<3;j++)rect(144,180+j*4,21+j*5,1,'#99604d');
+ oval(184,185,6,6,wax);gem(184,185,honey);
+ rect(316,180,30,12,plum);rect(317,182,28,6,leaf);rect(318,188,26,2,gold);
+ rect(325,167,12,14,plum);oval(330,165,9,10,plum);oval(330,165,7,8,'#248891');oval(328,162,3,3,aqua);
+ // A cup, a stack of petitions and tiny dust motes in the window light.
+ rect(283,175,19,13,plum);rect(285,176,15,10,ivory);rect(286,178,13,2,'#417190');rect(286,175,13,2,cedar);
+ for(let k=0;k<12;k++){
+   const y=(k*2+t*8)%25;
+   rect(293+Math.sin(t+y*.29)*4,173-y,3,2,'#fff7cfa0');
+ }
+ for(let k=0;k<25;k++)dot(46+(k*41)%400+Math.cos(k+t)*5,22+(k*57)%130+Math.sin(k+t)*5,'#ffe2a274');
+}
+
+const $=id=>document.getElementById(id);
+const button=(id,s,cls='')=>`<button id="${id}" class="${cls}">${s}</button>`;
+const link=(id,s)=>button(id,s,'link');
+const primary=(id,s)=>button(id,s,'primary');
+function table(head,rows,mark=-1){
+ return '<table><thead><tr>'+head.split(' ').map(s=>`<th>${s}</th>`).join('')+'</tr></thead><tbody>'+
+   rows.map((r,i)=>`<tr class="${i===mark?'mark':''}">${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')+'</tbody></table>';
+}
+function show(title,html){
+ $('title').textContent=title;$('sheet').innerHTML=html;
+ if(!$('modal').open)$('modal').showModal();
+ $('modal').scrollTop=0;
+}
+function hide(){$('modal').close()}
+
+
+function dial(id,title,max,unit){
+ return `<div class="dial"><label for="${id}">${title} <b id="${id}Val"></b> ${unit}</label>
+ <button id="${id}Down" aria-label="减少${title}">−</button>
+ <input type="range" id="${id}" value="0" min="0" max="${max}" step="1">
+ <button id="${id}Up" aria-label="增加${title}">＋</button></div>`;
+}
+function setDial(id,n){
+ $(id).value=n;$(id+'Val').textContent=n;
+ $(id+'Down').disabled=!n;$(id+'Up').disabled=n===+$(id).max;
+}
+function activate(id,change){
+ const el=$(id);
+ el.oninput=()=>change(+el.value);
+ bind(id+'Down',()=>change(+el.value-1));bind(id+'Up',()=>change(+el.value+1));
+}
+function selected(id,active){
+ $(id).setAttribute('aria-pressed',active);$(id).classList.toggle('chosen',active);
+}
+
+const key='bay-appeal-v1',bind=(id,fn)=>$(id).onclick=fn;
+const fmt=x=>String(Math.round(x*10000)/10000);
+const avg=x=>fmt(x/unit),per100=x=>fmt(x/100);
+const label=i=>(i+1)+' 号'+names[i],stamp=d=>d.files?(d.drug?'申请免单':'冒报急药'):'直接缴费';
+const ranges=a=>a.map(([l,h])=>l===h?String(l):l+'–'+h).join('、')||'无解';
+const summary=p=>`加罚 ${p.fine} 贝 · ${modes[p.mode].name}`+(p.mode?' · 赔 '+p.comp+' 贝':'');
+const fraction=(x,total)=>total?fmt(100*x/total)+'%':'无处罚';
+let p=policy(),chosen=0,current,quest=-1,done=[false,false,false],lastFrame=0;
+let ticket=[9,82],example=true;
+try{
+ const data=JSON.parse(localStorage.getItem(key));
+ if(data&&validPolicy(data.p)&&valid(data.chosen,0,7)&&valid(data.quest,-1,2)&&
+    Array.isArray(data.done)&&data.done.length===3&&data.done.every(x=>typeof x==='boolean')&&
+    Array.isArray(data.ticket)&&data.ticket.length===2&&data.ticket.every(n=>valid(n,0,99))&&typeof data.example==='boolean'){
+   ({p,chosen,quest,done,ticket,example}=data);
+ }
+}catch{}
+function save(){
+ try{
+   localStorage.setItem(key,JSON.stringify({p,chosen,quest,done,ticket,example}));
+   $('save').textContent='已存本机';
+ }catch{$('save').textContent='仅本页'}
+}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function frame(t){
+ if(reduced.matches)return;
+ if(t-lastFrame>=65&&!document.hidden&&!$('modal').open){lastFrame=t;scene($('art'),current.ledger[chosen],t/1000)}
+ requestAnimationFrame(frame);
+}
+function motion(){
+ if(reduced.matches)scene($('art'),current.ledger[chosen],0);else requestAnimationFrame(frame);
+}
+reduced.onchange=motion;
+function apply(q,i=chosen){p=q;chosen=i;hide();refresh()}
+function mount(){
+ useCanvas($('seal'));rect(1,1,46,46,plum);rect(3,3,42,42,gold);rect(5,5,38,38,leaf);
+ rect(8,8,32,32,navy);rect(23,12,3,22,ivory);rect(12,16,25,2,honey);rect(17,32,15,2,honey);
+ for(const x of [14,34]){
+   line(x,17,x-4,26,gold);line(x,17,x+4,26,gold);rect(x-5,25,11,2,honey);rect(x-3,27,7,2,gold);
+ }
+ gem(24,15,ivory);
+ $('modes').innerHTML=modes.map((m,j)=>button('mode'+j,m.name)).join('');
+ modes.forEach((_,j)=>bind('mode'+j,()=>apply(change(p,j))));
+ $('dials').innerHTML=dial('fine','加罚',48,'贝')+dial('comp','改判赔偿',16,'贝');
+ for(const id of ['fine','comp'])activate(id,n=>{p={...p,[id]:n};refresh()});
+ $('manifest').innerHTML=ships.map(i=>button('boat'+i,'')).join('');
+ for(const i of ships)bind('boat'+i,()=>{
+   chosen=i;refresh();
+   if(innerWidth<=890)$('record').scrollIntoView({block:'start'});
+ });
+}
+function refresh(){
+ current=run(p);
+ const {stats:s,ledger}=current,d=ledger[chosen],m=modes[p.mode];
+ $('who').textContent=label(chosen)+' · '+goods[chosen%4];
+ $('stamp').textContent=stamp(d);$('stamp').className=d.drug!==d.files?'red':'';
+ $('balance').innerHTML=`<div class="${d.files?'chosen':''}">申请成本<b>${avg(d.cost)} 贝</b></div>
+   <div class="${d.files?'':'chosen'}">直接缴费<b>14 贝</b></div>`;
+ const action=d.appeal?'被判冒报后会申诉':p.mode?'被判冒报也不申诉':'不受理申诉';
+ const lead=d.drug?'初检误判率 '+p.alarm+'%':'冒报被识破的概率 '+(100-p.miss)+'%';
+ const margin=d.cost===14*unit?'两者打平，选缴费':(d.files?'申请':'缴费')+'平均省 '+avg(Math.abs(d.cost-14*unit))+' 贝';
+ $('reason').textContent=`${lead}，${action}。${margin}。`;
+ $('metrics').innerHTML=`<span>真药申请<b class="${s.real===2?'good':'bad'}">${s.real} / 2</b></span>
+ <span>普通船冒报<b class="${s.fake?'bad':'good'}">${s.fake} / 6</b></span>
+ <span>百航误罚<b>${per100(s.wrong)} 艘次</b></span><span>百航药船迟到<b>${per100(s.late)} 艘次</b></span>`;
+ modes.forEach((_,j)=>selected('mode'+j,p.mode===j));
+ setDial('fine',p.fine);setDial('comp',p.comp);
+ for(const id of ['comp','compDown','compUp'])if(!p.mode)$(id).disabled=true;
+ $('comp').disabled=!p.mode;
+ $('detail').textContent=p.mode?`复检 ${m.time} 分 · 准确率 ${m.accuracy}% · 申诉费 2 贝`:`初检误判 ${p.alarm}% · 漏判 ${p.miss}%`;
+ for(const i of ships){
+   const x=ledger[i],el=$('boat'+i);
+   el.innerHTML=`${i+1} ${names[i]}<small class="${x.files===x.drug?'pos':'neg'}">${stamp(x)}</small>`;
+   el.title=goods[i%4]+' · 每分钟 '+x.v+' 贝';selected('boat'+i,i===chosen);
+ }
+ $('result').textContent=`每百航真药获免 ${per100(s.waived)} / 200 艘次`;
+ $('goal').hidden=quest<0;
+ if(quest>=0){
+   const c=challenges[quest],ok=achieved(quest,p,s);
+   if(ok)done[quest]=true;
+   $('goal').innerHTML=`<b class="${ok?'pos':'neg'}">${ok?'已达成':'挑战'} · ${c.title}</b>　${c.desc} ${link('leave','退出挑战')}`;
+   bind('leave',()=>{quest=-1;refresh()});
+ }
+ scene($('art'),d,lastFrame/1000);save();
+}
+
+function options(){
+ show('初检设置',`<h3>两种错误的分母不同</h3>
+ <p>真药误判率是已申请的真药被当成冒报的概率。普通船漏判率是冒报者通过初检的概率。所有申请都查，不申请就直接缴费。</p>
+ ${dial('alarm','真药误判',10,'%')+dial('miss','普通船漏判',10,'%')}
+ <p class="hint">每格 5 个百分点。复检另取一次独立判断。应用后退出挑战。</p>
+ <div class="actions">${button('perfect','初检全对')+button('usual','恢复初检')+primary('update','应用')}</div>`);
+ const q={...p};
+ function update(){
+   for(const id of ['alarm','miss']){
+     setDial(id,q[id]/5);$(id+'Val').textContent=q[id];
+     $(id).setAttribute('aria-valuetext',q[id]+'%');
+   }
+ }
+ for(const id of ['alarm','miss'])activate(id,n=>{q[id]=5*n;update()});
+ bind('perfect',()=>{q.alarm=q.miss=0;update()});
+ bind('usual',()=>{q.alarm=20;q.miss=25;update()});
+ bind('update',()=>{quest=-1;apply(q)});update();
+}
+function inspectShip(){
+ const d=current.ledger[chosen],m=modes[p.mode];
+ const explanation=p.mode?`若初检判为冒报，改判可少缴 ${d.charge} 贝并获赔 ${p.comp} 贝。改判概率为 ${d.reverse}%，预计挽回 ${fmt((d.charge+p.comp)*d.reverse/100)} 贝。申诉要付 2 贝并多等 ${m.time} 分钟，合计 ${d.effort} 贝。<b>${d.appeal?'会申诉':'不申诉'}。</b>`:
+   `不受理申诉。若初检判为冒报，须补缴 14 贝并加罚 ${p.fine} 贝。`;
+ show(label(chosen)+' · '+goods[chosen%4],`<p>每分钟值 ${d.v} 贝。${d.drug?'药船时限为 '+due[chosen]+' 分钟。':''}直接缴 14 贝，18 分钟抵港。申请要多等 1 分钟。</p>
+ <p class="inset">${explanation}</p>
+ <h3>如果申请免单</h3>`+
+ table('路径 概率 用时 净缴 等候折贝 总成本',d.hypothetical.map(b=>[paths[b.path],per100(b.w)+'%',b.minutes+' 分',b.net,b.cost-b.net,b.cost]))+
+ `<p>申请的期望成本为 ${d.hypothetical.map(b=>`${per100(b.w)}% × ${b.cost}`).join(' ＋ ')} ＝ <b>${avg(d.cost)} 贝</b>。与 14 贝相比，船长选择<b>${stamp(d)}</b>。</p>
+ <p class="hint">净缴含申诉费并扣除赔偿，负数表示净收入。等候只计算比直接缴费多出的时间。期望成本相同就直接缴费，申诉收益打平就不申诉。</p>
+ <div class="actions">${button('toLedger','全港账本')+primary('toTrial','同案重审')}</div>`);
+ bind('toLedger',ledger);bind('toTrial',trial);
+}
+function trial(){
+ const i=chosen,rows=modes.map((m,j)=>{
+   const q=change(p,j);return {d:decision(q,i),b:inspect(q,i,ticket)};
+ });
+ const {d,b}=rows[p.mode],no=n=>String(n).padStart(2,'0');
+ let detail='船长付 14 贝直接通行，两支签都不用。';
+ if(d.files){
+   detail=`初检签 ${no(ticket[0])} ${ticket[0]<d.flag?'小于':'不小于'} ${d.flag}，${ticket[0]<d.flag?'判为冒报':'直接放行'}。`;
+   if(b.appeal)detail+=`复检签 ${no(ticket[1])} ${ticket[1]<d.reverse?'小于':'不小于'} ${d.reverse}，${paths[b.path]}。`;
+   if(b.path==='accept')detail+=p.mode?'船长不申诉。':'本庭不受理申诉。';
+ }
+ show('同案重审 · '+label(i),`<div class="spread"><b>${goods[i%4]} · 加罚 ${p.fine} 贝 · 改判赔 ${p.comp} 贝</b>${link('switchCase','换示例')}</div>
+ <p>${example?'固定示例':'本次随机抽取'}　初检签 <b>${no(ticket[0])}</b>　复检签 <b>${no(ticket[1])}</b></p>`+
+ table('规则 选择 结果 抵港 净缴',rows.map(({d,b},j)=>[
+   link('try'+j,modes[j].name),d.files?'申请':'缴费',paths[b.path],
+   `<b class="${b.late?'neg':''}">${b.minutes} 分</b>`,b.net+' 贝'
+ ]),p.mode)+
+ `<p class="inset">${detail}${b.late?'药船晚到 '+b.late+' 分钟。':''}</p>
+ <p>本案通行费 ${b.fee} 贝，罚款 ${b.fine} 贝，申诉费 ${b.appeal} 贝，赔偿 ${b.comp} 贝。合计净缴 <b>${b.net} 贝</b>。</p>
+ <p class="hint">点规则可切换。每种规则都让船长先按期望成本作决定，再共用两支签。签号 00 至 99，小于相应概率的百分数才触发初判冒报或复检改判。固定示例只演示特定情况。</p>
+ <div class="actions">${button('exampleCase','青禾示例')+primary('roll','重抽两签')}</div>`);
+ for(const j of seq(3))bind('try'+j,()=>{p=change(p,j);refresh();trial()});
+ bind('roll',()=>{example=false;ticket=seq(2).map(()=>Math.floor(Math.random()*100));save();trial()});
+ bind('switchCase',()=>{example=true;ticket=ticket[1]===82?[9,48]:[9,82];save();trial()});
+ bind('exampleCase',()=>{p=policy(6,2);chosen=0;ticket=[9,82];quest=-1;example=true;refresh();trial()});
+}
+function ledger(){
+ const {stats:s,ledger:rows}=current;
+ show('全港账本 · 每航平均',`<p>${summary(p)}。点船名，查看申请的每一条可能路径。</p>`+
+ table('船名 货物 选择 申请成本 平均净缴 处罚率',rows.map(d=>[
+   link('entry'+d.i,(d.i+1)+' '+names[d.i]),goods[d.i%4],stamp(d),avg(d.cost),
+   avg(d.actual.reduce((sum,b)=>sum+b.net*b.w,0)),per100(d.actual.reduce((sum,b)=>sum+(b.penalty?b.w:0),0))+'%'
+ ]),chosen)+`<div class="inset">港口实收　通行费 ${avg(s.fees)} ＋ 罚款 ${avg(s.fines)} ＋ 申诉费 ${avg(s.filing)} − 赔偿 ${avg(s.payout)} ＝ <b>${avg(s.revenue)} 贝</b>。</div>
+ <p>平均复检 ${avg(s.reviews)} 艘，赔给冒报者 ${avg(s.leakPay)} 贝。复检仍可能判错，所有获准改判的船都领赔偿。</p>
+ <p class="hint">申请成本按假设申请时计算。平均净缴和处罚率按船长实际选择计算，含申诉后的最终结果。实收未扣除港口的人力成本。</p>${button('toOutcomes','查看判决')}`);
+ for(const i of ships)bind('entry'+i,()=>{chosen=i;refresh();inspectShip()});
+ bind('toOutcomes',outcomes);
+}
+function outcomes(){
+ const s=current.stats,n=s.wrong+s.hit;
+ show('判决去向 · 每百航平均',`<p>一航有两艘真药和六艘普通船。每百航共有 200 艘次真药、600 艘次普通船。下表显示最终结果。</p>`+
+ table('实际货物 直接缴费 免单 最终受罚',[
+   ['真药',100*(2-s.real),per100(s.waived),per100(s.wrong)],
+   ['普通货物',100*(6-s.fake),per100(s.leak),per100(s.hit)]
+ ])+`<div class="inset">${n?`每百航处罚 ${per100(n)} 艘次，其中 ${per100(s.wrong)} 艘次是真药，占 <b>${fraction(s.wrong,n)}</b>。`:'没有最终处罚，误罚占比无定义。'}${!s.real?'两艘药船都没申请，误罚数自然为零。':''}</div>
+ <p>初检误判率 ${p.alarm}% 是申请的真药中被初判冒报的比例。误罚占比则要看最终受罚的船里有多少真药，跟有多少普通船冒报也有关系。</p>
+ <p>百航复检 ${per100(s.reviews)} 艘次。晚到的药船有 ${per100(s.late)} 艘次，改判后晚到也计入。</p>
+ <p class="hint">数字来自精确概率乘以 100，允许出现小数。此处没有随机模拟。</p>
+ <div class="actions">${button('toLedger','全港账本')+button('toLab','三种制度对照')}</div>`);
+ bind('toLedger',ledger);bind('toLab',lab);
+}
+function lab(){
+ const rows=modes.map((_,j)=>run(change(p,j)).stats);
+ show('同一罚款，三种制度',`<p>加罚 ${p.fine} 贝，改判赔 ${p.comp} 贝，初检误判 ${p.alarm}%，漏判 ${p.miss}%。点击制度可直接采用。</p>`+
+ table('制度 真药申请 冒报 误罚 药船迟到',rows.map((s,j)=>[link('adopt'+j,modes[j].name),s.real+'/2',s.fake+'/6',per100(s.wrong),per100(s.late)]),p.mode)+
+ `<p class="hint">前两项是每航的船数，后两项为每百航平均艘次。</p>
+ <h3>免单最后给了谁？</h3>`+
+ table('制度 真药获免 冒报获免 复检查验 赔偿支出',rows.map((s,j)=>[modes[j].name,per100(s.waived),per100(s.leak),per100(s.reviews),per100(s.payout)+' 贝']),p.mode)+
+ `<p class="hint">此表各项均为每百航平均。获免指免付通行费，已付的申诉费不退。</p>
+ <h3>切换实验</h3><div class="actions">${button('strong','加罚 40 贝')+button('abandon','加罚 46 贝')+button('rebound','改判赔 3 贝')}</div>
+ <p class="hint">切换实验会恢复默认初检，退出挑战。前两组不赔偿，第三组加罚 6 贝。</p>
+ ${link('toLimits','查看 49 档罚款区间')}`);
+ for(const j of seq(3))bind('adopt'+j,()=>apply(change(p,j)));
+ for(const [id,f,c] of [['strong',40,0],['abandon',46,0],['rebound',6,3]])
+   bind(id,()=>{p=policy(f,p.mode,c);quest=-1;refresh();lab()});
+ bind('toLimits',limits);
+}
+function limits(){
+ const rows=scan(p);
+ show('罚款区间 · 加罚 0 至 48 贝',`<p>目标是两艘真药都愿意申请，同时六艘普通船都如实缴费。保持初检设置与改判赔偿不变，逐档推演。</p>`+
+ table('制度 真药都申请 无人冒报 两者兼顾',rows.map((r,j)=>[modes[j].name,ranges(r.truth),ranges(r.deterrence),
+   r.both.length?link('min'+j,ranges(r.both)):'无解']),p.mode)+
+ `<p class="hint">点最后一列可采用该制度中符合目标的最低加罚额。申请不等于最终成功免单。</p>
+ <h3>每种制度的 49 档结果</h3>`+
+ rows.map(r=>`<div class="spread"><b>${modes[r.mode].name}</b><span>${r.rows[p.fine].real} 艘真药申请 · ${r.rows[p.fine].fake} 艘冒报</span></div>
+ <div class="track">${r.rows.map(x=>`<div style="flex:1;background:${x.real<2?'#a7442d':x.fake?'#e5a544':'#198174'};${x.fine===p.fine?'box-shadow:inset 0 0 0 2px #162c45':''}"></div>`).join('')}</div>`).join('')+
+ `<p>从左至右，0 到 48 贝。金色仍有冒报，绿色两者兼顾，红色有真药退出。黑框为当前 ${p.fine} 贝。</p>${button('toLab','三种制度对照')}`);
+ rows.forEach((r,j)=>{if(r.both.length)bind('min'+j,()=>apply({...p,mode:j,fine:r.both[0][0]}))});
+ bind('toLab',lab);
+}
+
+function exam(){
+ show('申诉庭委托 · '+done.filter(Boolean).length+' / 3',`<p>选择一关，回到庭上调整规则。初检按默认误判 20%、漏判 25% 计算。达标自动记下，调整初检退出挑战。</p>`+
+ challenges.map((c,i)=>`<div class="challenge"><div class="spread"><h3>${done[i]?'✓ ':''}${c.title}</h3>${button('start'+i,'接手')}</div><p>${c.desc}</p></div>`).join(''));
+ challenges.forEach((c,i)=>bind('start'+i,()=>{quest=i;apply({...c.start},i===2?1:0)}));
+}
+function guide(){
+ show('玩法 · 申诉庭开庭',`<h3>第一步，看药船会不会申请</h3>
+ <p>八艘船各自航行 18 分钟。两艘运急药的船可申请免除 14 贝通行费。普通船也能冒报。每份申请都查，多等 1 分钟。直接缴费无需查验和等待。</p>
+ <p class="inset">先选「不受理」，把加罚调到 46 贝。看误罚数，再看还有几艘真药愿意申请。切到专家复检，谁会回来？</p>
+ <h3>第二步，同案重审</h3>
+ <p>初检若认定冒报，须缴 14 贝再加罚。受理申诉时，船长可交 2 贝申请一次复检。快速复检耗时 1 分钟，准确率 75%。专家复检耗时 3 分钟，准确率 90%。复检独立判断，改判后通行费和罚款全免、另付赔偿，申诉费不退。</p>
+ <p>点「同案重审」查看一对签号下的结果。每次比较都先让船长根据规则选择，再看签号。同样的签号可能在不同制度下产生不同结果。</p>
+ <h3>第三步，查账与挑战</h3>
+ <p>点下方船名切换船长。每位船长把等待时间折成贝，选择期望成本最低的做法。天平左边是申请，右边是缴费，打平就缴费。只有急药设时限，青禾 21 分、晚星 22 分，恰好抵港也算准时。</p>
+ <p>「百航」各项都是长期平均，每一航有八艘船。点「查看判决」区分误罚与无人申请，再试三道挑战。</p>
+ <div class="actions">${button('tryStrong','试加罚 46 贝')+button('seeExam','打开挑战')}</div>`);
+ bind('tryStrong',()=>{quest=-1;apply(policy(46),0)});bind('seeExam',exam);
+}
+function download(blob,file){
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=file;
+ a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function exportData(){
+ const data={version:1,names,goods:ships.map(i=>goods[i%4]),values,due,modes,paths,toll,trip,appealFee,unit,
+   note:'船号 i 从 0 开始。cost 在船级决策、stats 中除 real 和 fake 外的指标、分支权重 w 均按 10000 倍记录。分支内金额与 cost 为实际贝数。benefit 以百分之一贝计，表示若初判冒报后申请复检的预期净收益。未开放申诉时不使用该值。',
+   current,comparison:modes.map((_,j)=>run(change(p,j)).stats),scan:scan(p),chosen,ticket,example,
+   hearings:modes.map((_,j)=>inspect(change(p,j),chosen,ticket))};
+ download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'appeal.json');
+}
+function poster(){
+ const card=surface(1080,1120),a=surface(500,218);
+ scene(a,current.ledger[chosen],0);useCanvas(card);
+ function write(x,y,text,size,c=navy,align='left'){
+   ctx.textAlign=align;ctx.fillStyle=c;ctx.font='bold '+size+'px system-ui';ctx.fillText(text,x,y);
+ }
+ rect(0,0,1080,1120,navy);rect(24,24,1032,1072,gold);rect(28,28,1024,1064,'#fff0cc');
+ write(62,104,'蓝印申诉庭',56);write(1014,99,`加罚 ${p.fine} 贝　改判赔 ${p.comp} 贝`,30,cedar,'right');
+ ctx.imageSmoothingEnabled=false;ctx.drawImage(a,40,142,1000,436);
+ write(65,641,'同一罚款，三种制度',35);
+ write(1014,636,`初检误判 ${p.alarm}% · 漏判 ${p.miss}%`,25,cedar,'right');
+ const cols=[76,348,527,706,914];
+ function row(y,values,color){
+   values.forEach((v,i)=>write(cols[i],y,v,28,color,i?'center':'left'));
+ }
+ rect(54,676,972,60,navy);row(717,['规则','真药申请','普通船冒报','百航误罚','百航药船迟到'],ivory);
+ modes.forEach((m,j)=>{
+   const s=run(change(p,j)).stats;
+   rect(54,737+64*j,972,62,j===p.mode?'#b5e4c8':'#f8deac');
+   row(780+64*j,[m.name,s.real+'/2',s.fake+'/6',per100(s.wrong),per100(s.late)],j===p.mode?'#05564d':navy);
+ });
+ write(67,985,'申请和冒报按每航船数计。误罚和迟到按每百航平均艘次计。',25);
+ write(67,1046,'INSTANT CREATIVE LAB     /     31     ·     双湾港',22,cedar);
+ card.toBlob(blob=>download(blob,'appeal.png'));
+}
+mount();
+for(const [id,fn] of Object.entries({close:hide,options,inspect:inspectShip,trial,ledger,outcomes,lab,limits,exam,help:guide,
+   reset:()=>{quest=-1;ticket=[9,82];example=true;apply(policy(),0)},json:exportData,poster}))bind(id,fn);
+refresh();motion();document.body.dataset.ready='yes';
+
+</script>
+</body>
+</html>

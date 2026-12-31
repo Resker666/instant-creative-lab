@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>蓝印申诉庭 · 双湾港</title>
+<style>
+__STYLE__
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <div class="logo"><canvas id="seal" width="48" height="48" aria-hidden="true"></canvas><h1>蓝印申诉庭</h1></div>
+  <div id="rule">双湾港　·　急药免单　普通船缴 14 贝</div>
+  <nav><button id="exam">挑战</button><button id="lab">对照</button><button id="help">玩法</button></nav>
+ </header>
+ <section class="board">
+  <div id="court">
+   <canvas id="art" width="500" height="218" aria-label="双湾港的申诉庭，船长与判官面前的天平指向成本较低的一边"></canvas>
+   <div id="record">
+    <div class="spread"><h2 id="who"></h2><span id="stamp"></span></div>
+    <div id="balance"></div><p id="reason"></p>
+    <div class="actions"><button id="inspect">单船算账</button><button class="primary" id="trial">同案重审</button></div>
+   </div>
+  </div>
+  <div id="metrics" aria-live="polite"></div>
+ </section>
+ <div id="goal" hidden></div>
+ <div class="layout">
+  <article>
+   <div class="spread"><h2>港口新规</h2><button id="options" class="link">初检设置</button></div>
+   <div id="modes" class="actions"></div>
+   <div id="dials"></div>
+   <div class="spread"><span id="detail"></span><button id="limits" class="link">罚款区间</button></div>
+  </article>
+  <aside>
+   <div class="spread"><h2>八位船长的选择</h2><button class="link" id="ledger">全港账本</button></div>
+   <div id="manifest"></div>
+   <div class="spread"><span id="result"></span><button class="link" id="outcomes">查看判决</button></div>
+  </aside>
+ </div>
+ <footer>
+  <div class="row"><button id="reset">恢复默认</button><span id="save"></span></div>
+  <div class="row"><button id="json">导出数据</button><button id="poster">存海报</button></div>
+ </footer>
+</main>
+<dialog id="modal" aria-labelledby="title">
+ <div class="bar"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
+ <div id="sheet"></div>
+</dialog>
+<script>
+'use strict';
+__CODE__
+</script>
+</body>
+</html>
