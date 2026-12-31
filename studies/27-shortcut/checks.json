@@ -1,0 +1,837 @@
+{
+  "grid": {
+    "cases": 9000,
+    "states": 850500,
+    "capTests": 108000,
+    "faster": 1977,
+    "same": 4524,
+    "slower": 2499,
+    "everyShipSlower": 2260,
+    "multipleStableCounts": 1111,
+    "multipleStableCosts": 1111,
+    "strictInteriorBest": 1001,
+    "capAtOptimum": 9000
+  },
+  "defaults": {
+    "n": 8,
+    "a": 2,
+    "c": 18,
+    "h": 1
+  },
+  "routeLog": [
+    {
+      "counts": [
+        4,
+        4,
+        0
+      ],
+      "total": 208,
+      "phi": 184,
+      "move": null
+    },
+    {
+      "counts": [
+        3,
+        4,
+        1
+      ],
+      "total": 209,
+      "phi": 177,
+      "move": {
+        "from": 0,
+        "to": 2,
+        "was": 26,
+        "now": 19,
+        "saving": 7,
+        "change": 1,
+        "ship": 0
+      }
+    },
+    {
+      "counts": [
+        3,
+        3,
+        2
+      ],
+      "total": 210,
+      "phi": 170,
+      "move": {
+        "from": 1,
+        "to": 2,
+        "was": 28,
+        "now": 21,
+        "saving": 7,
+        "change": 1,
+        "ship": 4
+      }
+    },
+    {
+      "counts": [
+        2,
+        3,
+        3
+      ],
+      "total": 215,
+      "phi": 165,
+      "move": {
+        "from": 0,
+        "to": 2,
+        "was": 28,
+        "now": 23,
+        "saving": 5,
+        "change": 5,
+        "ship": 1
+      }
+    },
+    {
+      "counts": [
+        2,
+        2,
+        4
+      ],
+      "total": 220,
+      "phi": 160,
+      "move": {
+        "from": 1,
+        "to": 2,
+        "was": 30,
+        "now": 25,
+        "saving": 5,
+        "change": 5,
+        "ship": 5
+      }
+    },
+    {
+      "counts": [
+        1,
+        2,
+        5
+      ],
+      "total": 229,
+      "phi": 157,
+      "move": {
+        "from": 0,
+        "to": 2,
+        "was": 30,
+        "now": 27,
+        "saving": 3,
+        "change": 9,
+        "ship": 2
+      }
+    },
+    {
+      "counts": [
+        1,
+        1,
+        6
+      ],
+      "total": 238,
+      "phi": 154,
+      "move": {
+        "from": 1,
+        "to": 2,
+        "was": 32,
+        "now": 29,
+        "saving": 3,
+        "change": 9,
+        "ship": 6
+      }
+    },
+    {
+      "counts": [
+        0,
+        1,
+        7
+      ],
+      "total": 251,
+      "phi": 153,
+      "move": {
+        "from": 0,
+        "to": 2,
+        "was": 32,
+        "now": 31,
+        "saving": 1,
+        "change": 13,
+        "ship": 3
+      }
+    },
+    {
+      "counts": [
+        0,
+        0,
+        8
+      ],
+      "total": 264,
+      "phi": 152,
+      "move": {
+        "from": 1,
+        "to": 2,
+        "was": 34,
+        "now": 33,
+        "saving": 1,
+        "change": 13,
+        "ship": 7
+      }
+    }
+  ],
+  "demand": [
+    {
+      "n": 2,
+      "closed": 40,
+      "open": 18,
+      "diff": -22
+    },
+    {
+      "n": 4,
+      "closed": 88,
+      "open": 68,
+      "diff": -20
+    },
+    {
+      "n": 6,
+      "closed": 144,
+      "open": 150,
+      "diff": 6
+    },
+    {
+      "n": 8,
+      "closed": 208,
+      "open": 264,
+      "diff": 56
+    },
+    {
+      "n": 10,
+      "closed": 280,
+      "open": 334,
+      "diff": 54
+    },
+    {
+      "n": 12,
+      "closed": 360,
+      "open": 404,
+      "diff": 44
+    },
+    {
+      "n": 14,
+      "closed": 448,
+      "open": 474,
+      "diff": 26
+    },
+    {
+      "n": 16,
+      "closed": 544,
+      "open": 544,
+      "diff": 0
+    },
+    {
+      "n": 18,
+      "closed": 648,
+      "open": 648,
+      "diff": 0
+    },
+    {
+      "n": 20,
+      "closed": 760,
+      "open": 760,
+      "diff": 0
+    }
+  ],
+  "tests": [
+    {
+      "spec": {
+        "n": 4,
+        "a": 2,
+        "c": 18,
+        "h": 1
+      },
+      "rows": [
+        {
+          "cap": 0,
+          "total": 88,
+          "used": 0,
+          "counts": [
+            2,
+            2,
+            0
+          ]
+        },
+        {
+          "cap": 1,
+          "total": 81,
+          "used": 1,
+          "counts": [
+            1,
+            2,
+            1
+          ]
+        },
+        {
+          "cap": 2,
+          "total": 74,
+          "used": 2,
+          "counts": [
+            1,
+            1,
+            2
+          ]
+        },
+        {
+          "cap": 3,
+          "total": 71,
+          "used": 3,
+          "counts": [
+            0,
+            1,
+            3
+          ]
+        },
+        {
+          "cap": 4,
+          "total": 68,
+          "used": 4,
+          "counts": [
+            0,
+            0,
+            4
+          ]
+        }
+      ],
+      "min": 68,
+      "best": [
+        4
+      ]
+    },
+    {
+      "spec": {
+        "n": 8,
+        "a": 2,
+        "c": 18,
+        "h": 1
+      },
+      "rows": [
+        {
+          "cap": 0,
+          "total": 208,
+          "used": 0,
+          "counts": [
+            4,
+            4,
+            0
+          ]
+        },
+        {
+          "cap": 1,
+          "total": 209,
+          "used": 1,
+          "counts": [
+            3,
+            4,
+            1
+          ]
+        },
+        {
+          "cap": 2,
+          "total": 210,
+          "used": 2,
+          "counts": [
+            3,
+            3,
+            2
+          ]
+        },
+        {
+          "cap": 3,
+          "total": 215,
+          "used": 3,
+          "counts": [
+            2,
+            3,
+            3
+          ]
+        },
+        {
+          "cap": 4,
+          "total": 220,
+          "used": 4,
+          "counts": [
+            2,
+            2,
+            4
+          ]
+        },
+        {
+          "cap": 5,
+          "total": 229,
+          "used": 5,
+          "counts": [
+            1,
+            2,
+            5
+          ]
+        },
+        {
+          "cap": 6,
+          "total": 238,
+          "used": 6,
+          "counts": [
+            1,
+            1,
+            6
+          ]
+        },
+        {
+          "cap": 7,
+          "total": 251,
+          "used": 7,
+          "counts": [
+            0,
+            1,
+            7
+          ]
+        },
+        {
+          "cap": 8,
+          "total": 264,
+          "used": 8,
+          "counts": [
+            0,
+            0,
+            8
+          ]
+        }
+      ],
+      "min": 208,
+      "best": [
+        0
+      ]
+    },
+    {
+      "spec": {
+        "n": 6,
+        "a": 2,
+        "c": 18,
+        "h": 1
+      },
+      "rows": [
+        {
+          "cap": 0,
+          "total": 144,
+          "used": 0,
+          "counts": [
+            3,
+            3,
+            0
+          ]
+        },
+        {
+          "cap": 1,
+          "total": 141,
+          "used": 1,
+          "counts": [
+            2,
+            3,
+            1
+          ]
+        },
+        {
+          "cap": 2,
+          "total": 138,
+          "used": 2,
+          "counts": [
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "cap": 3,
+          "total": 139,
+          "used": 3,
+          "counts": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "cap": 4,
+          "total": 140,
+          "used": 4,
+          "counts": [
+            1,
+            1,
+            4
+          ]
+        },
+        {
+          "cap": 5,
+          "total": 145,
+          "used": 5,
+          "counts": [
+            0,
+            1,
+            5
+          ]
+        },
+        {
+          "cap": 6,
+          "total": 150,
+          "used": 6,
+          "counts": [
+            0,
+            0,
+            6
+          ]
+        }
+      ],
+      "min": 138,
+      "best": [
+        2
+      ]
+    },
+    {
+      "spec": {
+        "n": 12,
+        "a": 1,
+        "c": 21,
+        "h": 4
+      },
+      "rows": [
+        {
+          "cap": 0,
+          "total": 324,
+          "used": 0,
+          "counts": [
+            6,
+            6,
+            0
+          ]
+        },
+        {
+          "cap": 1,
+          "total": 320,
+          "used": 1,
+          "counts": [
+            5,
+            6,
+            1
+          ]
+        },
+        {
+          "cap": 2,
+          "total": 316,
+          "used": 2,
+          "counts": [
+            5,
+            5,
+            2
+          ]
+        },
+        {
+          "cap": 3,
+          "total": 314,
+          "used": 3,
+          "counts": [
+            4,
+            5,
+            3
+          ]
+        },
+        {
+          "cap": 4,
+          "total": 312,
+          "used": 4,
+          "counts": [
+            4,
+            4,
+            4
+          ]
+        },
+        {
+          "cap": 5,
+          "total": 312,
+          "used": 5,
+          "counts": [
+            3,
+            4,
+            5
+          ]
+        },
+        {
+          "cap": 6,
+          "total": 312,
+          "used": 6,
+          "counts": [
+            3,
+            3,
+            6
+          ]
+        },
+        {
+          "cap": 7,
+          "total": 314,
+          "used": 7,
+          "counts": [
+            2,
+            3,
+            7
+          ]
+        },
+        {
+          "cap": 8,
+          "total": 316,
+          "used": 8,
+          "counts": [
+            2,
+            2,
+            8
+          ]
+        },
+        {
+          "cap": 9,
+          "total": 320,
+          "used": 9,
+          "counts": [
+            1,
+            2,
+            9
+          ]
+        },
+        {
+          "cap": 10,
+          "total": 324,
+          "used": 10,
+          "counts": [
+            1,
+            1,
+            10
+          ]
+        },
+        {
+          "cap": 11,
+          "total": 330,
+          "used": 11,
+          "counts": [
+            0,
+            1,
+            11
+          ]
+        },
+        {
+          "cap": 12,
+          "total": 336,
+          "used": 12,
+          "counts": [
+            0,
+            0,
+            12
+          ]
+        }
+      ],
+      "min": 312,
+      "best": [
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "spec": {
+        "n": 10,
+        "a": 2,
+        "c": 31,
+        "h": 3
+      },
+      "rows": [
+        {
+          "cap": 0,
+          "total": 410,
+          "used": 0,
+          "counts": [
+            5,
+            5,
+            0
+          ]
+        },
+        {
+          "cap": 1,
+          "total": 404,
+          "used": 1,
+          "counts": [
+            4,
+            5,
+            1
+          ]
+        },
+        {
+          "cap": 2,
+          "total": 398,
+          "used": 2,
+          "counts": [
+            4,
+            4,
+            2
+          ]
+        },
+        {
+          "cap": 3,
+          "total": 396,
+          "used": 3,
+          "counts": [
+            3,
+            4,
+            3
+          ]
+        },
+        {
+          "cap": 4,
+          "total": 394,
+          "used": 4,
+          "counts": [
+            3,
+            3,
+            4
+          ]
+        },
+        {
+          "cap": 5,
+          "total": 396,
+          "used": 5,
+          "counts": [
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "cap": 6,
+          "total": 398,
+          "used": 6,
+          "counts": [
+            2,
+            2,
+            6
+          ]
+        },
+        {
+          "cap": 7,
+          "total": 404,
+          "used": 7,
+          "counts": [
+            1,
+            2,
+            7
+          ]
+        },
+        {
+          "cap": 8,
+          "total": 410,
+          "used": 8,
+          "counts": [
+            1,
+            1,
+            8
+          ]
+        },
+        {
+          "cap": 9,
+          "total": 420,
+          "used": 9,
+          "counts": [
+            0,
+            1,
+            9
+          ]
+        },
+        {
+          "cap": 10,
+          "total": 430,
+          "used": 10,
+          "counts": [
+            0,
+            0,
+            10
+          ]
+        }
+      ],
+      "min": 394,
+      "best": [
+        4
+      ]
+    }
+  ],
+  "tie": [
+    {
+      "counts": [
+        1,
+        1,
+        6
+      ],
+      "x": 7,
+      "y": 7,
+      "west": 14,
+      "east": 14,
+      "times": [
+        31,
+        31,
+        29
+      ],
+      "total": 236,
+      "phi": 152
+    },
+    {
+      "counts": [
+        0,
+        1,
+        7
+      ],
+      "x": 7,
+      "y": 8,
+      "west": 14,
+      "east": 16,
+      "times": [
+        31,
+        33,
+        31
+      ],
+      "total": 250,
+      "phi": 152
+    },
+    {
+      "counts": [
+        1,
+        0,
+        7
+      ],
+      "x": 8,
+      "y": 7,
+      "west": 16,
+      "east": 14,
+      "times": [
+        33,
+        31,
+        31
+      ],
+      "total": 250,
+      "phi": 152
+    },
+    {
+      "counts": [
+        0,
+        0,
+        8
+      ],
+      "x": 8,
+      "y": 8,
+      "west": 16,
+      "east": 16,
+      "times": [
+        33,
+        33,
+        33
+      ],
+      "total": 264,
+      "phi": 152
+    }
+  ]
+}

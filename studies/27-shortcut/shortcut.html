@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双湾捷径 · 布雷斯悖论实验</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#352537;--teal:#08655f;--gold:#ffcf6c;--muted:#765040;--cream:#fff1cc;--edge:#c49358}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#185367,transparent 75%),repeating-linear-gradient(135deg,#0c2337 0 3px,#0e273a 3px 6px);min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,"Noto Sans CJK SC","PingFang SC",sans-serif}
+main{max-width:1240px;margin:auto;padding:13px 20px 22px}
+header,nav,.bar,.logo,footer,.row,.spread,.lineup,.actions{display:flex;align-items:center;gap:10px}
+header,footer,.bar,.spread{justify-content:space-between}
+header,footer{color:var(--cream)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.caption{font-family:"Noto Serif CJK SC","Songti SC",serif;font-weight:900}
+h1{font-size:32px;letter-spacing:4px;text-shadow:0 3px #772f2c,0 5px #121c2c;line-height:1.35}
+h2{font-size:21px}
+h3{font-size:18px;margin:14px 0 6px;color:var(--teal)}
+p{line-height:1.75;margin:8px 0}
+b{font-weight:750}
+small,.small,footer{font-size:14px}
+canvas,img{image-rendering:pixelated;display:block}
+button,select,input{font:inherit;font-weight:700;color:inherit;border-radius:6px;border:2px solid var(--ink);background:#ffdf92;box-shadow:inset 0 2px #fff8d5,inset 0 -3px #db9856,0 2px var(--ink);cursor:pointer;padding:7px 14px;line-height:1.5}
+button:not(:disabled):hover{filter:brightness(1.06);transform:translateY(-1px)}
+button:not(:disabled):active{transform:translateY(2px)}
+:focus-visible{outline:3px solid #008bd3;outline-offset:2px}
+button:disabled{opacity:.63;cursor:default}
+nav button{font-size:15px;background:#11364d;color:#fff1cc;box-shadow:inset 0 1px #396477,0 2px #091b26;border:1px solid #507286}
+#help{min-width:40px;color:var(--gold);font-weight:900}
+.board,article,aside,dialog{border:3px solid #261c2a;box-shadow:0 4px #101a2a,0 0 0 1px #996444;border-radius:10px}
+article,aside,dialog{background:linear-gradient(100deg,#fff1c8,#fff7db 55%,#ffe8b7);box-shadow:inset 0 0 0 2px #d58e45,inset 0 0 0 5px #ffe2a3,0 4px #0b1d28;padding:18px 22px}
+.link{box-shadow:none;background:transparent;padding:3px 0;color:var(--teal);font-size:14px;font-weight:750;border:none;text-decoration:underline;text-underline-offset:4px}
+.hint{color:var(--muted);font-size:14px;font-weight:550}
+.alert{color:#a33d24}
+.row,.lineup{flex-wrap:wrap}
+.lineup{gap:6px}
+.lineup button{font-size:14px;padding:6px 10px}
+.actions{flex-wrap:wrap;gap:8px}
+.actions button{flex:auto;padding:9px 8px}
+.actions button:first-child{flex:2;font-size:17px}
+.actions .primary{background:#ad3923;border-color:#632132;box-shadow:inset 0 2px #e26a38,inset 0 -3px #8c2826,0 2px #461f28}
+footer{margin:18px 0 0;color:#b6d7d9}
+footer button{color:var(--ink);font-size:14px;padding:6px 12px}
+dialog{width:min(730px,95%);padding:0;color:var(--ink);max-height:91dvh;overflow:auto}
+dialog::backdrop{background:#081622b5}
+.bar{padding:12px 20px;background:#13354a;color:#ffebb9;position:sticky;z-index:1;top:0;border-bottom:3px solid #a76536}
+#close{font-size:23px;line-height:1;color:var(--ink);width:37px;height:36px;padding:0}
+#sheet{padding:16px 24px 24px}
+#sheet>h3:first-child{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 12px;font-variant-numeric:tabular-nums}
+td,th{padding:8px 4px;text-align:center;border-bottom:1px solid #dcba87}
+th{background:#f6d496}
+td:first-child,th:first-child{text-align:left;padding-left:9px}
+tr.mark{color:#075d51;background:#c9ecce;font-weight:700}
+.inset{background:#ffdf9e;border-left:4px solid #b0452b;padding:8px 12px;margin:10px 0;border-radius:4px}
+#sheet .actions{margin-top:15px}
+#sheet .row{margin:6px 0}
+select,input{background:#fff9da;padding:6px;box-shadow:none;max-width:100%}
+label{display:block;font-weight:bold;margin:10px 0}
+header{margin-bottom:10px}
+.logo{gap:8px}
+#clock{color:#ffe9b1;font-weight:bold;display:flex;gap:20px;align-items:center;font-size:17px}
+#clock b{color:#ffcc6b}
+.board{overflow:hidden;background:#13354a}
+.scene{position:relative}
+#art{width:100%}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+article,aside{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:17px 21px}
+.tag{font-weight:bold;background:#ffe3aa;border:1px solid #ca9658;color:#723127;border-radius:5px;padding:3px 9px;font-size:14px}
+.primary{color:#fff2ca}
+.link{white-space:nowrap}
+.hint{line-height:1.6}
+#sheet td,#sheet th{padding:6px 4px}
+#sheet p{margin:7px 0}
+#sheet h3{margin:10px 0 5px}
+#sheet label{margin:8px 0}
+#sheet input{width:100px}
+#sheet .lineup{margin:10px 0}
+#sheet .actions button{font-size:15px}
+#sheet .link{padding:0}
+#save{font-size:13px}
+.pos{color:#026756;font-weight:750}
+.neg{color:#a63321;font-weight:750}
+
+main{max-width:1200px}
+.pill{position:absolute;transform:translate(-50%,-50%);border-radius:5px;font-size:15px;padding:3px 10px;box-shadow:0 2px 0 #09243a,inset 0 0 0 1px #ffffff18;color:#ffefbf;background:#122b43f5;border:1px solid #98cad0;white-space:nowrap}
+.pill:not(:disabled):hover{transform:translate(-50%,-52%)}
+.pill:not(:disabled):active{transform:translate(-50%,-47%)}
+.pill b{color:#5ef6de}
+.pill.hot b{color:#ff9974}
+#gate{background:#ffda77;border:2px solid #412543;color:#412543;box-shadow:inset 0 -3px #df9845,0 2px #09243a;padding:5px 10px}
+#gate.open{color:#fffbd2;background:#105546;box-shadow:inset 0 -3px #0c352e,0 2px #09243a;border:1px solid #80e3c6}
+#metrics{display:flex;justify-content:space-evenly;align-items:center;background:#102e42;color:#c2e4e9;font-size:15px;font-weight:600;border-top:2px solid #275573;padding:8px 0}
+#metrics b{color:#ffe39a;margin-left:6px;font-size:17px}
+#metrics .good{color:#62ebbb}
+#metrics .bad{color:#ff9976}
+article,aside{padding:14px 19px;gap:8px}
+#reports table,#desk p,#reports p{margin:0}
+#reports th,#reports td{padding:4px 6px}
+#reports td:first-child{font-weight:750}
+#reports td:nth-child(2){font-weight:700}
+#reports td i{display:inline-block;margin-right:6px;border-radius:1px;border:1px solid var(--ink);border-width:0 1px 1px 0;width:12px;height:12px;clip-path:polygon(100% 0,100% 100%,0 100%)}
+#desk p{line-height:1.6}
+#desk h2{color:#73361e}
+#trace{display:flex;gap:10px;align-items:center;min-width:0}
+#trace span{white-space:nowrap;font-weight:700;color:#734130;font-size:14px}
+#sheet input[type=range],input[type=range]{width:100%;min-width:32px;margin:0;padding:0;accent-color:#0a7069;box-shadow:none;min-height:28px;display:block}
+#sheet label{display:flex;align-items:center;gap:12px}
+#sheet label span{min-width:155px}
+#sheet .lineup .select{background:#0e6b63;color:#fff5d4;box-shadow:inset 0 -3px #094444,0 2px #482735}
+#sheet .lineup button{min-height:36px}
+#graph{width:100%;display:block;border-radius:5px;border:1px solid var(--edge);background:#fff8de}
+#sheet #allocation{width:100%}
+#sheet .mark .link{font-weight:900}
+#sheet .result{font-weight:700;color:var(--teal);font-size:17px}
+#sheet .inset{line-height:1.65}
+#trace .link{margin-left:auto}
+#gate:focus-visible,.pill:focus-visible{outline-color:#ffed82}
+#save{white-space:nowrap}
+
+@media(max-width:1020px){
+ main{padding:10px}
+ h1{font-size:26px;letter-spacing:2px}
+ nav{gap:6px}
+ nav button{padding:6px 10px}
+ #seal{width:45px}
+ article,aside{padding:14px 16px;gap:8px}
+ #clock{font-size:15px;gap:10px}
+ .layout{gap:10px;margin-top:10px}
+ .actions button,.actions button:first-child{font-size:15px;padding:8px 6px}
+ h2{font-size:19px}
+}
+@media(max-width:850px){
+ main{max-width:740px}
+ .layout{grid-template-columns:1fr}
+ header{flex-wrap:wrap;gap:5px}
+ #clock{order:3;width:100%;padding:0 6px;justify-content:space-between}
+ footer{flex-wrap:wrap;justify-content:center;gap:10px}
+ footer>.row{justify-content:center}
+}
+@media(max-width:620px){
+ main{padding:6px}
+ h1{font-size:22px;letter-spacing:1px}
+ #seal{width:34px}
+ .logo{gap:4px}
+ header{margin:0 2px 7px}
+ h2{font-size:18px}
+ h3{font-size:16px}
+ nav{gap:5px}
+ nav button{padding:6px;font-size:14px}
+ body{font-size:15px}
+ article,aside{padding:12px;gap:8px}
+ #sheet{padding:12px}
+ #sheet td,#sheet th,#sheet .link{font-size:12px;padding:5px 1px}
+ .hint,.lineup button{font-size:13px}
+ footer{margin:14px 4px 7px;gap:8px}
+ footer button{padding:6px 9px}
+ #sheet .actions button{font-size:14px}
+ #sheet .lineup{gap:6px}
+ #sheet .lineup button{padding:6px 8px}
+}
+@media(max-width:375px){
+ nav button{padding:6px 5px;font-size:13px}
+ h1{font-size:19px}
+ #help{min-width:32px}
+ #sheet{padding:9px}
+ .row{gap:5px}
+ #save{font-size:11px}
+ .tag{font-size:12px;padding:3px 6px}
+ .actions button,.actions button:first-child{font-size:14px;padding:8px 5px}
+ #reports td,#reports th{font-size:13px;padding:5px 3px}
+}
+
+@media(max-width:1020px){
+ .pill{font-size:14px;padding:2px 6px}
+ #gate{font-size:14px;padding:4px 6px}
+}
+@media(max-width:620px){
+ #metrics{font-size:13px;gap:4px;padding:5px 0}
+ #metrics span{display:flex;flex-direction:column;align-items:center}
+ #metrics b{margin:0;font-size:15px}
+ #clock{font-size:14px}
+ .pill,#gate{font-size:13px;padding:3px 6px}
+ #trace{gap:7px}
+ #trace span{font-size:13px}
+ aside .actions button{font-size:14px}
+ #sheet label{gap:5px}
+ #sheet label span{min-width:132px;font-size:14px}
+ #sheet .result{font-size:15px}
+}
+@media(max-width:375px){
+ .pill,#gate{font-size:12px;padding:3px}
+ #clock,#metrics{font-size:12px}
+ #reports td i{width:9px;height:9px}
+ #reports th,#reports td{padding:4px 1px}
+ #sheet label span{min-width:117px;font-size:13px}
+ .actions{gap:5px}
+ .actions button{padding:7px 4px}
+}
+
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <div class="logo"><canvas id="seal" width="56" height="56" aria-hidden="true"></canvas><h1>双湾捷径</h1></div>
+  <div id="clock"></div>
+  <nav><button id="exam">考核</button><button id="lab">实验</button><button id="help">玩法</button></nav>
+ </header>
+ <div class="board">
+  <div class="scene">
+   <canvas id="art" width="720" height="242" aria-label="从左向右航行，北湾与南湾之间有一条向南的单向捷径"></canvas>
+   <div id="segments"></div>
+  </div>
+  <div id="metrics" aria-live="polite"></div>
+ </div>
+ <div class="layout">
+  <article id="reports"></article>
+  <aside id="desk" aria-live="polite"></aside>
+ </div>
+ <footer>
+  <div class="row"><button id="settings">航图设置</button><span id="save"></span></div>
+  <div class="row"><button id="history">航志</button><button id="json">导出数据</button><button id="poster">存海报</button></div>
+ </footer>
+</main>
+<dialog id="modal" aria-labelledby="title">
+ <div class="bar"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
+ <div id="sheet"></div>
+</dialog>
+<script>
+'use strict';
+// Small integer rasterizer for original pixel art. One grid cell is one source pixel.
+let ctx,randomState=7;
+const TAU=2*Math.PI,atTime=(t,n)=>Math.sin(t*n);
+function rnd(){randomState=(Math.imul(1664525,randomState)+1013904223)>>>0;return randomState/4294967296}
+const pick=a=>a[Math.floor(rnd()*a.length)];
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function dot(x,y,col,w=1){rect(x,y,w,w,col)}
+function line(x,y,u,v,col,w=1){
+ const n=Math.max(1,Math.abs(u-x),Math.abs(v-y));
+ for(let j=0;j<=n;j++)dot(x+(u-x)*j/n,y+(v-y)*j/n,col,w);
+}
+function poly(pts,col){
+ const ys=pts.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys);
+ for(let y=lo;y<hi;y++){
+   const xs=[];
+   for(let i=0;i<pts.length;i++){
+     const [x1,y1]=pts[i],[x2,y2]=pts[(i+1)%pts.length];
+     if((y1>y)!==(y2>y))xs.push(Math.round(x1+(x2-x1)*(y-y1)/(y2-y1)));
+   }
+   xs.sort((a,b)=>a-b);
+   for(let j=0;j<xs.length;j+=2)rect(xs[j],y,xs[j+1]-xs[j],1,col);
+ }
+}
+function oval(x,y,rx,ry,col){
+ for(let i=-ry;i<=ry;i++){
+   const dx=Math.round(rx*Math.sqrt(1-(i/(ry+.35))**2));
+   rect(x-dx,y+i,2*dx+1,1,col);
+ }
+}
+function placeAt(x,y,fn,flip=false){
+ ctx.save();ctx.translate(Math.round(x),Math.round(y));if(flip)ctx.scale(-1,1);fn();ctx.restore();
+}
+function halo(x,y,r,color){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r);
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');rect(x-r,y-r,r*2,r*2,g);
+}
+function stripe(y1,y2,colors,w=500){
+ const g=ctx.createLinearGradient(0,y1,0,y2);
+ colors.forEach((s,i)=>g.addColorStop(i/(colors.length-1),s));rect(0,y1,w,y2-y1,g);
+}
+function surface(w,h){
+ const a=document.createElement('canvas');
+ a.width=w;a.height=h;return a;
+}
+function useCanvas(a){
+ ctx=a.getContext('2d');ctx.imageSmoothingEnabled=false;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,a.width,a.height);
+}
+const dark='#301f38',shine='#fff1b5';
+const palettes=[
+ {hair:'#6d322f',gloss:'#b65436',shade:'#442235',coat:'#ee8926',coatHi:'#ffc64b',coatLo:'#b54c28',trim:'#db3e25',skin:'#ffbb82'},
+ {hair:'#a44624',gloss:'#ef913f',shade:'#652e28',coat:'#6d8883',coatHi:'#abc09a',coatLo:'#3a555d',trim:'#ac3828',skin:'#f9af70'},
+ {hair:'#333450',gloss:'#5a6380',shade:'#221e38',coat:'#216379',coatHi:'#47a394',coatLo:'#193954',trim:'#e69c36',skin:'#ffbc8d'},
+ {hair:'#44283d',gloss:'#865065',shade:'#281e35',coat:'#9e4061',coatHi:'#d4676c',coatLo:'#562c50',trim:'#F3B553',skin:'#db8b60'}
+];
+function gem(x,y,col){
+ poly([[x,y-5],[x+2,y-1],[x+5,y],[x+1,y+2],[x,y+5],[x-2,y+1],[x-5,y]],dark);
+ poly([[x,y-4],[x+1,y-1],[x+4,y],[x+1,y+1],[x,y+4],[x-1,y+1],[x-4,y],[x-1,y-1]],col);dot(x,y,'#ffffdc');
+}
+
+// Finite, unweighted congestion game. Each vessel contributes one unit of load.
+// Routes 0 and 1 use one narrow strait apiece. Route 2 uses both, in order.
+const routes=['北湾','南湾','穿湾'],ids=[0,1,2];
+const range=n=>Array.from({length:n},(_,i)=>i);
+const valid=(x,lo,hi)=>Number.isInteger(x)&&x>=lo&&x<=hi;
+function validSpec(s){
+ return !!s&&valid(s.n,2,20)&&s.n%2===0&&valid(s.a,1,4)&&valid(s.c,8,32)&&valid(s.h,0,8);
+}
+const defaults={n:8,a:2,c:18,h:1};
+const trials=[
+ {n:4,a:2,c:18,h:1},{n:8,a:2,c:18,h:1},{n:6,a:2,c:18,h:1},
+ {n:12,a:1,c:21,h:4},{n:10,a:2,c:31,h:3}
+];
+function describe(s,counts){
+ const [u,v,z]=counts,x=u+z,y=v+z;
+ const west=s.a*x,east=s.a*y;
+ const times=[west+s.c,s.c+east,west+s.h+east];
+ const total=u*times[0]+v*times[1]+z*times[2];
+ // Rosenthal's potential. A single ship's change in cost equals the change in phi.
+ const phi=s.a*(x*(x+1)+y*(y+1))/2+s.c*(u+v)+s.h*z;
+ return {counts,x,y,west,east,times,total,phi};
+}
+function baseline(s){return describe(s,[s.n/2,s.n/2,0])}
+function realloc(counts,from,to){
+ const next=counts.slice();next[from]--;next[to]++;
+ return next;
+}
+// Hypothetical move, with the new loads including the deciding vessel.
+function offer(s,state,cap,from,to){
+ if(!state.counts[from]||from===to||to===2&&state.counts[2]>=cap)return null;
+ const next=describe(s,realloc(state.counts,from,to));
+ const was=state.times[from],now=next.times[to];
+ return {from,to,was,now,saving:was-now,change:next.total-state.total,next};
+}
+function moves(s,state,cap){
+ const list=[];
+ for(const from of ids)for(const to of ids){
+   const p=offer(s,state,cap,from,to);
+   if(p&&p.saving>0)list.push(p);
+ }
+ return list;
+}
+function simulate(s,cap){
+ if(!validSpec(s)||!valid(cap,0,s.n))throw Error('航图或限额无效');
+ let plan=range(s.n).map(i=>+(i>=s.n/2)),state=baseline(s),last=null;
+ const steps=[];
+ for(;;){
+   let best=null;
+   for(const p of moves(s,state,cap)){
+     const ship=plan.indexOf(p.from);
+     if(!best||p.saving>best.saving||p.saving===best.saving&&ship<best.ship)best={...p,ship};
+   }
+   steps.push({...state,plan,last});
+   if(!best)break;
+   const {next,...info}=best;
+   if(state.phi-next.phi!==best.saving)throw Error('单船差额与势函数不符');
+   last=info;state=next;plan=plan.slice();plan[best.ship]=best.to;
+ }
+ return steps;
+}
+const lastOf=xs=>xs[xs.length-1];
+function cost(s,cap){return lastOf(simulate(s,cap)).total}
+function capacities(s){
+ const rows=range(s.n+1).map(cap=>{
+   const final=lastOf(simulate(s,cap));
+   return {cap,total:final.total,used:final.counts[2],counts:final.counts};
+ });
+ const min=Math.min(...rows.map(r=>r.total));
+ return {rows,min,best:rows.filter(r=>r.total===min).map(r=>r.cap)};
+}
+function enumerate(s,cap){
+ if(!validSpec(s)||!valid(cap,0,s.n))throw Error('航图或限额无效');
+ let optimum=null,states=0;
+ const stable=[];
+ for(let z=0;z<=cap;z++)for(let u=0;u<=s.n-z;u++){
+   const state=describe(s,[u,s.n-z-u,z]);
+   if(!optimum||state.total<optimum.total)optimum=state;
+   if(!moves(s,state,cap).length)stable.push(state);
+   states++;
+ }
+ return {optimum,stable,states};
+}
+function sweep(s){
+ return range(10).map(i=>{
+   const a={...s,n:2*(i+1)},closed=baseline(a).total,open=cost(a,a.n);
+   return {n:a.n,closed,open,diff:open-closed};
+ });
+}
+
+// The islands, beacon, sails and wake are painted on a low-resolution sea chart.
+const seaInk='#15213b',ivory='#fff0c5',honey='#ffc851',aqua='#53ead1',coral='#ff8960';
+const fabric=['#54e6de','#ffa06e','#ffda53'];
+const charts=new Map();
+function shore(x,y,w,h){
+ // Uneven terraces with a light surf line and a shaded retaining wall.
+ const rim=Array.from({length:36},(_,i)=>.91+.17*rnd());
+ function tier(scale,dy,c){
+   poly(rim.map((r,i)=>[x+Math.cos(i*TAU/36)*w*r*scale,y+dy+Math.sin(i*TAU/36)*h*r*scale]),c);
+ }
+ for(const [f,v,c] of [[1.42,6,'#196885'],[1.32,6,'#258e9a'],[1.23,6,'#49b8b1'],
+   [1.13,6,'#b2ead3'],[1.08,6,seaInk],[1.06,4,'#514159'],[1.04,1,'#9a605b'],
+   [1,-2,'#e19760'],[.96,-4,'#ffdf8e'],[.88,-6,'#aab54c'],[.80,-7,'#509756']])tier(f,v,c);
+ for(let i=0;i<w;i++){
+   const k=rnd()*TAU,r=.62*Math.sqrt(rnd());
+   rect(x+r*w*Math.cos(k),y-7+r*h*Math.sin(k),1+rnd()*5,1,pick(['#80c563','#236457','#f5eb88']));
+ }
+ for(let i=0;i<18;i++){
+   const k=rnd()*TAU;
+   rect(x+1.23*w*Math.cos(k),y+6+1.25*h*Math.sin(k),2+rnd()*6,1,ivory);
+ }
+}
+function pine(x,y,s=1){
+ placeAt(x,y,()=>{
+   ctx.scale(s,s);
+   rect(-1,-11,3,12,'#552f3e');
+   oval(0,-1,5,2,'#306454');
+   for(let j=0;j<3;j++){
+     const w=8-j*1.6,b=-4-j*6;
+     poly([[-w,b],[0,b-14],[w,b]],seaInk);
+     poly([[-w+2,b-1],[0,b-12],[w-2,b-1]],j===2?'#289276':'#21655b');
+     poly([[-w+2,b-1],[0,b-12],[0,b-4]],j===2?'#a0dc67':'#57bd69');
+   }
+ });
+}
+function cottage(x,y,c=coral){
+ placeAt(x,y,()=>{
+   rect(-9,-13,20,14,seaInk);rect(-8,-11,18,10,'#d38d61');rect(-8,-11,10,10,ivory);
+   rect(-6,-7,4,7,'#754454');rect(4,-8,4,5,seaInk);rect(5,-7,2,3,honey);
+   rect(5,-21,3,9,seaInk);
+   poly([[-13,-10],[-5,-21],[6,-21],[14,-9]],seaInk);
+   poly([[-11,-11],[-5,-20],[5,-20],[11,-11]],c);
+   line(-5,-19,4,-19,ivory);
+   rect(-11,-12,22,2,'#b34131');
+ });
+}
+function jetty(x,y,flip){
+ placeAt(x,y,()=>{
+   rect(-17,-6,38,15,seaInk);
+   for(let i=-4;i<=4;i++){
+     rect(i*4,-5,4,12,'#8d5442');rect(i*4,-5,3,11,'#d48b5c');
+     rect(i*4,-5,3,3,'#ffce7f');
+   }
+   for(const dx of [-14,-3,8,18])for(const dy of [-7,6]){
+     rect(dx-2,dy-2,5,7,seaInk);rect(dx-1,dy-1,3,4,'#905642');rect(dx-1,dy-2,3,2,ivory);
+   }
+ },flip);
+}
+function beacon(x,y){
+ placeAt(x,y,()=>{
+   oval(0,0,15,4,'#1e4a4b');
+   poly([[-11,0],[-6,-35],[7,-35],[12,0]],seaInk);
+   for(let i=0;i<33;i++){
+     const w=9-Math.floor(i/8);
+     rect(-w,-i-1,w*2+1,1,Math.floor(i/8)%2?'#e14a33':ivory);
+     rect(w-4,-i-1,5,1,Math.floor(i/8)%2?'#942e3c':'#ae8992');
+   }
+   for(let i=0;i<3;i++)rect(-2,-i*12-6,3,5,seaInk);
+   rect(-10,-37,21,4,seaInk);rect(-7,-47,15,11,seaInk);
+   rect(-5,-45,11,8,honey);rect(-2,-45,5,8,'#fff9c3');
+   poly([[-10,-46],[0,-56],[11,-46]],seaInk);poly([[-7,-47],[0,-54],[8,-47]],'#fc6640');
+   dot(0,-57,honey,2);
+ });
+}
+function mill(x,y){
+ placeAt(x,y,()=>{
+   poly([[-13,0],[-8,-25],[8,-25],[14,0]],seaInk);
+   poly([[-11,-2],[-7,-24],[7,-24],[12,-2]],ivory);
+   poly([[6,-24],[11,-2],[4,-2]],'#ce8261');
+   rect(-3,-10,6,10,'#744451');
+   poly([[-14,-23],[0,-38],[15,-23]],seaInk);poly([[-11,-25],[0,-36],[12,-25]],'#da5631');
+ });
+}
+function rotor(x,y,t){
+ for(let j=0;j<4;j++){
+   const u=t*.42+j*TAU/4,c=Math.cos(u),s=Math.sin(u);
+   const point=(r,m)=>[x+c*r-s*m,y+s*r+c*m];
+   line(x,y,...point(22,0),seaInk,2);
+   poly([point(6,0),point(23,0),point(23,7),point(6,4)],seaInk);
+   poly([point(7,1),point(22,1),point(22,6),point(7,3)],ivory);
+   line(...point(19,1),...point(19,5),'#ee7040',2);
+ }
+ oval(x,y,4,4,seaInk);oval(x,y,2,2,honey);
+}
+function chartPoints(w,h){
+ return [[.115*w,.5*h],[w/2,.26*h],[w/2,.735*h],[w*.885,.5*h]].map(a=>a.map(Math.round));
+}
+function seaChart(w,h){
+ const map=surface(w,h);useCanvas(map);randomState=451;
+ stripe(0,h,['#113452','#185877','#207595','#195470','#102f51'],w);
+ for(let i=0;i<42;i++){
+   const x=rnd()*w,y=rnd()*h;
+   halo(x,y,24+75*rnd(),pick(['#43f0be38','#092b5736','#308ba452']));
+ }
+ for(let i=0;i<3400;i++){
+   const x=rnd()*w,y=rnd()*h,n=1+13*rnd();
+   const col=pick(['#69ebe022','#051d3a30','#95fffa19','#0a355144']);
+   rect(x,y,n,1,col);if(i%5===0)rect(x-4,y+1,n/2,1,col);
+ }
+ const [, [nx,ny],[sx,sy]]=chartPoints(w,h);
+ for(const right of [false,true]){
+   const d=right?-1:1,x=right?w:0;
+   for(const bottom of [false,true]){
+     const y=bottom?h:0;
+     shore(x+d*13,y,56,25);
+     for(let i=0;i<7;i++)pine(x+d*(i*8+3),y+10-i*2,.6+.6*rnd());
+     if(bottom)pine(x+d*26,y-7,1.15);
+   }
+   const cx=x+d*(w*.038),cy=h/2;
+   shore(cx,cy,w*.068,34);
+   for(let i=0;i<7;i++)pine(cx+d*(4*i-16),cy-17+3*Math.cos(i),.7+.5*rnd());
+   jetty(x+d*(w*.115-19),cy,right);
+   cottage(cx-6,cy-7,right?'#52c4be':'#f79236');cottage(cx+8,cy+3);
+   pine(cx-d*14,cy+13,.8);
+   shore(x+d*.16*w,right?35:h-25,18,8);
+   pine(x+d*.16*w,right?33:h-28,.59);
+ }
+ const wide=w>500;
+ for(const [x,y,d] of [[nx,ny-13,-1],[sx,sy+28,1]]){
+   shore(x,y,wide?49:34,16);
+   for(let j=0;j<5;j++)pine(x+d*(j*5+(wide?15:5)),y-3+j%2*5,.65+j%3*.2);
+   if(wide)cottage(x-28*d,y-3,d<0?'#e06936':'#49afb8');
+ }
+ placeAt(nx,ny-14,()=>{if(wide)ctx.scale(.79,.79);beacon(0,0)});
+ mill(sx-(wide?11:9),sy+28);
+ for(let j=0;j<9;j++){
+   const x=(j%2?.63:.37)*w+20*rnd()-10,y=h*.5+17*Math.cos(j);
+   oval(x,y,6,3,'#83dace');oval(x,y-1,5,3,seaInk);
+   oval(x,y-2,4,2,'#6e6c76');rect(x-3,y-4,4,1,'#fbcd8d');
+ }
+ return map;
+}
+
+const links=[[0,1],[1,3],[0,2],[2,3],[1,2]];
+function channel(nodes,j,f){
+ const [a,b]=links[j].map(i=>nodes[i]);
+ const bend=[-1,-1,1,1,0][j]*Math.sin(Math.PI*f)*16;
+ return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f+bend];
+}
+function waterway(nodes,j,lit,hot,t){
+ const c=lit?honey:hot?coral:j===4?'#8599a4':aqua;
+ const length=j===4?14:24;
+ let prev=channel(nodes,j,0);
+ for(let i=1;i<=length;i++){
+   const next=channel(nodes,j,i/length);
+   line(prev[0]-3,prev[1]-3,next[0]-3,next[1]-3,'#0c3352a5',7);
+   prev=next;
+ }
+ for(let i=0;i<length;i++){
+   const p=(i+t*.72%1)/length;
+   line(...channel(nodes,j,p),...channel(nodes,j,Math.min(1,p+.61/length)),c,2);
+ }
+ const [x,y]=channel(nodes,j,.68);
+ if(j===4){
+   if(lit){line(x-4,y-5,x,y,honey,2);line(x,y,x+4,y-5,honey,2)}
+ }else{
+   line(x-5,y-4,x,y,c,2);line(x-5,y+4,x,y,c,2);
+ }
+}
+function barrier(x,y,open){
+ placeAt(x,y,()=>{
+   for(const d of [-1,1]){
+     const u=d*21;
+     oval(u,3,10,6,'#87d5cb');oval(u,1,9,6,seaInk);
+     rect(u-7,-7,15,10,seaInk);rect(u-6,-6,13,7,'#b86946');rect(u-6,-5,13,2,ivory);
+     rect(u-4,-19,9,14,seaInk);rect(u-2,-16,5,7,open?aqua:coral);
+     halo(u,-12,13,open?'#37f9bc99':'#fc673699');
+   }
+   if(!open){
+     rect(-16,-7,33,11,seaInk);
+     for(let i=-14;i<14;i+=7)poly([[i,-5],[i+5,-5],[i+2,2],[i-3,2]],honey);
+   }
+ });
+}
+function sail(x,y,c,active,s){
+ placeAt(x,y,()=>{
+   ctx.scale(s,s);
+   if(active){halo(0,-4,28,'#ffcf62b0');oval(0,0,16,5,honey)}
+   oval(0,1,13,3,'#133853');
+   rect(-16,2,10,1,'#88cbbf');rect(-10,4,13,1,'#a4e8dc');
+   poly([[-12,-5],[14,-5],[8,2],[-8,2]],seaInk);
+   rect(-9,-4,19,2,c);rect(-7,-1,13,1,'#ab573c');
+   rect(-2,-22,2,18,seaInk);
+   poly([[-3,-20],[-13,-6],[-3,-6]],seaInk);
+   poly([[-4,-16],[-11,-7],[-4,-7]],c);
+   poly([[-1,-21],[-1,-6],[12,-6]],seaInk);
+   poly([[0,-18],[0,-7],[10,-7]],ivory);rect(0,-10,6,2,c);
+   rect(-7,-23,7,4,seaInk);rect(-6,-22,5,2,c);
+   if(active)gem(6,-19,honey);
+ });
+}
+function layoutBoats(plan,w,h){
+ const nodes=chartPoints(w,h),paths=[[0,1],[2,3],[0,4,3]];
+ const spots=[],shortcuts=plan.filter(v=>v===2).length;
+ for(const r of ids){
+   const members=range(plan.length).filter(i=>plan[i]===r);
+   const n=members.length;
+   const cross=r===2?Math.max(1,Math.round(n*.18)):0;
+   const left=Math.ceil((n-cross)/2);
+   members.forEach((i,k)=>{
+     const part=k<left?0:k<left+cross?1:paths[r].length-1;
+     const j=paths[r][part],m=k<left?left:j===4?cross:n-cross-left;
+     const rank=k<left?k:j===4?k-left:k-left-cross;
+     let f=(rank+.5)/m;
+     if(j===4)f=.12+.76*f;
+     else f=.035+.93*f;
+     let [x,y]=channel(nodes,j,f);
+     if((j===0||j===3)&&shortcuts>=(j===0?2:3)&&plan.includes(j===0?0:1)){
+       y+=(r===2?1:-1)*(j===0?1:-1)*7;
+     }
+     spots[i]=[x,y];
+   });
+ }
+ return spots;
+}
+function paint(canvas,s,state,cap,t,focus=-1,prev=null,progress=1){
+ const {width:w,height:h}=canvas;
+ if(!charts.has(w))charts.set(w,seaChart(w,h));
+ useCanvas(canvas);ctx.drawImage(charts.get(w),0,0);
+ const nodes=chartPoints(w,h),[, [nx,ny],[sx,sy]]=nodes;
+ const wide=w>500;
+ halo(nx,ny-(wide?46:55),20+5*Math.sin(t*2),'#ffee8780');
+ rotor(sx-(wide?11:9),sy+4,t);
+ randomState=771;
+ for(let i=0;i<134;i++){
+   const x=rnd()*w,y=rnd()*h;
+   if(Math.abs(x-w/2)<58&&Math.abs(y-h/2)>h*.17||x<w*.12||x>w*.88)continue;
+   rect(x+3*Math.cos(t+i),y,1+3*(1+Math.sin(1.8*t+i)),1,i%6?'#93fffd94':'#ffefb6');
+ }
+ for(let j=0;j<5;j++)waterway(nodes,j,j===4&&cap>0,(j===0&&state.x>s.n/2)||(j===3&&state.y>s.n/2),t);
+ barrier(w/2,h*.50,cap>0);
+ const spots=layoutBoats(state.plan,w,h),old=prev&&progress<1?layoutBoats(prev.plan,w,h):spots;
+ const f=progress*progress*(3-2*progress);
+ const order=range(s.n).filter(i=>i!==focus);if(focus>=0)order.push(focus);
+ for(const i of order){
+   const [x,y]=spots[i].map((v,j)=>v*f+old[i][j]*(1-f));
+   sail(x,y+Math.sin(t*2+i),fabric[state.plan[i]],i===focus,(wide?1:.8)*(s.n>14?.76:1));
+ }
+ for(let j=0;j<6;j++){
+   const x=w*(j<3?.16:.84)+12*(j%3-1)+5*Math.sin(t*.5+j),y=h*(j<3?.24:.76)+Math.sin(j*7)*7;
+   const flap=3*Math.cos(t*3+j);
+   line(x-4,y-flap,x,y,ivory);line(x,y,x+4,y-flap,ivory);
+ }
+}
+
+const $=id=>document.getElementById(id);
+const button=(id,s,cls='')=>`<button id="${id}" class="${cls}">${s}</button>`;
+const link=(id,s)=>button(id,s,'link');
+const primary=(id,s)=>button(id,s,'primary');
+function table(head,rows,mark=-1){
+ return '<table><thead><tr>'+head.split(' ').map(s=>`<th>${s}</th>`).join('')+'</tr></thead><tbody>'+
+   rows.map((r,i)=>`<tr class="${i===mark?'mark':''}">${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')+'</tbody></table>';
+}
+function show(title,html){
+ pauseRun();
+ $('title').textContent=title;$('sheet').innerHTML=html;
+ if(!$('modal').open)$('modal').showModal();
+ $('modal').scrollTop=0;
+}
+function hide(){$('modal').close()}
+
+// Only save the scenario, the playback cursor and the five trial answers.
+const key='instant-lab:shortcut:v1';
+const fresh=()=>({spec:{...defaults},cap:0,step:0,answers:[]});
+function restored(){
+ try{
+   const {spec,cap,step,answers}=JSON.parse(localStorage.getItem(key));
+   if(!validSpec(spec)||!valid(cap,0,spec.n)||!valid(step,0,simulate(spec,cap).length-1)||
+     !Array.isArray(answers)||answers.length>trials.length||
+     !answers.every((v,i)=>valid(v,0,trials[i].n)))return fresh();
+   const {n,a,c,h}=spec;
+   return {spec:{n,a,c,h},cap,step,answers};
+ }catch{return fresh()}
+}
+let game=restored(),s,trace,current,base,ended,timer=0,animation,lastFrame=0;
+const quiet=matchMedia('(prefers-reduced-motion: reduce)');
+const fmt=n=>Number(n.toFixed(2)).toString();
+const signed=n=>(n>0?'+':n<0?'−':'')+fmt(Math.abs(n));
+const delta=n=>`<b class="${n>0?'neg':n<0?'pos':''}">${signed(n)}</b>`;
+const bill=n=>n===0?'用时不变':(n>0?'多用 ':'节省 ')+Math.abs(n)+' 船分钟';
+const shipName=i=>(i+1)+' 号';
+const nameOf=cap=>cap===0?'关闸':cap===s.n?'全开':'限 '+cap+' 艘';
+function save(){
+ try{
+   localStorage.setItem(key,JSON.stringify(game));$('save').textContent='已自动保存';
+ }catch{$('save').textContent='仅本页有效'}
+}
+function pauseRun(){
+ clearInterval(timer);timer=0;
+ if($('play'))$('play').textContent='自动推演';
+}
+function draw(now){
+ const c=$('art'),wide=innerWidth>620;
+ if(c.width!==(wide?720:440)){
+   c.width=wide?720:440;c.height=wide?242:302;
+ }
+ const f=quiet.matches?1:Math.min(1,(now-animation.start)/550);
+ paint(c,s,current,game.cap,quiet.matches?1.4:now/1000,current.last?.ship??-1,animation.prev,f);
+}
+function animate(now){
+ if(quiet.matches)return;
+ if(now-lastFrame>44){lastFrame=now;draw(now)}
+ requestAnimationFrame(animate);
+}
+function start(cap,step=0,spec=game.spec){
+ pauseRun();hide();
+ game.spec={...spec};s=game.spec;game.cap=cap;
+ trace=simulate(s,cap);base=trace[0];
+ seek(step===-1?trace.length-1:Math.min(step,trace.length-1),false);
+}
+function seek(step,motion=true){
+ animation={start:performance.now(),prev:motion?current:null};
+ current=trace[step];game.step=step;ended=step===trace.length-1;
+ if(ended)pauseRun();
+ render();save();
+}
+function begin(){
+ start(s.n);
+ if(!ended)seek(1);
+}
+function play(){
+ if(timer){pauseRun();return}
+ if(!game.cap||ended)start(game.cap||s.n);
+ if(ended)return;
+ timer=setInterval(()=>{if(!ended)seek(game.step+1)},1250);
+ seek(game.step+1);
+}
+function render(){
+ const {n,h,a,c}=s,{counts,times,total,last}=current,{cap,step}=game;
+ const diff=total-base.total;
+ $('clock').innerHTML=`<span>西港 → 东港　<b>${n} 艘</b></span><span>捷径　<b>${nameOf(cap)}</b></span>`;
+ const names=['西峡','北海','南海','东峡'];
+ $('segments').innerHTML=names.map((name,i)=>{
+   const hot=i===0&&current.x>n/2||i===3&&current.y>n/2;
+   const time=[current.west,c,c,current.east][i];
+   return `<button class="pill ${hot?'hot':''}" id="edge${i}" style="left:${i%2?71:29}%;top:${i<2?11:88}%">${name} <b>${time} 分</b></button>`;
+ }).join('')+`<button id="gate" class="pill ${cap?'open':''}" style="left:67%;top:50%" title="切换闸门，重置本潮船位">${cap?'关闸':'开闸'} ↓ ${h} 分</button>`;
+ names.forEach((_,i)=>$('edge'+i).onclick=()=>segments(i));
+ $('gate').onclick=()=>cap?start(0):begin();
+ $('metrics').innerHTML=`<span>关闸基准<b>${base.total} 船分钟</b></span><span>当前总计<b>${total} 船分钟</b></span>
+ <span>平均每艘<b>${fmt(total/n)} 分</b></span><span>较关闸<b class="${diff>0?'bad':diff<0?'good':''}">${signed(diff)} 船分钟</b></span>`;
+ $('reports').innerHTML=`<div class="spread"><h2>船队航线</h2>${link('inspect','单船验算')}</div>`+
+   table('航线 船数 分段用时 每艘',ids.map(i=>[
+     `<i style="background:${fabric[i]}"></i>${routes[i]}`,counts[i]+' 艘',
+     [`${current.west} + ${c}`,`${c} + ${current.east}`,`${current.west} + ${h} + ${current.east}`][i],
+     counts[i]?times[i]+' 分':i===2&&!cap?'关闸':'—'
+   ]),last?.to??-1)+`<div class="spread"><span class="hint">两峡各按每艘 ${a} 分钟计时</span>${link('formula','怎么算？')}</div>`;
+ $('formula').onclick=()=>segments(4);
+ $('inspect').onclick=()=>inspect(last?.ship??0);
+ let title,text,actions,more;
+ if(!cap){
+   title='要开通捷径吗？';
+   text=`新水道从北湾直通南湾，只需 <b>${h} 分钟</b>。现在每艘用 ${base.times[0]} 分钟。开闸后，船长们会各自挑更快的路。`;
+   more=`<div class="spread">${link('demand','换一批船')}${link('caps','试试限流')}</div>`;
+   actions=primary('begin','开闸，看第一艘')+button('finish','直接看结果');
+ }else{
+   const allHurt=times.every((v,i)=>!counts[i]||v>base.times[0]);
+   title=ended?(allHurt?'每艘都慢了，却没人想改道':step?'船队已稳定':'没有船想改道'):last?`${shipName(last.ship)}改走${routes[last.to]}，省 ${last.saving} 分钟`:'已开闸，等待第一次改道';
+   text=ended?
+     `${counts[2]} 艘穿湾，全队${bill(diff)}。${counts[2]===cap&&cap<n?'捷径名额已满。':''}按当前规则，谁都无法单独改道省时间。`:
+     last?`从 ${last.was} 分钟变成 ${last.now} 分钟。这一步让全队${bill(last.change)}。${link('explain','看谁受影响')}`:
+     '每次只让最能省时间的一艘改道。省得一样多，船号小的先选。';
+   more=`<div id="trace">${button('prev','‹')}<span>第 ${step} / ${trace.length-1} 步</span><input type="range" id="cursor" aria-label="回放步骤" value="${step}" min="0" max="${trace.length-1}">${link('log','看航志')}</div>`;
+   actions=ended?primary('why','稳定原因')+button('caps','试试限流')+button('shut','关闸复原'):
+     primary('next','下一艘')+button('play',timer?'暂停':'自动推演')+button('finish','到终点')+button('caps','限流');
+ }
+ $('desk').innerHTML=`<div class="spread"><h2>${title}</h2></div><p>${text}</p>${more}<div class="actions">${actions}</div>`;
+ $('caps').onclick=()=>capacity();
+ if(!cap){
+   $('demand').onclick=demand;
+   $('begin').onclick=begin;
+ }else{
+   $('log').onclick=journal;
+   $('prev').disabled=!step;$('prev').setAttribute('aria-label','上一步');
+   $('prev').onclick=()=>{pauseRun();seek(step-1)};
+   $('cursor').disabled=trace.length===1;
+   $('cursor').onpointerdown=pauseRun;
+   $('cursor').onchange=e=>{pauseRun();seek(+e.target.value,false);$('cursor').focus()};
+   if(ended){
+     $('shut').onclick=()=>start(0);
+     $('why').onclick=equilibria;
+   }else{
+     if(last)$('explain').onclick=()=>effects(step);
+     $('next').onclick=()=>{pauseRun();seek(step+1)};
+     $('play').onclick=play;
+   }
+ }
+ if($('finish'))$('finish').onclick=()=>start(cap||n,-1);
+ $('art').setAttribute('aria-label',`西港至东港，${counts[0]} 艘走北湾，${counts[1]} 艘走南湾，${counts[2]} 艘穿湾。`);
+ draw(performance.now());
+}
+function segments(mark){
+ const {x,y,west,east}=current;
+ show('五段水道 · 从左往右走',
+   table('航段 经过船数 用时规则 分钟',[
+    ['西峡',x,x+' × '+s.a,west],['北海',current.counts[0],'固定',s.c],
+    ['南海',current.counts[1],'固定',s.c],['东峡',y,y+' × '+s.a,east],
+    ['捷径 ↓',current.counts[2],game.cap?'固定':'关闸',s.h]
+   ],mark)+`<p><b>北湾</b>　西峡 → 北海<br><b>南湾</b>　南海 → 东峡<br><b>穿湾</b>　西峡 → 捷径 ↓ → 东峡</p>
+   <p>穿湾会同时占用两条窄峡。每增加一艘，经过同一条峡的每艘船都要多花 ${s.a} 分钟。图上的时间按当前流量算，试着换路时还要算上自己。</p>
+   <div class="actions">${primary('calc','单船验算')}${button('edit','航图设置')}</div>`);
+ $('calc').onclick=()=>inspect(0);
+ $('edit').onclick=settings;
+}
+function inspect(ship){
+ const from=current.plan[ship],before=current.times[from];
+ const avail=ids.map(i=>offer(s,current,game.cap,from,i));
+ const best=Math.max(0,...avail.filter(Boolean).map(o=>o.saving));
+ show('单船验算 · 其他船不动',`<label>选择船号<select id="ship">${current.plan.map((r,i)=>`<option value="${i}" ${i===ship?'selected':''}>${shipName(i)} · ${routes[r]}</option>`).join('')}</select></label>
+ <p>${shipName(ship)}当前用 ${before} 分钟。先把它从原航线移走，再加入新航线，重算两峡的负担。</p>`+
+ table('航线 西峡船数 东峡船数 自己用时 全队变化',ids.map(i=>{
+   const p=avail[i],r=p?.next??current;
+   if(i!==from&&!p)return [routes[i],'—','—',game.cap?'满额':'关闸','—'];
+   return [routes[i],r.x,r.y,r.times[i]+' 分',p?delta(p.change):'当前'];
+ }),from)+`<div class="inset">${best?`单独换路最多省 ${best} 分钟。`:'这艘船没有更快的可选路线。'}全队变化按船分钟计，正值表示多花时间。</div>
+ <div class="actions">${button('routes','查看分段')}${button('stab','稳定条件')}</div>`);
+ $('ship').onchange=e=>inspect(+e.target.value);
+ $('routes').onclick=()=>segments(from===2?4:from*2);
+ $('stab').onclick=equilibria;
+}
+function effects(step){
+ const a=trace[step-1],b=trace[step],m=b.last;
+ show('第 '+step+' 步 · 谁受了影响？',`<p>${shipName(m.ship)}从${routes[m.from]}转到${routes[m.to]}，当下为自己省下 ${m.saving} 分钟。其他船合计变化 ${delta(m.change+m.saving)} 船分钟。</p>`+
+ table('船号 原用时 新用时 变化',b.plan.map((v,i)=>{
+   const old=a.times[a.plan[i]],now=b.times[v];
+   return [shipName(i),routes[a.plan[i]]+' '+old,routes[v]+' '+now,delta(now-old)];
+ }),m.ship)+`<p>全队由 ${a.total} 变成 ${b.total} 船分钟，${bill(m.change)}。</p>
+ <div class="actions">${button('backLog','返回航志')}${primary('arrive','回到这一步')}</div>`);
+ $('backLog').onclick=journal;
+ $('arrive').onclick=()=>{hide();seek(step,false)};
+}
+function journal(){
+ show('航志 · '+nameOf(game.cap),`<p>${s.n} 艘船从关闸时的均分出发。点任一步查看每艘船当时的得失。正值表示多花时间。</p>`+
+ table('步骤 改道船 自己变化 全队变化 总用时',trace.map((r,i)=>{
+  const m=r.last;
+  return i?[link('go'+i,'第 '+i+' 步'),shipName(m.ship),delta(-m.saving),delta(m.change),r.total]:
+    ['初始','—','—','—',r.total];
+ }),game.step)+`<p class="hint">高亮为当前进度。自己变化按分钟计，后两列按船分钟计。航志含推演至稳定的全部步骤。</p>
+ <div class="actions">${button('stab','稳定条件')}${button('again',game.cap?'从头推演':'开闸推演')}${button('capTable','限额对照')}</div>`);
+ trace.forEach((_,i)=>{if(i)$('go'+i).onclick=()=>effects(i)});
+ $('stab').onclick=equilibria;
+ $('again').onclick=()=>{hide();start(game.cap||s.n);play()};
+ $('capTable').onclick=()=>capacity();
+}
+
+function equilibria(){
+ const cap=game.cap,end=lastOf(trace);
+ const {stable,states,optimum}=enumerate(s,cap);
+ const which=stable.findIndex(r=>r.counts.join()===end.counts.join());
+ show('为什么没人再改道？',`<p>从关闸的均分开始，在「${nameOf(cap)}」规则下经过 ${trace.length-1} 次改道，船队稳定。试让每条有船的航线单独挪出一艘，看它会用多久。</p>`+
+ table('原航线 留下 改北湾 改南湾 改穿湾',ids.filter(i=>end.counts[i]).map(i=>[
+   routes[i],end.times[i]+' 分',...ids.map(j=>{
+     if(i===j)return '—';
+     const p=offer(s,end,cap,i,j);
+     return p?p.now+' 分':cap?'满额':'关闸';
+   })]))+
+ `<p class="hint">按换路后的流量计算。所有可行的换法都无法缩短这艘船的用时，这就是单船无法获益的稳定状态。平手时留在原路。</p>
+ <h3>穷举 ${states} 种分配，找到 ${stable.length} 种稳定船数</h3>`+
+ table('北湾 南湾 穿湾 总船分钟',stable.map(r=>[...r.counts,r.total]),which)+
+ `<p class="hint">绿色为本次推演的终点。表中按船数区分，其他稳定分配未必能从同一起点到达。</p>
+ <div class="inset">如果能按当前限额统一调度，全队最少用 <b>${optimum.total}</b> 船分钟。相差 <b>${end.total-optimum.total}</b> 船分钟。</div>
+ <div class="actions">${primary('adjust','试试限流')}${button('again','航志')}${button('tie','换平手示例')}</div>`);
+ $('adjust').onclick=()=>capacity();
+ $('again').onclick=journal;
+ $('tie').onclick=()=>{start(8,-1,{...defaults,c:17});equilibria()};
+}
+const svgFrame='<svg id="graph" viewBox="0 0 630 220" role="img" aria-label="全队相对关闸时的总用时变化，负值为节省"></svg>';
+function graph(rows,index){
+ const max=Math.max(1,...rows.map(r=>Math.abs(r.y)));
+ const step=566/rows.length,bar=step*.65;
+ const label=(x,y,t,c=seaInk,size=17)=>`<text x="${x}" y="${y}" font-size="${size}" font-weight="600" fill="${c}" text-anchor="middle">${t}</text>`;
+ let html='';
+ for(const k of [-1,0,1]){
+   const y=96-k*66;
+   html+=`<path d="M56 ${y}H622" stroke="${k?'#d8b978':'#947052'}" stroke-width="${k?1:2}"/>`+label(28,y+5,signed(k*max));
+ }
+ rows.forEach((r,i)=>{
+   const x=56+step*(i+.5),h=66*Math.abs(r.y)/max;
+   if(i===index)html+=`<rect x="${x-step/2}" width="${step}" y="6" height="210" fill="#f2ad423d" stroke="#d28b45" rx="4"/>`;
+   html+=`<rect x="${x-bar/2}" y="${96-(r.y>0?h:0)}" width="${bar}" height="${Math.max(2,h)}" rx="2" fill="${r.y>0?'#b74728':r.y<0?'#047765':'#8c735a'}"/>`;
+   html+=label(x,207,r.x);
+   if(rows.length<=11||i===index)html+=label(x,96+(r.y<0?h+17:-h-6),signed(r.y),r.y>0?'#9b381d':'#0b6555',16);
+ });
+ $('graph').innerHTML=html;
+}
+function capacity(initial=game.cap){
+ const {rows,best,min}=capacities(s);
+ show('限流实验 · 开几个名额？',`<p>船数与水道不变，分别从关闸时的均分出发。横轴是捷径限额，纵轴是稳定后全队比关闸多用的船分钟。</p>
+ ${svgFrame}<p class="hint">红色为多用，绿色为节省。0 表示关闸，${s.n} 表示全开。</p>
+ <label for="allocation" id="capText"></label><input id="allocation" type="range" min="0" max="${s.n}">
+ <div id="summary" class="inset" aria-live="polite"></div>
+ <div class="lineup">${button('zero','关闸')}${button('min','最省时间')}${button('openAll','全开')}</div>
+ <p class="hint">总用时最低为 ${min} 船分钟。${best.length===rows.length?'所有限额用时相同。':'最优限额为 '+best.join('、')+' 艘。'}限额只规定最多允许几艘穿湾。</p>
+ <div class="actions">${primary('apply','按此限额看结果')}${button('varN','改船数')}${button('try','手动排船')}</div>`);
+ function update(n){
+   const row=rows[n];
+   $('allocation').value=n;
+   $('capText').textContent='捷径限额　'+n+' 艘　·　实际穿湾 '+row.used+' 艘';
+   $('summary').innerHTML=`北湾 ${row.counts[0]} 艘，南湾 ${row.counts[1]} 艘，穿湾 ${row.used} 艘。合计 <b>${row.total}</b> 船分钟，比关闸${bill(row.total-base.total)}。`;
+   graph(rows.map(r=>({x:r.cap,y:r.total-base.total})),n);
+ }
+ $('allocation').oninput=e=>update(+e.target.value);
+ $('zero').onclick=()=>update(0);$('openAll').onclick=()=>update(s.n);$('min').onclick=()=>update(best[0]);
+ $('apply').onclick=()=>start(+$('allocation').value,-1);
+ $('varN').onclick=demand;
+ $('try').onclick=()=>arrange(rows[+$('allocation').value].counts);
+ update(initial);
+}
+function demand(){
+ const rows=sweep(s);
+ show('需求实验 · 只改船数',`<p>两条窄峡每艘 ${s.a} 分，外海各 ${s.c} 分，捷径 ${s.h} 分。横轴是船数，纵轴是全开稳定后比关闸多用的船分钟。红色为多用，绿色为节省。</p>
+ ${svgFrame}
+ <label for="population" id="demandText"></label><input id="population" type="range" min="2" max="20" step="2">
+ <div class="inset" id="report"></div>
+ <div class="actions">${primary('apply','换这批船，全开')}${button('edit','航图设置')}</div>`);
+ function update(n){
+   const i=n/2-1,r=rows[i];
+   $('population').value=n;
+   $('demandText').textContent='船队规模　'+n+' 艘';
+   $('report').innerHTML=`关闸用 ${r.closed} 船分钟，全开用 ${r.open} 船分钟。<b>${bill(r.diff)}。</b>`;
+   graph(rows.map(r=>({x:r.n,y:r.diff})),i);
+ }
+ $('population').oninput=e=>update(+e.target.value);
+ $('apply').onclick=()=>{const n=+$('population').value;start(n,-1,{...s,n})};
+ $('edit').onclick=settings;update(s.n);
+}
+function arrange(initial){
+ const opt=enumerate(s,s.n).optimum;
+ show('手动排船 · 全开时的统一调度',`<p>在全开的航图上直接分配船数。先选穿湾船数，再把剩余的船分到北湾和南湾。尝试让全队用时最低，同时留意谁会想离开。</p>
+ <label><span id="zText"></span><input type="range" min="0" max="${s.n}" id="z"></label>
+ <label><span id="uText"></span><input type="range" min="0" id="u"></label>
+ <div id="distribution"></div><div id="voluntary" class="inset" aria-live="polite"></div>
+ <div class="lineup">${button('opt','全队最快')}${button('balanced','均分起点')}${button('settled','全开终点')}</div>
+ <div class="actions">${button('back','对照限额')}</div>`);
+ function update(counts){
+   const [u,v,z]=counts,r=describe(s,counts);
+   $('z').value=z;$('u').max=s.n-z;$('u').value=u;$('u').disabled=z===s.n;
+   $('zText').textContent='穿湾　'+z+' 艘';$('uText').textContent='北 '+u+' 艘 · 南 '+v+' 艘';
+   $('distribution').innerHTML=table('航线 船数 每艘用时 船分钟',ids.map(j=>[
+     routes[j],counts[j],counts[j]?r.times[j]+' 分':'—',counts[j]*r.times[j]
+   ]));
+   const winner=moves(s,r,s.n).sort((a,b)=>b.saving-a.saving)[0];
+   $('voluntary').innerHTML=`合计 <b>${r.total}</b> 船分钟，${r.total===opt.total?'已达全队最低用时':'比全队最低用时多 '+(r.total-opt.total)+' 船分钟'}。`+
+     (winner?`若由船长自主选路，一艘${routes[winner.from]}船转到${routes[winner.to]}能省 ${winner.saving} 分钟。`:'没有船能单独改道获益。');
+ }
+ $('z').oninput=$('u').oninput=()=>{
+   const z=+$('z').value,u=Math.min(s.n-z,+$('u').value);
+   update([u,s.n-u-z,z]);
+ };
+ $('opt').onclick=()=>update(opt.counts);
+ $('balanced').onclick=()=>update(base.counts);
+ $('settled').onclick=()=>update(lastOf(simulate(s,s.n)).counts);
+ $('back').onclick=()=>capacity(+$('z').value);
+ update(initial);
+}
+function settings(){
+ const inputs=[['n','船数',2,20,2],['a','窄峡每艘',1,4,1],['c','外海单段',8,32,1],['h','捷径',0,8,1]];
+ show('航图设置',`<p>同一批船从西向东。调整船数和用时，再从关闸状态重新开始。</p>
+ <div class="lineup">${button('default','默认 · 八艘')}${button('small','四艘')}${button('middle','六艘')}${button('busy','十六艘')}${button('tie','平手示例')}</div>`+
+ inputs.map(([id,label,min,max,step])=>`<label><span id="label${id}"></span><input type="range" id="set${id}" min="${min}" max="${max}" step="${step}"></label>`).join('')+
+ `<div id="estimate" class="inset"></div><div class="actions">${primary('start','应用并关闸')}${button('cancel','取消')}</div>`);
+ function read(){
+   const spec={};
+   for(const [id,label] of inputs){
+     spec[id]=+$('set'+id).value;
+     $('label'+id).textContent=label+'　'+spec[id]+(id==='n'?' 艘':' 分');
+   }
+   $('estimate').textContent='关闸后两湾各 '+spec.n/2+' 艘，每艘 '+baseline(spec).times[0]+' 分钟。考核记录保留。';
+   return spec;
+ }
+ function set(spec){
+   for(const [id] of inputs){$('set'+id).value=spec[id];$('set'+id).oninput=read}
+   read();
+ }
+ $('default').onclick=()=>set(defaults);$('small').onclick=()=>set(trials[0]);
+ $('middle').onclick=()=>set(trials[2]);$('busy').onclick=()=>set({...defaults,n:16});
+ $('tie').onclick=()=>set({...defaults,c:17});
+ $('start').onclick=()=>start(0,0,read());$('cancel').onclick=hide;set(s);
+}
+
+function exam(review=false){
+ const answered=game.answers.length;
+ const rows=game.answers.map((v,i)=>{
+   const c=capacities(trials[i]),actual=c.rows[v].total;
+   return {v,total:actual,best:c.best,loss:actual-c.min};
+ });
+ const won=rows.filter(r=>!r.loss).length;
+ if(review||answered===trials.length){
+   const last=lastOf(rows);
+   show(answered===5?'闸长考核 · 结算':'闸长考核 · 第 '+answered+' 潮',
+     `<p class="result">已完成 ${answered} 潮，${won} 潮达到最低总用时。</p>`+
+     table('潮次 限额 最优限额 总用时 多用',rows.map((r,i)=>[link('review'+i,'第 '+(i+1)+' 潮'),r.v,r.best.join(' / '),r.total,r.loss]),answered-1)+
+     `<p class="hint">用时按船分钟计。点潮次会在主航图中重放你的安排，考核成绩保留。</p>
+     <div class="inset">本潮${last.loss?'多花 '+last.loss+' 船分钟。':'达到最低用时。'}共有 ${trials[answered-1].n} 艘船，实际穿湾 ${lastOf(simulate(trials[answered-1],last.v)).counts[2]} 艘。</div>
+     <div class="actions">${answered===5?primary('retry','再考一次'):primary('resume','下一潮')}${button('leave','返回航图')}</div>`);
+   rows.forEach((r,i)=>$('review'+i).onclick=()=>start(r.v,-1,trials[i]));
+   $('leave').onclick=hide;
+   if(answered===5)$('retry').onclick=()=>{game.answers=[];save();exam()};
+   else $('resume').onclick=()=>exam();
+   return;
+ }
+ const test=trials[answered],a=baseline(test);
+ show('闸长考核 · 第 '+(answered+1)+' / 5 潮',`<p>你有一次设定捷径限额的机会。船长将从均分状态依次改道，直到无人能单独获益。目标是让全队总用时最低。</p>
+ <div class="inset"><b>本潮 ${test.n} 艘船</b>　每条窄峡按每艘 ${test.a} 分钟计时。两段外海各 ${test.c} 分钟，捷径 ${test.h} 分钟。</div>
+ <p>关闸时，每艘用 ${a.times[0]} 分钟，合计 ${a.total} 船分钟。限额 0 为关闸，${test.n} 为全开。</p>
+ <label id="guessLabel" for="guess"></label><input type="range" value="${test.n/2}" min="0" max="${test.n}" id="guess">
+ <div class="actions">${primary('submit','确认限额')}${button('leave','稍后再考')}</div>`);
+ $('guess').oninput=()=>$('guessLabel').textContent='允许最多 '+$('guess').value+' 艘走捷径';
+ $('guess').oninput();
+ $('submit').onclick=()=>{game.answers.push(+$('guess').value);save();exam(true)};
+ $('leave').onclick=hide;
+}
+function download(blob,ext){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download=`双湾捷径-${s.n}艘-限${game.cap}-第${game.step}步.${ext}`;
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+function exportLog(){
+ const data={spec:s,routes,cap:game.cap,step:game.step,unit:'船分钟',trace,
+   comparison:capacities(s),equilibria:enumerate(s,game.cap),demand:sweep(s),
+   trials:game.answers.map((cap,i)=>({spec:trials[i],cap,total:cost(trials[i],cap),best:capacities(trials[i]).best}))};
+ download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'json');
+}
+function poster(){
+ const c=surface(1080,1100),map=surface(720,242);
+ paint(map,s,current,game.cap,1.4,current.last?.ship??-1);
+ useCanvas(c);rect(0,0,1080,1100,seaInk);ctx.drawImage(map,0,106,1080,363);
+ function textAt(str,x,y,pt,col=ivory,align='center'){
+   ctx.font=`bold ${pt}px "Noto Sans CJK SC",sans-serif`;ctx.textAlign=align;
+   ctx.fillStyle=col;ctx.fillText(str,x,y);
+ }
+ textAt('双湾捷径',42,74,52,honey,'left');
+ textAt(`${s.n} 艘船   /   ${nameOf(game.cap)}   /   第 ${game.step} 步`,1036,70,31,ivory,'right');
+ textAt(`窄峡每艘 ${s.a} 分钟     ·     外海各 ${s.c} 分钟     ·     捷径 ${s.h} 分钟`,540,522,28);
+ rect(32,560,1016,434,honey);rect(36,564,1008,426,ivory);
+ textAt(`当前 ${current.total} 船分钟，较关闸${bill(current.total-base.total)}`,540,629,36,seaInk);
+ const cBest=capacities(s).best[0],end=lastOf(trace);
+ const cases=[base,end,lastOf(simulate(s,s.n)),lastOf(simulate(s,cBest))];
+ const rows=[['稳定结果','北湾','南湾','穿湾','总船分钟'],...cases.map((r,i)=>[
+   ['关闸','当前规则','全开','最优限额 '+cBest][i],...r.counts,r.total
+ ])];
+ rows.forEach((r,j)=>{
+   const y=699+51*j;
+   if(j===2)rect(66,y-38,948,50,'#bddec0');
+   r.forEach((v,i)=>textAt(v,[215,415,562,708,901][i],y,28,j===2?'#075445':seaInk));
+ });
+ textAt('上图按当前步骤绘制，表格按各规则从均分推演到稳定后统计。',540,960,23,'#774033');
+ textAt('INSTANT CREATIVE LAB     /     27     ·     布雷斯悖论',540,1059,29,honey);
+ c.toBlob(blob=>download(blob,'png'));
+}
+$('help').onclick=()=>show('西港闸长手册',`<h3>从左侧西港驶往东港</h3>
+ <p>蓝帆走北湾，橙帆走南湾。金帆在北湾中途转向南湾，连走两峡。海图显示规划中的航线，闪光标出刚刚改道的一艘船。点航段查看用时。</p>
+ <h3>开闸后，谁先改道？</h3>
+ <p>船长知道其他船的当前路线，按自己换路后的用时作决定。每步只让能省最多时间的一艘改道，同分时船号小的先走，同船同分按北湾、南湾、穿湾排序。平手留在原路。没有人能单独获益时停止。</p>
+ <p>一艘船多走一分钟，合计就多一个船分钟。当前总计按所有船的最新安排计算。不同步骤发生在出航前，用时不累加。</p>
+ <h3>轮到你管闸</h3>
+ <p>试试开闸、关闸或限制名额。每次改变规则都从两湾均分重新推演。点「航志」回放，点「实验」调整船数、试排航线。最后到「考核」为五潮船队选择限额。</p>
+ <p class="hint">这是简化的拥堵模型。允许本地存储时自动保存当前进度和考核答案，禁用存储时仅本页有效。</p>`);
+$('lab').onclick=()=>{
+ show('双湾实验室',`<h3>同一张图，单独改变一个条件</h3>
+ <p>改变船数，看看什么时候值得开闸。也可以固定船数，比较从关闸到全开的所有名额。</p>
+ <div class="actions">${primary('vary','只改船数')}${button('limits','只改限额')}${button('manual','手动排船')}</div>
+ <h3>还有别的稳定结果吗？</h3>
+ <p>列出当前规则下所有稳定的船数分配。试试平手示例，观察从均分出发会走到哪一种结果。</p>
+ <div class="actions">${button('stab','稳定条件')}${button('edit','航图设置')}</div>`);
+ $('vary').onclick=demand;$('limits').onclick=()=>capacity();$('manual').onclick=()=>arrange(current.counts);
+ $('stab').onclick=equilibria;$('edit').onclick=settings;
+};
+$('exam').onclick=()=>exam();
+$('settings').onclick=settings;
+$('history').onclick=journal;
+$('poster').onclick=()=>{pauseRun();poster()};
+$('json').onclick=()=>{pauseRun();exportLog()};
+$('close').onclick=hide;
+addEventListener('resize',()=>draw(performance.now()));
+quiet.addEventListener('change',()=>{draw(performance.now());if(!quiet.matches)requestAnimationFrame(animate)});
+useCanvas($('seal'));
+for(const [r,col] of [[26,seaInk],[24,honey],[21,'#a75b32'],[19,'#144967']])oval(28,28,r,r,col);
+placeAt(28,39,()=>{ctx.scale(1.32,1.32);sail(0,0,honey,false,1)});
+start(game.cap,game.step);
+if(!quiet.matches)requestAnimationFrame(animate);
+document.body.dataset.ready='yes';
+
+</script>
+</body>
+</html>
