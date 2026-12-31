@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>换潮钟楼 · 该记住多少潮？</title>
+<style>
+__STYLE__
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="row brand"><canvas id="logo" width="58" height="58" aria-hidden="true"></canvas><h1>换潮钟楼</h1></div>
+ <div class="motto">旧记录留多久，才能跟上新潮水？</div>
+ <nav><button id="exam">挑战</button><button id="lab">实验室</button><button id="help">玩法</button></nav>
+</header>
+<div id="goal" hidden></div>
+<section class="deck">
+ <div class="spread ribbon"><button id="route"></button><strong id="clock"></strong><span id="score"></span></div>
+ <div class="scene">
+  <canvas id="sea" width="640" height="168" role="img" aria-label="换潮钟楼与两艘船，金箭头标出建议巡查的船"></canvas>
+  <div id="areas"><button id="area0" aria-label="亲自查松塔"></button><button id="tower" aria-label="查看记忆权重"></button><button id="area1" aria-label="亲自查暮鸥"></button></div>
+ </div>
+ <div id="ships"><button id="boat0"></button><button id="next"></button><button id="boat1"></button></div>
+ <div class="spread bulletin"><div id="news" aria-live="polite"></div><button id="recall">拆看记忆</button></div>
+</section>
+<div class="lower">
+ <article>
+  <div class="spread"><h2>钟楼怎么记</h2><button class="link" id="tune">调参对照</button></div>
+  <div id="buttons"></div>
+  <div id="config"><div class="dial" id="dial"><label for="amount" id="value"></label><button id="less" aria-label="减少">−</button>
+    <input id="amount" type="range" min="0" step="1"><button id="more" aria-label="增加">＋</button></div>
+    <div id="fixed">所有记录始终各占一票。</div>
+  </div>
+  <div id="decision"></div>
+  <div class="actions commands"><button id="fast" class="main">跟到终局</button><button id="undo">撤回</button><button id="restart">同局重来</button></div>
+ </article>
+ <aside>
+  <div class="spread"><h2>十六潮对局</h2><button class="link" id="log">逐潮回看</button></div>
+  <div id="timeline"></div>
+  <div class="spread key"><span>✓ 查获　× 漏查　◆ 响钟</span><button class="link" id="curve">看换向曲线</button></div>
+ </aside>
+</div>
+<footer class="spread"><div class="row"><button id="reset">恢复示例</button><button id="fresh">换一局</button><span id="save"></span></div>
+ <div class="row"><button id="json">导出数据</button><button id="poster">存海报</button></div></footer>
+</main>
+<dialog id="modal" aria-labelledby="title"><div class="spread bar"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div><div id="sheet"></div></dialog>
+<script>
+'use strict';
+__CODE__
+</script>
+</body>
+</html>
