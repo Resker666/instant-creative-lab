@@ -1,0 +1,908 @@
+{
+  "checks": {
+    "groupings": 1872,
+    "worldsPerRate": 97476,
+    "decisions": 4532288,
+    "probes": 941688
+  },
+  "rates": [
+    {
+      "rate": 60,
+      "worlds": 97476,
+      "voteTable": [
+        {
+          "east": 0,
+          "possible": 1872,
+          "probabilityEast": 0.29882731467761736,
+          "direct": 4.023453706447652,
+          "optimal": 4.023453706447652
+        },
+        {
+          "east": 1,
+          "possible": 457,
+          "probabilityEast": 0.2996140885483279,
+          "direct": 4.007718229033442,
+          "optimal": 4.007718229033442
+        },
+        {
+          "east": 2,
+          "possible": 128,
+          "probabilityEast": 0.3617609246152847,
+          "direct": 2.7647815076943054,
+          "optimal": 2.7647815076943054
+        },
+        {
+          "east": 3,
+          "possible": 74,
+          "probabilityEast": 0.3864504416169385,
+          "direct": 2.27099116766123,
+          "optimal": 2.27099116766123
+        },
+        {
+          "east": 4,
+          "possible": 60,
+          "probabilityEast": 0.4711604629340006,
+          "direct": 0.5767907413199875,
+          "optimal": 0.8056213414361678
+        },
+        {
+          "east": 5,
+          "possible": 60,
+          "probabilityEast": 0.5288395370659994,
+          "direct": 0.5767907413199875,
+          "optimal": 0.8056213414361678
+        },
+        {
+          "east": 6,
+          "possible": 74,
+          "probabilityEast": 0.6135495583830615,
+          "direct": 2.27099116766123,
+          "optimal": 2.27099116766123
+        },
+        {
+          "east": 7,
+          "possible": 128,
+          "probabilityEast": 0.6382390753847152,
+          "direct": 2.7647815076943054,
+          "optimal": 2.7647815076943054
+        },
+        {
+          "east": 8,
+          "possible": 457,
+          "probabilityEast": 0.7003859114516721,
+          "direct": 4.007718229033442,
+          "optimal": 4.007718229033442
+        },
+        {
+          "east": 9,
+          "possible": 1872,
+          "probabilityEast": 0.7011726853223826,
+          "direct": 4.023453706447652,
+          "optimal": 4.023453706447652
+        }
+      ],
+      "outcomes": [
+        {
+          "rule": "按电报投票",
+          "accuracy": 0.64015104,
+          "meanCost": 0,
+          "meanScore": 2.8030208
+        },
+        {
+          "rule": "考虑同源",
+          "accuracy": 0.64015104,
+          "meanCost": 0,
+          "meanScore": 2.8030208
+        },
+        {
+          "rule": "按需查证",
+          "accuracy": 0.65071104,
+          "meanCost": 0.17187072,
+          "meanScore": 2.84235008
+        },
+        {
+          "rule": "每源一票",
+          "accuracy": 0.66909504,
+          "meanCost": 0,
+          "meanScore": 3.3819008
+        }
+      ],
+      "profiles": [
+        {
+          "key": "1+1+1+1+1+1+1+1+1",
+          "placements": 1,
+          "raw": 0.73343232,
+          "bySource": 0.73343232
+        },
+        {
+          "key": "3+1+1+1+1+1+1",
+          "placements": 84,
+          "raw": 0.668736,
+          "bySource": 0.710208
+        },
+        {
+          "key": "3+3+1+1+1",
+          "placements": 840,
+          "raw": 0.67104,
+          "bySource": 0.68256
+        },
+        {
+          "key": "5+1+1+1+1",
+          "placements": 126,
+          "raw": 0.6,
+          "bySource": 0.68256
+        },
+        {
+          "key": "3+3+3",
+          "placements": 280,
+          "raw": 0.648,
+          "bySource": 0.648
+        },
+        {
+          "key": "5+3+1",
+          "placements": 504,
+          "raw": 0.6,
+          "bySource": 0.648
+        },
+        {
+          "key": "7+1+1",
+          "placements": 36,
+          "raw": 0.6,
+          "bySource": 0.648
+        },
+        {
+          "key": "9",
+          "placements": 1,
+          "raw": 0.6,
+          "bySource": 0.6
+        }
+      ]
+    },
+    {
+      "rate": 70,
+      "worlds": 97476,
+      "voteTable": [
+        {
+          "east": 0,
+          "possible": 1872,
+          "probabilityEast": 0.1500025018004552,
+          "direct": 6.999949963990896,
+          "optimal": 6.999949963990896
+        },
+        {
+          "east": 1,
+          "possible": 457,
+          "probabilityEast": 0.15028883967539028,
+          "direct": 6.994223206492194,
+          "optimal": 6.994223206492194
+        },
+        {
+          "east": 2,
+          "possible": 128,
+          "probabilityEast": 0.2564179864084064,
+          "direct": 4.871640271831871,
+          "optimal": 5.368511810316439
+        },
+        {
+          "east": 3,
+          "possible": 74,
+          "probabilityEast": 0.2868637625031535,
+          "direct": 4.26272474993693,
+          "optimal": 4.26272474993693
+        },
+        {
+          "east": 4,
+          "possible": 60,
+          "probabilityEast": 0.46057390408046484,
+          "direct": 0.7885219183907033,
+          "optimal": 2.8000034926793846
+        },
+        {
+          "east": 5,
+          "possible": 60,
+          "probabilityEast": 0.5394260959195352,
+          "direct": 0.7885219183907033,
+          "optimal": 2.8000034926793846
+        },
+        {
+          "east": 6,
+          "possible": 74,
+          "probabilityEast": 0.7131362374968465,
+          "direct": 4.26272474993693,
+          "optimal": 4.26272474993693
+        },
+        {
+          "east": 7,
+          "possible": 128,
+          "probabilityEast": 0.7435820135915936,
+          "direct": 4.871640271831871,
+          "optimal": 5.368511810316439
+        },
+        {
+          "east": 8,
+          "possible": 457,
+          "probabilityEast": 0.8497111603246097,
+          "direct": 6.994223206492194,
+          "optimal": 6.994223206492194
+        },
+        {
+          "east": 9,
+          "possible": 1872,
+          "probabilityEast": 0.8499974981995448,
+          "direct": 6.999949963990896,
+          "optimal": 6.999949963990896
+        }
+      ],
+      "outcomes": [
+        {
+          "rule": "按电报投票",
+          "accuracy": 0.7653586675,
+          "meanCost": 0,
+          "meanScore": 5.30717335
+        },
+        {
+          "rule": "考虑同源",
+          "accuracy": 0.7653586675,
+          "meanCost": 0,
+          "meanScore": 5.30717335
+        },
+        {
+          "rule": "按需查证",
+          "accuracy": 0.7968366175,
+          "meanCost": 0.2998266075,
+          "meanScore": 5.6369057425
+        },
+        {
+          "rule": "每源一票",
+          "accuracy": 0.8126244175,
+          "meanCost": 0,
+          "meanScore": 6.25248835
+        }
+      ],
+      "profiles": [
+        {
+          "key": "1+1+1+1+1+1+1+1+1",
+          "placements": 1,
+          "raw": 0.90119134,
+          "bySource": 0.90119134
+        },
+        {
+          "key": "3+1+1+1+1+1+1",
+          "placements": 84,
+          "raw": 0.818398,
+          "bySource": 0.873964
+        },
+        {
+          "key": "3+3+1+1+1",
+          "placements": 840,
+          "raw": 0.81928,
+          "bySource": 0.83692
+        },
+        {
+          "key": "5+1+1+1+1",
+          "placements": 126,
+          "raw": 0.7,
+          "bySource": 0.83692
+        },
+        {
+          "key": "3+3+3",
+          "placements": 280,
+          "raw": 0.784,
+          "bySource": 0.784
+        },
+        {
+          "key": "5+3+1",
+          "placements": 504,
+          "raw": 0.7,
+          "bySource": 0.784
+        },
+        {
+          "key": "7+1+1",
+          "placements": 36,
+          "raw": 0.7,
+          "bySource": 0.784
+        },
+        {
+          "key": "9",
+          "placements": 1,
+          "raw": 0.7,
+          "bySource": 0.7
+        }
+      ]
+    },
+    {
+      "rate": 80,
+      "worlds": 97476,
+      "voteTable": [
+        {
+          "east": 0,
+          "possible": 1872,
+          "probabilityEast": 0.06310581589007366,
+          "direct": 8.737883682198527,
+          "optimal": 8.737883682198527
+        },
+        {
+          "east": 1,
+          "possible": 457,
+          "probabilityEast": 0.06269657851249748,
+          "direct": 8.74606842975005,
+          "optimal": 8.74606842975005
+        },
+        {
+          "east": 2,
+          "possible": 128,
+          "probabilityEast": 0.19885019220838832,
+          "direct": 6.022996155832233,
+          "optimal": 7.174582592231339
+        },
+        {
+          "east": 3,
+          "possible": 74,
+          "probabilityEast": 0.20208786428882122,
+          "direct": 5.958242714223576,
+          "optimal": 5.958242714223576
+        },
+        {
+          "east": 4,
+          "possible": 60,
+          "probabilityEast": 0.49547629260566867,
+          "direct": 0.09047414788662685,
+          "optimal": 4.841620747682054
+        },
+        {
+          "east": 5,
+          "possible": 60,
+          "probabilityEast": 0.5045237073943314,
+          "direct": 0.09047414788662685,
+          "optimal": 4.841620747682054
+        },
+        {
+          "east": 6,
+          "possible": 74,
+          "probabilityEast": 0.7979121357111788,
+          "direct": 5.958242714223576,
+          "optimal": 5.958242714223576
+        },
+        {
+          "east": 7,
+          "possible": 128,
+          "probabilityEast": 0.8011498077916117,
+          "direct": 6.022996155832233,
+          "optimal": 7.174582592231339
+        },
+        {
+          "east": 8,
+          "possible": 457,
+          "probabilityEast": 0.9373034214875026,
+          "direct": 8.74606842975005,
+          "optimal": 8.74606842975005
+        },
+        {
+          "east": 9,
+          "possible": 1872,
+          "probabilityEast": 0.9368941841099263,
+          "direct": 8.737883682198527,
+          "optimal": 8.737883682198527
+        }
+      ],
+      "outcomes": [
+        {
+          "rule": "按电报投票",
+          "accuracy": 0.86661632,
+          "meanCost": 0,
+          "meanScore": 7.3323264
+        },
+        {
+          "rule": "考虑同源",
+          "accuracy": 0.86661632,
+          "meanCost": 0,
+          "meanScore": 7.3323264
+        },
+        {
+          "rule": "按需查证",
+          "accuracy": 0.90173312,
+          "meanCost": 0.20525952,
+          "meanScore": 7.82940288
+        },
+        {
+          "rule": "每源一票",
+          "accuracy": 0.91490432,
+          "meanCost": 0,
+          "meanScore": 8.2980864
+        }
+      ],
+      "profiles": [
+        {
+          "key": "1+1+1+1+1+1+1+1+1",
+          "placements": 1,
+          "raw": 0.98041856,
+          "bySource": 0.98041856
+        },
+        {
+          "key": "3+1+1+1+1+1+1",
+          "placements": 84,
+          "raw": 0.929792,
+          "bySource": 0.966656
+        },
+        {
+          "key": "3+3+1+1+1",
+          "placements": 840,
+          "raw": 0.92672,
+          "bySource": 0.94208
+        },
+        {
+          "key": "5+1+1+1+1",
+          "placements": 126,
+          "raw": 0.8,
+          "bySource": 0.94208
+        },
+        {
+          "key": "3+3+3",
+          "placements": 280,
+          "raw": 0.896,
+          "bySource": 0.896
+        },
+        {
+          "key": "5+3+1",
+          "placements": 504,
+          "raw": 0.8,
+          "bySource": 0.896
+        },
+        {
+          "key": "7+1+1",
+          "placements": 36,
+          "raw": 0.8,
+          "bySource": 0.896
+        },
+        {
+          "key": "9",
+          "placements": 1,
+          "raw": 0.8,
+          "bySource": 0.8
+        }
+      ]
+    },
+    {
+      "rate": 90,
+      "worlds": 97476,
+      "voteTable": [
+        {
+          "east": 0,
+          "possible": 1872,
+          "probabilityEast": 0.019672648218416685,
+          "direct": 9.606547035631666,
+          "optimal": 9.606547035631666
+        },
+        {
+          "east": 1,
+          "possible": 457,
+          "probabilityEast": 0.019242210314749524,
+          "direct": 9.615155793705009,
+          "optimal": 9.615155793705009
+        },
+        {
+          "east": 2,
+          "possible": 128,
+          "probabilityEast": 0.20863045583513143,
+          "direct": 5.8273908832973715,
+          "optimal": 8.22534191882295
+        },
+        {
+          "east": 3,
+          "possible": 74,
+          "probabilityEast": 0.1150814784685199,
+          "direct": 7.698370430629602,
+          "optimal": 7.698370430629602
+        },
+        {
+          "east": 4,
+          "possible": 60,
+          "probabilityEast": 0.626252504731449,
+          "direct": 2.52505009462898,
+          "optimal": 7.09508075261142
+        },
+        {
+          "east": 5,
+          "possible": 60,
+          "probabilityEast": 0.373747495268551,
+          "direct": 2.52505009462898,
+          "optimal": 7.09508075261142
+        },
+        {
+          "east": 6,
+          "possible": 74,
+          "probabilityEast": 0.8849185215314801,
+          "direct": 7.698370430629602,
+          "optimal": 7.698370430629602
+        },
+        {
+          "east": 7,
+          "possible": 128,
+          "probabilityEast": 0.7913695441648686,
+          "direct": 5.8273908832973715,
+          "optimal": 8.22534191882295
+        },
+        {
+          "east": 8,
+          "possible": 457,
+          "probabilityEast": 0.9807577896852505,
+          "direct": 9.615155793705009,
+          "optimal": 9.615155793705009
+        },
+        {
+          "east": 9,
+          "possible": 1872,
+          "probabilityEast": 0.9803273517815834,
+          "direct": 9.606547035631666,
+          "optimal": 9.606547035631666
+        }
+      ],
+      "outcomes": [
+        {
+          "rule": "按电报投票",
+          "accuracy": 0.943074135,
+          "meanCost": 0,
+          "meanScore": 8.8614827
+        },
+        {
+          "rule": "考虑同源",
+          "accuracy": 0.951248349,
+          "meanCost": 0,
+          "meanScore": 9.02496698
+        },
+        {
+          "rule": "按需查证",
+          "accuracy": 0.969264135,
+          "meanCost": 0.0853455825,
+          "meanScore": 9.2999371175
+        },
+        {
+          "rule": "每源一票",
+          "accuracy": 0.974407635,
+          "meanCost": 0,
+          "meanScore": 9.4881527
+        }
+      ],
+      "profiles": [
+        {
+          "key": "1+1+1+1+1+1+1+1+1",
+          "placements": 1,
+          "raw": 0.99910908,
+          "bySource": 0.99910908
+        },
+        {
+          "key": "3+1+1+1+1+1+1",
+          "placements": 84,
+          "raw": 0.988524,
+          "bySource": 0.997272
+        },
+        {
+          "key": "3+3+1+1+1",
+          "placements": 840,
+          "raw": 0.98496,
+          "bySource": 0.99144
+        },
+        {
+          "key": "5+1+1+1+1",
+          "placements": 126,
+          "raw": 0.9,
+          "bySource": 0.99144
+        },
+        {
+          "key": "3+3+3",
+          "placements": 280,
+          "raw": 0.972,
+          "bySource": 0.972
+        },
+        {
+          "key": "5+3+1",
+          "placements": 504,
+          "raw": 0.9,
+          "bySource": 0.972
+        },
+        {
+          "key": "7+1+1",
+          "placements": 36,
+          "raw": 0.9,
+          "bySource": 0.972
+        },
+        {
+          "key": "9",
+          "placements": 1,
+          "raw": 0.9,
+          "bySource": 0.9
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "seed": 2789,
+      "rate": 70,
+      "deck": [
+        {
+          "truth": 1,
+          "east": 72,
+          "groups": [
+            439,
+            8,
+            64
+          ]
+        },
+        {
+          "truth": -1,
+          "east": 216,
+          "groups": [
+            289,
+            2,
+            4,
+            88,
+            128
+          ]
+        },
+        {
+          "truth": 1,
+          "east": 388,
+          "groups": [
+            73,
+            50,
+            388
+          ]
+        },
+        {
+          "truth": 1,
+          "east": 191,
+          "groups": [
+            1,
+            2,
+            4,
+            168,
+            16,
+            64,
+            256
+          ]
+        },
+        {
+          "truth": -1,
+          "east": 0,
+          "groups": [
+            511
+          ]
+        },
+        {
+          "truth": -1,
+          "east": 192,
+          "groups": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ]
+        }
+      ],
+      "result": [
+        {
+          "wins": 4,
+          "score": 20,
+          "checks": 0
+        },
+        {
+          "wins": 4,
+          "score": 20,
+          "checks": 0
+        },
+        {
+          "wins": 5,
+          "score": 35,
+          "checks": 5
+        },
+        {
+          "wins": 5,
+          "score": 40,
+          "checks": 0
+        }
+      ],
+      "eastBefore": 0.2564179864084064,
+      "eastAfterCheckingFirst": 0.7
+    },
+    {
+      "seed": 4,
+      "rate": 70,
+      "deck": [
+        {
+          "truth": -1,
+          "east": 72,
+          "groups": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ]
+        },
+        {
+          "truth": -1,
+          "east": 12,
+          "groups": [
+            1,
+            98,
+            4,
+            8,
+            16,
+            128,
+            256
+          ]
+        },
+        {
+          "truth": 1,
+          "east": 117,
+          "groups": [
+            69,
+            266,
+            16,
+            32,
+            128
+          ]
+        },
+        {
+          "truth": -1,
+          "east": 0,
+          "groups": [
+            67,
+            276,
+            168
+          ]
+        },
+        {
+          "truth": 1,
+          "east": 315,
+          "groups": [
+            59,
+            4,
+            64,
+            128,
+            256
+          ]
+        },
+        {
+          "truth": 1,
+          "east": 350,
+          "groups": [
+            161,
+            2,
+            4,
+            88,
+            256
+          ]
+        }
+      ],
+      "result": [
+        {
+          "wins": 6,
+          "score": 60,
+          "checks": 0
+        },
+        {
+          "wins": 6,
+          "score": 60,
+          "checks": 0
+        },
+        {
+          "wins": 6,
+          "score": 56,
+          "checks": 4
+        },
+        {
+          "wins": 5,
+          "score": 40,
+          "checks": 0
+        }
+      ],
+      "eastBefore": 0.2564179864084064,
+      "eastAfterCheckingFirst": 0.08398024099992515
+    },
+    {
+      "seed": 57,
+      "rate": 90,
+      "deck": [
+        {
+          "truth": -1,
+          "east": 155,
+          "groups": [
+            155,
+            4,
+            352
+          ]
+        },
+        {
+          "truth": 1,
+          "east": 511,
+          "groups": [
+            289,
+            2,
+            4,
+            8,
+            16,
+            64,
+            128
+          ]
+        },
+        {
+          "truth": -1,
+          "east": 64,
+          "groups": [
+            1,
+            406,
+            8,
+            32,
+            64
+          ]
+        },
+        {
+          "truth": 1,
+          "east": 511,
+          "groups": [
+            511
+          ]
+        },
+        {
+          "truth": -1,
+          "east": 2,
+          "groups": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            32,
+            64,
+            128,
+            256
+          ]
+        },
+        {
+          "truth": -1,
+          "east": 493,
+          "groups": [
+            493,
+            2,
+            16
+          ]
+        }
+      ],
+      "result": [
+        {
+          "wins": 4,
+          "score": 20,
+          "checks": 0
+        },
+        {
+          "wins": 5,
+          "score": 40,
+          "checks": 0
+        },
+        {
+          "wins": 6,
+          "score": 58,
+          "checks": 2
+        },
+        {
+          "wins": 6,
+          "score": 60,
+          "checks": 0
+        }
+      ],
+      "eastBefore": 0.373747495268551,
+      "eastAfterCheckingFirst": 0.05838150289017341
+    }
+  ]
+}

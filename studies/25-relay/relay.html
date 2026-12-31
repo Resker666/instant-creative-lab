@@ -1,0 +1,1085 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>回声电报局 · 信息同源实验</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#352537;--teal:#08655f;--gold:#ffcf6c;--muted:#765040;--cream:#fff1cc;--edge:#c49358}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#185367,transparent 75%),repeating-linear-gradient(135deg,#0c2337 0 3px,#0e273a 3px 6px);min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,"Noto Sans CJK SC","PingFang SC",sans-serif}
+main{max-width:1240px;margin:auto;padding:13px 20px 22px}
+header,nav,.bar,.logo,footer,.row,.spread,.lineup,.actions{display:flex;align-items:center;gap:10px}
+header,footer,.bar,.spread{justify-content:space-between}
+header,footer{color:var(--cream)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.caption{font-family:"Noto Serif CJK SC","Songti SC",serif;font-weight:900}
+h1{font-size:32px;letter-spacing:4px;text-shadow:0 3px #772f2c,0 5px #121c2c;line-height:1.35}
+h2{font-size:21px}
+h3{font-size:18px;margin:14px 0 6px;color:var(--teal)}
+p{line-height:1.75;margin:8px 0}
+b{font-weight:750}
+small,.small,footer{font-size:14px}
+canvas,img{image-rendering:pixelated;display:block}
+button,select,input{font:inherit;font-weight:700;color:inherit;border-radius:6px;border:2px solid var(--ink);background:#ffdf92;box-shadow:inset 0 2px #fff8d5,inset 0 -3px #db9856,0 2px var(--ink);cursor:pointer;padding:7px 14px;line-height:1.5}
+button:not(:disabled):hover{filter:brightness(1.06);transform:translateY(-1px)}
+button:not(:disabled):active{transform:translateY(2px)}
+:focus-visible{outline:3px solid #008bd3;outline-offset:2px}
+button:disabled{opacity:.63;cursor:default}
+nav button{font-size:15px;background:#11364d;color:#fff1cc;box-shadow:inset 0 1px #396477,0 2px #091b26;border:1px solid #507286}
+#help{min-width:40px;color:var(--gold);font-weight:900}
+.board,article,aside,dialog{border:3px solid #261c2a;box-shadow:0 4px #101a2a,0 0 0 1px #996444;border-radius:10px}
+article,aside,dialog{background:linear-gradient(100deg,#fff1c8,#fff7db 55%,#ffe8b7);box-shadow:inset 0 0 0 2px #d58e45,inset 0 0 0 5px #ffe2a3,0 4px #0b1d28;padding:18px 22px}
+.link{box-shadow:none;background:transparent;padding:3px 0;color:var(--teal);font-size:14px;font-weight:750;border:none;text-decoration:underline;text-underline-offset:4px}
+.hint{color:var(--muted);font-size:14px;font-weight:550}
+.alert{color:#a33d24}
+.row,.lineup{flex-wrap:wrap}
+.lineup{gap:6px}
+.lineup button{font-size:14px;padding:6px 10px}
+.actions{flex-wrap:wrap;gap:8px}
+.actions button{flex:auto;padding:9px 8px}
+.actions button:first-child{flex:2;font-size:17px}
+.actions .primary{background:#ad3923;border-color:#632132;box-shadow:inset 0 2px #e26a38,inset 0 -3px #8c2826,0 2px #461f28}
+footer{margin:18px 0 0;color:#b6d7d9}
+footer button{color:var(--ink);font-size:14px;padding:6px 12px}
+dialog{width:min(730px,95%);padding:0;color:var(--ink);max-height:91dvh;overflow:auto}
+dialog::backdrop{background:#081622b5}
+.bar{padding:12px 20px;background:#13354a;color:#ffebb9;position:sticky;z-index:1;top:0;border-bottom:3px solid #a76536}
+#close{font-size:23px;line-height:1;color:var(--ink);width:37px;height:36px;padding:0}
+#sheet{padding:16px 24px 24px}
+#sheet>h3:first-child{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 12px;font-variant-numeric:tabular-nums}
+td,th{padding:8px 4px;text-align:center;border-bottom:1px solid #dcba87}
+th{background:#f6d496}
+td:first-child,th:first-child{text-align:left;padding-left:9px}
+tr.mark{color:#075d51;background:#c9ecce;font-weight:700}
+.inset{background:#ffdf9e;border-left:4px solid #b0452b;padding:8px 12px;margin:10px 0;border-radius:4px}
+#sheet .actions{margin-top:15px}
+#sheet .row{margin:6px 0}
+select,input{background:#fff9da;padding:6px;box-shadow:none;max-width:100%}
+label{display:block;font-weight:bold;margin:10px 0}
+header{margin-bottom:10px}
+.logo{gap:8px}
+#clock{color:#ffe9b1;font-weight:bold;display:flex;gap:20px;align-items:center;font-size:17px}
+#clock b{color:#ffcc6b}
+.board{overflow:hidden;background:#13354a}
+.scene{position:relative}
+#art{width:100%}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+article,aside{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:10px;padding:17px 21px}
+.tag{font-weight:bold;background:#ffe3aa;border:1px solid #ca9658;color:#723127;border-radius:5px;padding:3px 9px;font-size:14px}
+.primary{color:#fff2ca}
+.link{white-space:nowrap}
+.hint{line-height:1.6}
+#sheet td,#sheet th{padding:6px 4px}
+#sheet p{margin:7px 0}
+#sheet h3{margin:10px 0 5px}
+#sheet label{margin:8px 0}
+#sheet input{width:100px}
+#sheet .lineup{margin:10px 0}
+#sheet .actions button{font-size:15px}
+#sheet .link{padding:0}
+#save{font-size:13px}
+.pos{color:#026756;font-weight:750}
+.neg{color:#a63321;font-weight:750}
+#art{height:auto}
+#pins{position:absolute;inset:0}
+.pin{position:absolute;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:7px;min-width:115px;min-height:40px;padding:4px 9px;font-size:16px;line-height:1.3;box-shadow:0 3px #171631,inset 0 2px #ffffff98,inset 0 -3px #61362340;border-radius:7px}
+.pin:not(:disabled):hover{transform:translate(-50%,-2px);outline:2px solid #fffbd3;z-index:1}
+.pin:not(:disabled):active{transform:translate(-50%,1px)}
+.pin small{font-weight:850;font-size:13px;opacity:.8}
+.pin.west{color:#063c43;background:#a0f4d8}
+.pin.east{color:#73261f;background:#ffc26a}
+.pin em{font-size:12px;font-style:normal;color:#fff3bf;background:#16334a;padding:3px 4px;border-radius:4px}
+.pin.pending em{font-size:13px}
+.pin.active{outline:3px solid #fffce4;outline-offset:2px}
+.pin .cluster0{background:#61400f;color:#ffe26f}
+.pin .cluster1{background:#046562;color:#fffbd4}
+.pin .cluster2{background:#842d56;color:#ffe5f0}
+.strip{padding:8px 16px;gap:14px;background:linear-gradient(180deg,#143851,#112d46);color:#ffedc6;border-top:2px solid #be9454;font-size:15px}
+.strip b{color:#7affd7}
+.strip button{font-size:14px;border:1px solid #6693a7;padding:4px 12px;color:#fce4a0;background:#19465a;box-shadow:0 2px #0d1c32;flex:none}
+article p,aside p{margin:0;line-height:1.6}
+.note{background:#ffe1a1;border-radius:5px;padding:7px 11px;font-size:15px}
+.westInk{color:#03605b}
+.eastInk{color:#a63a1e}
+.meter{display:flex;overflow:hidden;background:#ea8e40;box-shadow:inset 0 3px #ffc86b;border:2px solid #4b2830;height:17px;border-radius:5px}
+.meter i{background:#15827d;box-shadow:inset 0 3px #67d7b6}
+.meter i:not(:only-child){border-right:2px solid #452634}
+.odds{font-size:19px;margin-bottom:6px}
+#routes button{flex:1;font-size:18px;letter-spacing:1px}
+#routes .westBtn{background:#12665f;color:#fff5cf;box-shadow:inset 0 2px #399c8e,inset 0 -3px #0b4849,0 2px #211729}
+#routes .eastBtn{background:#ad4326;color:#fff2d3;box-shadow:inset 0 2px #ec7b41,inset 0 -3px #883526,0 2px #281829}
+#sheet .lineup button[aria-pressed=true],.chosen{background:#136a67;color:#ffeaba;box-shadow:inset 0 2px #228a80,0 2px #301737}
+#sheet .lineup{margin:12px 0;gap:8px}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+.notes>div{padding:9px;background:#ffe7b0;border-radius:5px;font-size:14px}
+.group{display:block;font-size:15px;font-weight:700;border-bottom:1px dashed #ceab75;padding:5px 0}
+#sheet .lead{color:#08655f;font-weight:750}
+#sheet details{margin:12px 0}
+summary{cursor:pointer;color:#095553;font-weight:bold}
+#sheet .chart{margin:8px 0 0;display:grid;gap:4px}
+#sheet .chart .spread{font-size:14px}
+#sheet .chart .meter{height:11px;border:0;margin-bottom:6px;background:#d4b682;box-shadow:none}
+#sheet .sourceTag{color:#84542e;font-weight:750}
+#mock{position:relative;margin:8px auto 12px}
+#mock canvas{width:100%;border-radius:6px;border:2px solid #16334a}
+#marks{position:absolute;inset:0}
+#marks .pin{min-width:72px;min-height:22px;font-size:13px;border:1px solid #17243b;border-radius:4px;padding:2px 4px;gap:4px;box-shadow:0 2px #191735}
+#marks .pin small{font-size:11px}
+#marks .pin em{font-size:10px;padding:1px 3px}
+#marks .selected{outline:3px solid white;outline-offset:1px}
+#pickMsg{min-height:1.6em;font-size:14px}
+#sheet .link{white-space:normal}
+#sheet .compact{font-size:14px}
+#sheet .compact td,#sheet .compact th{padding:5px 3px}
+@media(max-width:1020px){
+ .pin{min-width:98px;font-size:15px;gap:5px;min-height:35px;padding:4px 7px}
+ main{padding:10px 13px 18px}
+ h1{font-size:28px;letter-spacing:2px}
+ #seal{width:46px}
+ #clock{font-size:16px;gap:11px}
+ nav{gap:6px}
+ nav button{padding:6px 10px}
+ article,aside{padding:15px}
+ .layout{gap:10px}
+ .actions button{font-size:15px}
+ article p,aside p{font-size:15px}
+}
+@media(max-width:850px){
+ h1{font-size:24px}
+ #seal{width:40px}
+ #clock{font-size:14px}
+ .layout{grid-template-columns:1fr}
+ #sheet{padding:14px}
+ footer{flex-wrap:wrap}
+ .pin{min-width:88px;font-size:14px;min-height:31px;padding:3px 6px;gap:4px}
+ .pin em,.pin.pending em{font-size:11px}
+}
+@media(max-width:700px){
+ header{flex-wrap:wrap;gap:6px}
+ #clock{order:3;width:100%;justify-content:center;gap:18px;font-size:14px}
+ .layout{margin-top:10px}
+ .bar{padding:10px 13px}
+ #sheet td,#sheet th,#sheet .compact td,#sheet .compact th{font-size:13px;padding:5px 2px}
+ .strip{font-size:14px;padding:8px}
+ .strip button{padding:4px 8px;font-size:13px}
+ .pin{min-height:28px;padding:1px 5px}
+}
+@media(max-width:620px){
+ .pin{min-width:89px;min-height:34px;padding:4px 6px;font-size:15px}
+ #marks .pin{min-height:29px;gap:5px}
+ #mock{max-width:390px}
+}
+@media(max-width:540px){
+ main{padding:6px}
+ h1{font-size:22px;letter-spacing:1px}
+ #seal{width:34px}
+ .logo{gap:4px}
+ header{margin:0 2px 7px}
+ h2{font-size:18px}
+ h3{font-size:16px}
+ nav{gap:5px}
+ nav button{padding:6px;font-size:14px}
+ body{font-size:15px}
+ article,aside{padding:12px;gap:8px}
+ .actions button,.actions button:first-child{font-size:15px;padding:9px 5px}
+ #routes button{font-size:16px}
+ #sheet{padding:12px}
+ #sheet td,#sheet th,#sheet .link,#sheet .compact td,#sheet .compact th{font-size:12px}
+ .hint,.lineup button{font-size:13px}
+ .odds{font-size:16px}
+ footer{margin:14px 4px 7px;gap:8px}
+ footer button{padding:6px 9px}
+ .note,.strip{font-size:13px}
+ .strip{gap:7px}
+ #sheet .actions button{font-size:14px}
+ #sheet .lineup{gap:6px}
+ #sheet .lineup button{padding:6px 8px}
+ #sheet .compact{font-size:13px}
+ #sheet .notes>div{font-size:13px;padding:6px}
+}
+@media(max-width:375px){
+ nav button{padding:6px 5px;font-size:13px}
+ h1{font-size:19px}
+ #help{min-width:32px}
+ #sheet td,#sheet th,#sheet .compact td,#sheet .compact th{font-size:11px}
+ #sheet{padding:9px}
+ .hint{font-size:12px}
+ .row{gap:5px}
+ #save{font-size:11px}
+ .link{font-size:13px}
+ .tag{font-size:12px;padding:3px 6px}
+ .pin{min-width:78px;min-height:29px;padding:2px 4px;font-size:14px;gap:4px}
+ .pin small,.pin.pending em{font-size:11px}
+ #marks .pin{min-width:62px;min-height:23px}
+ #marks .pin em{padding:1px}
+}
+
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <div class="logo"><canvas id="seal" width="56" height="56" aria-hidden="true"></canvas><h1>回声电报局</h1></div>
+  <div id="clock"></div>
+  <nav><button id="ledger">航志</button><button id="lab">实验</button><button id="help">玩法</button></nav>
+ </header>
+ <div class="board">
+  <div class="scene">
+   <canvas id="art" width="720" height="218" aria-label="海图上的九座电报岛。连线表示共用一份原报。"></canvas>
+   <div id="pins" role="group" aria-label="岛屿电报与来源"></div>
+  </div>
+  <div class="spread strip"><span id="status" aria-live="polite"></span><button id="sourceList">来源清单</button></div>
+ </div>
+ <div class="layout">
+  <article id="reports"></article>
+  <aside id="desk" aria-live="polite"></aside>
+ </div>
+ <footer>
+  <div class="row"><button id="settings"></button><span id="save"></span></div>
+  <div class="row"><button id="reset">同图重来</button><button id="auto">自动出航</button><button id="poster">存海报</button></div>
+ </footer>
+</main>
+<dialog id="modal" aria-labelledby="title">
+ <div class="bar"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
+ <div id="sheet"></div>
+</dialog>
+<script>
+'use strict';
+// Small integer rasterizer for original pixel art. One grid cell is one source pixel.
+let ctx,randomState=7;
+const TAU=2*Math.PI,atTime=(t,n)=>Math.sin(t*n);
+function rnd(){randomState=(Math.imul(1664525,randomState)+1013904223)>>>0;return randomState/4294967296}
+const pick=a=>a[Math.floor(rnd()*a.length)];
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function dot(x,y,col,w=1){rect(x,y,w,w,col)}
+function line(x,y,u,v,col,w=1){
+ const n=Math.max(1,Math.abs(u-x),Math.abs(v-y));
+ for(let j=0;j<=n;j++)dot(x+(u-x)*j/n,y+(v-y)*j/n,col,w);
+}
+function poly(pts,col){
+ const ys=pts.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys);
+ for(let y=lo;y<hi;y++){
+   const xs=[];
+   for(let i=0;i<pts.length;i++){
+     const [x1,y1]=pts[i],[x2,y2]=pts[(i+1)%pts.length];
+     if((y1>y)!==(y2>y))xs.push(Math.round(x1+(x2-x1)*(y-y1)/(y2-y1)));
+   }
+   xs.sort((a,b)=>a-b);
+   for(let j=0;j<xs.length;j+=2)rect(xs[j],y,xs[j+1]-xs[j],1,col);
+ }
+}
+function oval(x,y,rx,ry,col){
+ for(let i=-ry;i<=ry;i++){
+   const dx=Math.round(rx*Math.sqrt(1-(i/(ry+.35))**2));
+   rect(x-dx,y+i,2*dx+1,1,col);
+ }
+}
+function placeAt(x,y,fn,flip=false){
+ ctx.save();ctx.translate(Math.round(x),Math.round(y));if(flip)ctx.scale(-1,1);fn();ctx.restore();
+}
+function halo(x,y,r,color){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r);
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');rect(x-r,y-r,r*2,r*2,g);
+}
+function stripe(y1,y2,colors,w=500){
+ const g=ctx.createLinearGradient(0,y1,0,y2);
+ colors.forEach((s,i)=>g.addColorStop(i/(colors.length-1),s));rect(0,y1,w,y2-y1,g);
+}
+function surface(w,h){
+ const a=document.createElement('canvas');
+ a.width=w;a.height=h;return a;
+}
+function useCanvas(a){
+ ctx=a.getContext('2d');ctx.imageSmoothingEnabled=false;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,a.width,a.height);
+}
+const dark='#301f38',shine='#fff1b5';
+const palettes=[
+ {hair:'#6d322f',gloss:'#b65436',shade:'#442235',coat:'#ee8926',coatHi:'#ffc64b',coatLo:'#b54c28',trim:'#db3e25',skin:'#ffbb82'},
+ {hair:'#a44624',gloss:'#ef913f',shade:'#652e28',coat:'#6d8883',coatHi:'#abc09a',coatLo:'#3a555d',trim:'#ac3828',skin:'#f9af70'},
+ {hair:'#333450',gloss:'#5a6380',shade:'#221e38',coat:'#216379',coatHi:'#47a394',coatLo:'#193954',trim:'#e69c36',skin:'#ffbc8d'},
+ {hair:'#44283d',gloss:'#865065',shade:'#281e35',coat:'#9e4061',coatHi:'#d4676c',coatLo:'#562c50',trim:'#F3B553',skin:'#db8b60'}
+];
+function gem(x,y,col){
+ poly([[x,y-5],[x+2,y-1],[x+5,y],[x+1,y+2],[x,y+5],[x-2,y+1],[x-5,y]],dark);
+ poly([[x,y-4],[x+1,y-1],[x+4,y],[x+1,y+1],[x,y+4],[x-1,y+1],[x-4,y],[x-1,y-1]],col);dot(x,y,'#ffffdc');
+}
+
+// A bit set in the nine-island mask means an eastbound report.
+// Each block contains exactly the islands relaying one independent observation.
+const islands=Array.from({length:9},(_,i)=>i),ALL=511,days=6,maxChecks=2;
+const rates=[60,70,80,90],reward=10,fee=1;
+const rules=['按电报投票','考虑同源','按需查证','每源一票'];
+const valid=(n,lo,hi)=>Number.isInteger(n)&&n>=lo&&n<=hi;
+const bit=i=>1<<i;
+const members=b=>islands.filter(i=>b&bit(i));
+const sizes=Array.from({length:512},(_,i)=>members(i).length);
+const points=(east,i)=>east&bit(i)?1:-1;
+const blocksKey=groups=>groups.map(g=>sizes[g]).sort((a,b)=>b-a).join('+');
+const votes=(east,groups)=>groups.reduce((d,g)=>d+((g&east)?1:-1),0);
+const majority=east=>sizes[east]>=5?1:-1;
+const packet=(groups,i)=>groups.find(g=>g&bit(i));
+const merge=groups=>groups.reduce((m,g)=>m|g,0);
+const sourceCount=(east,groups)=>groups.filter(g=>g&east).length;
+
+// Include the smallest free island in the next block to avoid duplicate partitions.
+function catalogue(){
+ const pool=new Map();
+ function visit(free,groups){
+   if(!free){
+     const key=blocksKey(groups);
+     if(!pool.has(key))pool.set(key,[]);
+     pool.get(key).push(groups);return;
+   }
+   const first=free&-free;
+   for(let g=free;g;g=(g-1)&free){
+     if(g&first&&sizes[g]%2)visit(free^g,groups.concat(g));
+   }
+ }
+ visit(ALL,[]);
+ return [...pool.entries()].map(([key,layouts])=>({key,layouts}))
+   .sort((a,b)=>b.layouts[0].length-a.layouts[0].length||(a.key<b.key?-1:a.key>b.key?1:0));
+}
+const shapes=catalogue();
+// Common denominator for all placements of a fixed shape.
+const common=2520;
+function schedule(seed,rate){
+ if(!valid(seed,1,9999)||!rates.includes(rate))throw Error('航图有误');
+ let x=Math.imul(seed,2654435761)>>>0;
+ function draw(n){
+   x^=x<<13;x^=x>>>17;x^=x<<5;
+   return Math.floor((x>>>0)/4294967296*n);
+ }
+ return Array.from({length:days},()=>{
+   const truth=draw(2)?1:-1;
+   const {layouts}=shapes[draw(shapes.length)];
+   const groups=layouts[draw(layouts.length)];
+   const east=groups.reduce((mask,g)=>mask|((draw(100)<rate)===(truth===1)?g:0),0);
+   return {truth,east,groups};
+ });
+}
+function inspect(day,checks){
+ if(!Array.isArray(checks)||checks.length>maxChecks)throw Error('查证次数超限');
+ const known=[];
+ for(const i of checks){
+   if(!valid(i,0,8)||packet(known,i))throw Error('无效或重复查证');
+   known.push(packet(day.groups,i));
+ }
+ return known;
+}
+// Inference is a function of visible telegrams, the base accuracy and answers
+// to paid checks. The true direction and undisclosed sources are not arguments.
+function candidates(east,rate,known=[]){
+ if(!valid(east,0,ALL)||!rates.includes(rate))throw Error('电报参数有误');
+ const rows=[],p=rate/10,q=10-p;
+ for(const {layouts} of shapes){
+   const n=layouts[0].length,scale=common/layouts.length*10**(9-n);
+   for(const groups of layouts){
+     if(!known.every(g=>groups.includes(g)))continue;
+     if(groups.some(g=>(g&east)&&(g&~east)))continue;
+     const k=sourceCount(east,groups);
+     rows.push({groups,e:scale*p**k*q**(n-k),w:scale*p**(n-k)*q**k});
+   }
+ }
+ if(!rows.length)throw Error('这些来源与电报不相容');
+ return rows;
+}
+function sides(rows){
+ let e=0,w=0;
+ for(const r of rows){e+=r.e;w+=r.w}
+ return {e,w,mass:e+w,choice:e>w?1:-1};
+}
+// A decision tree over answers to the remaining checks. Unchecked islands
+// showing the same direction are exchangeable, so one representative suffices.
+function advise(rows,east,used=0,left=maxChecks){
+ const {e,w,mass,choice}=sides(rows);
+ const stop=reward*Math.abs(e-w);
+ const out={e,w,mass,choice,stop,value:stop,wins:Math.max(e,w),spent:0,target:null,options:[]};
+ if(!left||rows.length===1)return out;
+ for(const side of [-1,1]){
+   const i=islands.find(j=>!(used&bit(j))&&points(east,j)===side);
+   if(i===undefined)continue;
+   const answers=new Map();
+   for(const r of rows){
+     const g=packet(r.groups,i);
+     if(!answers.has(g))answers.set(g,[]);
+     answers.get(g).push(r);
+   }
+   if(answers.size===1)continue;
+   let value=-fee*mass,wins=0,spent=mass,linked=0;
+   for(const [g,sub] of answers){
+     const a=advise(sub,east,used|g,left-1);
+     value+=a.value;wins+=a.wins;spent+=a.spent;
+     if(sizes[g]>1)linked+=a.mass;
+   }
+   const option={side,i,value,wins,spent,linked};
+   out.options.push(option);
+   if(value>out.value)Object.assign(out,{value,wins,spent,target:i});
+ }
+ return out;
+}
+function evidence(east,rate,known){
+ const rows=candidates(east,rate,known);
+ return {rows,...advise(rows,east,merge(known),maxChecks-known.length)};
+}
+function record(day,checks,choice){
+ if(choice!==1&&choice!==-1)throw Error('航向有误');
+ const known=inspect(day,checks),correct=choice===day.truth;
+ return {...day,checks:checks.slice(),known,choice,correct,
+   raw:majority(day.east),bySource:Math.sign(votes(day.east,day.groups)),
+   score:(correct?reward:-reward)-fee*checks.length};
+}
+function automatic(day,rate,rule,checks=[]){
+ if(!valid(rule,0,3))throw Error('规则有误');
+ const steps=checks.slice();
+ if(rule===0)return record(day,steps,majority(day.east));
+ if(rule===3)return record(day,steps,Math.sign(votes(day.east,day.groups)));
+ while(true){
+   const known=inspect(day,steps),rows=candidates(day.east,rate,known);
+   if(rule===1)return record(day,steps,sides(rows).choice);
+   const a=advise(rows,day.east,merge(known),maxChecks-known.length);
+   if(a.target===null)return record(day,steps,a.choice);
+   steps.push(a.target);
+ }
+}
+function totals(log){
+ return log.reduce((s,r)=>({wins:s.wins+Number(r.correct),score:s.score+r.score,checks:s.checks+r.checks.length}),{wins:0,score:0,checks:0});
+}
+// Exact ex ante comparison. A fixed count of east messages stands for all
+// permutations with that count. Each has the same prior probability.
+function census(rate){
+ const multiplicity=[1,9,36,84,126,126,84,36,9,1];
+ const results=rules.map(()=>({wins:0,spent:0}));
+ const profiles=shapes.map(({key})=>({key,mass:0,raw:0,source:0}));
+ let total=0;
+ for(const [n,copies] of multiplicity.entries()){
+   const east=(1<<n)-1,{rows,w,e,wins,spent}=evidence(east,rate,[]);
+   total+=(e+w)*copies;
+   results[0].wins+=copies*(n>=5?e:w);
+   results[1].wins+=copies*Math.max(e,w);
+   results[2].wins+=copies*wins;results[2].spent+=copies*spent;
+   for(const row of rows){
+     const p=profiles.find(s=>s.key===blocksKey(row.groups));
+     const right=votes(east,row.groups)>0?row.e:row.w;
+     p.mass+=copies*(row.e+row.w);p.raw+=copies*(n>=5?row.e:row.w);
+     p.source+=copies*right;results[3].wins+=copies*right;
+   }
+ }
+ return {total,results:results.map(r=>({...r,value:reward*(2*r.wins-total)-fee*r.spent})),profiles};
+}
+
+function inferred(rows){
+ return rows[0].groups.filter(g=>rows.every(row=>row.groups.includes(g)));
+}
+// Redact the board before drawing it. Deducible answers are never sold as new evidence.
+function board(day,rate,checks){
+ const known=inspect(day,checks);
+ for(let i=0;i<checks.length;i++){
+   const possible=candidates(day.east,rate,known.slice(0,i));
+   if(packet(inferred(possible),checks[i]))throw Error('来源已确定');
+ }
+ const a=evidence(day.east,rate,known);
+ return {east:day.east,known,certain:inferred(a.rows),...a};
+}
+
+// Original pixel islands. The coastline and weather depend only on screen size.
+const ink='#15243a',gold='#ffbd57',snow='#fffee3',cyan='#8dffe9';
+const cache=new Map();
+function layer(name,w,h,fn){
+ if(!cache.has(name)){
+   const a=surface(w,h);useCanvas(a);fn();cache.set(name,a);
+ }
+ return cache.get(name);
+}
+function coast(small){
+ const w=small?360:720,h=small?324:218;
+ const positions=islands.map(i=>small?[60+120*(i%3),49+104*Math.floor(i/3)]:
+   i<5?[76+142*i,57]:[147+(i-5)*142,160]);
+ return {w,h,positions};
+}
+function ocean(w,h,positions){
+ randomState=7191;
+ stripe(0,h,['#205c80','#2186a1','#167f99','#175c86','#12416b'],w);
+ // Dappled currents, shallow sandbanks and chart grid.
+ for(let i=0;i<280;i++){
+   const x=Math.floor(rnd()*w),y=Math.floor(rnd()*h);
+   oval(x,y,Math.floor(9+rnd()*76),Math.floor(2+rnd()*12),pick(['#164e7b20','#37b7b81e','#287e9933']));
+ }
+ for(let x=0;x<w;x+=24)rect(x,0,1,h,'#a4ffe61a');
+ for(let y=0;y<h;y+=24)rect(0,y,w,1,'#a4ffe61a');
+ for(const [x,y] of positions){
+   for(const [rx,ry,c] of [[62,28,'#3cb9bd4a'],[55,23,'#3dd3bbad'],[47,19,'#56e1c4'],[40,16,'#a4ffe6']]){
+     oval(x,y,rx,ry,c);
+     for(let i=0;i<12;i++){
+       const a=rnd()*TAU;
+       oval(x+Math.round(Math.cos(a)*rx*.9),y+Math.round(Math.sin(a)*ry*.86),7,3,c);
+     }
+   }
+ }
+ for(let i=0;i<1750;i++){
+   const x=rnd()*w,y=rnd()*h;
+   rect(x,y,2+rnd()*9,1,pick(['#a8fffb4a','#70eed95c','#153a672f','#0b375b2e']));
+ }
+}
+function pine(x,y,h){
+ rect(x-1,y-h*.6,2,h*.6,'#502d37');
+ for(let j=0;j<3;j++){
+   const r=3+j*2,yy=y-h+j*h*.2;
+   poly([[x-r,yy+h*.45],[x,yy],[x+r,yy+h*.45]],'#143949');
+   poly([[x-r+1,yy+h*.4],[x,yy+1],[x+1,yy+h*.4]],j===0?'#79c751':'#399752');
+   rect(x-2,yy+3,2,2,'#b3dc59');
+ }
+}
+function palm(x,y,flip){
+ placeAt(x,y,()=>{
+   line(0,0,2,-11,ink,3);line(2,-11,-1,-19,ink,3);
+   line(0,0,2,-11,'#dc8f47');line(2,-11,-1,-19,'#f2ae4e');
+   for(const [dx,dy] of [[-13,1],[-8,7],[10,5],[12,-2],[5,-6],[-7,-6]]){
+     const k=dx<0?-1:1;
+     poly([[0,-19],[dx*.5,-25+dy*.5],[dx,-19+dy],[dx-k*6,-20+dy*.6],[1,-17]],'#135449');
+     line(0,-20,dx*.6,-23+dy*.65,'#65b945',2);
+     dot(dx*.55,-24+dy*.65,'#c7dc58',2);
+   }
+   dot(-1,-18,gold,2);
+ },flip);
+}
+function house(x,y,w,h,color){
+ placeAt(x,y,()=>{
+   rect(-1,-h-1,w+2,h+1,ink);
+   rect(0,-h,w-2,h-1,'#c87742');rect(0,-h,w*.66,h-1,'#ffe69b');
+   rect(3,-h+3,4,5,ink);dot(4,-h+4,cyan,2);
+   rect(w-7,-8,4,8,'#623542');rect(w-6,-7,2,2,gold);
+   rect(w-6,-h-10,3,6,ink);rect(w-7,-h-11,5,2,'#e49858');
+   poly([[-4,-h+1],[3,-h-8],[w-4,-h-8],[w+3,-h+1]],ink);
+   poly([[-2,-h],[4,-h-7],[w-5,-h-7],[w,-h]],color);
+   rect(4,-h-7,w-8,2,'#ffbc5d');rect(0,-h-2,w-13,1,'#ff9361');
+   if(w>17)rect(9,-h+3,3,4,'#317497');
+ });
+}
+function antenna(x,y,h,color){
+ placeAt(x,y,()=>{
+   rect(-10,-2,21,3,ink);
+   for(const sign of [-1,1]){
+     line(sign*8,-1,0,-h+6,ink,2);
+     for(let j=0;j<4;j++){
+       const f=j/4,u=(j+1)/4,dy=h-7;
+       line(sign*8*(1-f),-1-f*dy,-sign*8*(1-u),-1-u*dy,ink);
+       line(sign*8*(1-f),-1-f*dy,sign*8*(1-u),-1-u*dy,j%2?color:snow);
+     }
+   }
+   rect(-6,-h+12,13,2,ink);rect(-4,-h+11,9,1,snow);
+   rect(-1,-h,3,9,ink);rect(-1,-h+1,1,6,snow);
+   dot(-2,-h-2,ink,5);dot(-1,-h-1,'#fd6442',3);
+ });
+}
+function island(i,x,y){
+ randomState=378+143*i;
+ placeAt(x,y,()=>{
+   const tone=['#d54e37','#e46e32','#13818a','#d4503d','#365b9e'][i%5];
+   for(let j=0;j<14;j++)rect(rnd()*84-42,rnd()*10+5,4+rnd()*9,1,snow);
+   oval(1,1,36,13,'#14455b');oval(-1,1,34,11,'#f5bc5e');oval(-1,-1,33,11,'#ffe198');
+   for(let j=0;j<10;j++){
+     const dx=rnd()*63-31;
+     oval(dx,5-Math.abs(dx)*.14,5,4,'#673f40');oval(dx,3-Math.abs(dx)*.14,5,4,'#a6663b');
+   }
+   oval(0,-5,34,12,ink);oval(0,-6,33,12,'#33764b');oval(-1,-7,31,10,'#8dc04e');oval(-5,-9,25,6,'#ccdb59');
+   for(let j=0;j<20;j++)dot(rnd()*57-29,rnd()*9-9,pick(['#427441','#fff09e','#4f9435']),2);
+   if(i%2)for(let j=0;j<4;j++)pine(20+j*4,-9+j*3,16+Math.round(rnd()*13));
+   else palm(24,-4,false);
+   if(i%3)pine(-25,-3,21);else palm(-27,-4,true);
+   const tx=i%2?-10:9;
+   antenna(tx,-8,33+(i%3)*3,'#f45032');
+   house(i%2?0:-20,-2,19+i%4,10+(i%2)*3,tone);
+   if(i===2||i===7||i===5)house(i%2?-22:12,0,15,9,'#d54e37');
+   for(const u of [-12,-6,0,6]){
+     rect(u+9,6,6,3,ink);rect(u+9,6,5,2,'#c8753d');
+   }
+   for(const u of [-3,14]){rect(u,3,2,8,ink);dot(u,3,'#e7c388',2)}
+   for(let j=0;j<4;j++){
+     const dx=j%2?34+j*2:-34-j*2;
+     oval(dx,6-j*3,3,2,'#455466');rect(dx-2,5-j*3,4,1,'#dfbb86');
+   }
+ });
+}
+function shoal(x,y,flip){
+ placeAt(x,y,()=>{
+   oval(0,1,49,16,'#55c3ae');oval(0,1,45,14,'#ffe5a4');oval(0,0,41,11,'#456847');
+   for(let i=0;i<11;i++)pine(i*4-8,3,13+(i%4)*5);
+   palm(13,7,false);palm(2,10,true);
+ },flip);
+}
+function rose(x,y){
+ placeAt(x,y,()=>{
+   oval(0,0,23,23,'#092f54cb');oval(0,0,21,21,'#e7bc6b');oval(0,0,19,19,'#163255');
+   for(let i=0;i<8;i++)placeAt(0,0,()=>{
+     ctx.rotate(i*Math.PI/4);
+     const n=i%2?14:24;
+     poly([[0,-n],[4,-2],[-4,-2]],i?'#ffdc8c':'#ff754b');
+     poly([[0,-n],[4,-2],[0,0]],i?'#7baaa1':'#da4c40');
+   });
+   oval(0,0,5,5,ink);dot(-2,-2,gold,5);
+ });
+}
+function boat(x,y,flip){
+ placeAt(x,y,()=>{
+   rect(-13,2,32,1,'#c4ffef');rect(-7,3,17,1,'#66dfeb');
+   poly([[-12,-4],[12,-4],[7,2],[-6,2]],ink);rect(-7,-3,15,2,'#df553e');
+   rect(-1,-17,2,14,ink);rect(0,-17,6,2,'#ffbb44');
+   poly([[-9,-5],[-2,-15],[-2,-5]],snow);poly([[1,-14],[7,-6],[1,-6]],shine);
+ },flip);
+}
+// A spanning tree illustrates membership only. No direction of forwarding is assumed.
+const wireColors=['#ffda60','#a6ffef','#ffaccd'];
+function connect(group,positions,color,t){
+ const pending=members(group),tree=[pending.shift()];
+ while(pending.length){
+   let shortest=Infinity,u,v;
+   for(const a of tree)for(const b of pending){
+     const [x,y]=positions[a],[xx,yy]=positions[b],d=(xx-x)**2+(yy-y)**2;
+     if(d<shortest){shortest=d;u=a;v=b}
+   }
+   const [x,y]=positions[u],[xx,yy]=positions[v];
+   const point=p=>{
+     const lift=y===yy?18:0;
+     const bend=x===xx?(x>180?-51:51):0;
+     return [Math.round(x+(xx-x)*p+bend*Math.sin(Math.PI*p)),Math.round(y-18+(yy-y)*p-lift*Math.sin(Math.PI*p))];
+   };
+   for(const [w,c] of [[5,ink],[3,color]]){
+     for(let i=0;i<20;i++){
+       const [a,b]=point(i/20),[q,r]=point((i+1)/20),off=(w-1)/2;
+       line(a-off,b-off,q-off,r-off,c,w);
+     }
+   }
+   const [a,b]=point(.5+.43*Math.sin(t*2+u));
+   oval(a,b,3,3,snow);halo(a,b,12,color+'c9');
+   tree.push(v);pending.splice(pending.indexOf(v),1);
+ }
+}
+const clusters=groups=>groups.filter(g=>sizes[g]>1).sort((a,b)=>(a&-a)-(b&-b));
+function paint(canvas,groups,t){
+ const small=canvas.width===360,{w,h,positions}=coast(small);
+ const sea=layer('water'+w,w,h,()=>ocean(w,h,positions));
+ const land=layer('land'+w,w,h,()=>{
+   positions.forEach(([x,y],i)=>island(i,x,y));
+   if(!small){shoal(0,h-15,false);shoal(w,14,true);rose(w-47,h-43)}
+ });
+ useCanvas(canvas);ctx.drawImage(sea,0,0);
+ randomState=902;
+ for(let i=0;i<170;i++){
+   const x=rnd()*w,y=rnd()*h;
+   rect(x+3*Math.cos(t+i),y,2+Math.sin(2*t+i)*2,1,'#affff4a0');
+ }
+ if(!small){
+   boat(62+12*Math.sin(t*.43),146+Math.round(Math.sin(2*t)),false);
+   boat(631+12*Math.cos(t*.28),125+Math.round(Math.cos(t*2)),true);
+ }
+ clusters(groups).forEach((g,i)=>connect(g,positions,wireColors[i],t));
+ ctx.drawImage(land,0,0);
+ positions.forEach(([x,y],i)=>{
+   const on=!!packet(groups,i),u=x+(i%2?-10:9),v=y-41-(i%3)*3;
+   const col=on?gold:'#ff5e39';
+   halo(u,v,8+3*Math.sin(3*t+i),col+'cf');dot(u-1,v-1,on?snow:gold,3);
+   if(on){
+     const r=4+Math.round((t*8+i)%8);
+     for(const s of [-1,1])for(let j=-4;j<=4;j++)dot(u+s*(r-Math.round(j*j/10)),v+j,'#ffe597');
+   }
+ });
+}
+
+const $=id=>document.getElementById(id);
+const button=(id,s,cls='')=>`<button id="${id}" class="${cls}">${s}</button>`;
+const link=(id,s)=>button(id,s,'link');
+const primary=(id,s)=>button(id,s,'primary');
+function table(head,rows,mark=-1){
+ return '<table><thead><tr>'+head.split(' ').map(s=>`<th>${s}</th>`).join('')+'</tr></thead><tbody>'+
+   rows.map((r,i)=>`<tr class="${i===mark?'mark':''}">${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')+'</tbody></table>';
+}
+function show(title,html){
+ $('title').textContent=title;$('sheet').innerHTML=html;
+ if(!$('modal').open)$('modal').showModal();
+ $('modal').scrollTop=0;
+}
+function hide(){$('modal').close()}
+const key='tide-relay-v1',small=matchMedia('(max-width:620px)'),still=matchMedia('(prefers-reduced-motion: reduce)');
+const side=x=>x<0?'西':'东',signed=x=>x>0?'+'+x:String(x);
+const pct=x=>x>0&&x<.0005?'＜0.1%':x<1&&x>.9995?'＞99.9%':(100*x).toFixed(1)+'%';
+const avg=x=>x.toFixed(2),pad=i=>String(i+1).padStart(2,'0');
+const mark=x=>`<b class="${x<0?'westInk':'eastInk'}">${side(x)}</b>`;
+const gain=x=>`<b class="${x>=0?'pos':'neg'}">${signed(x)}</b>`;
+const ids=g=>members(g).map(i=>i+1).join('、');
+const groupName=(gs,g)=>sizes[g]===1?'独报':'同源'+'甲乙丙'[clusters(gs).indexOf(g)];
+const votesText=(west,east)=>`西 ${west}　东 ${east}`;
+const layoutText=groups=>blocksKey(groups).replaceAll('+',' + ');
+const fresh=(seed=2789,rate=70)=>({seed,rate,log:[],checks:[],revealed:false});
+function restore(){
+ try{
+   const {seed,rate,log,checks,revealed}=JSON.parse(localStorage.getItem(key));
+   const deck=schedule(seed,rate);
+   if(!Array.isArray(log)||log.length>days||!Array.isArray(checks)||typeof revealed!=='boolean'||
+     (revealed?checks.length||!log.length:log.length===days))throw Error();
+   const clean=log.map(({choice,checks},i)=>{
+     board(deck[i],rate,checks);record(deck[i],checks,choice);return {choice,checks};
+   });
+   if(!revealed)board(deck[log.length],rate,checks);
+   return {seed,rate,log:clean,checks,revealed};
+ }catch{return fresh()}
+}
+let game=restore(),deck,k,day,log,done,closed,view,visible,active=0;
+function save(){
+ try{localStorage.setItem(key,JSON.stringify(game));$('save').textContent='本机已保存'}
+ catch{$('save').textContent='仅本页有效'}
+}
+function meter(p){
+ return `<div class="spread odds"><b class="westInk">西 ${pct(1-p)}</b><b class="eastInk">东 ${pct(p)}</b></div>
+ <div class="meter"><i style="width:${100*(1-p)}%"></i></div>`;
+}
+function mapPins(canvas,holder,east,groups,onTap,mock=false,selection=0){
+ const {w,h,positions}=coast(small.matches);
+ canvas.width=w;canvas.height=h;
+ paint(canvas,groups,1.2);
+ holder.innerHTML=positions.map(([x,y],i)=>{
+   const g=packet(groups,i),v=points(east,i),c=g?clusters(groups).indexOf(g):-1;
+   const id=(mock?'m':'p')+i;
+   const highlight=mock?selection&bit(i)?'selected':'':active&bit(i)?'active':'';
+   const label=mock?(g&&c>=0?groupName(groups,g).at(-1):'单'):g?(c<0?'独报':groupName(groups,g)):(game.checks.length>=maxChecks?'未查':'查');
+   return `<button id="${id}" class="pin ${v===1?'east':'west'} ${!g?'pending':''} ${highlight}" aria-label="${i+1} 号岛报${side(v)}，${label}" style="left:${100*x/w}%;top:${100*(y+16)/h}%"><small>${pad(i)}</small>${side(v)}<em class="cluster${c}">${label}</em></button>`;
+ }).join('');
+ islands.forEach(i=>$((mock?'m':'p')+i).onclick=()=>onTap(i));
+}
+function drawMap(){
+ mapPins($('art'),$('pins'),day.east,visible,trace);
+}
+function render(){
+ const {seed,rate,revealed,checks}=game;
+ deck=schedule(seed,rate);log=game.log.map((r,i)=>record(deck[i],r.checks,r.choice));
+ k=log.length-Number(revealed);day=deck[k];
+ closed=revealed?log[k]:null;done=log.length===days;
+ view=board(day,rate,closed?closed.checks:checks);
+ visible=closed?day.groups:view.certain;
+ active=!closed&&checks.length?view.known.at(-1):0;
+ const score=totals(log);
+ $('clock').innerHTML=`<span>第 <b>${k+1} / 6</b> 航次</span><span>白贝 <b>${signed(score.score-checks.length*fee)}</b></span><span>走对 <b>${score.wins}</b></span>`;
+ $('settings').textContent=`航图 ${seed} · 准确率 ${rate}% ⚙`;
+ $('poster').disabled=!log.length;$('auto').disabled=done;
+ drawMap();
+ if(closed)result();else choose();
+ save();
+}
+function choose(){
+ const n=sizes[day.east],left=maxChecks-game.checks.length;
+ const complete=view.rows.length===1;
+ $('status').innerHTML=complete?'来源已全部确定。<b>连线表示同源</b>，独报各算一票。':
+ left?`点岛牌查同源，每次 1 枚　<b>还可查 ${left} 次</b>`:'查证次数已用完。根据已知线索选择航道。';
+ const clue=active?(sizes[active]>1?ids(active)+' 号岛共用一份原报。':ids(active)+' 号岛是独立来源。'):'同一份原报可以被多座岛转发。';
+ $('reports').innerHTML=`<div class="spread"><h2>九岛来报</h2><span class="tag">${votesText(9-n,n)}</span></div>
+ <div class="spread"><b>航道安全概率</b>${link('why','查看推算 ↗')}</div>
+ <div>${meter(view.e/view.mass)}</div>
+ <p class="note">${clue}${complete?`共有 ${view.certain.length} 份原报。`:`仍有 ${view.rows.length} 种可能的来源分组。`}</p>`;
+ $('desk').innerHTML=`<div class="spread"><h2>给船队发报</h2>${link('advice','值得查吗？')}</div>
+ <p>只有一条航道安全。${complete?`合并同源后，<b>${votesText(view.certain.length-sourceCount(day.east,view.certain),sourceCount(day.east,view.certain))}</b>。`:`每份原报的准确率是 <b>${game.rate}%</b>。`}</p>
+ <div class="actions" id="routes">${button('west','← 向西出航','westBtn')+button('east','向东出航 →','eastBtn')}</div>
+ <p class="hint">走对赚 10 枚，走错亏 10 枚。本航次查证已花 ${game.checks.length} 枚。</p>`;
+}
+function trace(i){
+ const g=packet(visible,i);
+ if(g){
+   const tested=view.known.includes(g);
+   const desc=tested?'已花 1 枚查证。':view.certain.includes(g)?'由分组规则和已知线索直接推出，没有收费。':'出航后公开。';
+   return show(`${i+1} 号岛 · ${groupName(visible,g)}`,`<h3>这份原报指向${side(points(day.east,i))}</h3>
+   <p>${sizes[g]===1?'这份报告只在本岛出现。':`${ids(g)} 号岛共用同一份原报，按来源只算一票。`}${desc}</p>
+   <p class="hint">每份原报会出现在 1、3、5、7 或 9 座岛上。若某个方向只有两份电报，它们必定各自独立。</p>
+   <div class="actions">${button('sources','查看来源清单')}</div>`);
+ }
+ if(game.checks.length>=maxChecks)return show('查证次数已用完','<p>出航后可以查看全部来源。点「值得查吗？」查看当前建议。</p>');
+ game.checks.push(i);render();
+}
+function chooseRoute(choice){
+ if(closed)return;
+ game.log.push({choice,checks:game.checks});game.checks=[];game.revealed=true;render();
+}
+function outcome(r){
+ return `<p>你选了${mark(r.choice)}，安全航道在${mark(r.truth)}。${r.correct?'走对赚 10 枚':'走错亏 10 枚'}，查证花了 ${r.checks.length} 枚。</p>`;
+}
+function result(){
+ const d=closed,count=sourceCount(d.east,d.groups),n=sizes[d.east];
+ $('status').innerHTML=`${n===9||!n?'九岛同向':'九岛电报'}来自 <b>${d.groups.length} 份原报</b>。连线表示共用原报。`;
+ $('reports').innerHTML=`<div class="spread"><h2>${d.correct?'平安抵港':'驶入暗礁区'}　${gain(d.score)} 枚</h2>${link('details','逐次复盘 ↗')}</div>
+ ${outcome(d)}
+ <p class="note">按电报　${votesText(9-n,n)}　→　${mark(d.raw)}<br>按来源　${votesText(d.groups.length-count,count)}　→　${mark(d.bySource)}</p>`;
+ const total=totals(log);
+ $('desk').innerHTML=`<div class="spread"><h2>${done?'六次出航结束':d.raw!==d.bySource?'合并后，方向反转':'合并后，方向不变'}</h2><span class="tag">独立来源 ${d.groups.length}</span></div>
+ <p>${done?`你走对 ${total.wins} 次，查证花了 ${total.checks} 枚，合计 ${gain(total.score)} 枚。`:`${d.groups.length===9?'这一次九份报告各自独立。':`同源分组为 <b>${layoutText(d.groups)}</b>。`}${d.bySource===d.truth?'按来源投票选对了。':'按来源投票也可能出错。'}`}</p>
+ <div class="actions">${done?primary('review','全程对照')+button('again','换航图'):primary('next','下一航次')+button('review','累计对照')}${button('remix','重排来源')}</div>
+ <p class="hint">在「重排来源」里保持九份电报不变，试试合并或拆开来源。</p>`;
+}
+function groupsList(east,groups){
+ return groups.map(g=>`<span class="group">${mark(east&g?1:-1)}　${groupName(groups,g)}　·　${ids(g)} 号岛</span>`).join('');
+}
+function sources(){
+ const unverified=ALL^merge(visible);
+ show('电报来源清单',`<p>一组连线代表同一份原报。独报各有自己的来源。连线只表示同源，不表示转发顺序。</p>
+ ${groupsList(day.east,visible)}
+ ${unverified?`<p>尚未确定　${ids(unverified)} 号岛</p>`:''}
+ <p class="inset">${view.known.length?'已付费查证 '+view.known.map(g=>ids(g)+' 号岛').join(' 和 ')+'。':'本次没有付费查证。'}
+ ${closed?'出航后公开全部分组。':'能从线索推断的来源会自动标出。'}</p>
+ <p class="hint">原报总是分给奇数座岛，因此同方向只有一两份电报时，都可以判定为独报。</p>
+ <div class="actions">${closed?button('remix2','重排来源'):primary('why2','查看推算')}</div>`);
+}
+function naive(mask,rate){
+ return 1/(1+((100-rate)/rate)**(2*sizes[mask]-9));
+}
+function why(){
+ const odds=new Map();
+ for(const {groups,e,w} of view.rows){
+   const n=groups.length;
+   if(!odds.has(n))odds.set(n,{e:0,w:0,count:0});
+   const r=odds.get(n);r.e+=e;r.w+=w;r.count++;
+ }
+ const east=day.east,p=naive(east,game.rate);
+ show('同一句话，算几票？',`<h3>假定九份电报完全独立</h3>${meter(p)}
+ <h3>考虑转发和已知来源</h3>${meter(view.e/view.mass)}
+ <p>可能的分组还剩 <b>${view.rows.length}</b> 种。按独立来源数合并如下。</p>
+ ${table('原报数 分组数 可能性 东安全 西安全',[...odds.entries()].map(([n,r])=>[n,r.count,pct((r.e+r.w)/view.mass),pct(r.e/(r.e+r.w)),pct(r.w/(r.e+r.w))]))}
+ <p class="hint">每行先假设恰有这么多原报。再按第三列的可能性加权，得到上方第二条概率。分组数多的情况未必更常见。</p>
+ <details><summary>怎样算出可能性？</summary><p>东西先验相等。八种转发规模等可能，同一规模内随机分配给九岛。排除让同一份原报说出不同方向、或与查证结果矛盾的分组。</p>
+ <p>假设安全方向在东，每份指东的原报给这个分组的起始权重乘 ${game.rate}%，指西乘 ${100-game.rate}%。假设西安全时反过来。同一份原报只乘一次。分别求和，按总权重换算概率。</p></details>
+ <div class="actions">${primary('advice2','值得查吗？')+button('cancel','回到海图')}</div>`);
+}
+function advice(){
+ const a=view,rows=[['直接走'+side(a.choice),'—',pct(Math.max(a.w,a.e)/a.mass),'0.00',avg(a.stop/a.mass)]];
+ for(const r of a.options)rows.push(['查'+side(r.side)+'报',pct(r.linked/a.mass),pct(r.wins/a.mass),avg(r.spent/a.mass),avg(r.value/a.mass)]);
+ const target=a.target;
+ show('这次查证值一枚吗？',`<h3>还可查 ${maxChecks-game.checks.length} 次</h3>
+ ${table('先做什么 查到同源 走对概率 查证费 期望净赚',rows,target===null?0:1+a.options.findIndex(r=>r.i===target))}
+ <p class="inset">${target===null?`建议直接向${side(a.choice)}出航。${a.options.length?'再查的预期好处抵不过查证费。':'已经没有可用的新查证。'}`:`建议先查一份<b>${side(points(day.east,target))}报</b>。和现在直接出航相比，预计多赚 <b>${avg((a.value-a.stop)/a.mass)} 枚</b>。`}</p>
+ <p>同一方向上，尚未确定来源的岛机会相同。“查到同源”指这一次查出至少两座岛共用一份原报。</p>
+ <p class="hint">每一行都假设此后根据查到的结果选择期望净收益最高的行动。后两列以白贝为单位，计入下一次及可能的后续查证，不重复扣除已花的钱。四舍五入前比较，持平优先出航。</p>
+ <div class="actions">${target===null?'':primary('suggest','花 1 枚查 '+(target+1)+' 号岛')}${button('why2','查看推算')+button('cancel','我自己选')}</div>`);
+ if(target!==null)$('suggest').onclick=()=>{hide();trace(target)};
+}
+function traceHistory(r){
+ const steps=[];
+ for(let j=0;j<=r.checks.length;j++){
+   const a=evidence(r.east,game.rate,r.known.slice(0,j));
+   steps.push([j?'查 '+(r.checks[j-1]+1)+' 号岛':'刚收报',a.rows.length,pct(a.w/a.mass),pct(a.e/a.mass),a.target===null?'走'+side(a.choice):'查 '+(a.target+1)+' 号']);
+ }
+ return table('阶段 可能分组 西安全 东安全 建议',steps);
+}
+function detail(i){
+ const r=log[i];
+ show('第 '+(i+1)+' 航次 · '+signed(r.score)+' 枚',`${outcome(r)}<h3>你在出航前知道什么</h3>${traceHistory(r)}
+ <h3>揭晓全部来源</h3>${groupsList(r.east,r.groups)}
+ <div class="actions">${primary('edit'+i,'重排来源')+button('records','全部航志')}</div>`);
+}
+function ledger(){
+ if(!log.length)return show('航志','<p>第一次出航后，这里可以回看每次查证的线索和实际结果。</p>');
+ show('航志 · 已出航 '+log.length+' 次',`<p>点航次可以回看当时的线索。只列已经完成的航次。</p>
+ ${table('航次 西报 东报 原报 你选 安全 收支',log.map((r,i)=>[link('log'+i,'第 '+(i+1)+' 次'),9-sizes[r.east],sizes[r.east],r.groups.length,mark(r.choice),mark(r.truth),gain(r.score)]))}
+ <div class="actions">${primary('compare','累计对照')+button('json','导出记录')+button('card','存海报')}</div>`);
+}
+function controls(){
+ return rules.map((_,i)=>totals(log.map(d=>automatic(d,game.rate,i))));
+}
+function compare(){
+ const row=(title,r)=>[title,r.wins+' / '+log.length,r.checks,gain(r.score)];
+ show('相同的 '+log.length+' 次出航',`<h3>保留全部电报，换一种做法</h3>
+ ${table('规则 走对 查证费 总收支',[row('你的记录',totals(log)),...controls().map((r,i)=>row(rules[i],r))],0)}
+ <p><b>按电报投票</b>让每座岛算一票。<b>考虑同源</b>用模型估计转发情况，直接选较可能安全的方向。</p>
+ <p><b>按需查证</b>从头比较直接走和付费查证的期望净收益。<b>每源一票</b>假定所有来源免费公开，合并转发再投票，用来衡量完整来源信息的价值。</p>
+ <p class="hint">对照从每航次刚收报时开始，不沿用你付费买到的结果。每源一票有额外信息，仍有可能走错。</p>
+ <div class="actions">${primary('records','查看航志')+button('study','查看长期表现')+button('json','导出记录')}</div>`);
+}
+function lab(){
+ show('重复转发能增加把握吗？',`<h3>原报准确率</h3>
+ <div class="lineup">${rates.map(p=>button('rate'+p,p+'%')).join('')}</div>
+ <div class="lineup">${button('byType','按转发规模')+button('byVotes','按票数推算')}</div>
+ <div id="stats"></div>
+ <p class="hint">全局统计假定八种转发规模等可能，九岛的分配在各规模内等可能。设置只影响本表。每源一票假定出航前免费公开全部来源。</p>`);
+ let mode=0,current=game.rate;
+ function draw(p){
+   current=p;
+   $('byType').setAttribute('aria-pressed',mode===0);$('byVotes').setAttribute('aria-pressed',mode===1);
+   rates.forEach(q=>$('rate'+q).setAttribute('aria-pressed',p===q));
+   if(mode===1){
+     const counts=[5,6,7,8,9].map(n=>{
+       const mask=(1<<n)-1,a=sides(candidates(mask,p));
+       return [n+' 东 '+(9-n)+' 西',pct(naive(mask,p)),pct(a.e/a.mass),mark(a.choice)];
+     });
+     $('stats').innerHTML=`<h3>多数报东，有多大把握？</h3>
+     <p>下表比较两种算法估出的东航道安全概率，假定尚未查证。</p>
+     ${table('电报 假定独立 考虑转发 选哪边',counts,0)}
+     <p class="inset">${p===90?'五东四西时，五份东报可能都出自同一份原报。合并各种可能后，西边的概率反而更高。':'把准确率调到 90%，看看第一行会选哪边。'}</p>
+     <p>五份东报可以来自一份被转发的原报。四份西报至少有两个来源，因为一份原报只会分给奇数座岛。来源越可靠，多个独立来源同时报错的可能性越小。</p>
+     <p class="hint">这个推断依赖游戏中的奇数组与八种规模等可能的假设。调换东和西时，结论也相应调换。</p>`;
+     return;
+   }
+   const {total,results,profiles}=census(p);
+   const one=profiles.find(r=>r.key==='7+1+1');
+   $('stats').innerHTML=`<h3>按电报与按来源，哪种更常走对？</h3>
+   <div class="compact">${table('每份原报传到几座岛 按电报 每源一票',profiles.map(r=>[r.key.replaceAll('+',' + '),pct(r.raw/r.mass),pct(r.source/r.mass)]),profiles.indexOf(one))}</div>
+   <p class="inset">七座岛转发同一份时，它就能决定多数。按电报走对的概率是 ${pct(one.raw/one.mass)}，合并来源后为 ${pct(one.source/one.mass)}。</p>
+   <h3>八种规模合在一起，每次出航的平均结果</h3>
+   ${table('方式 走对概率 查证费 净赚',results.map((r,i)=>[rules[i],pct(r.wins/total),avg(r.spent/total),avg(r.value/total)]),2)}
+   <p class="hint">查证费与净赚以白贝为单位。按需查证最多付两枚。合并同源会改变结论，也可能只改变把握大小。</p>`;
+ }
+ $('byType').onclick=()=>{mode=0;draw(current)};
+ $('byVotes').onclick=()=>{mode=1;draw(current)};
+ rates.forEach(p=>$('rate'+p).onclick=()=>draw(p));draw(game.rate);
+}
+function remix(i){
+ const r=log[i],east=r.east;
+ let groups=r.groups.slice(),selected=0;
+ show('同样的九份电报，换个来源',`<div class="lineup">${button('independent','全部拆开')+button('repeat','合并多数报')+link('actual','恢复本次')}</div>
+ <div id="mock"><canvas id="paper"></canvas><div id="marks"></div></div>
+ <div id="mockStat"></div>
+ <p class="hint">点同方向的 3、5、7 或 9 份独报合并，点同源岛可拆开这一组。「合并多数报」取多数方向中最大的奇数份。操作不改变航志。</p>
+ <p id="pickMsg"></p>
+ <div class="actions">${primary('unite','合并选中')+button('clear','取消选择')+button('origLog'+i,'回看航次')}</div>`);
+ const singles=()=>islands.map(bit);
+ function draw(){
+   mapPins($('paper'),$('marks'),east,groups,j=>{
+     const g=packet(groups,j);
+     if(sizes[g]>1){groups=groups.filter(x=>x!==g).concat(members(g).map(bit));selected=0}
+     else selected^=bit(j);
+     draw();
+   },true,selected);
+   const n=sourceCount(east,groups),d=2*n-groups.length;
+   const p=1/(1+((100-game.rate)/game.rate)**d);
+   $('mockStat').innerHTML=`<div class="spread"><h3>原报　${votesText(groups.length-n,n)}</h3><b>按来源走${mark(d)}</b></div>
+   ${meter(p)}<p class="note">始终有 ${9-sizes[east]} 份报西、${sizes[east]} 份报东。按电报走${side(r.raw)}，安全航道在${side(r.truth)}。</p>`;
+   const m=sizes[selected],same=!(selected&east)||!(selected&~east);
+   $('pickMsg').textContent=!m?'可以先点「全部拆开」，再点「合并多数报」。':!same?'只能合并同方向的电报。':'已选 '+ids(selected)+' 号岛，共 '+m+' 座。';
+   $('unite').disabled=!same||m<3||m%2===0;
+ }
+ $('independent').onclick=()=>{groups=singles();selected=0;draw()};
+ $('repeat').onclick=()=>{
+   const g=r.raw===1?east:ALL^east,major=members(g).slice(0,sizes[g]%2?sizes[g]:sizes[g]-1);
+   const block=merge(major.map(bit));
+   groups=[block,...members(ALL^block).map(bit)];selected=0;draw();
+ };
+ $('actual').onclick=()=>{groups=r.groups.slice();selected=0;draw()};
+ $('unite').onclick=()=>{groups=groups.filter(g=>!(g&selected)).concat(selected);selected=0;draw()};
+ $('clear').onclick=()=>{selected=0;draw()};
+ redrawMock=draw;draw();
+}
+function help(){
+ show('电报局值班手册',`<h3>连续指挥六次出航</h3>
+ <p>每次只有一条航道安全。两边的机会相等。每座岛都发来一份电报，但几个岛可能转发同一份原报。你要选择向东或向西，尽量多赚白贝。</p>
+ <p>每份原报独立判断，准确率 ${game.rate}%。同源岛只会原样转发。每份原报会出现在奇数座岛上，八种分配规模等可能，具体分配随机。点击「实验」查看所有规模。</p>
+ <h3>点海图上的岛牌查来源</h3>
+ <p>每航次最多查两次，每次 1 枚。一次就能查出同源的所有岛。独报只在一座岛出现。可以推断的来源自动显示，点已知岛牌不收费。连线表示同源，同一句话算一票。</p>
+ <p>「查看推算」会比较两种概率。「值得查吗？」会根据当前电报估计查证划不划算。走对赚 10 枚，走错亏 10 枚，查证费另扣。出航后公开所有来源和真相。</p>
+ <h3>两张看起来一样的航图</h3>
+ <p>试试准确率 70% 的 2789 号和 4 号航图。两张图的第一批电报完全相同。查一查 1 号岛，对比结果。结局的「重排来源」可以保留所有方向，手动合并与拆分来源。</p>`);
+}
+function restart(seed,rate){game=fresh(seed,rate);hide();render()}
+function settings(){
+ show('换航图',`<label>航图编号　<input type="number" min="1" max="9999" id="seed" value="${game.seed}">　${link('dice','随机一张')}</label>
+ <label>原报准确率　<select id="rate">${rates.map(p=>`<option value="${p}" ${p===game.rate?'selected':''}>${p}%</option>`).join('')}</select></label>
+ <div class="lineup">${button('demo','示例 · 2789')+button('other','示例 · 4')+button('rare','示例 · 57')}</div>
+ <p class="hint" id="warn">编号从 1 到 9999。2789 和 4 号用 70% 准确率。57 号用 90%。开始后替换当前进度。</p>
+ <div class="actions">${primary('start','开始新航程')+button('cancel','取消')}</div>`);
+ function fill(n){$('seed').value=n;$('rate').value='70'}
+ $('demo').onclick=()=>fill(2789);$('other').onclick=()=>fill(4);
+ $('rare').onclick=()=>{fill(57);$('rate').value='90'};
+ $('dice').onclick=()=>{$('seed').value=1+Math.floor(Math.random()*9999)};
+ $('start').onclick=()=>{
+   const seed=$('seed').valueAsNumber;
+   if(!valid(seed,1,9999))$('warn').textContent='请输入 1 至 9999 的整数。';
+   else restart(seed,Number($('rate').value));
+ };
+}
+function auto(){
+ show('自动完成余下航次',`<p>还剩 ${days-log.length} 次。保留已完成的记录和本航次已花的查证费。选定规则后立即出航。</p>
+ <p>按电报投票只看九座岛的多数。考虑同源会结合已经查到的来源直接判断。按需查证会比较收益后决定是否继续查。</p>
+ <div class="actions">${rules.slice(0,3).map((s,i)=>button('run'+i,s)).join('')}</div>`);
+}
+function run(rule){
+ while(game.log.length<days){
+   const {choice,checks}=automatic(deck[game.log.length],game.rate,rule,game.checks);
+   game.log.push({choice,checks});game.checks=[];
+ }
+ game.revealed=true;hide();render();
+}
+function download(name,blob){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='回声电报局-'+game.seed+'-'+name;
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+}
+function report(){
+ if(!log.length)return;
+ const rows=log.map(r=>({...r,sourceIslands:r.groups.map(g=>members(g).map(i=>i+1))}));
+ download('航志.json',new Blob([JSON.stringify({seed:game.seed,rate:game.rate,rows,rules,controls:controls()},null,2)],{type:'application/json'}));
+}
+function poster(){
+ if(!log.length)return;
+ const a=surface(1080,1000),bg=surface(720,218);
+ const r=log.at(-1),s=totals(log);
+ paint(bg,r.groups,1.2);useCanvas(a);rect(0,0,1080,1000,'#102b43');
+ function print(str,x,y,sz,col=shine,align='left'){
+   ctx.textAlign=align;ctx.font=`bold ${sz}px "Noto Sans CJK SC",sans-serif`;ctx.fillStyle=col;ctx.fillText(str,x,y);
+ }
+ print('回声电报局',44,60,41,gold);
+ print(`航图 ${game.seed}    /    原报准确率 ${game.rate}%    /    第 ${log.length} 航次连线`,1036,56,23,shine,'right');
+ ctx.drawImage(bg,0,83,1080,327);
+ coast(false).positions.forEach(([x,y],i)=>{
+   const signal=points(r.east,i);
+   rect(x*1.5-43,y*1.5+110,86,31,ink);
+   print(pad(i)+'  '+side(signal),x*1.5,y*1.5+133,20,signal>0?gold:cyan,'center');
+ });
+ rect(34,431,1012,539,'#ffedc1');
+ print(`走对 ${s.wins} / ${log.length} 次　·　查证花了 ${s.checks} 枚`,63,494,30,ink);
+ print('合计 '+signed(s.score)+' 枚',1010,494,34,s.score<0?'#9e3c29':'#07635b','right');
+ function row(y,data,color){
+   data.forEach((v,i)=>print(v,[109,235,393,546,672,790,930][i],y,22,color,'center'));
+ }
+ rect(54,515,972,44,'#155459');row(545,['航次','电报 西/东','原报 西/东','查证费','选择','安全','收支'],shine);
+ log.forEach((d,i)=>{
+   if(i%2)rect(54,561+i*44,972,44,'#ffdb98');
+   const n=sourceCount(d.east,d.groups);
+   row(592+i*44,[i+1,(9-sizes[d.east])+' / '+sizes[d.east],(d.groups.length-n)+' / '+n,d.checks.length,side(d.choice),side(d.truth),signed(d.score)],d.correct?'#085957':'#9b3c28');
+ });
+ print('相同航次的总收支',540,878,23,ink,'center');
+ print(controls().map((r,i)=>rules[i]+' '+signed(r.score)).join('    /    '),540,925,23,'#77351f','center');
+ a.toBlob(b=>download('六航记录.png',b));
+}
+let redrawMock=null;
+const commands={
+ close:hide,cancel:hide,help,ledger,records:ledger,lab,study:lab,settings,again:settings,
+ sourceList:sources,sources,why,why2:why,advice,advice2:advice,
+ west:()=>chooseRoute(-1),east:()=>chooseRoute(1),details:()=>detail(k),next:()=>{game.revealed=false;render()},
+ review:compare,compare,remix:()=>remix(k),remix2:()=>remix(k),poster,card:poster,json:report,auto,
+ reset:()=>show('同图重来',`<p>回到第 1 航次，电报和来源不变，替换当前航志和收益。</p>
+ <div class="actions">${primary('confirm','确定重来')+button('cancel','取消')}</div>`),
+ confirm:()=>restart(game.seed,game.rate)
+};
+for(let i=0;i<3;i++)commands['run'+i]=()=>run(i);
+for(let i=0;i<days;i++){
+ commands['log'+i]=commands['origLog'+i]=()=>detail(i);
+ commands['edit'+i]=()=>remix(i);
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');
+ if(b&&!b.disabled&&Object.hasOwn(commands,b.id))commands[b.id]();
+});
+small.addEventListener('change',()=>{drawMap();if($('mock')&&redrawMock)redrawMock()});
+useCanvas($('seal'));
+oval(28,28,26,26,ink);oval(28,28,24,24,gold);oval(28,28,21,21,'#12616a');
+antenna(28,46,31,'#ee5b38');dot(26,13,snow,5);
+for(const s of [-1,1])for(const r of [9,14])for(let j=-6;j<=6;j++)dot(28+s*(r-Math.round(j*j/12)),16+j,gold,2);
+render();
+let lastFrame=0;
+function frame(t){
+ if(t-lastFrame>=74&&!document.hidden&&!$('modal').open&&!still.matches){
+   paint($('art'),visible,t/1000);lastFrame=t;
+ }
+ requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+document.body.dataset.ready='yes';
+
+</script>
+</body>
+</html>
