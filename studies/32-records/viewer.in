@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>潮痕档案馆 · 一次误罚的十二潮</title>
+<style>
+__STYLE__
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <div class="logo"><canvas id="seal" width="48" height="48" aria-hidden="true"></canvas><h1>潮痕档案馆</h1></div>
+  <div id="rule">同一艘青禾，两本档案，只差一次旧误罚</div>
+  <nav><button id="exam">挑战</button><button id="lab">对照</button><button id="help">玩法</button></nav>
+ </header>
+ <div class="board">
+  <div id="twin">
+   <section><div class="spread"><h2>有旧案</h2><b id="prob0"></b></div>
+   <canvas class="sea" id="left" width="400" height="160" aria-label="青禾起初带旧误罚的航线"></canvas>
+   <div class="caption" id="conclusion0"></div></section>
+   <section><div class="spread"><h2>无旧案</h2><b id="prob1"></b></div>
+   <canvas class="sea" id="right" width="400" height="160" aria-label="青禾起初无旧误罚的航线"></canvas>
+   <div class="caption" id="conclusion1"></div></section>
+  </div>
+  <div id="strip" aria-label="点潮次查看两本档案"></div>
+  <div id="controls" class="spread"><div class="row"><button id="prev" aria-label="上一潮">‹</button><button id="play">播放</button><button id="next" aria-label="下一潮">›</button></div>
+    <b id="clock"></b>
+    <div class="row"><button id="rolls">查签</button><button id="log">航志</button></div>
+  </div>
+ </div>
+ <div id="goal" hidden></div>
+ <div class="layout">
+  <article>
+   <div class="spread"><h2>红签规则</h2><button id="options" class="link">查验设置</button></div>
+   <div class="actions" id="modes"></div><div id="dials"></div>
+   <div id="toggles" class="actions"><button id="review"></button><button id="other"></button></div>
+  </article>
+  <aside>
+   <div class="spread"><h2>青禾的十二潮</h2><button class="link" id="dist">多查几次？</button></div>
+   <div id="stats" aria-live="polite"></div>
+   <div class="spread"><div id="remark"></div><button class="link" id="all">全港统计</button></div>
+  </aside>
+ </div>
+ <footer>
+  <div class="row"><button id="reset">恢复默认</button><button id="random">换一册签</button><span id="save"></span></div>
+  <div class="row"><button id="json">导出数据</button><button id="poster">存海报</button></div>
+ </footer>
+</main>
+<dialog id="modal" aria-labelledby="title">
+ <div class="bar"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
+ <div id="sheet"></div>
+</dialog>
+<script>
+'use strict';
+__CODE__
+</script>
+</body>
+</html>
