@@ -4,16 +4,18 @@
 
 第一轮研究五种作品。用同一片黄昏海岸做静态插画、循环动画、航道小游戏、声音驱动的海面和三维灯塔。共用题材便于观察同一个创意换一种表现方式后，哪些部分可以复用，哪些必须重做。
 
-> 当前进度 · 2026-12-31<br>
+> 当前进度 · 2027-01-01<br>
 > 本文附有一份只依赖 Python 标准库的基线脚本，已在 Python 3.12.16 下运行。它验证了五项技术步骤。**尚未在共享额度归零的 Instant 会话中完成独立试验**，暂时无法判断 Instant 的首轮成功率、修改成本和作品质量。
 
 ## 海岸作品集
 
-[下载仓库](https://github.com/Resker666/instant-creative-lab/archive/refs/heads/main.zip) 并解压，双击 [index.html](index.html) 可离线体验二十九轮作品。第二十九轮《双湾通行证》里，船队最快到港时，两艘药船都迟到了。你有两张证，替谁垫钱，给谁免单？下载 [priority.html](studies/29-priority/priority.html) 可用新版浏览器单独打开。
+[下载仓库](https://github.com/Resker666/instant-creative-lab/archive/refs/heads/main.zip) 并解压，双击 [index.html](index.html) 可离线体验三十轮作品。第三十轮《红印验货所》里，急药免单，船长自己申报。一艘冒报时它会撤回，两艘冒报时却引来四艘跟进。下载 [customs.html](studies/30-customs/customs.html) 可用新版浏览器单独打开。
 
-[第一轮 · 五项基线](REVIEW.md)　[第二轮 · 三秒潮汐](studies/02-tide/README.md)　[第三轮 · 雾港引航](studies/03-fog-port/README.md)　[第四轮 · 归航灯塔](studies/04-beacon/README.md)　[第五轮 · 海风来信](studies/05-red-scarf/README.md)　[第六轮 · 雾中回信](studies/06-reply/README.md)　[第七轮 · 候潮岛](studies/07-watch/README.md)　[第八轮 · 群岛夜邮](studies/08-passage/README.md)　[第九轮 · 潮汐商会](studies/09-trade/README.md)　[第十轮 · 灯下之约](studies/10-pact/README.md)　[第十一轮 · 群岛回声](studies/11-echo/README.md)　[第十二轮 · 群岛春秋](studies/12-seasons/README.md)　[第十三轮 · 潮汐学堂](studies/13-academy/README.md)　[第十四轮 · 灯塔传书](studies/14-legacy/README.md)　[第十五轮 · 海风工坊](studies/15-works/README.md)　[第十六轮 · 潮纹译馆](studies/16-glyph/README.md)　[第十七轮 · 白贝集市](studies/17-market/README.md)　[第十八轮 · 白帆钱庄](studies/18-bank/README.md)　[第十九轮 · 四岛清算所](studies/19-links/README.md)　[第二十轮 · 群岛互保社](studies/20-mutual/README.md)　[第二十一轮 · 四岛续保夜](studies/21-renew/README.md)　[第二十二轮 · 雾港旧船行](studies/22-hulls/README.md)　[第二十三轮 · 深蓝拍卖行](studies/23-wreck/README.md)　[第二十四轮 · 双灯海峡](studies/24-strait/README.md)　[第二十五轮 · 回声电报局](studies/25-relay/README.md)　[第二十六轮 · 逐潮预报台](studies/26-forecast/README.md)　[第二十七轮 · 双湾捷径](studies/27-shortcut/README.md)　[第二十八轮 · 白贝收费站](studies/28-toll/README.md)　[第二十九轮 · 双湾通行证](studies/29-priority/README.md)
+[第一轮 · 五项基线](REVIEW.md)　[第二轮 · 三秒潮汐](studies/02-tide/README.md)　[第三轮 · 雾港引航](studies/03-fog-port/README.md)　[第四轮 · 归航灯塔](studies/04-beacon/README.md)　[第五轮 · 海风来信](studies/05-red-scarf/README.md)　[第六轮 · 雾中回信](studies/06-reply/README.md)　[第七轮 · 候潮岛](studies/07-watch/README.md)　[第八轮 · 群岛夜邮](studies/08-passage/README.md)　[第九轮 · 潮汐商会](studies/09-trade/README.md)　[第十轮 · 灯下之约](studies/10-pact/README.md)　[第十一轮 · 群岛回声](studies/11-echo/README.md)　[第十二轮 · 群岛春秋](studies/12-seasons/README.md)　[第十三轮 · 潮汐学堂](studies/13-academy/README.md)　[第十四轮 · 灯塔传书](studies/14-legacy/README.md)　[第十五轮 · 海风工坊](studies/15-works/README.md)　[第十六轮 · 潮纹译馆](studies/16-glyph/README.md)　[第十七轮 · 白贝集市](studies/17-market/README.md)　[第十八轮 · 白帆钱庄](studies/18-bank/README.md)　[第十九轮 · 四岛清算所](studies/19-links/README.md)　[第二十轮 · 群岛互保社](studies/20-mutual/README.md)　[第二十一轮 · 四岛续保夜](studies/21-renew/README.md)　[第二十二轮 · 雾港旧船行](studies/22-hulls/README.md)　[第二十三轮 · 深蓝拍卖行](studies/23-wreck/README.md)　[第二十四轮 · 双灯海峡](studies/24-strait/README.md)　[第二十五轮 · 回声电报局](studies/25-relay/README.md)　[第二十六轮 · 逐潮预报台](studies/26-forecast/README.md)　[第二十七轮 · 双湾捷径](studies/27-shortcut/README.md)　[第二十八轮 · 白贝收费站](studies/28-toll/README.md)　[第二十九轮 · 双湾通行证](studies/29-priority/README.md)　[第三十轮 · 红印验货所](studies/30-customs/README.md)
 
-[![双湾通行证，晨港待命的八艘货船](studies/29-priority/poster.png)](studies/29-priority/README.md)
+[![红印验货所，八艘货船都挂起急药旗](studies/30-customs/poster.png)](studies/30-customs/README.md)
+
+[第三十轮玩法与申报激励实验](studies/30-customs/README.md) · [开局对照海报](studies/30-customs/card.png) · [抽签与排班数据](studies/30-customs/checks.json) · [第三十轮独立试验单](studies/30-customs/TRIAL.md)
 
 [第二十九轮玩法与效率公平实验](studies/29-priority/README.md) · [同价对照海报](studies/29-priority/card.png) · [发证与调度数据](studies/29-priority/checks.json) · [第二十九轮独立试验单](studies/29-priority/TRIAL.md)
 

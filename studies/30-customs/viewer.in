@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>红印验货所 · 双湾港</title>
+<style>
+__STYLE__
+</style>
+</head>
+<body>
+<main>
+ <header>
+  <div class="logo"><canvas id="seal" width="52" height="52" aria-hidden="true"></canvas><h1>红印验货所</h1></div>
+  <div id="rule">普通船缴 14 贝　·　急药免单</div>
+  <nav><button id="shift">值班</button><button id="lab">对照</button><button id="help">玩法</button></nav>
+ </header>
+ <section class="board">
+  <div class="scene">
+   <canvas id="art" width="800" height="244" aria-label="双湾港的验货所与八艘船，红旗下是申请急药免单的船"></canvas>
+   <div id="pins"></div>
+  </div>
+  <div id="metrics" aria-live="polite"></div>
+ </section>
+ <div class="layout">
+  <article>
+   <div class="spread"><h2>今夜查验令</h2><button id="options" class="link">推演设置</button></div>
+   <div id="dials"></div>
+   <div class="row"><span id="tag"></span><button class="link" id="limits">查多少才够？</button></div>
+   <div class="actions"><button id="lottery" class="primary">抽签验货</button><button id="book">收支账本</button></div>
+  </article>
+  <aside>
+   <div class="spread"><h2>开局冒报 <b id="initial"></b></h2><button id="edit" class="link">自选初报</button></div>
+   <div class="actions" id="presets"></div>
+   <div class="spread"><strong id="who"></strong><button class="link" id="inspect">单船算账</button></div>
+   <p id="reason"></p>
+   <div class="actions"><button id="log">申报回放</button><button id="carry">沿用最终名单</button></div>
+  </aside>
+ </div>
+ <footer>
+  <div class="row"><button id="reset">恢复默认</button><span id="save"></span></div>
+  <div class="row"><button id="json">导出数据</button><button id="poster">存海报</button></div>
+ </footer>
+</main>
+<dialog id="modal" aria-labelledby="title">
+ <div class="bar"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div>
+ <div id="sheet"></div>
+</dialog>
+<script>
+'use strict';
+__CODE__
+</script>
+</body>
+</html>

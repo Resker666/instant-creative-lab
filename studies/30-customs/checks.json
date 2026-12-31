@@ -1,0 +1,581 @@
+{
+  "counts": {
+    "policies": 1764,
+    "starts": 112896,
+    "comparisons": 677376,
+    "steps": 325890,
+    "draws": 152292,
+    "schedules": 19683
+  },
+  "sets": [
+    {
+      "hold": false,
+      "mixed": false,
+      "bounds": [
+        {
+          "slots": 0,
+          "first": null,
+          "clear": null,
+          "strict": null
+        },
+        {
+          "slots": 1,
+          "first": 25,
+          "clear": null,
+          "strict": null
+        },
+        {
+          "slots": 2,
+          "first": 6,
+          "clear": 38,
+          "strict": 39
+        },
+        {
+          "slots": 3,
+          "first": 0,
+          "clear": 21,
+          "strict": 21
+        },
+        {
+          "slots": 4,
+          "first": 0,
+          "clear": 12,
+          "strict": 13
+        },
+        {
+          "slots": 5,
+          "first": 0,
+          "clear": 7,
+          "strict": 7
+        },
+        {
+          "slots": 6,
+          "first": 0,
+          "clear": 4,
+          "strict": 4
+        },
+        {
+          "slots": 7,
+          "first": 0,
+          "clear": 1,
+          "strict": 1
+        },
+        {
+          "slots": 8,
+          "first": 0,
+          "clear": 0,
+          "strict": 0
+        }
+      ]
+    },
+    {
+      "hold": false,
+      "mixed": true,
+      "bounds": [
+        {
+          "slots": 0,
+          "first": null,
+          "clear": null,
+          "strict": null
+        },
+        {
+          "slots": 1,
+          "first": 25,
+          "clear": null,
+          "strict": null
+        },
+        {
+          "slots": 2,
+          "first": 6,
+          "clear": 26,
+          "strict": 39
+        },
+        {
+          "slots": 3,
+          "first": 0,
+          "clear": 13,
+          "strict": 21
+        },
+        {
+          "slots": 4,
+          "first": 0,
+          "clear": 6,
+          "strict": 13
+        },
+        {
+          "slots": 5,
+          "first": 0,
+          "clear": 2,
+          "strict": 7
+        },
+        {
+          "slots": 6,
+          "first": 0,
+          "clear": 0,
+          "strict": 4
+        },
+        {
+          "slots": 7,
+          "first": 0,
+          "clear": 0,
+          "strict": 1
+        },
+        {
+          "slots": 8,
+          "first": 0,
+          "clear": 0,
+          "strict": 0
+        }
+      ]
+    },
+    {
+      "hold": true,
+      "mixed": false,
+      "bounds": [
+        {
+          "slots": 0,
+          "first": null,
+          "clear": null,
+          "strict": null
+        },
+        {
+          "slots": 1,
+          "first": 25,
+          "clear": null,
+          "strict": null
+        },
+        {
+          "slots": 2,
+          "first": 6,
+          "clear": 39,
+          "strict": 39
+        },
+        {
+          "slots": 3,
+          "first": 0,
+          "clear": 21,
+          "strict": 21
+        },
+        {
+          "slots": 4,
+          "first": 0,
+          "clear": 13,
+          "strict": 13
+        },
+        {
+          "slots": 5,
+          "first": 0,
+          "clear": 7,
+          "strict": 7
+        },
+        {
+          "slots": 6,
+          "first": 0,
+          "clear": 4,
+          "strict": 4
+        },
+        {
+          "slots": 7,
+          "first": 0,
+          "clear": 1,
+          "strict": 1
+        },
+        {
+          "slots": 8,
+          "first": 0,
+          "clear": 0,
+          "strict": 0
+        }
+      ]
+    },
+    {
+      "hold": true,
+      "mixed": true,
+      "bounds": [
+        {
+          "slots": 0,
+          "first": null,
+          "clear": null,
+          "strict": null
+        },
+        {
+          "slots": 1,
+          "first": 25,
+          "clear": null,
+          "strict": null
+        },
+        {
+          "slots": 2,
+          "first": 6,
+          "clear": 27,
+          "strict": 39
+        },
+        {
+          "slots": 3,
+          "first": 0,
+          "clear": 13,
+          "strict": 21
+        },
+        {
+          "slots": 4,
+          "first": 0,
+          "clear": 7,
+          "strict": 13
+        },
+        {
+          "slots": 5,
+          "first": 0,
+          "clear": 3,
+          "strict": 7
+        },
+        {
+          "slots": 6,
+          "first": 0,
+          "clear": 0,
+          "strict": 4
+        },
+        {
+          "slots": 7,
+          "first": 0,
+          "clear": 0,
+          "strict": 1
+        },
+        {
+          "slots": 8,
+          "first": 0,
+          "clear": 0,
+          "strict": 0
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "m": 0,
+      "n": 2,
+      "fakes": 0,
+      "draw": 2,
+      "minutes": 22,
+      "late": 0,
+      "hits": 0,
+      "revenue": 84,
+      "start": 0,
+      "trace": [
+        {
+          "m": 0,
+          "phi": 0,
+          "next": null
+        }
+      ]
+    },
+    {
+      "m": 0,
+      "n": 2,
+      "fakes": 0,
+      "draw": 2,
+      "minutes": 22,
+      "late": 0,
+      "hits": 0,
+      "revenue": 84,
+      "start": 1,
+      "trace": [
+        {
+          "m": 1,
+          "phi": -7280,
+          "next": {
+            "i": 1,
+            "n": 3,
+            "sample": 2,
+            "extra": 1,
+            "top": -13,
+            "isFalse": true,
+            "wants": false
+          }
+        },
+        {
+          "m": 0,
+          "phi": 0,
+          "next": null
+        }
+      ]
+    },
+    {
+      "m": 63,
+      "n": 8,
+      "fakes": 6,
+      "draw": 2,
+      "minutes": 28,
+      "late": 6,
+      "hits": 1.5,
+      "revenue": 39,
+      "start": 3,
+      "trace": [
+        {
+          "m": 3,
+          "phi": -7280,
+          "next": {
+            "i": 3,
+            "n": 5,
+            "sample": 2,
+            "extra": 1,
+            "top": 13,
+            "isFalse": false,
+            "wants": true
+          }
+        },
+        {
+          "m": 7,
+          "phi": -2912,
+          "next": {
+            "i": 5,
+            "n": 6,
+            "sample": 2,
+            "extra": 1,
+            "top": 26,
+            "isFalse": false,
+            "wants": true
+          }
+        },
+        {
+          "m": 15,
+          "phi": 4368,
+          "next": {
+            "i": 6,
+            "n": 7,
+            "sample": 2,
+            "extra": 1,
+            "top": 39,
+            "isFalse": false,
+            "wants": true
+          }
+        },
+        {
+          "m": 31,
+          "phi": 13728,
+          "next": {
+            "i": 7,
+            "n": 8,
+            "sample": 2,
+            "extra": 1,
+            "top": 52,
+            "isFalse": false,
+            "wants": true
+          }
+        },
+        {
+          "m": 63,
+          "phi": 24648,
+          "next": null
+        }
+      ]
+    },
+    {
+      "m": 63,
+      "n": 8,
+      "fakes": 6,
+      "draw": 2,
+      "minutes": 28,
+      "late": 6,
+      "hits": 1.5,
+      "revenue": 39,
+      "start": 63,
+      "trace": [
+        {
+          "m": 63,
+          "phi": 24648,
+          "next": null
+        }
+      ]
+    }
+  ],
+  "dist": [
+    {
+      "hits": 0,
+      "ways": 1,
+      "total": 28,
+      "paid": 0
+    },
+    {
+      "hits": 1,
+      "ways": 12,
+      "total": 28,
+      "paid": 26
+    },
+    {
+      "hits": 2,
+      "ways": 15,
+      "total": 28,
+      "paid": 52
+    }
+  ],
+  "shifts": [
+    {
+      "name": "初掌验货所",
+      "fines": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "hold": false,
+      "budget": 10,
+      "solution": [
+        4,
+        2,
+        2,
+        2
+      ],
+      "result": {
+        "days": [
+          {
+            "start": 63,
+            "m": 0,
+            "fakes": 0,
+            "minutes": 22,
+            "draw": 2,
+            "late": 0
+          },
+          {
+            "start": 0,
+            "m": 0,
+            "fakes": 0,
+            "minutes": 22,
+            "draw": 2,
+            "late": 0
+          },
+          {
+            "start": 0,
+            "m": 0,
+            "fakes": 0,
+            "minutes": 22,
+            "draw": 2,
+            "late": 0
+          },
+          {
+            "start": 0,
+            "m": 0,
+            "fakes": 0,
+            "minutes": 22,
+            "draw": 2,
+            "late": 0
+          }
+        ],
+        "cost": 10,
+        "on": 4,
+        "win": true
+      }
+    },
+    {
+      "name": "船长观望",
+      "fines": [
+        12,
+        12,
+        12,
+        12
+      ],
+      "hold": true,
+      "budget": 11,
+      "solution": [
+        5,
+        2,
+        2,
+        2
+      ],
+      "result": {
+        "days": [
+          {
+            "start": 63,
+            "m": 0,
+            "fakes": 0,
+            "minutes": 22,
+            "draw": 2,
+            "late": 0
+          },
+          {
+            "start": 0,
+            "m": 0,
+            "fakes": 0,
+            "minutes": 22,
+            "draw": 2,
+            "late": 0
+          },
+          {
+            "start": 0,
+            "m": 0,
+            "fakes": 0,
+            "minutes": 22,
+            "draw": 2,
+            "late": 0
+          },
+          {
+            "start": 0,
+            "m": 0,
+            "fakes": 0,
+            "minutes": 22,
+            "draw": 2,
+            "late": 0
+          }
+        ],
+        "cost": 11,
+        "on": 4,
+        "win": true
+      }
+    },
+    {
+      "name": "四潮新规",
+      "fines": [
+        38,
+        0,
+        25,
+        6
+      ],
+      "hold": false,
+      "budget": 8,
+      "solution": [
+        2,
+        3,
+        1,
+        2
+      ],
+      "result": {
+        "days": [
+          {
+            "start": 63,
+            "m": 0,
+            "fakes": 0,
+            "minutes": 22,
+            "draw": 2,
+            "late": 0
+          },
+          {
+            "start": 0,
+            "m": 0,
+            "fakes": 0,
+            "minutes": 22,
+            "draw": 2,
+            "late": 0
+          },
+          {
+            "start": 0,
+            "m": 0,
+            "fakes": 0,
+            "minutes": 21,
+            "draw": 1,
+            "late": 0
+          },
+          {
+            "start": 0,
+            "m": 0,
+            "fakes": 0,
+            "minutes": 22,
+            "draw": 2,
+            "late": 0
+          }
+        ],
+        "cost": 8,
+        "on": 4,
+        "win": true
+      }
+    }
+  ]
+}
