@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>十灯寻舟 · 听风群岛</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#20243b;--sea:#194764;--slate:#183651;--amber:#ffcf70;--teal:#086962;--foam:#93ecd9;--paper:#fff2d0;--red:#a02e30;--line:#daaf75}
+body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 50% 0,#36416c,transparent 78%),repeating-linear-gradient(135deg,#111932 0 4px,#141c37 4px 7px);font:16px/1.5 system-ui,"PingFang SC",sans-serif}
+main{width:min(96%,1140px);margin:auto;padding:10px 0 16px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:"Noto Serif CJK SC","Songti SC",serif;font-weight:900}
+h1{font-size:32px;letter-spacing:3px;text-shadow:0 3px #993f38,0 5px #0c192b}
+h2{font-size:21px}
+h3{font-size:18px;margin:15px 0 7px;color:var(--teal)}
+p{margin:8px 0;line-height:1.75}
+button,input{font:inherit;color:inherit;font-weight:700;cursor:pointer;min-width:0}
+button{background:#ffe09a;border:2px solid #432e32;border-radius:7px;padding:7px 12px;box-shadow:inset 0 2px #fff3b4,inset 0 -3px #d8974f,0 2px #41243a}
+button:hover:not(:disabled){filter:brightness(1.07)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.58;cursor:default}
+:focus-visible{outline:3px solid #1681ed;outline-offset:2px}
+.spread,.row,.actions,nav,header,.dial{display:flex;align-items:center;gap:9px}
+.spread,header{justify-content:space-between}
+.actions{flex-wrap:wrap}
+.actions button{flex:auto;padding:8px 10px}
+button.main,button[aria-pressed=true]{color:#fff8df;background:#0a706f;box-shadow:inset 0 2px #43ad98,inset 0 -3px #075051,0 2px var(--ink);border-color:var(--ink)}
+button.link{font-size:14px;color:var(--teal);padding:4px 0;text-decoration:underline;text-underline-offset:3px;border:0;background:none;box-shadow:none}
+canvas{display:block;image-rendering:pixelated}
+header,footer,.deck,.bar{color:var(--paper)}
+header{margin:0 3px 12px}
+.motto{font-weight:700;letter-spacing:1px}
+nav button,.deck button,footer button{font-size:15px;background:#2b3352;border:1px solid #626f95;box-shadow:inset 0 1px #376178,0 2px #09162a;padding:7px 14px}
+nav #help,.deck #round{color:var(--amber)}
+.deck,article,aside,dialog{border:3px solid #0b192a;border-radius:12px;box-shadow:0 4px #0b192a,0 0 0 1px #d28b60}
+.deck{overflow:hidden;background:var(--ink)}
+.ribbon{padding:6px 17px;background:linear-gradient(90deg,#333658,#1e2646,#333658)}
+#clock{letter-spacing:1px;font-variant-numeric:tabular-nums}
+#score{color:var(--foam);font-weight:800}
+.scene{position:relative}
+#sea{width:100%;height:auto}
+.bulletin{font-size:15px;min-height:44px;padding:6px 18px;border-top:1px solid #45617e}
+#news b{color:var(--amber)}
+#ledger{white-space:nowrap;flex:none;color:var(--foam);padding:3px 11px}
+.lower{display:grid;grid-template-columns:42fr 58fr;gap:16px;margin-top:12px}
+article,aside,dialog{background:linear-gradient(105deg,#fff1ce,#fff6df 54%,#ffe9bb);box-shadow:inset 0 0 0 2px #da9959,inset 0 0 0 5px #ffe2a1,0 4px #0b1827;padding:12px 16px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:9px}
+footer{margin:16px 3px 0;font-size:13px;color:#a5d7d4}
+footer button{color:var(--paper);font-size:14px;padding:6px 10px}
+dialog:not([open]){display:none}
+dialog{display:block;color:var(--ink);padding:0;width:min(94%,738px);max-height:90dvh;overflow:auto}
+dialog::backdrop{background:#071327bc}
+.bar{position:sticky;top:0;z-index:1;background:#1a3746;border-bottom:3px solid #c7884e;padding:11px 18px}
+#close{font-size:23px;padding:0 9px;color:var(--ink)}
+#sheet{padding:12px 22px 22px}
+#sheet .actions{margin:14px 0 4px}
+#sheet .actions button{font-size:15px}
+#sheet .challenge{border-bottom:1px solid var(--line);padding:10px 0}
+#sheet .challenge h3{margin:0}
+#sheet .link{padding:0}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin:7px 0 12px}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:center}
+td:first-child,th:first-child{text-align:left;padding-left:8px}
+th{background:#f6d392}
+tr.mark{color:#064942;background:#b2e8ce;font-weight:700}
+.note{font-size:14px;color:#6b4a39}
+.inset,#goal{background:#ffdf9f;border-left:4px solid #b14632;padding:9px 12px;border-radius:5px;margin:8px 0 11px}
+#goal{font-size:15px}
+#goal button{margin-left:8px}
+.pos{color:var(--teal)}.neg{color:var(--red)}
+[hidden]{display:none!important}
+#logo{width:43px}
+#ships{display:grid;grid-template-columns:35fr 30fr 35fr}
+#areas{display:grid;position:absolute;inset:0}
+#areas button{padding:0;background:transparent;box-shadow:none;border:0}
+#areas button:focus-visible{outline-offset:-4px}
+#ships{gap:2px;background:#231e32}
+#ships button{border-radius:0;border:0;box-shadow:inset 0 3px #ffbc49;color:var(--paper);background:#6a4140;padding:7px;font-size:16px;line-height:1.45}
+#ships #boat1{background:#105263;box-shadow:inset 0 3px #34e4d9}
+#ships #next{color:#412331;background:#ffdc89;box-shadow:inset 0 3px #ffe9b0,inset 0 -3px #d8984a;font-weight:800}
+#ships b{font-size:18px;margin-right:14px}
+#ships small{color:#fbe4c2;font-size:14px}
+#ships button:disabled{opacity:1}
+#buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#buttons button{font-size:15px;padding:8px 2px}
+.dial{width:100%}
+.dial button{padding:0 7px;font-size:19px}
+.dial label{min-width:110px;font-weight:700}
+.dial label b{color:var(--red)}
+.dial input{width:40%;flex:1;min-width:30px;margin:0;accent-color:#ac392d;height:24px}
+#decision{font-size:14px;color:#644032}
+
+#lamps{display:grid;gap:2px;border-top:2px solid #141833;background:#101732}
+#lamps button{border:0;border-radius:0;box-shadow:inset 0 2px #ffffff18;padding:5px 0;font-size:16px;line-height:1.4}
+#lamps button.s0{background:#46364a;color:#ffcd77}
+#lamps button.s1{background:#144559;color:#7dffee}
+#lamps button span{margin-left:6px}
+#lamps button small{display:block;color:#f9e9ce;font-size:13px}
+#round{font-weight:bold}
+.motto{color:#f5dbb1}
+header{margin-bottom:8px}
+#sliders{display:grid;gap:8px}
+#decision{line-height:1.4}
+#timeline{display:grid;grid-template-columns:7em repeat(12,1fr) 2.6em 1.6em;gap:4px;align-items:center;text-align:center;font-size:15px}
+#timeline button{font-size:14px;box-shadow:none;border:0;padding:3px 2px;border-radius:4px;background:#efd5a1}
+#timeline button[aria-pressed=true]{background:#12655f}
+#timeline .day,#timeline small{font-size:12px;padding:1px 0;color:#563a34}
+#timeline .now{border-radius:4px;background:#fdaa5c}
+#timeline i{font:700 15px/1.6 system-ui;height:1.6em;border-radius:4px;background:#eedbb3;box-shadow:inset 0 -2px #a5673a35}
+#timeline i.hit{color:white;background:#0b7669}
+#timeline i.miss{color:#8e2b21;background:#ffad81}
+.side0{color:#963d22}.side1{color:#046775}
+.key{font-size:14px;color:#674433}
+.switch{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.switch button{padding:6px 3px;font-size:14px}
+#sheet .stamp{background:#2e3352;color:#ffdb90;padding:4px 7px;white-space:nowrap;font-weight:bold;border-radius:4px}
+#sheet .lit{background:#1b625f;color:#cdfff0}
+#sheet .diagram{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:9px 0}
+.diagram span{text-align:center;display:block;padding:6px 0;border-radius:6px;color:var(--paper);background:#3b4161;font-weight:700}
+.diagram span.s0{color:#ffd07e;background:#523242}
+.diagram span.s1{color:#8bfff4;background:#10495c}
+.diagram small{display:block;font-size:14px;color:white}
+#plot{width:100%;height:auto;image-rendering:auto}
+@media(max-width:1030px){
+ article,aside{padding:12px}
+ .lower{gap:10px}
+ #buttons button{font-size:13px}
+ #timeline{font-size:14px;gap:3px}
+ #timeline i{font-size:14px}
+ #sliders{gap:6px}
+ .dial label{min-width:95px}
+}
+@media(max-width:850px){
+ .motto{display:none}
+ main{max-width:720px}
+ h1{font-size:27px}
+ .lower{grid-template-columns:1fr}
+ #lamps button span{margin-left:4px}
+ footer{flex-wrap:wrap;justify-content:center}
+}
+@media(max-width:600px){
+ main{padding:8px 0 15px}
+ header{gap:3px}
+ h1{font-size:22px;letter-spacing:2px}
+ #logo{width:32px}
+ h2{font-size:18px}
+ nav,.row{gap:4px}
+ nav button,footer button,#ledger{padding:6px;font-size:12px}
+ .ribbon{padding:5px 9px;font-size:14px;gap:4px}
+ #clock{letter-spacing:0}
+ #lamps{gap:1px}
+ #lamps button{font-size:12px;padding:3px 0}
+ #lamps button span{display:block;margin:0;font-size:15px}
+ #lamps button small{font-size:11px}
+ #ships button{padding:4px 1px;font-size:14px}
+ #ships b{display:block;font-size:15px;margin:0}
+ #ships small{font-size:12px}
+ #ships #next{font-size:13px}
+ .bulletin{padding:5px 8px;font-size:13px}
+ .lower{margin-top:10px}
+ article,aside{gap:6px;padding:10px 12px}
+ #buttons button{font-size:12px;padding:7px 1px}
+ .dial button{line-height:1.3}
+ #decision,.key,#goal{font-size:13px}
+ #timeline{gap:2px;grid-template-columns:5.5em repeat(12,1fr) 2em 1.4em;font-size:12px}
+ #timeline i,#timeline button{font-size:12px}
+ #timeline small,#timeline .day{font-size:10px}
+ #sheet{padding:8px 12px 16px;font-size:14px}
+ #sheet .note,#sheet .actions button,.switch button{font-size:13px}
+ #sheet .link,td,th,#sheet .diagram small{font-size:12px}
+ td,th{padding:6px 1px}
+ td:first-child,th:first-child{padding-left:3px}
+ .bar{padding:9px 11px}
+ .bar h2{font-size:17px}
+ footer{font-size:12px;gap:7px;margin-top:12px}
+}
+@media(max-width:370px){
+ h1{font-size:19px;letter-spacing:1px}
+ #logo{display:none}
+ nav button,footer button{padding:5px 4px}
+ .dial{gap:5px}
+ #timeline{gap:1px;font-size:11px}
+ #timeline button,#timeline i,#sheet .link,td,th,.switch button{font-size:11px}
+ #buttons{gap:3px}
+ #buttons button,.key,#lamps button small{font-size:11px}
+ #lamps button span{font-size:13px}
+ .key{gap:2px}
+}
+
+.narrow{display:none}
+@media(max-width:600px){.narrow{display:block}}
+
+</style>
+<body>
+<main>
+<header>
+ <div class="row brand"><canvas id="logo" width="48" height="48" aria-hidden="true"></canvas><h1>十灯寻舟</h1></div>
+ <div class="motto">听风群岛　·　十二夜搜救</div>
+ <nav><button id="case">同灯异源</button><button id="exam">挑战</button><button id="lab">实验室</button><button id="help">玩法</button></nav>
+</header>
+<div id="goal" hidden></div>
+<section class="deck">
+ <div class="spread ribbon"><span id="round"></span><strong id="clock"></strong><span id="score"></span></div>
+ <div class="scene">
+  <canvas id="sea" width="700" height="154" role="img" aria-label="海面上高塔独立观测，矮灯转报 A 塔的消息。灯色与下方各灯的报告对应。"></canvas>
+  <div id="areas"></div>
+ </div>
+ <div id="lamps"></div>
+ <div id="ships"><button id="boat0"></button><button id="next"></button><button id="boat1"></button></div>
+ <div class="spread bulletin"><div id="news" aria-live="polite"></div><button id="ledger">核对来源</button></div>
+</section>
+<div class="lower">
+ <article>
+  <div class="spread"><h2>灯阵调度</h2><button class="link" id="p"></button></div>
+  <div id="buttons"></div>
+  <div id="sliders"></div>
+  <div id="decision"></div>
+ </article>
+ <aside>
+  <div class="spread"><h2>十二夜搜救簿</h2><button class="link" id="log">逐夜复盘</button></div>
+  <div id="timeline"></div>
+  <div class="spread key"><span>点规则跟随　✓ 找到　* 平票</span><button class="link" id="scan">合并实验</button></div>
+ </aside>
+</div>
+<footer class="spread">
+ <div class="row"><button id="fast">跟到终局</button><button id="undo">撤回</button><button id="restart">重来</button><button id="fresh">换一局</button></div>
+ <div class="row"><span id="save"></span><button id="reset">恢复示例</button><button id="json">导出数据</button><button id="poster">存海报</button></div>
+</footer>
+</main>
+<dialog id="modal" aria-labelledby="title"><div class="spread bar"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div><div id="sheet"></div></dialog>
+<script>
+'use strict';
+// Small integer rasterizer for original pixel art. One grid cell is one source pixel.
+let ctx,randomState=7;
+const TAU=2*Math.PI,atTime=(t,n)=>Math.sin(t*n);
+function rnd(){randomState=(Math.imul(1664525,randomState)+1013904223)>>>0;return randomState/4294967296}
+const pick=a=>a[Math.floor(rnd()*a.length)];
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function dot(x,y,col,w=1){rect(x,y,w,w,col)}
+function line(x,y,u,v,col,w=1){
+ const n=Math.max(1,Math.abs(u-x),Math.abs(v-y));
+ for(let j=0;j<=n;j++)dot(x+(u-x)*j/n,y+(v-y)*j/n,col,w);
+}
+function poly(pts,col){
+ const ys=pts.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys);
+ for(let y=lo;y<hi;y++){
+   const xs=[];
+   for(let i=0;i<pts.length;i++){
+     const [x1,y1]=pts[i],[x2,y2]=pts[(i+1)%pts.length];
+     if((y1>y)!==(y2>y))xs.push(Math.round(x1+(x2-x1)*(y-y1)/(y2-y1)));
+   }
+   xs.sort((a,b)=>a-b);
+   for(let j=0;j<xs.length;j+=2)rect(xs[j],y,xs[j+1]-xs[j],1,col);
+ }
+}
+function oval(x,y,rx,ry,col){
+ for(let i=-ry;i<=ry;i++){
+   const dx=Math.round(rx*Math.sqrt(1-(i/(ry+.35))**2));
+   rect(x-dx,y+i,2*dx+1,1,col);
+ }
+}
+function placeAt(x,y,fn,flip=false){
+ ctx.save();ctx.translate(Math.round(x),Math.round(y));if(flip)ctx.scale(-1,1);fn();ctx.restore();
+}
+function halo(x,y,r,color){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r);
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');rect(x-r,y-r,r*2,r*2,g);
+}
+function stripe(y1,y2,colors,w=500){
+ const g=ctx.createLinearGradient(0,y1,0,y2);
+ colors.forEach((s,i)=>g.addColorStop(i/(colors.length-1),s));rect(0,y1,w,y2-y1,g);
+}
+function surface(w,h){
+ const a=document.createElement('canvas');
+ a.width=w;a.height=h;return a;
+}
+function useCanvas(a){
+ ctx=a.getContext('2d');ctx.imageSmoothingEnabled=false;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,a.width,a.height);
+}
+
+// The islands, beacon, sails and wake are painted on a low-resolution sea chart.
+const seaInk='#15213b',ivory='#fff0c5',honey='#ffc851',aqua='#53ead1',coral='#ff8960';
+const fabric=['#54e6de','#ffa06e','#ffda53'];
+const charts=new Map();
+function shore(x,y,w,h){
+ // Uneven terraces with a light surf line and a shaded retaining wall.
+ const rim=Array.from({length:36},(_,i)=>.91+.17*rnd());
+ function tier(scale,dy,c){
+   poly(rim.map((r,i)=>[x+Math.cos(i*TAU/36)*w*r*scale,y+dy+Math.sin(i*TAU/36)*h*r*scale]),c);
+ }
+ for(const [f,v,c] of [[1.42,6,'#196885'],[1.32,6,'#258e9a'],[1.23,6,'#49b8b1'],
+   [1.13,6,'#b2ead3'],[1.08,6,seaInk],[1.06,4,'#514159'],[1.04,1,'#9a605b'],
+   [1,-2,'#e19760'],[.96,-4,'#ffdf8e'],[.88,-6,'#aab54c'],[.80,-7,'#509756']])tier(f,v,c);
+ for(let i=0;i<w;i++){
+   const k=rnd()*TAU,r=.62*Math.sqrt(rnd());
+   rect(x+r*w*Math.cos(k),y-7+r*h*Math.sin(k),1+rnd()*5,1,pick(['#80c563','#236457','#f5eb88']));
+ }
+ for(let i=0;i<18;i++){
+   const k=rnd()*TAU;
+   rect(x+1.23*w*Math.cos(k),y+6+1.25*h*Math.sin(k),2+rnd()*6,1,ivory);
+ }
+}
+function pine(x,y,s=1){
+ placeAt(x,y,()=>{
+   ctx.scale(s,s);
+   rect(-1,-11,3,12,'#552f3e');
+   oval(0,-1,5,2,'#306454');
+   for(let j=0;j<3;j++){
+     const w=8-j*1.6,b=-4-j*6;
+     poly([[-w,b],[0,b-14],[w,b]],seaInk);
+     poly([[-w+2,b-1],[0,b-12],[w-2,b-1]],j===2?'#289276':'#21655b');
+     poly([[-w+2,b-1],[0,b-12],[0,b-4]],j===2?'#a0dc67':'#57bd69');
+   }
+ });
+}
+function cottage(x,y,c=coral){
+ placeAt(x,y,()=>{
+   rect(-9,-13,20,14,seaInk);rect(-8,-11,18,10,'#d38d61');rect(-8,-11,10,10,ivory);
+   rect(-6,-7,4,7,'#754454');rect(4,-8,4,5,seaInk);rect(5,-7,2,3,honey);
+   rect(5,-21,3,9,seaInk);
+   poly([[-13,-10],[-5,-21],[6,-21],[14,-9]],seaInk);
+   poly([[-11,-11],[-5,-20],[5,-20],[11,-11]],c);
+   line(-5,-19,4,-19,ivory);
+   rect(-11,-12,22,2,'#b34131');
+ });
+}
+
+// Each night has one target and ten potential independent observations.
+// Copies repeat station A verbatim. They do not replace an active source.
+const seq=n=>Array.from({length:n},(_,i)=>i),nights=seq(12),modes=seq(4);
+const names=['西湾','东湾'],letters='ABCDEFGHIJ';
+const rules=['逐灯计票','战绩加权','合并同报','一源一票'];
+const cfg=(m=3,c=7,p=70,k=4)=>({m,c,p,k});
+const decks=[[3,0],[3,7],[5,5],[10,0]],tags=['三座原灯','七盏转报','各占一半','十灯独立'];
+const valid=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
+const legal=q=>q&&valid(q.m,3,10)&&valid(q.c,0,10-q.m)&&valid(q.p,60,90)&&q.p%10===0&&valid(q.k,0,6);
+const proper=b=>Array.isArray(b)&&b.length===12&&b.every(s=>Array.isArray(s)&&s.length===11&&valid(s[0],0,1)&&s.slice(1).every(x=>valid(x,0,99)));
+const randomBook=()=>nights.map(()=>[+(Math.random()<.5),...seq(10).map(()=>Math.floor(Math.random()*100))]);
+const origin=(q,i)=>i<q.m?i:0;
+function messages(q,slip){
+ return seq(q.m+q.c).map(i=>slip[0] ^ +(slip[1+origin(q,i)]>=q.p));
+}
+// Only visible reports and previous outcomes are passed to a voting rule.
+function decide(q,v,past){
+ const h=past.slice(past.length-Math.min(q.k,past.length));
+ const recent=v.map((x,i)=>[...h.map(a=>a.v[i]),x].join(''));
+ const hits=v.map((_,i)=>h.filter(a=>a.v[i]===a.y).length);
+ const ids=v.map((_,i)=>origin(q,i));
+ const rows=modes.map(r=>{
+   const seen=new Set(),units=[0,0];
+   const weights=v.map((x,i)=>{
+     const key=r===3?ids[i]:r===2?recent[i]:i;
+     const w=seen.has(key)?0:r===1?1+hits[i]:1;
+     seen.add(key);units[x]+=w;return w;
+   });
+   return {weights,units,side:+(units[1]>units[0]),tie:units[0]===units[1]};
+ });
+ return {v,ids,recent,hits,rows,used:h.length,merged:rows[2].units[0]+rows[2].units[1]<q.m};
+}
+function play(q,book,choices){
+ if(!legal(q)||!proper(book)||!Array.isArray(choices)||choices.length>12||!choices.every(x=>valid(x,0,1)))throw Error('无效的航次或灯阵');
+ const log=[],scores=[0,0,0,0];
+ let own=0;
+ for(const t of nights){
+   const a=decide(q,messages(q,book[t]),log);
+   if(t===choices.length)return {log,scores,own,next:a};
+   const y=book[t][0],chosen=choices[t];
+   own+=+(chosen===y);
+   modes.forEach(i=>scores[i]+=+(a.rows[i].side===y));
+   log.push({...a,y,chosen,own,scores:scores.slice()});
+ }
+ return {log,scores,own,next:null};
+}
+const auto=(q,b,r)=>play(q,b,nights.map(()=>0)).log.map(a=>a.rows[r].side);
+function posterior(p,west,east){
+ return 1/(1+Math.pow((100-p)/p,west-east));
+}
+const binomial=(n,p)=>{
+ const a=seq(n+1).fill(0);a[0]=1;
+ for(let i=0;i<n;i++)for(let j=i+1;j>=0;j--)a[j]=(a[j-1]||0)*p+a[j]*(1-p);
+ return a;
+};
+const value=diff=>diff===0?.5:+(diff>0);
+// Count occupied report strings by splitting independent sources on one
+// extra historical bit. Conditioning on the truth makes all bits iid.
+const groupsCache=new Map();
+function groups(n,k,p){
+ const key=[n,k,p].join('/');
+ if(groupsCache.has(key))return groupsCache.get(key);
+ if(n===0)return [1];
+ if(k===0)return [0,1];
+ const ans=seq(n+1).fill(0);
+ binomial(n,p).forEach((chance,a)=>{
+   const left=groups(a,k-1,p),right=groups(n-a,k-1,p);
+   left.forEach((x,i)=>right.forEach((y,j)=>ans[i+j]+=chance*x*y));
+ });
+ groupsCache.set(key,ans);return ans;
+}
+// Signed margin in favour of the correct answer. Ties go west, which
+// succeeds in half the tied worlds by symmetry of the hidden location.
+function performance(m,c,p,k){
+ const prior=binomial(k,p);
+ let dist=new Map([[0,1]]);
+ for(let i=0;i<m;i++){
+   const next=new Map(),copies=i===0?1+c:1;
+   for(const [d,mass] of dist)prior.forEach((prob,hits)=>{
+     const w=(1+hits)*copies;
+     next.set(d+w,(next.get(d+w)||0)+mass*prob*p);
+     next.set(d-w,(next.get(d-w)||0)+mass*prob*(1-p));
+   });
+   dist=next;
+ }
+ let win=0;
+ for(const [d,mass] of dist)win+=value(d)*mass;
+ return win;
+}
+const memo=new Map();
+function theory(q,k=q.k){
+ if(!legal(q)||!valid(k,0,6))throw Error('参数越界');
+ const {m,c}=q,p=q.p/100,key=[m,c,q.p,k].join('/');
+ if(memo.has(key))return memo.get(key);
+ let misdirect=0,lamps=0,sources=0,merge=0,collision=0,flip=0,groupsMean=0;
+ binomial(m-1,p).forEach((mass,j)=>{
+   for(const a of [0,1]){
+     const prob=mass*(a?p:1-p),s=2*(j+a)-m,l=s+(2*a-1)*c;
+     lamps+=prob*value(l);sources+=prob*value(s);
+     flip+=prob*Math.abs(value(l)-value(s));
+   }
+ });
+ binomial(m,p).forEach((mass,j)=>{
+   const right=groups(j,k,p),wrong=groups(m-j,k,p);
+   right.forEach((a,x)=>wrong.forEach((b,y)=>{
+     const prob=mass*a*b;
+     merge+=prob*value(x-y);groupsMean+=prob*(x+y);
+     if(x+y<m)collision+=prob;
+     misdirect+=prob*Math.abs(value(2*j-m)-value(x-y));
+   }));
+ });
+ const r={accuracy:[lamps,performance(m,c,p,k),merge,sources],collision,groupsMean,flip,misdirect};
+ memo.set(key,r);return r;
+}
+function study(q){
+ const curve=nights.map(i=>theory(q,Math.min(q.k,i)));
+ return {curve,totals:modes.map(i=>curve.reduce((s,x)=>s+x.accuracy[i],0)),full:theory(q)};
+}
+
+// Authored vignette. On the first night activating all ten original
+// stations leaves all ten visible messages exactly as they were.
+const example=[
+ [1,94,12,39,84,98,88,72,79,83,96],[0,24,52,89,94,86,12,78,57,49,54],
+ [1,81,60,37,3,35,63,42,17,71,79],[0,21,6,19,40,60,89,3,30,63,25],
+ [0,86,67,40,67,29,21,78,72,20,94],[1,20,53,61,60,81,10,82,35,37,89],
+ [1,94,18,39,47,44,21,33,12,59,79],[0,21,75,84,65,42,26,11,4,15,91],
+ [1,80,66,90,4,19,47,91,62,82,9],[0,19,46,66,4,86,87,29,24,11,10],
+ [1,39,35,35,99,37,58,62,55,60,69],[0,15,62,66,51,37,27,57,2,34,17]
+];
+const isSample=b=>JSON.stringify(b)===JSON.stringify(example);
+
+const goals=[
+ ['让少数变多数','保持三座原灯。给 A 加最少的转报灯，让第一夜西湾票数严格超过东湾。平票不算。'],
+ ['两座真灯','第七夜，选「合并同报」。保留三座原灯和七盏转报灯。至少回看几夜才能分清 B 和 C，改搜东湾？'],
+ ['只改一夜','三座原灯、七盏转报灯。十二夜里只改一次「一源一票」的建议，找回至少十一艘。']
+];
+function solved(i,q,b,r,game){
+ if(!isSample(b)||q.m!==3||q.p!==70)return false;
+ if(i===0){
+   const count=seq(8).find(c=>{
+     const [west,east]=play({...q,c},b,[]).next.rows[0].units;
+     return west>east;
+   });
+   return q.c===count;
+ }
+ if(q.c!==7)return false;
+ if(i===1){
+   const first=seq(7).find(k=>{
+     const a=play({...q,k},b,seq(6).fill(0)).next;
+     return !a.merged&&a.rows[2].side===1;
+   });
+   return r===2&&q.k===first;
+ }
+ return i===2&&r===3&&game.log.length===12&&game.own>=11&&game.log.filter(x=>x.chosen!==x.rows[3].side).length===1;
+}
+
+// A row of full observation towers and lighter copper relays on the pier.
+const ink='#151933',cream='#fff0ca',brass='#f3ac4e',rust='#c34838';
+const beam=['#ffc24d','#43f3e6'],mist=['#ffbd4d60','#45ffec5e'];
+const bays=new Map();
+function backdrop(w,h){
+ const c=surface(w,h);useCanvas(c);randomState=3621;
+ const horizon=h-82,mid=w/2;
+ stripe(0,horizon+2,['#23285d','#534182','#b25d93','#ff8b72','#ffbe73'],w);
+ for(let j=0;j<210;j++){
+   const x=w*rnd(),y=horizon*rnd()*.82;
+   dot(x,y,ivory);
+   if(j%17===0){line(x-2,y,x+2,y,'#ffeac6b0');line(x,y-3,x,y+3,ivory);halo(x,y,7,'#ffce9180')}
+ }
+ halo(mid,horizon-27,59,'#ffb05fbe');
+ oval(mid,horizon-27,26,26,'#ffac60');oval(mid,horizon-27,24,24,'#ffdf83');oval(mid,horizon-27,22,23,'#fff3b9');
+ for(let j=0;j<23;j++){
+   const x=rnd()*w,y=horizon-12-rnd()*.7*horizon;
+   if(Math.abs(x-mid)<40&&y<horizon-24)continue;
+   for(let d=0;d<5;d++){
+     const wide=12+rnd()*65;
+     rect(x-wide/2,y+d*2,wide,2,d===4?'#ffc48775':'#f5919f48');
+   }
+ }
+ for(let j=0;j<3;j++)for(const right of [false,true])placeAt(right?w:0,horizon,()=>{
+   const end=mid-(j*18+11);
+   for(let x=-10;x<end;x+=14){
+     const y=-6-(.18+rnd()*.78)*(1-x/end)*(horizon-18)+j*6;
+     const col=['#934e80','#513c6e','#2b3154'][j];
+     poly([[x-46,3],[x,y],[x+67,3]],col);
+     poly([[x,y],[x+3,y+8],[x+15,y+16],[x+10,y+19],[x+60,2]],['#c66383','#944e7d','#55416d'][j]);
+   }
+ },right);
+ stripe(horizon,h,['#dc7181','#8b578d','#50528b','#22658e','#163d66','#122b48'],w);
+ for(let j=0;j<2350;j++){
+   const x=w*rnd(),z=(h-horizon)*rnd(),near=Math.abs(x-mid)<z*.47+rnd()*16;
+   rect(x,horizon+z,rnd()*10+1,1,near?pick(['#ffb053','#ffdc90','#ff9465','#ff7875']):pick(['#ffb4ae52','#ffe3a743','#181f4b59']));
+ }
+ for(const right of [false,true])placeAt(right?w:0,horizon,()=>{
+   const end=.65*mid;
+   for(let x=-4;x<end;x+=9){
+     const y=-rnd()*7;
+     rect(x,y-7,9,15,ink);rect(x,y-6,7,8,'#b35a67');
+     poly([[x-2,y-6],[x+4,y-12],[x+9,y-6]],'#512b55');
+     rect(x+2,y-5,2,3,ivory);rect(x+5,y-5,1,3,honey);
+     rect(x,6,9,2,ink);rect(x+3,10,2,3,'#ffae69');
+     if(rnd()>.76)pine(x+4,6,.8+rnd()*.7);
+   }
+   // Harbour walls with paired stone arches.
+   for(let x=0;x<end-24;x+=12){
+     rect(x,-1,12,12,'#31253f');oval(x+5,10,4,7,'#9c5675');oval(x+5,10,3,6,'#453463');
+     rect(x,-2,12,2,'#f89568');rect(x+2,1,3,1,'#ae5855');
+   }
+ },right);
+ return c;
+}
+function skiff(x,y,t){
+ placeAt(Math.round(x),Math.round(y+Math.sin(t*2)),()=>{
+   poly([[-15,0],[17,0],[10,7],[-9,7]],ink);rect(-10,2,22,2,rust);rect(-6,-3,16,4,ink);
+   rect(-1,-24,2,24,ink);poly([[-2,-21],[-2,-4],[-13,-4]],ivory);
+   poly([[2,-17],[11,-5],[2,-5]],'#fa7154');rect(-1,-25,9,3,rust);
+   rect(-12,8,27,1,ivory);rect(-5,10,9,1,coral);halo(-1,-24,6,'#ffcf51a8');
+ });
+}
+function fullTower(x,y,v,t){
+ placeAt(x,y,()=>{
+   oval(0,1,14,4,ink);
+   poly([[-11,0],[-7,-40],[7,-40],[11,0]],ink);
+   for(let i=0;i<37;i++){
+     const ww=9-Math.floor(i/10),red=Math.floor((i+4)/10)%2;
+     rect(-ww,-i,ww*2+1,1,red?'#d4493b':ivory);rect(ww-4,-i,5,1,red?'#8a3042':'#b99083');
+   }
+   rect(-2,-9,5,10,ink);rect(-1,-8,2,7,'#653642');
+   for(let u=15;u<36;u+=12){rect(-3,-u,4,5,ink);rect(-2,-u,2,3,honey)}
+   rect(-11,-39,23,5,ink);rect(-10,-38,21,1,brass);
+   for(let u=-10;u<=10;u+=5)rect(u,-44,1,6,ink);
+   rect(-11,-44,23,1,ink);
+   rect(-8,-54,17,15,ink);rect(-6,-52,13,11,beam[v]);
+   rect(-2,-51,5,9,ivory);rect(-4,-52,1,11,ink);rect(4,-52,1,11,ink);
+   poly([[-11,-53],[0,-66],[11,-53]],ink);poly([[-8,-54],[0,-63],[8,-54]],rust);
+   rect(-1,-71,2,9,ink);dot(-1,-72,ivory,3);
+   halo(0,-47,18+Math.sin(t*3),mist[v]);
+ });
+}
+function relay(x,y,v,t){
+ placeAt(x,y,()=>{
+   for(const sign of [-1,1]){
+     line(sign*8,0,sign*3,-26,ink,3);line(sign*8,0,sign*3,-26,brass);
+     line(sign*7,-3,-sign*5,-15,ink,2);line(sign*6,-14,-sign*3,-24,brass,2);
+   }
+   rect(-10,-3,22,4,ink);rect(-10,-4,22,2,'#ca6442');
+   rect(-8,-27,18,4,ink);rect(-7,-26,16,2,'#f7944e');
+   rect(-1,-53,3,21,ink);
+   for(let i=0;i<2;i++){rect(-5,-50+i*4,11,2,ink);rect(-6,-50+i*4,3,2,honey)}
+   oval(0,-33,9,10,ink);oval(0,-33,7,8,'#ca793d');oval(0,-33,6,7,beam[v]);
+   rect(-2,-38,4,9,ivory);rect(-7,-40,15,2,ink);
+   halo(0,-33,22+Math.sin(t*2+x),mist[v]);
+ });
+}
+function places(w,h,q){
+ const n=q.m+q.c;
+ return seq(n).map(i=>({x:Math.round(w*(i+.5)/n),y:h-16,copy:i>=q.m}));
+}
+function pier(w,h,q,ps){
+ const c=surface(w,h);useCanvas(c);randomState=861;
+ for(const {x,y,copy} of ps){
+   const width=Math.min(w/ps.length*.35,47);
+   if(copy){
+     for(let j=-1;j<=1;j++){
+       rect(x+j*10-2,y-1,5,15,ink);rect(x+j*10-1,y,2,11,'#a34f41');
+       rect(x+j*10-1,y+12,7,1,ivory);
+     }
+     rect(x-15,y-1,31,5,ink);rect(x-14,y,29,2,brass);
+   }else{
+     shore(x,y+4,width,10);
+     if(width>21){pine(x-17,y,.8);pine(x+18,y+1,.93)}
+     if(width>35){cottage(x+25,y,'#ed6548');pine(x-26,y,1.24)}
+   }
+ }
+ return c;
+}
+const piers=new Map();
+function paint(canvas,q,v,t){
+ const w=canvas.width,h=canvas.height,mid=w/2,key=[w,q.c,q.m].join(),ps=places(w,h,q);
+ if(!bays.has(w))bays.set(w,backdrop(w,h));
+ if(!piers.has(key))piers.set(key,pier(w,h,q,ps));
+ useCanvas(canvas);ctx.drawImage(bays.get(w),0,0);
+ for(let i=0;i<5;i++){
+   const x=mid+32+i*8+10*Math.sin(t*.37),y=h-131+Math.sin(i)*7;
+   for(const sign of [-1,1])line(x,y,x+sign*3,y+Math.cos(t*4+i)*2,ink);
+ }
+ for(let i=1;i<18;i++){
+   const y=h-82+i*4,x=mid+(7+i)*Math.sin(t*1.1+i*6);
+   rect(x,y,5+Math.cos(t*1.7+i)*4,1,ivory);
+ }
+ skiff(mid+Math.sin(t*.2)*11,h-62,t);
+ ctx.drawImage(piers.get(key),0,0);
+ // The low copper trunk carries identical signals to the relay lamps.
+ if(q.c){
+   const start=ps[0].x,end=ps.at(-1).x,yy=h-33;
+   rect(start,yy-1,end-start,5,ink);rect(start,yy+1,end-start,1,brass);
+   for(let j=0;j<8;j++)rect(start+((t*.17+j/8)%1)*(end-start),yy,5,3,beam[v[0]]);
+ }
+ ps.forEach(({x,y,copy},i)=>{
+   const side=v[i],dir=side?1:-1,Y=y-(copy?33:47),length=Math.min(w/ps.length*.57,62);
+   poly([[x,Y+3],[x+dir*length,Y-1],[x+dir*length,Y-19],[x,Y-4]],mist[side]);
+   if(copy)relay(x,y,side,t);else fullTower(x,y,side,t);
+   const a=x+dir*10;
+   poly([[a,Y-5],[a,Y+5],[a+dir*6,Y]],beam[side]);
+ });
+}
+
+const $=id=>document.getElementById(id),bind=(id,fn)=>$(id).onclick=()=>fn();
+const btn=(id,label,style='')=>`<button id="${id}" class="${style}">${label}</button>`;
+const link=(id,label)=>btn(id,label,'link');
+const actions=(...buttons)=>`<div class="actions">${buttons.join('')}</div>`;
+const fmt=(x,n=2)=>String(Number(x.toFixed(n))),pct=x=>fmt(x*100)+'%';
+const table=(head,rows,mark=-1)=>'<table><thead><tr>'+head.split(' ').map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>'+
+ rows.map((row,i)=>`<tr class="${i===mark?'mark':''}">${row.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')+'</tbody></table>';
+function show(title,body){
+ $('title').textContent=title;$('sheet').innerHTML=body;
+ if(!$('modal').open)$('modal').showModal();
+ $('modal').scrollTop=0;
+}
+function hide(){$('modal').close()}
+
+const key='signals-lab-36-v1';
+const short=v=>names[v][0];
+const series=xs=>[...xs].map(x=>short(+x)).join('');
+const explain=['每盏灯一票，转报也计票。','每灯一票，回看期内每报对一夜再加一票。','比较各灯今晚和回看期的报告，完全相同的整段记录合计一票。','每座原灯一票。转报灯不增加独立证据。'];
+const switches=(k,labels)=>'<div class="switch">'+labels.map((v,i)=>btn('opt'+i,v,i===k?'main':'')).join('')+'</div>';
+const wire=fn=>modes.forEach(i=>bind('opt'+i,()=>fn(i)));
+const preset=(i,s)=>({...s,m:decks[i][0],c:decks[i][1]});
+const match=s=>decks.findIndex(([m,c])=>m===s.m&&c===s.c);
+const label=s=>s.m+' 座原灯 · '+s.c+' 盏转报';
+const arrangement=s=>tags[match(s)]??label(s);
+const round=()=>isSample(book)?'示例局':'随机局';
+const following=(a,i)=>a.rows[i].side;
+let q=cfg(),book=example,mode=0,choices=[],task=-1,done=[false,false,false];
+let game,row,last=0;
+try{
+ const o=JSON.parse(localStorage.getItem(key));
+ if(o&&legal(o.q)&&proper(o.book)&&valid(o.mode,0,3)&&valid(o.task,-1,2)&&
+   Array.isArray(o.choices)&&o.choices.length<=12&&o.choices.every(i=>valid(i,0,1))&&
+   Array.isArray(o.done)&&o.done.length===3&&o.done.every(i=>typeof i==='boolean')){
+   ({q,book,mode,choices,task,done}=o);
+ }
+}catch{}
+function save(){
+ try{
+   localStorage.setItem(key,JSON.stringify({q,book,mode,choices,task,done}));
+   $('save').textContent='已存本机';
+ }catch{$('save').textContent='仅本页'}
+}
+function start(s=q,b=book,i=mode,n=0,j=task){
+ hide();q={...s};book=b;mode=i;task=j;choices=auto(q,b,i).slice(0,n);update();
+}
+function choose(s=q,i=mode){hide();q={...s};mode=i;update()}
+function search(v){if(game.next){hide();choices.push(v);update()}}
+function fast(){
+ if(!game.next){lab();return}
+ choices.push(...auto(q,book,mode).slice(choices.length));update();
+}
+const small=matchMedia('(max-width:600px)'),still=matchMedia('(prefers-reduced-motion:reduce)');
+function scene(t){
+ const w=small.matches?380:700,c=$('sea');
+ if(c.width!==w){c.width=w;c.height=w===380?144:154}
+ paint(c,q,row.v,t);
+}
+function tick(t){
+ if(still.matches)return;
+ if(t-last>95&&!document.hidden&&!$('modal').open){last=t;scene(t/1000)}
+ requestAnimationFrame(tick);
+}
+function motion(){if(still.matches)scene(0);else requestAnimationFrame(tick)}
+small.onchange=()=>scene(0);still.onchange=motion;
+const limits={m:[3,10],c:[0,7],k:[0,6]};
+function change(key,x){
+ const s={...q,[key]:x};
+ if(key==='m')s.c=Math.min(q.c,10-x);
+ choose(s);
+}
+function init(){
+ useCanvas($('logo'));oval(24,24,22,22,ink);oval(24,24,20,20,honey);oval(24,24,18,18,'#31536b');
+ placeAt(24,40,()=>{ctx.scale(.44,.44);fullTower(0,0,0,0)});
+ $('buttons').innerHTML=tags.map((n,i)=>btn('deck'+i,n)).join('');
+ modes.forEach(i=>bind('deck'+i,()=>choose(preset(i,q))));
+ const labels={m:'独立原灯',c:'转报 A',k:'回看夜数'};
+ $('sliders').innerHTML=Object.keys(labels).map(id=>`<div class="dial">
+  <label for="${id}">${labels[id]} <b id="${id}Val"></b></label><button id="${id}Down" aria-label="减少${labels[id]}">−</button>
+  <input id="${id}" min="${limits[id][0]}" max="${limits[id][1]}" type="range" step="1">
+  <button id="${id}Up" aria-label="增加${labels[id]}">＋</button></div>`).join('');
+ for(const id of Object.keys(labels)){
+   $(id).oninput=()=>change(id,+$(id).value);
+   bind(id+'Up',()=>change(id,q[id]+1));bind(id+'Down',()=>change(id,q[id]-1));
+ }
+ bind('next',()=>game.next?search(following(row,mode)):report());
+ for(const j of [0,1])bind('boat'+j,()=>search(j));
+ bind('reset',()=>start(cfg(),example,0,0,-1));bind('restart',()=>start());
+ bind('undo',()=>{choices.pop();update()});bind('fresh',()=>start(q,randomBook(),mode,0,-1));
+ bind('fast',fast);
+}
+function timeline(){
+ const n=choices.length;
+ let out='<b>搜救规则</b>'+nights.map(j=>j<n?btn('night'+j,j+1,'day'):`<small class="${j===n?'now':''}">${j+1}</small>`).join('')+'<small>'+(game.next?'建议':'末夜')+'</small><small>获</small>';
+ for(const i of [-1,...modes]){
+   out+=i===-1?'<b>我的选择</b>':btn('rule'+i,rules[i]);
+   for(const j of nights){
+     const a=game.log[j];
+     if(!a){out+='<i></i>';continue}
+     const v=i===-1?a.chosen:following(a,i),ok=v===a.y;
+     const help=`第 ${j+1} 夜搜${names[v]}，${ok?'找到':'扑空'}`;
+     out+=`<i title="${help}" aria-label="${help}" class="${ok?'hit':'miss'}">${ok?'✓':'×'}</i>`;
+   }
+   const v=i===-1?game.next?null:row.chosen:following(row,i);
+   out+=v===null?'<b>·</b>':`<b class="side${v}">${short(v)}${i>=0&&row.rows[i].tie?'*':''}</b>`;
+   out+=`<b>${i===-1?game.own:game.scores[i]}</b>`;
+ }
+ $('timeline').innerHTML=out;
+ for(const i of modes){
+   bind('rule'+i,()=>choose(q,i));$('rule'+i).setAttribute('aria-pressed',mode===i);
+ }
+ seq(n).forEach(j=>bind('night'+j,()=>ledger(j)));
+}
+function update(){
+ game=play(q,book,choices);row=game.next??game.log.at(-1);
+ const n=choices.length,prev=game.log.at(-1),pick=row.rows[mode];
+ $('clock').textContent=game.next?'第 '+(n+1)+' / 12 夜':'十二夜结束';
+ $('round').textContent=round()+' · '+(q.m+q.c)+' 灯';$('score').textContent='找到 '+game.own+' 艘';
+ for(const id of ['lamps','areas'])$(id).style.gridTemplateColumns=`repeat(${row.v.length},minmax(0,1fr))`;
+ $('areas').innerHTML=row.v.map((_,i)=>btn('area'+i,'')).join('');
+ $('lamps').innerHTML=row.v.map((x,i)=>btn('lamp'+i,
+   `${letters[i]}<span>${short(x)}</span><small>${i<q.m?'原灯':'转 A'}</small>`,'s'+x)).join('');
+ row.v.forEach((_,i)=>{
+   $('area'+i).setAttribute('aria-label','听取 '+letters[i]+' 灯报告');
+   for(const id of ['area','lamp'])bind(id+i,()=>record(i));
+ });
+ modes.forEach(i=>$('deck'+i).setAttribute('aria-pressed',i===match(q)));
+ for(const id of Object.keys(limits)){
+   const max=id==='c'?10-q.m:limits[id][1];
+   $(id).max=max;$(id).value=q[id];$(id).disabled=!max;
+   $(id+'Val').textContent=q[id];
+   $(id+'Down').disabled=q[id]===limits[id][0];$(id+'Up').disabled=q[id]===max;
+ }
+ for(const i of [0,1]){
+   $('boat'+i).disabled=!game.next;
+   $('boat'+i).innerHTML=`<b>${game.next?'搜':''}${names[i]}</b><small>${game.next?pick.units[i]+' 票':'出现 '+game.log.filter(x=>x.y===i).length+' 次'}</small>`;
+ }
+ $('next').innerHTML=game.next?`${rules[mode]}<br class="narrow"> 跟搜${names[pick.side]} ›`:'查看战报';
+ $('news').innerHTML=(prev?`第 ${n} 夜在${names[prev.y]}，你${prev.y===prev.chosen?'找到了':'扑空了'}。`:'每夜一艘船。点灯看记录，选海湾出航。')+
+  (game.next?`<b>${pick.tie?'平票搜西湾':row.rows[0].side===row.rows[3].side?'共 '+q.m+' 个来源':'按灯搜'+short(row.rows[0].side)+'，按源搜'+short(row.rows[3].side)}</b>`:'<b>切换灯阵可重算四套规则。</b>');
+ $('p').textContent='原灯准确率 '+q.p+'% ▾';
+ $('decision').textContent=explain[mode]+' 调参重算，保留你的选择。';
+ $('undo').disabled=!n;$('fast').textContent=game.next?'跟到终局':'理论对照';
+ $('goal').hidden=task<0;
+ if(task>=0){
+   const ok=solved(task,q,book,mode,game);if(ok)done[task]=true;
+   const hint=task===2?'已改 '+game.log.filter(x=>x.rows[3].side!==x.chosen).length+' 夜。':'';
+   $('goal').innerHTML=`<b class="${ok?'pos':'neg'}">${ok?'已达成':'挑战'} · ${goals[task][0]}</b>　${goals[task][1]} ${hint} ${link('leave','退出挑战')}`;
+   bind('leave',()=>{task=-1;update()});
+ }
+ timeline();scene(last/1000);save();
+}
+
+const diagram=a=>'<div class="diagram">'+a.v.map((v,i)=>`<span class="s${v}">${letters[i]}<br>${short(v)}<small>${a.ids[i]===i?'原':'转A'}</small></span>`).join('')+'</div>';
+const details=(a,i)=>a.recent.map((x,j)=>a.recent[i]===x?letters[j]:'').join('');
+const asText=r=>r.units[0]+' ∶ '+r.units[1];
+function record(i){
+ const siblings=details(row,i),where=i<q.m?'独立观测':'转报 A，和 A 共用一份观测';
+ show(letters[i]+' 灯 · '+(game.next?'今晚':'末夜')+'报'+names[row.v[i]],
+  `<p>这盏灯${where}。回看 ${row.used} 夜，它此前报对了 ${row.hits[i]} 次。本次观测不计入过去的战绩。</p>
+  <p class="inset">从旧到新，含本次　<b>${series(row.recent[i])}</b><br>整段记录相同的灯　<b>${siblings}</b></p>`+
+  table('计票方法 本灯记票 西∶东 建议',row.rows.map((r,j)=>[rules[j],r.weights[i],asText(r),names[r.side]]),mode)+
+  '<p class="note">合并同报时，同组的一票记在编号最靠前的灯上。若原灯恰好报得一样，也会被合并。</p>'+
+  actions(btn('count','核对所有灯'),game.next?btn('follow','听这盏灯，搜'+names[row.v[i]],'main'):''));
+ bind('count',()=>ledger());if(game.next)bind('follow',()=>search(row.v[i]));
+}
+function ledger(j=Math.min(11,choices.length)){
+ const a=game.log[j]??row,r=a.rows[3],chance=posterior(q.p,...r.units);
+ const wrong=a.merged?'有独立原灯被误合并。':'这一次分组恰好与来源一致。';
+ show('第 '+(j+1)+' 夜 · 核对来源',
+  `<p>${label(q)}。${j<choices.length?'船在'+names[a.y]+'，你搜了'+names[a.chosen]+'。':'尚未出航。'}以下均按当前设置重算。</p>`+
+  table('灯 来源 记录含当夜 战绩票 合并组',a.v.map((v,i)=>[
+    letters[i],letters[a.ids[i]],series(a.recent[i]),a.rows[1].weights[i],letters[a.recent.indexOf(a.recent[i])]
+  ]))+
+  `<p class="note">记录从旧到新。战绩票为 1 加上此前 ${a.used} 夜报对的次数。合并组用组内首灯命名。${wrong}</p>`+
+  table('按规则切换 西湾 东湾 建议',a.rows.map((r,i)=>[link('use'+i,rules[i]),...r.units,names[r.side]+(r.tie?' *':'')]),mode)+
+  `<p class="inset">按独立来源算，西湾 ${r.units[0]} 票，东湾 ${r.units[1]} 票。用原灯准确率 ${q.p}% 和两湾等可能的设定推算，船在西湾的概率为 ${chanceText(chance)}。* 平票搜西湾。</p>`+
+  actions(j?btn('prev','‹ 前一夜'):'',btn('history','逐夜复盘'),btn('why','如何计算'),j<Math.min(11,choices.length)?btn('later','后一夜 ›'):''));
+ modes.forEach(i=>bind('use'+i,()=>choose(q,i)));
+ if(j)bind('prev',()=>ledger(j-1));
+ if(j<Math.min(11,choices.length))bind('later',()=>ledger(j+1));
+ bind('history',historyLog);bind('why',cases);
+}
+function historyLog(){
+ show('逐夜复盘 · '+round(),
+  `<p>${label(q)}，原灯准确率 ${q.p}%，回看上限 ${q.k} 夜。点夜次核票。星号表示有独立原灯被误合并。</p>`+
+  (choices.length?table('夜 实际 我 逐灯 战绩 合并 按源',game.log.map((a,j)=>[link('entry'+j,j+1),short(a.y),short(a.chosen),
+    ...a.rows.map((r,i)=>short(r.side)+(i===2&&a.merged?' *':''))])):'<p>还没有出航记录。</p>')+
+  actions(btn('lastNight','核对灯阵'),btn('scores','查看战报','main')));
+ game.log.forEach((a,i)=>bind('entry'+i,()=>ledger(i)));bind('lastNight',()=>ledger());bind('scores',report);
+}
+function report(){
+ const n=choices.length;
+ show('搜救战报 · 已过 '+n+' 夜',
+  `<p class="inset">${round()}，你找到了 ${game.own} 艘。当前灯阵中，按灯和按源的建议有 ${game.log.filter(x=>x.rows[0].side!==x.rows[3].side).length} 夜不同。</p>`+
+  table('同局灯阵 逐灯 战绩 合并 按源',[...decks.map((_,i)=>preset(i,q)),...(match(q)<0?[q]:[])].map(s=>[arrangement(s),...play(s,book,choices).scores]),match(q)<0?4:match(q))+
+  '<p>每行使用相同的船位和原始观测签，列出各规则在已过夜次找到的船数。灯阵改变时，启用的原灯也可能改变。</p>'+
+  actions(btn('history','逐夜复盘'),btn('numbers','理论对照','main'),btn('print','存海报')));
+ bind('history',historyLog);bind('numbers',lab);bind('print',poster);
+}
+function chanceText(x){return x>0&&x<.00005?'&lt;0.01%':x>.99995&&x<1?'&gt;99.99%':pct(x)}
+function cases(){
+ const same=[cfg(),cfg(10,0)].map(s=>play(s,example,[]).next);
+ show('同灯异源 · 八比二，该往哪儿搜？',
+  '<p>两种接线，西湾八盏，东湾两盏。高塔独立观测，矮灯只复述 A 的消息。先看底下一排的来源。</p>'+
+  '<h3>七盏转报 · 只有三处观测</h3>'+diagram(same[0])+
+  '<h3>十灯独立 · 每盏灯各自观测</h3>'+diagram(same[1])+
+  table('灯阵 按源西∶东 西湾概率 建议',same.map((a,i)=>{
+    const r=a.rows[3];return [i?'十灯独立':'七盏转报',asText(r),pct(posterior(70,...r.units)),names[r.side]];
+  }))+
+  '<p class="inset">假设两湾原本等可能，原灯独立且各有 70% 准确率。每多一份独立的西湾报告，西对东的赔率乘 7/3。东湾报告则乘 3/7。转报不改变赔率。</p>'+
+  '<p class="note">示例首夜特意安排了相同灯色。上表是随机模型对这组报告的推断。载入会回到示例首夜，退出挑战，采用一源一票。</p>'+
+  actions(btn('copied','载入七盏转报','main'),btn('independent','载入十灯独立'),btn('trap','看第七夜误合并')));
+ bind('copied',()=>start(cfg(),example,3,0,-1));bind('independent',()=>start(cfg(10,0),example,3,0,-1));
+ bind('trap',trap);
+}
+function trap(){
+ const ss=[4,5].map(k=>play(cfg(3,7,70,k),example,seq(6).fill(0)).next);
+ show('第七夜 · 两座真灯被合并',
+  '<p>B 和 C 各有自己的观测员。第七夜两人都报东湾。把他们的近期记录排在一起，看看从哪一夜开始有分歧。</p>'+
+  table('回看 B灯含今晚 C灯含今晚 合并西∶东 搜哪边',ss.map(a=>[a.used+' 夜',series(a.recent[1]),series(a.recent[2]),asText(a.rows[2]),names[a.rows[2].side]]))+
+  '<p class="inset">只回看四夜时，B、C 连今晚在内五次都相同。合并后两湾打平，按约定搜西湾。再往前一夜，第二夜一盏报西、一盏报东。于是保留两票。</p>'+
+  '<p>载入后先到第七夜，试着把「回看夜数」加一，再核对来源。前六夜按合并同报跟搜。</p>'+
+  actions(btn('jump','载入第七夜','main'),btn('compare','合并实验')));
+ bind('jump',()=>start(cfg(),example,2,6,-1));bind('compare',()=>scan(cfg()));
+}
+function lab(s=q){
+ const a=study(s),v=a.full;
+ const lost=(v.flip+v.accuracy[3]-v.accuracy[0])/2;
+ show('灯阵实验室 · 原灯准确率 '+s.p+'%',switches(match(s),tags)+
+  `<p>${label(s)}，最多回看 ${s.k} 夜。每夜船位等可能且相互独立。下表给出理论准确率和从零记录开始的十二夜平均救回数。</p>`+
+  table('搜救规则 第一夜 历史满后 十二夜平均',rules.map((r,i)=>[r,pct(a.curve[0].accuracy[i]),pct(v.accuracy[i]),fmt(a.totals[i],3)]),mode)+
+  `<p class="inset">原灯不变，加入 ${s.c} 盏转报后，逐灯计票有 ${pct(v.flip)} 的概率改变原先的方向。其中从对改错占全部夜次的 ${pct(Math.max(0,lost))}，从错改对占 ${pct(Math.max(0,v.flip-lost))}。</p>
+  <h3>再给 A 增加灯数呢？</h3>`+
+  table('转报数 总灯数 逐灯 战绩 按源',seq(11-s.m).map(c=>{
+    const b=theory({...s,c}).accuracy;
+    return [c,s.m+c,pct(b[0]),pct(b[1]),pct(b[3])];
+  }),s.c)+
+  '<p class="note">表中的战绩使用完整回看期。上方切换只做试算，采用灯阵后才改变游戏设置。</p>'+
+  actions(btn('adopt','采用灯阵','main'),btn('curve','合并实验'),btn('odds','调准确率')));
+ wire(i=>lab(preset(i,s)));bind('adopt',()=>choose(s));bind('curve',()=>scan(s));bind('odds',()=>quality(s));
+}
+function scan(s=q){
+ const data=seq(7).map(j=>theory(s,j)),a=data[s.k];
+ show('合并同报 · 多看一夜有用吗？',switches(match(s),tags)+
+  `<p>${label(s)}，原灯准确率 ${s.p}%。今晚和此前若干夜报告完全一致的灯算一组。误合并指至少两座独立原灯被算成一组。</p>
+  <canvas id="plot" width="990" height="310" role="img" aria-label="历史满后的误合并概率和搜救准确率，数值见下表"></canvas>`+
+  table('回看 平均组数 误合并 合并准确率 按源准确率',data.map((a,i)=>[
+   link('take'+i,i+' 夜'),fmt(a.groupsMean),pct(a.collision),pct(a.accuracy[2]),pct(a.accuracy[3])
+  ]),s.k)+
+  `<p class="inset">回看 ${s.k} 夜时，误合并发生在 ${pct(a.collision)} 的夜晚，但合并后的搜救方向与一源一票不同的夜晚只占 ${pct(a.misdirect)}。</p>`+
+  '<p class="note">假设接线固定且已有足够记录。点夜数采用表中灯阵、回看期和合并同报规则。</p>'+
+  actions(btn('numbers','灯阵实验室','main'),btn('trap','第七夜误合并')));
+ useCanvas($('plot'));rect(0,0,990,310,ink);
+ ctx.font='bold 24px system-ui';ctx.textAlign='right';
+ const X=i=>102+i*135,Y=p=>253-p*183;
+ for(const y of [0,.25,.5,.75,1]){
+   ctx.fillStyle=cream;ctx.fillText(pct(y),86,Y(y)+7);rect(102,Y(y),810,2,'#59516c');
+ }
+ ctx.textAlign='center';ctx.fillStyle=cream;
+ data.forEach((x,j)=>ctx.fillText(j+' 夜',X(j),291));
+ for(const [i,n,c] of [[0,'误合并概率','#ff9867'],[1,'合并准确率',aqua]]){
+   ctx.fillStyle=c;ctx.fillText(n,278+410*i,40);
+   const ys=data.map(x=>Y(i?x.accuracy[2]:x.collision));
+   ys.forEach((y,j)=>{if(j)line(X(j-1),ys[j-1],X(j),y,c,4);oval(X(j),y,6,6,c)});
+ }
+ wire(i=>scan(preset(i,s)));data.forEach((_,i)=>bind('take'+i,()=>choose({...s,k:i},2)));
+ bind('numbers',()=>lab(s));bind('trap',trap);
+}
+function quality(s=q){
+ show('原灯准确率 · '+label(s),'<p>原灯准确率越高，独立观测越可靠，也越容易碰巧报得一样。这里比较已积累 '+s.k+' 夜记录后的表现。</p>'+
+  table('准确率 逐灯 战绩 合并 按源 误合并',modes.map(i=>{
+    const p=60+i*10,a=theory({...s,p});return [link('p'+p,p+'%'),...a.accuracy.map(pct),pct(a.collision)];
+  }),(s.p-60)/10)+
+  '<p class="note">点百分比采用此灯阵与准确率。原始观测签和船位不变，低于准确率百分数的签表示报对。所有夜次重新计票，你搜过的海湾和搜救成绩不变。</p>'+
+  actions(btn('numbers','灯阵实验室')));
+ modes.forEach(i=>{const p=60+i*10;bind('p'+p,()=>choose({...s,p}))});bind('numbers',()=>lab(s));
+}
+function download(blob,file){
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+
+function exam(){
+ show('守灯人挑战 · '+done.filter(Boolean).length+' / 3',
+  '<p>接手会载入指定示例和参数。前两项调到目标即达成，第三项需要完成十二夜。恢复示例保留通关记录。</p>'+
+  goals.map(([a,b],i)=>`<div class="challenge"><div class="spread"><h3>${done[i]?'✓ ':''}${a}</h3>${btn('task'+i,'接手')}</div><p>${b}</p></div>`).join(''));
+ bind('task0',()=>start(cfg(3,0),example,0,0,0));
+ bind('task1',()=>start(cfg(),example,2,6,1));
+ bind('task2',()=>start(cfg(),example,3,0,2));
+}
+function help(){
+ show('玩法 · 每夜只能搜一处',
+  '<p class="inset">试试「三座原灯」和「七盏转报」。第一夜 A 报西湾，B、C 报东湾。给 A 加两盏转报灯，看看哪条规则先转向。</p>'+
+  '<p>十二夜里每夜有一条小船待援。橙灯报西，碧灯报东。点灯查看依据，点海湾出航，或点金色按钮听从建议。点搜救簿左侧的规则换一种计票法。平票固定搜西湾，标记为 *。出航后一定知道船在哪边。</p>'+
+  '<h3>四种计票法</h3>'+rules.map((r,i)=>`<p><b>${r}</b>　${explain[i]}</p>`).join('')+
+  '<p>回看只数以往夜次，记录不够时用已有的全部记录。总灯数上限十盏，增加原灯会在必要时减少转报灯。接线在同一轮推演中始终固定。</p>'+
+  '<h3>随机局和示例局</h3><p>随机局两湾等可能，逐夜独立。给定船位，各原灯独立观测，每座按相同概率报对。示例是特意编排的十二夜。换一局重抽全部签，重来保留签册。调整设置始终使用同一批签，从头重算四种规则，保留你的选择。</p>'+
+  actions(btn('twin','同灯异源','main'),btn('trap','第七夜误合并'),btn('tasks','接手挑战')));
+ bind('twin',cases);bind('trap',trap);bind('tasks',exam);
+}
+function exportJSON(){
+ const data={version:1,q,mode,rules,names,choices,game,shown:book.slice(0,choices.length),sample:isSample(book),stats:study(q),
+  note:'m 为独立原灯数，c 为转报数，p 为原灯准确率百分数，k 为回看上限。0 西，1 东。shown 只列已揭晓签，第一位是船位，之后依次是十座潜在原灯的观测签。game.next 只含当前可见消息与计票结果。stats.curve 为每夜随机模型的理论值。collision 为至少有两处独立来源被合并的概率。'};
+ download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'signals.json');
+}
+function poster(){
+ const card=surface(1080,1060),bay=surface(700,154),n=choices.length;
+ paint(bay,q,row.v,0);useCanvas(card);
+ function text(x,y,s,size,c=ink,align='left'){
+   ctx.textAlign=align;ctx.fillStyle=c;ctx.font='bold '+size+'px system-ui';ctx.fillText(s,x,y);
+ }
+ rect(0,0,1080,1060,ink);rect(15,15,1050,1030,honey);rect(19,19,1042,1022,'#fff1d1');
+ text(54,91,'十灯寻舟',56);text(1024,85,round()+' · '+label(q),33,'#8b3928','right');
+ ctx.drawImage(bay,43,118,994,219);
+ row.v.forEach((v,i)=>{
+   const d=994/row.v.length,x=43+i*d;
+   rect(x,337,d,62,v?'#144559':'#483649');
+   text(x+d/2,378,letters[i]+' '+short(v),27,beam[v],'center');
+ });
+ text(56,462,'已过 '+n+' 夜，找到 '+game.own+' 艘',33);
+ text(1020,460,'原灯 '+q.p+'%　回看 '+q.k+' 夜',29,'#8b3928','right');
+ const cells=(y,cols,c)=>cols.forEach((s,i)=>text([75,438,682,932][i],y,s,28,c,i?'center':'left'));
+ rect(45,497,990,59,ink);
+ cells(537,['规则',(game.next?'当夜':'末夜')+' 西 ∶ 东','建议','已找到'],ivory);
+ row.rows.forEach((r,i)=>{
+   const y=615+i*61;
+   if(i===mode)rect(45,y-42,990,56,'#b5e4ca');
+   cells(y,[rules[i],asText(r),names[r.side],game.scores[i]],ink);rect(46,y+13,987,2,'#d7ac72');
+ });
+ text(56,875,'我的搜救记录',32);text(1020,873,'青色找到，红色扑空',25,'#893527','right');
+ nights.forEach(j=>{
+   const a=game.log[j],x=56+j*81;
+   rect(x,903,73,56,!a?'#ebd5aa':a.chosen===a.y?'#096964':'#ab4335');
+   text(x+36,941,j+1,26,a?cream:ink,'center');
+ });
+ text(55,1010,'听风群岛　·　第三十六轮',25,'#854031');
+ text(1020,1010,'转报灯只复述 A 灯的消息',24,'#854031','right');
+ card.toBlob(b=>download(b,'signals.png'));
+}
+init();
+for(const [id,fn] of Object.entries({close:hide,help,case:cases,exam,lab,p:quality,scan,log:historyLog,ledger,json:exportJSON,poster}))bind(id,fn);
+update();motion();document.body.dataset.ready='yes';
+
+</script>
+</body>
+</html>
