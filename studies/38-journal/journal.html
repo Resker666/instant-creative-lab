@@ -1,0 +1,2248 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阿橘观雾记 · 北岬灯塔</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#20243b;--sea:#194764;--slate:#183651;--amber:#ffcf70;--teal:#086962;--foam:#93ecd9;--paper:#fff2d0;--red:#a02e30;--line:#daaf75}
+body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 50% 0,#514055,transparent 78%),repeating-linear-gradient(135deg,#251f33 0 4px,#291f30 4px 7px);font:16px/1.5 system-ui,"PingFang SC",sans-serif}
+main{width:min(96%,1140px);margin:auto;padding:10px 0 16px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:"Noto Serif CJK SC","Songti SC",serif;font-weight:900}
+h1{font-size:32px;letter-spacing:3px;text-shadow:0 3px #993f38,0 5px #0c192b}
+h2{font-size:21px}
+h3{font-size:18px;margin:15px 0 7px;color:var(--teal)}
+p{margin:8px 0;line-height:1.75}
+button,input{font:inherit;color:inherit;font-weight:700;cursor:pointer;min-width:0}
+button{background:#ffe09a;border:2px solid #432e32;border-radius:7px;padding:7px 12px;box-shadow:inset 0 2px #fff3b4,inset 0 -3px #d8974f,0 2px #41243a}
+button:hover:not(:disabled){filter:brightness(1.07)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.58;cursor:default}
+:focus-visible{outline:3px solid #1681ed;outline-offset:2px}
+.spread,.row,.actions,nav,header,.dial{display:flex;align-items:center;gap:9px}
+.spread,header{justify-content:space-between}
+.actions{flex-wrap:wrap}
+.actions button{flex:auto;padding:8px 10px}
+button.main,button[aria-pressed=true]{color:#fff8df;background:#0a706f;box-shadow:inset 0 2px #43ad98,inset 0 -3px #075051,0 2px var(--ink);border-color:var(--ink)}
+button.link{font-size:14px;color:var(--teal);padding:4px 0;text-decoration:underline;text-underline-offset:3px;border:0;background:none;box-shadow:none}
+canvas{display:block;image-rendering:pixelated}
+header,footer,.deck,.bar{color:var(--paper)}
+header{margin:0 3px 12px}
+.motto{font-weight:700;letter-spacing:1px}
+nav button,.deck button,footer button{font-size:15px;background:#3a3046;border:1px solid #94757b;box-shadow:inset 0 1px #376178,0 2px #09162a;padding:7px 14px}
+nav #help,.deck #round{color:var(--amber)}
+.deck,article,aside,dialog{border:3px solid #0b192a;border-radius:12px;box-shadow:0 4px #0b192a,0 0 0 1px #d28b60}
+.deck{overflow:hidden;background:var(--ink)}
+.ribbon{padding:6px 17px;background:linear-gradient(90deg,#51354b,#312437,#51354b)}
+#clock{letter-spacing:1px;font-variant-numeric:tabular-nums}
+#score{color:var(--foam);font-weight:800}
+.scene{position:relative}
+#sea{width:100%;height:auto}
+.bulletin{font-size:15px;min-height:44px;padding:6px 18px;border-top:1px solid #45617e}
+#news b{color:var(--amber)}
+#ledger{white-space:nowrap;flex:none;color:var(--foam);padding:3px 11px}
+.lower{display:grid;grid-template-columns:43fr 57fr;gap:16px;margin-top:12px}
+article,aside,dialog{background:linear-gradient(105deg,#fff1ce,#fff6df 54%,#ffe9bb);box-shadow:inset 0 0 0 2px #da9959,inset 0 0 0 5px #ffe2a1,0 4px #0b1827;padding:12px 16px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:9px}
+footer{margin:16px 3px 0;font-size:13px;color:#a5d7d4}
+footer button{color:var(--paper);font-size:14px;padding:6px 10px}
+dialog:not([open]){display:none}
+dialog{display:block;color:var(--ink);padding:0;width:min(94%,738px);max-height:90dvh;overflow:auto}
+dialog::backdrop{background:#071327bc}
+.bar{position:sticky;top:0;z-index:1;background:#39283e;border-bottom:3px solid #c7884e;padding:11px 18px}
+#close{font-size:23px;padding:0 9px;color:var(--ink)}
+#sheet{padding:12px 22px 22px}
+#sheet .actions{margin:14px 0 4px}
+#sheet .actions button{font-size:15px}
+#sheet .challenge{border-bottom:1px solid var(--line);padding:10px 0}
+#sheet .challenge h3{margin:0}
+#sheet .link{padding:0}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin:7px 0 12px}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:center}
+td:first-child,th:first-child{text-align:left;padding-left:8px}
+th{background:#f6d392}
+tr.mark{color:#064942;background:#b2e8ce;font-weight:700}
+.note{font-size:14px;color:#6b4a39}
+.inset,#goal{background:#ffdf9f;border-left:4px solid #b14632;padding:9px 12px;border-radius:5px;margin:8px 0 11px}
+#goal{font-size:15px}
+#goal button{margin-left:8px}
+.pos{color:var(--teal)}.neg{color:var(--red)}
+[hidden]{display:none!important}
+#logo{width:43px}
+#ships{display:grid;grid-template-columns:35fr 30fr 35fr}
+#areas{display:grid;position:absolute;inset:0}
+#areas button{padding:0;background:transparent;box-shadow:none;border:0}
+#areas button:focus-visible{outline-offset:-4px}
+#ships{gap:2px;background:#231e32}
+#ships button{border-radius:0;border:0;box-shadow:inset 0 3px #ffbc49;color:var(--paper);background:#6a4140;padding:7px;font-size:16px;line-height:1.45}
+#ships #boat1{background:#105263;box-shadow:inset 0 3px #34e4d9}
+#ships #next{color:#412331;background:#ffdc89;box-shadow:inset 0 3px #ffe9b0,inset 0 -3px #d8984a;font-weight:800}
+#ships b{font-size:18px;margin-right:14px}
+#ships small{color:#fbe4c2;font-size:14px}
+#ships button:disabled{opacity:1}
+.dial{width:100%}
+.dial button{padding:0 7px;font-size:19px}
+.dial label{min-width:126px;font-weight:700}
+.dial label b{color:var(--red)}
+.dial input{width:40%;flex:1;min-width:30px;margin:0;accent-color:#ac392d;height:24px}
+#decision{font-size:14px;color:#644032}
+
+#lamps{display:grid;gap:2px;border-top:2px solid #141833;background:#101732}
+#lamps button{border:0;border-radius:0;box-shadow:inset 0 2px #ffffff18;padding:5px 0;font-size:16px;line-height:1.4}
+#lamps button.s0{background:#46364a;color:#ffcd77}
+#lamps button.s1{background:#144559;color:#7dffee}
+#lamps button span{margin-left:6px}
+#lamps button small{display:block;color:#f9e9ce;font-size:13px}
+#round{font-weight:bold}
+.motto{color:#f5dbb1}
+header{margin-bottom:8px}
+#decision{line-height:1.4}
+#timeline{display:grid;grid-template-columns:7em repeat(12,1fr) 2.6em 1.6em;gap:4px;align-items:center;text-align:center;font-size:15px}
+#timeline button{font-size:14px;box-shadow:none;border:0;padding:3px 2px;border-radius:4px;background:#efd5a1}
+#timeline button[aria-pressed=true]{background:#12655f}
+#timeline .day,#timeline small{font-size:12px;padding:1px 0;color:#563a34}
+#timeline .now{border-radius:4px;background:#fdaa5c}
+#timeline i{font:700 15px/1.6 system-ui;height:1.6em;border-radius:4px;background:#eedbb3;box-shadow:inset 0 -2px #a5673a35}
+#timeline i.hit{color:white;background:#0b7669}
+#timeline i.miss{color:#8e2b21;background:#ffad81}
+.side0{color:#963d22}.side1{color:#046775}
+.key{font-size:14px;color:#674433}
+.switch{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.switch button{padding:6px 3px;font-size:14px}
+#plot{width:100%;height:auto;image-rendering:auto}
+@media(max-width:1030px){
+ article,aside{padding:12px}
+ .lower{gap:10px}
+ #timeline{font-size:14px;gap:3px}
+ #timeline i{font-size:14px}
+ .dial label{min-width:120px}
+}
+@media(max-width:850px){
+ .motto{display:none}
+ main{max-width:720px}
+ h1{font-size:27px}
+ .lower{grid-template-columns:1fr}
+ #lamps button span{margin-left:4px}
+ footer{flex-wrap:wrap;justify-content:center}
+}
+@media(max-width:600px){
+ main{padding:8px 0 15px}
+ header{gap:3px}
+ h1{font-size:20px;letter-spacing:1px}
+ #logo{width:32px}
+ h2{font-size:18px}
+ nav,.row{gap:4px}
+ nav button,footer button,#ledger{padding:6px;font-size:12px}
+ .ribbon{padding:5px 9px;font-size:14px;gap:4px}
+ #clock{letter-spacing:0}
+ #lamps{gap:1px}
+ #lamps button{font-size:12px;padding:3px 0}
+ #lamps button span{display:block;margin:0;font-size:15px}
+ #lamps button small{font-size:11px}
+ #ships button{padding:4px 1px;font-size:14px}
+ #ships b{display:block;font-size:15px;margin:0}
+ #ships small{font-size:12px}
+ #ships #next{font-size:13px}
+ .bulletin{padding:5px 8px;font-size:13px}
+ .lower{margin-top:10px}
+ article,aside{gap:6px;padding:10px 12px}
+ .dial button{line-height:1.3}
+ #decision,.key,#goal{font-size:13px}
+ #timeline{gap:2px;grid-template-columns:5.5em repeat(12,1fr) 2em 1.4em;font-size:12px}
+ #timeline i,#timeline button{font-size:12px}
+ #timeline small,#timeline .day{font-size:10px}
+ #sheet{padding:8px 12px 16px;font-size:14px}
+ #sheet .note,#sheet .actions button,.switch button{font-size:13px}
+ #sheet .link,td,th,#sheet .diagram small{font-size:12px}
+ td,th{padding:6px 1px}
+ td:first-child,th:first-child{padding-left:3px}
+ .bar{padding:9px 11px}
+ .bar h2{font-size:17px}
+ footer{font-size:12px;gap:7px;margin-top:12px}
+}
+@media(max-width:370px){
+ h1{font-size:17px;letter-spacing:0}
+ #logo{display:none}
+ nav button,footer button{padding:5px 4px}
+ .dial{gap:5px}
+ #timeline{gap:1px;font-size:11px}
+ #timeline button,#timeline i,#sheet .link,td,th,.switch button{font-size:11px}
+ #lamps button span{font-size:13px}
+ .key{gap:2px}
+}
+
+.narrow{display:none}
+@media(max-width:600px){.narrow{display:block}}
+
+:root{--station:26.14%}
+#lamps button{padding:8px 0}
+#lamps button:last-child{box-shadow:inset 3px 0 #f2ba60;font-size:16px}
+#lamps button:last-child span{margin-left:12px}
+.bars{background:#1c2c42;padding:12px 16px;color:#fff0d0;border-radius:7px;margin:12px 0}
+.bars b{font-variant-numeric:tabular-nums}
+.bars .track{height:15px;background:#61647c;margin:6px 0 10px;border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%;background:#53ead1}
+.bars .spread{font-size:15px}
+#plot{border-radius:6px}
+@media(max-width:600px){
+ :root{--station:29.657%}
+ #lamps button:last-child{font-size:13px}
+ #lamps button:last-child span{margin:0;font-size:13px}
+ #lamps button{font-size:11px;padding:4px 0}
+ #lamps button span{font-size:13px}
+ #ships #next{font-size:12px}
+ .bars{padding:10px}
+ .bars .spread{font-size:13px}
+}
+@media(max-width:360px){
+ #lamps button span{font-size:11px}
+ .bars .spread{font-size:12px}
+}
+
+#belief{display:grid;grid-template-columns:repeat(3,1fr);font-weight:bold;text-align:center;font-variant-numeric:tabular-nums}
+#belief div{position:relative;border-right:1px solid #d3b476}
+#belief div:last-child{border:0}
+#belief small{font-size:13px;display:block;color:#8d4a39}
+#belief b{color:#19685c;font-size:19px}
+#track{background:#d4b17a;border-radius:5px;overflow:hidden}
+#track i{background:#147068;display:block;height:6px}
+#hearing .row button{padding:4px 11px;font-size:14px}
+#hearing .row{gap:5px}
+.tabs{display:flex;gap:8px;margin:9px 0}
+.tabs button{flex:1;padding:6px 2px}
+.rates{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0}
+.rates button{font-size:14px;padding:3px 6px;flex:auto}
+#decision{font-size:13px}
+#sheet p{line-height:1.65}
+@media(max-width:600px){
+ #belief b{font-size:16px}
+ #hearing .row button{font-size:12px;padding:5px 7px}
+ .dial label{font-size:13px;min-width:107px}
+ .dial button{font-size:17px}
+ #ear,#decision{font-size:12px}
+ .rates button{font-size:12px}
+ .tabs button{font-size:13px}
+}
+
+</style>
+<body>
+<main>
+<header>
+ <div class="row brand"><canvas id="logo" width="48" height="48" aria-hidden="true"></canvas><h1>阿橘观雾记</h1></div>
+ <div class="motto">北岬灯塔　·　十二夜搜救</div>
+ <nav><button id="case">两本笔记</button><button id="exam">挑战</button><button id="lab">实验室</button><button id="help">玩法</button></nav>
+</header>
+<div id="goal" hidden></div>
+<section class="deck">
+ <div class="spread ribbon"><span id="round"></span><strong id="clock"></strong><span id="score"></span></div>
+ <div class="scene">
+  <canvas id="sea" width="700" height="164" role="img" aria-label="晨光下的十座灯塔分别用橙灯和碧灯报告西湾与东湾，阿橘在桌边记录船声方向。"></canvas>
+  <div id="areas"></div>
+ </div>
+ <div id="lamps"></div>
+ <div id="ships"><button id="boat0"></button><button id="next"></button><button id="boat1"></button></div>
+ <div class="spread bulletin"><div id="news" aria-live="polite"></div><button id="ledger">查看证据</button></div>
+</section>
+<div class="lower">
+ <article>
+  <div class="spread"><h2>共雾可信度</h2><button class="link" id="models">模型笔记</button></div>
+  <div id="belief"></div>
+  <div id="track"><i></i></div>
+  <div class="dial">
+   <label for="prior">起始信任 <b id="initial"></b></label>
+   <button id="down" aria-label="降低起始信任">−</button>
+   <input type="range" id="prior" step="1" min="0" max="12">
+   <button id="up" aria-label="提高起始信任">＋</button>
+  </div>
+  <div class="spread" id="hearing"><button class="link" id="ear"></button><div class="row"><button id="rapid">快更新</button><button id="steady">慢更新</button></div></div>
+  <div id="decision"></div>
+ </article>
+ <aside>
+  <div class="spread"><h2>十二夜搜救簿</h2><button class="link" id="log">逐夜复盘</button></div>
+  <div id="timeline"></div>
+  <div class="spread key"><span>点规则跟随　✓ 找到　* 平票</span><button class="link" id="scan">信任曲线</button></div>
+ </aside>
+</div>
+<footer class="spread">
+ <div class="row"><button id="fast">跟到终局</button><button id="undo">撤回</button><button id="restart">重来</button><button id="fresh">盲测一局</button></div>
+ <div class="row"><span id="save"></span><button id="reset">恢复示例</button><button id="json">导出数据</button><button id="poster">存海报</button></div>
+</footer>
+</main>
+<dialog id="modal" aria-labelledby="title"><div class="spread bar"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div><div id="sheet"></div></dialog>
+<script>
+'use strict';
+// Small integer rasterizer for original pixel art. One grid cell is one source pixel.
+let ctx,randomState=7;
+const TAU=2*Math.PI,atTime=(t,n)=>Math.sin(t*n);
+function rnd(){randomState=(Math.imul(1664525,randomState)+1013904223)>>>0;return randomState/4294967296}
+const pick=a=>a[Math.floor(rnd()*a.length)];
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function dot(x,y,col,w=1){rect(x,y,w,w,col)}
+function line(x,y,u,v,col,w=1){
+ const n=Math.max(1,Math.abs(u-x),Math.abs(v-y));
+ for(let j=0;j<=n;j++)dot(x+(u-x)*j/n,y+(v-y)*j/n,col,w);
+}
+function poly(pts,col){
+ const ys=pts.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys);
+ for(let y=lo;y<hi;y++){
+   const xs=[];
+   for(let i=0;i<pts.length;i++){
+     const [x1,y1]=pts[i],[x2,y2]=pts[(i+1)%pts.length];
+     if((y1>y)!==(y2>y))xs.push(Math.round(x1+(x2-x1)*(y-y1)/(y2-y1)));
+   }
+   xs.sort((a,b)=>a-b);
+   for(let j=0;j<xs.length;j+=2)rect(xs[j],y,xs[j+1]-xs[j],1,col);
+ }
+}
+function oval(x,y,rx,ry,col){
+ for(let i=-ry;i<=ry;i++){
+   const dx=Math.round(rx*Math.sqrt(1-(i/(ry+.35))**2));
+   rect(x-dx,y+i,2*dx+1,1,col);
+ }
+}
+function placeAt(x,y,fn,flip=false){
+ ctx.save();ctx.translate(Math.round(x),Math.round(y));if(flip)ctx.scale(-1,1);fn();ctx.restore();
+}
+function halo(x,y,r,color){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r);
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');rect(x-r,y-r,r*2,r*2,g);
+}
+function stripe(y1,y2,colors,w=500){
+ const g=ctx.createLinearGradient(0,y1,0,y2);
+ colors.forEach((s,i)=>g.addColorStop(i/(colors.length-1),s));rect(0,y1,w,y2-y1,g);
+}
+function surface(w,h){
+ const a=document.createElement('canvas');
+ a.width=w;a.height=h;return a;
+}
+function useCanvas(a){
+ ctx=a.getContext('2d');ctx.imageSmoothingEnabled=false;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,a.width,a.height);
+}
+
+// The islands, beacon, sails and wake are painted on a low-resolution sea chart.
+const seaInk='#15213b',ivory='#fff0c5',honey='#ffc851',aqua='#53ead1',coral='#ff8960';
+const fabric=['#54e6de','#ffa06e','#ffda53'];
+const charts=new Map();
+function shore(x,y,w,h){
+ // Uneven terraces with a light surf line and a shaded retaining wall.
+ const rim=Array.from({length:36},(_,i)=>.91+.17*rnd());
+ function tier(scale,dy,c){
+   poly(rim.map((r,i)=>[x+Math.cos(i*TAU/36)*w*r*scale,y+dy+Math.sin(i*TAU/36)*h*r*scale]),c);
+ }
+ for(const [f,v,c] of [[1.42,6,'#196885'],[1.32,6,'#258e9a'],[1.23,6,'#49b8b1'],
+   [1.13,6,'#b2ead3'],[1.08,6,seaInk],[1.06,4,'#514159'],[1.04,1,'#9a605b'],
+   [1,-2,'#e19760'],[.96,-4,'#ffdf8e'],[.88,-6,'#aab54c'],[.80,-7,'#509756']])tier(f,v,c);
+ for(let i=0;i<w;i++){
+   const k=rnd()*TAU,r=.62*Math.sqrt(rnd());
+   rect(x+r*w*Math.cos(k),y-7+r*h*Math.sin(k),1+rnd()*5,1,pick(['#80c563','#236457','#f5eb88']));
+ }
+ for(let i=0;i<18;i++){
+   const k=rnd()*TAU;
+   rect(x+1.23*w*Math.cos(k),y+6+1.25*h*Math.sin(k),2+rnd()*6,1,ivory);
+ }
+}
+function pine(x,y,s=1){
+ placeAt(x,y,()=>{
+   ctx.scale(s,s);
+   rect(-1,-11,3,12,'#552f3e');
+   oval(0,-1,5,2,'#306454');
+   for(let j=0;j<3;j++){
+     const w=8-j*1.6,b=-4-j*6;
+     poly([[-w,b],[0,b-14],[w,b]],seaInk);
+     poly([[-w+2,b-1],[0,b-12],[w-2,b-1]],j===2?'#289276':'#21655b');
+     poly([[-w+2,b-1],[0,b-12],[0,b-4]],j===2?'#a0dc67':'#57bd69');
+   }
+ });
+}
+function cottage(x,y,c=coral){
+ placeAt(x,y,()=>{
+   rect(-9,-13,20,14,seaInk);rect(-8,-11,18,10,'#d38d61');rect(-8,-11,10,10,ivory);
+   rect(-6,-7,4,7,'#754454');rect(4,-8,4,5,seaInk);rect(5,-7,2,3,honey);
+   rect(5,-21,3,9,seaInk);
+   poly([[-13,-10],[-5,-21],[6,-21],[14,-9]],seaInk);
+   poly([[-11,-11],[-5,-20],[5,-20],[11,-11]],c);
+   line(-5,-19,4,-19,ivory);
+   rect(-11,-12,22,2,'#b34131');
+ });
+}
+
+// A row of full observation towers and lighter copper relays on the pier.
+const ink='#151933',cream='#fff0ca',brass='#f3ac4e',rust='#c34838';
+const beam=['#ffc24d','#43f3e6'],mist=['#ffbd4d60','#45ffec5e'];
+function fullTower(x,y,v,t){
+ placeAt(x,y,()=>{
+   oval(0,1,14,4,ink);
+   poly([[-11,0],[-7,-40],[7,-40],[11,0]],ink);
+   for(let i=0;i<37;i++){
+     const ww=9-Math.floor(i/10),red=Math.floor((i+4)/10)%2;
+     rect(-ww,-i,ww*2+1,1,red?'#d4493b':ivory);rect(ww-4,-i,5,1,red?'#8a3042':'#b99083');
+   }
+   rect(-2,-9,5,10,ink);rect(-1,-8,2,7,'#653642');
+   for(let u=15;u<36;u+=12){rect(-3,-u,4,5,ink);rect(-2,-u,2,3,honey)}
+   rect(-11,-39,23,5,ink);rect(-10,-38,21,1,brass);
+   for(let u=-10;u<=10;u+=5)rect(u,-44,1,6,ink);
+   rect(-11,-44,23,1,ink);
+   rect(-8,-54,17,15,ink);rect(-6,-52,13,11,beam[v]);
+   rect(-2,-51,5,9,ivory);rect(-4,-52,1,11,ink);rect(4,-52,1,11,ink);
+   poly([[-11,-53],[0,-66],[11,-53]],ink);poly([[-8,-54],[0,-63],[8,-54]],rust);
+   rect(-1,-71,2,9,ink);dot(-1,-72,ivory,3);
+   halo(0,-47,18+Math.sin(t*3),mist[v]);
+ });
+}
+
+// The visible sea mist is decorative. Neither the actual weather nor the
+// location of tonight's boat is passed into the renderer.
+const horizons=new Map(),shoals=new Map(),coppermine='#95482e',patina='#176664';
+const leftSpan=w=>Math.round(w*(w>500?.739:.703));
+function coast(w,h){
+ const canvas=surface(w,h);useCanvas(canvas);randomState=3717;
+ const mid=Math.floor(leftSpan(w)/2),edge=h-80;
+ stripe(0,edge+1,['#171f46','#244974','#217b8b','#60b6ae','#ffcca0'],w);
+ for(let j=0;j<4;j++){
+   for(let x=0;x<w;x++){
+     const y=22+j*4+Math.sin(x/60+j*.6)*11+Math.cos(x/29)*6;
+     const opacity=Math.round(28+20*Math.cos(x/44+j)).toString(16).padStart(2,'0');
+     rect(x,y-18-rnd()*16,1,28+rnd()*5,(j<2?'#6efacf':'#a4fff7')+opacity);
+   }
+ }
+ for(let i=0;i<w*.38;i++){
+   const x=rnd()*w,y=rnd()*edge*.7;dot(x,y,ivory);
+   if(i%19===0){halo(x,y,8,'#ffdb9077');line(x-2,y,x+2,y,cream);line(x,y-3,x,y+3,ivory)}
+ }
+ const my=edge-43;
+ halo(mid,my,54,'#ffeb9996');oval(mid,my,20,20,'#ffc35b');oval(mid,my,19,19,'#fff8d0');
+ for(const [x,y,r] of [[-6,9,3],[9,-6,4],[2,-11,2],[-9,4,2]])oval(mid+x,my+y,r,r,'#ffe9b7');
+ for(let j=0;j<3;j++)for(const right of [false,true])placeAt(mid,edge,()=>{
+   for(let x=16+17*j;x<w;x+=22){
+     const y=-(8+Math.min(x/4,38)*(.35+rnd()*.65))+j*5;
+     poly([[x-26,0],[x,y],[x+50,0]],['#478699','#2e5676','#223955'][j]);
+     poly([[x-26,0],[x,y],[x+7,y+6],[x+1,y+5],[x+2,y+13]],['#98cac6','#6b97aa','#41708a'][j]);
+   }
+ },right);
+ stripe(edge,h,['#3d9c9f','#266688','#254370','#192c46','#101b38'],w);
+ for(let i=0;i<w*4;i++){
+   const x=w*rnd(),z=80*rnd();
+   rect(x,edge+z,rnd()*10+1,1,Math.abs(x-mid)<z*.5+rnd()*10?pick(['#ffbd6e','#ffe2a4','#ffeab764']):pick(['#82f6d86b','#cbdcd253','#13203d67']));
+ }
+ for(const right of [false,true])placeAt(mid,edge,()=>{
+   for(let x=47;x<w;x+=10){
+     const dy=rnd()*6;
+     rect(x,dy-6,11,10,'#18253e');rect(x,dy-7,8,8,'#864555');
+     poly([[x-1,dy-7],[x+4,dy-13],[x+10,dy-7]],'#332b44');
+     rect(x+2,dy-5,2,3,ivory);rect(x+6,dy-5,1,4,honey);
+     if(rnd()>.55)pine(x+3,dy+3,.7+rnd()*.5);
+     rect(x,6,10,2,ink);rect(x+2,10,2,rnd()*6,brass);
+   }
+ },right);
+ return canvas;
+}
+function reeds(w,h,n){
+ const c=surface(w,h);useCanvas(c);randomState=3701+n;
+ const d=leftSpan(w)/n;
+ for(let i=0;i<n;i++){
+   const x=d*(i+.5),size=Math.min(44,d*.34);
+   if(size>13)shore(x,h-11,size,9);
+   else{oval(x,h-6,Math.round(size+2),6,ink);oval(x,h-9,Math.round(size),4,'#44847d')}
+   if(size>24){pine(x-18,h-15,.98);pine(x+17,h-16,.8)}
+   if(size>34)cottage(x+24,h-15);
+ }
+ return c;
+}
+// Brass listening horn and a sprung signal meter.
+function horn(x,y,t,side){
+ placeAt(x,y,()=>{
+   line(-2,-8,21,44,ink,8);line(0,-8,23,44,brass,4);
+   poly([[-28,-44],[14,-5],[21,1],[15,17],[-29,16]],ink);
+   poly([[-26,-39],[13,-2],[18,2],[14,13],[-25,13]],coppermine);
+   poly([[-27,-34],[13,-2],[12,7],[-26,-6]],'#f29b41');
+   poly([[-25,-31],[10,-2],[11,0],[-25,-18]],'#ffde77');
+   for(const [r,c] of [[0,ink],[2,honey],[4,'#bc6935'],[6,'#562c35'],[8,'#261f38']])oval(-28,-13,14-r,32-r,c);
+   oval(-25,-12,3,13,patina);oval(-25,-12,2,10,beam[side]);
+   for(let i=0;i<3;i++){
+     const u=-47-Math.floor((i*6+t*8)%18);
+     line(u+3,-21-i*2,u,-13,beam[side],2);line(u,-13,u+3,-5+i*2,beam[side],2);
+   }
+   rect(9,-4,6,19,ink);rect(10,-3,3,17,honey);
+ });
+}
+function dial(x,y,t,side){
+ oval(x,y,22,22,ink);oval(x,y,20,20,coppermine);oval(x,y,18,18,brass);oval(x,y,16,16,cream);
+ for(let j=0;j<11;j++){
+   const a=Math.PI*(1+j/10);line(x+12*Math.cos(a),y+12*Math.sin(a),x+15*Math.cos(a),y+15*Math.sin(a),ink);
+ }
+ const a=(side?-.78:-2.36)+.09*Math.sin(7*t);
+ line(x,y,x+14*Math.cos(a),y+14*Math.sin(a),rust,2);oval(x,y,3,3,ink);
+ rect(x-8,y+7,16,3,patina);
+}
+// The orange tabby wears a waxed coat and padded receivers.
+function keeper(x,y,t){
+ placeAt(x,y,()=>{
+   const fur='#f49a48',stripe='#b34a31';
+   oval(0,48,42,43,ink);oval(0,47,39,39,brass);
+   poly([[-24,21],[22,21],[8,74],[-14,74]],'#a44732');
+   for(let i=0;i<2;i++){oval(0,53+11*i,3,3,ink);dot(-1,52+11*i,honey,2)}
+   oval(0,0,41,39,ink);oval(0,-1,38,35,patina);
+   for(const right of [false,true])placeAt(0,0,()=>{
+     poly([[11,-21],[32,-43],[38,-2]],ink);
+     poly([[14,-20],[30,-37],[35,-4]],fur);poly([[18,-18],[29,-31],[32,-9]],'#f06c56');
+   },right);
+   oval(0,1,37,31,ink);oval(0,1,35,29,fur);
+   for(let i=-1;i<2;i++)poly([[i*9-3,-26+Math.abs(i)*2],[i*9+3,-26+Math.abs(i)*2],[i*7,-12-Math.abs(i)*4]],stripe);
+   oval(-3,14,24,15,cream);
+   for(const right of [false,true])placeAt(-2,0,()=>{
+     poly([[35,2],[22,4],[34,8]],stripe);poly([[32,12],[21,12],[29,17]],stripe);
+     rect(15,11,7,3,'#ff7b5f');
+     if(t%4.7>4.49)rect(8,2,10,2,ink);
+     else{oval(13,2,5,7,ink);rect(10,-3,4,4,ivory);dot(14,5,'#a4ebcf',2)}
+     line(2,16,6,18,ink);line(6,18,10,15,ink);
+     for(let i=0;i<3;i++)line(20,14+i*3,41,11+i*6,cream);
+   },right);
+   poly([[-7,10],[2,10],[-2,15]],ink);line(-2,14,-2,16,ink);
+   line(-4,16,0,16,ink);
+   for(const right of [false,true])placeAt(0,0,()=>{
+     oval(37,1,10,18,ink);oval(38,0,8,15,patina);oval(40,0,6,12,brass);oval(41,0,4,10,coppermine);
+     poly([[5,37],[30,24],[34,34],[10,47]],ink);poly([[9,37],[28,27],[30,34],[12,43]],honey);
+     oval(29,62,12,21,ink);oval(29,62,10,19,brass);
+     oval(23,71,12,9,ink);oval(23,70,10,7,cream);
+     for(let i=0;i<2;i++)rect(20+5*i,70,1,6,'#bf7758');
+   },right);
+ });
+}
+
+const census={
+  "states": 1352077,
+  "population": [
+    {
+      "priors": [
+        {
+          "prior": 0,
+          "over": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "noMiss": 0,
+          "oneMiss": 0
+        },
+        {
+          "prior": 0.01,
+          "over": [
+            0,
+            0.000002721589,
+            0.000003464866,
+            0.000003932065,
+            0.000003766574,
+            0.000003674742,
+            0.000003689481,
+            0.000003381347,
+            0.000003159104,
+            0.000003016051,
+            0.00000275528,
+            0.000002506129
+          ],
+          "first": [
+            0,
+            0.000002721589,
+            0.00000225944,
+            0.000002264306,
+            0.000001739525,
+            0.000001499268,
+            0.00000136683,
+            0.000001066366,
+            9.41763e-7,
+            8.16983e-7,
+            6.8472e-7,
+            5.81521e-7
+          ],
+          "noMiss": 0,
+          "oneMiss": 0.00001148895
+        },
+        {
+          "prior": 0.1,
+          "over": [
+            0.000011258999,
+            0.000023642116,
+            0.000030023938,
+            0.000033964563,
+            0.000037306686,
+            0.000033082954,
+            0.000031838707,
+            0.000029400994,
+            0.000028180922,
+            0.000027051898,
+            0.000025625957,
+            0.000024108123
+          ],
+          "first": [
+            0.000011258999,
+            0.000016907255,
+            0.000018649366,
+            0.000017084123,
+            0.000016469162,
+            0.000011403725,
+            0.000009538828,
+            0.000007669958,
+            0.000006643344,
+            0.000005931276,
+            0.000005114595,
+            0.000004412353
+          ],
+          "noMiss": 9.7e-11,
+          "oneMiss": 0.000098277558
+        },
+        {
+          "prior": 1,
+          "over": [
+            0.000011258999,
+            0.000081386462,
+            0.000207241518,
+            0.000224174715,
+            0.000243346527,
+            0.000268358665,
+            0.000255528577,
+            0.000230642116,
+            0.000221314885,
+            0.000212341762,
+            0.000201647163,
+            0.000190188621
+          ],
+          "first": [
+            0.000011258999,
+            0.000070127463,
+            0.000145550545,
+            0.000104809261,
+            0.000097993339,
+            0.000094239003,
+            0.000070851,
+            0.000053267867,
+            0.000046576605,
+            0.000040315656,
+            0.000034459432,
+            0.000029645757
+          ],
+          "noMiss": 3.0249e-7,
+          "oneMiss": 0.00057258558
+        },
+        {
+          "prior": 5,
+          "over": [
+            0.000250512729,
+            0.001318906643,
+            0.000997626935,
+            0.001056514367,
+            0.001092880617,
+            0.001054010055,
+            0.001043543346,
+            0.000959043967,
+            0.000921988402,
+            0.000881899621,
+            0.000845217333,
+            0.000793390355
+          ],
+          "first": [
+            0.000250512729,
+            0.001161430027,
+            0.000499907796,
+            0.000440650835,
+            0.000378579286,
+            0.00029532952,
+            0.000257125634,
+            0.000197859844,
+            0.000172263256,
+            0.000148596787,
+            0.000129280387,
+            0.000108541212
+          ],
+          "noMiss": 0.000463439011,
+          "oneMiss": 0.002794921511
+        },
+        {
+          "prior": 10,
+          "over": [
+            0.000250512729,
+            0.001504978869,
+            0.002240058968,
+            0.002164864632,
+            0.002171571754,
+            0.001969133463,
+            0.001905747203,
+            0.001882387259,
+            0.001761066403,
+            0.001690724699,
+            0.001593734285,
+            0.001518805044
+          ],
+          "first": [
+            0.000250512729,
+            0.00125446614,
+            0.001314148879,
+            0.000983127066,
+            0.000750272575,
+            0.000521514617,
+            0.000442944468,
+            0.000392504571,
+            0.000310876224,
+            0.00026939644,
+            0.000227805687,
+            0.000199481914
+          ],
+          "noMiss": 0.000783857515,
+          "oneMiss": 0.004707529524
+        },
+        {
+          "prior": 25,
+          "over": [
+            0.023677604726,
+            0.016188570446,
+            0.008746923663,
+            0.007703269573,
+            0.006526103084,
+            0.005191177017,
+            0.005051871463,
+            0.004854433386,
+            0.004654268051,
+            0.004436628733,
+            0.004047453161,
+            0.003812987778
+          ],
+          "first": [
+            0.023677604726,
+            0.00781397074,
+            0.003230894429,
+            0.002350703807,
+            0.001757381563,
+            0.001145296701,
+            0.00096108451,
+            0.000812525665,
+            0.000691621563,
+            0.000597645934,
+            0.000481388492,
+            0.000414070738
+          ],
+          "noMiss": 0.029928071514,
+          "oneMiss": 0.011060994069
+        },
+        {
+          "prior": 50,
+          "over": [
+            0.123156325674,
+            0.100399383347,
+            0.069566014837,
+            0.03982278514,
+            0.024340816904,
+            0.019088401174,
+            0.019964633351,
+            0.017281482639,
+            0.012397282881,
+            0.011364133478,
+            0.010996923338,
+            0.010674421753
+          ],
+          "first": [
+            0.123156325674,
+            0.042615951396,
+            0.017400079768,
+            0.007066842789,
+            0.003430161947,
+            0.002395397057,
+            0.002388227354,
+            0.001895942648,
+            0.001149160701,
+            0.000951886293,
+            0.00086341456,
+            0.000786957943
+          ],
+          "noMiss": 0.175085861111,
+          "oneMiss": 0.023806647123
+        },
+        {
+          "prior": 75,
+          "over": [
+            0.611140385135,
+            0.392533514255,
+            0.268396246881,
+            0.201523977607,
+            0.152244134669,
+            0.127083767597,
+            0.097545979591,
+            0.064200172021,
+            0.046906646836,
+            0.042648236317,
+            0.043029827742,
+            0.040757908871
+          ],
+          "first": [
+            0.611140385135,
+            0.04789052137,
+            0.016327817966,
+            0.010059165431,
+            0.007038151792,
+            0.004539872506,
+            0.002721936474,
+            0.001392113949,
+            0.000992394972,
+            0.000929248239,
+            0.000921061986,
+            0.000860901758
+          ],
+          "noMiss": 0.652404591776,
+          "oneMiss": 0.046622801265
+        },
+        {
+          "prior": 90,
+          "over": [
+            1,
+            0.892996861788,
+            0.807491898711,
+            0.675044383757,
+            0.550243165046,
+            0.463772279028,
+            0.365324281657,
+            0.30045159226,
+            0.253885437985,
+            0.219515390414,
+            0.195269409176,
+            0.16463579018
+          ],
+          "first": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "noMiss": 0.874814845922,
+          "oneMiss": 0.125185154078
+        },
+        {
+          "prior": 95,
+          "over": [
+            1,
+            0.997675606614,
+            0.953716556085,
+            0.882860292352,
+            0.82369155638,
+            0.742933160678,
+            0.679572762005,
+            0.611664657978,
+            0.547034865648,
+            0.485270106968,
+            0.421612054526,
+            0.364381218605
+          ],
+          "first": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "noMiss": 0.874814845922,
+          "oneMiss": 0.125185154078
+        },
+        {
+          "prior": 99,
+          "over": [
+            1,
+            1,
+            1,
+            0.998362581819,
+            0.993904421711,
+            0.984178768417,
+            0.968722153572,
+            0.950726052877,
+            0.93312094975,
+            0.910074753898,
+            0.884924017302,
+            0.860371610174
+          ],
+          "first": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "noMiss": 0.874814845922,
+          "oneMiss": 0.125185154078
+        },
+        {
+          "prior": 100,
+          "over": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "first": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "noMiss": 0.874814845922,
+          "oneMiss": 0.125185154078
+        }
+      ],
+      "scores": [
+        [
+          0.874814845922,
+          0.874814845922,
+          0.874814845922,
+          0.874814845922,
+          0.874814845922,
+          0.874814845922,
+          0.874814845922,
+          0.874814845922,
+          0.874814845922,
+          0.874814845922,
+          0.874814845922,
+          0.874814845922
+        ],
+        [
+          0.893255921807,
+          0.893255921807,
+          0.893255921807,
+          0.893255921807,
+          0.893255921807,
+          0.893255921807,
+          0.893255921807,
+          0.893255921807,
+          0.893255921807,
+          0.893255921807,
+          0.893255921807,
+          0.893255921807
+        ],
+        [
+          0.893255921807,
+          0.881358893593,
+          0.876278286062,
+          0.87629933844,
+          0.88067070975,
+          0.879077537038,
+          0.879700994173,
+          0.879696622807,
+          0.881895500408,
+          0.88236889461,
+          0.883476747399,
+          0.883506535811
+        ],
+        [
+          0.893255921807,
+          0.881358018325,
+          0.876272682225,
+          0.876290963228,
+          0.880660580767,
+          0.879069975054,
+          0.879693655771,
+          0.879696296087,
+          0.881889806935,
+          0.882364074309,
+          0.883472698231,
+          0.88350370695
+        ],
+        [
+          0.893255921807,
+          0.893255921807,
+          0.893255921807,
+          0.893255921807,
+          0.893255921807,
+          0.893255921807,
+          0.893255921807,
+          0.893255921807,
+          0.893255921807,
+          0.893255921807,
+          0.893255921807,
+          0.893255921807
+        ],
+        [
+          0.893255921807,
+          0.893254689112,
+          0.893254686911,
+          0.893238244343,
+          0.893209108253,
+          0.893110948183,
+          0.893078572039,
+          0.893071293971,
+          0.893020681949,
+          0.892976222707,
+          0.893000240091,
+          0.892939660315
+        ]
+      ],
+      "change": [
+        0,
+        0.034561834095,
+        0.044932766165,
+        0.046257316828,
+        0.034274331643,
+        0.038233838521,
+        0.0355379769,
+        0.035790063267,
+        0.030075685563,
+        0.029217959295,
+        0.026160938279,
+        0.026303781933
+      ],
+      "gain": [
+        0,
+        0.011331965307,
+        0.013974763292,
+        0.014646179125,
+        0.010839495302,
+        0.012023945884,
+        0.010987855432,
+        0.011115218773,
+        0.009354785346,
+        0.009163055898,
+        0.008188857352,
+        0.008275783538
+      ],
+      "totals": [
+        10.497778151058,
+        10.71907106168,
+        10.577585981898,
+        10.577528379687,
+        10.71907106168,
+        10.717410269681
+      ]
+    },
+    {
+      "priors": [
+        {
+          "prior": 0,
+          "over": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "first": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "noMiss": 0,
+          "oneMiss": 0
+        },
+        {
+          "prior": 0.01,
+          "over": [
+            0,
+            0.127209927134,
+            0.236446136195,
+            0.342656124238,
+            0.444653712235,
+            0.533232422454,
+            0.615686084333,
+            0.678395355671,
+            0.734699941071,
+            0.780606157507,
+            0.81835684328,
+            0.848906097722
+          ],
+          "first": [
+            0,
+            0.127209927134,
+            0.120302354836,
+            0.11547985018,
+            0.105161130733,
+            0.090253026,
+            0.079911663834,
+            0.063337087837,
+            0.054008338146,
+            0.043942256691,
+            0.03602302847,
+            0.029196585208
+          ],
+          "noMiss": 0.000002283408,
+          "oneMiss": 0.506586663379
+        },
+        {
+          "prior": 0.1,
+          "over": [
+            0.119747449288,
+            0.234385373407,
+            0.348622044709,
+            0.46182757629,
+            0.560526347488,
+            0.637758847152,
+            0.705813407373,
+            0.760084839143,
+            0.804289713931,
+            0.840923060957,
+            0.870260301212,
+            0.89371283408
+          ],
+          "first": [
+            0.119747449288,
+            0.12361706296,
+            0.123693520517,
+            0.113750489265,
+            0.097958148992,
+            0.078298819742,
+            0.065647538431,
+            0.052893442518,
+            0.042841277085,
+            0.03479435184,
+            0.027959372873,
+            0.022462890224
+          ],
+          "noMiss": 0.000103446047,
+          "oneMiss": 0.713660954255
+        },
+        {
+          "prior": 1,
+          "over": [
+            0.119747449288,
+            0.282477984591,
+            0.430922699439,
+            0.53794812839,
+            0.6277133011,
+            0.702950293824,
+            0.761489601366,
+            0.807720824211,
+            0.845276286402,
+            0.875691056668,
+            0.899646794794,
+            0.919028807441
+          ],
+          "first": [
+            0.119747449288,
+            0.162730535303,
+            0.150740684965,
+            0.112136576963,
+            0.091326231678,
+            0.074264935893,
+            0.058277900169,
+            0.046096210154,
+            0.036849539762,
+            0.029485419899,
+            0.023427164086,
+            0.018743017951
+          ],
+          "noMiss": 0.003755002452,
+          "oneMiss": 0.803821398779
+        },
+        {
+          "prior": 5,
+          "over": [
+            0.182774847864,
+            0.369382179926,
+            0.472019605641,
+            0.584169643121,
+            0.667959418534,
+            0.731999006652,
+            0.785283369226,
+            0.828441182767,
+            0.861934906801,
+            0.889587704445,
+            0.911092086406,
+            0.928623967204
+          ],
+          "first": [
+            0.182774847864,
+            0.191171592246,
+            0.123488695123,
+            0.106184106111,
+            0.083953040998,
+            0.064352772391,
+            0.051037164684,
+            0.040508123079,
+            0.03192004901,
+            0.02544888943,
+            0.020042255098,
+            0.0159557608
+          ],
+          "noMiss": 0.050934775787,
+          "oneMiss": 0.825456246053
+        },
+        {
+          "prior": 10,
+          "over": [
+            0.182774847864,
+            0.378510700294,
+            0.523267213091,
+            0.605563332135,
+            0.691359015543,
+            0.749363890697,
+            0.801562335373,
+            0.838494889319,
+            0.870606646085,
+            0.895381468817,
+            0.915566746863,
+            0.931733981853
+          ],
+          "first": [
+            0.182774847864,
+            0.19573585243,
+            0.153126201711,
+            0.102054555964,
+            0.081583220175,
+            0.060807438219,
+            0.048150583321,
+            0.036780957765,
+            0.028860319841,
+            0.022613101149,
+            0.017834320822,
+            0.014089773
+          ],
+          "noMiss": 0.087808460973,
+          "oneMiss": 0.804229262586
+        },
+        {
+          "prior": 25,
+          "over": [
+            0.381917941973,
+            0.540186065419,
+            0.627267757241,
+            0.70901374328,
+            0.754402580319,
+            0.791127938249,
+            0.831796129401,
+            0.860945349418,
+            0.888310580134,
+            0.906841710261,
+            0.925336908454,
+            0.938845799146
+          ],
+          "first": [
+            0.381917941973,
+            0.197162375509,
+            0.116440960896,
+            0.080732584843,
+            0.053493811419,
+            0.037752130616,
+            0.029287064513,
+            0.022108279848,
+            0.017320113206,
+            0.013240722111,
+            0.010508538253,
+            0.008239995884
+          ],
+          "noMiss": 0.328898727495,
+          "oneMiss": 0.607581245563
+        },
+        {
+          "prior": 50,
+          "over": [
+            0.606004156549,
+            0.756655441638,
+            0.803347026478,
+            0.842646382187,
+            0.865422125161,
+            0.8767113126,
+            0.905077402623,
+            0.904885990062,
+            0.921331802404,
+            0.930946081955,
+            0.942429826604,
+            0.952177516159
+          ],
+          "first": [
+            0.606004156549,
+            0.194707201941,
+            0.075662659253,
+            0.041778494423,
+            0.023307847348,
+            0.014944061416,
+            0.011766230188,
+            0.007057428699,
+            0.005491584154,
+            0.004175190497,
+            0.003227651251,
+            0.002513268726
+          ],
+          "noMiss": 0.584966801848,
+          "oneMiss": 0.38992866204
+        },
+        {
+          "prior": 75,
+          "over": [
+            0.927582919698,
+            0.932447087935,
+            0.945579263264,
+            0.959839902834,
+            0.964698639306,
+            0.972598923733,
+            0.977027407663,
+            0.978265727423,
+            0.977564235904,
+            0.976142526162,
+            0.981223892711,
+            0.977801628529
+          ],
+          "first": [
+            0.927582919698,
+            0.043885051668,
+            0.014075607572,
+            0.00660875344,
+            0.003276597223,
+            0.001785311754,
+            0.001023639979,
+            0.000551658254,
+            0.000328933415,
+            0.000229340472,
+            0.000180465362,
+            0.000116376395
+          ],
+          "noMiss": 0.764713513875,
+          "oneMiss": 0.229744324897
+        },
+        {
+          "prior": 90,
+          "over": [
+            1,
+            0.997487672837,
+            0.998049090564,
+            0.997850106961,
+            0.997925928421,
+            0.998326222315,
+            0.998295982946,
+            0.998451451292,
+            0.998571221763,
+            0.998624294767,
+            0.998774267054,
+            0.998902213239
+          ],
+          "first": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "noMiss": 0.788251136,
+          "oneMiss": 0.211748864
+        },
+        {
+          "prior": 95,
+          "over": [
+            1,
+            0.999987774414,
+            0.999839314696,
+            0.999752876971,
+            0.999817743603,
+            0.999831503185,
+            0.999876708573,
+            0.999904804875,
+            0.999925071062,
+            0.999936246972,
+            0.999935660774,
+            0.999921530157
+          ],
+          "first": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "noMiss": 0.788251136,
+          "oneMiss": 0.211748864
+        },
+        {
+          "prior": 99,
+          "over": [
+            1,
+            1,
+            1,
+            0.999999756439,
+            0.999999607143,
+            0.999999449525,
+            0.999999442983,
+            0.999999568397,
+            0.999999718269,
+            0.99999979834,
+            0.999999863372,
+            0.999999911979
+          ],
+          "first": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "noMiss": 0.788251136,
+          "oneMiss": 0.211748864
+        },
+        {
+          "prior": 100,
+          "over": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "first": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "noMiss": 0.788251136,
+          "oneMiss": 0.211748864
+        }
+      ],
+      "scores": [
+        [
+          0.788251136,
+          0.788251136,
+          0.788251136,
+          0.788251136,
+          0.788251136,
+          0.788251136,
+          0.788251136,
+          0.788251136,
+          0.788251136,
+          0.788251136,
+          0.788251136,
+          0.788251135999
+        ],
+        [
+          0.790632962483,
+          0.790632962483,
+          0.790632962483,
+          0.790632962483,
+          0.790632962483,
+          0.790632962483,
+          0.790632962483,
+          0.790632962483,
+          0.790632962483,
+          0.790632962483,
+          0.790632962483,
+          0.790632962482
+        ],
+        [
+          0.790632962483,
+          0.787472886423,
+          0.787041252669,
+          0.786160577178,
+          0.785559858825,
+          0.785576455133,
+          0.786177002128,
+          0.78598272012,
+          0.786398567258,
+          0.786668690559,
+          0.786887741418,
+          0.787105583652
+        ],
+        [
+          0.790632962483,
+          0.790330057413,
+          0.788390763965,
+          0.786345414301,
+          0.785364144544,
+          0.785264648034,
+          0.786047511803,
+          0.786429068137,
+          0.786885976039,
+          0.787224121951,
+          0.787713887151,
+          0.787980415841
+        ],
+        [
+          0.804008640469,
+          0.804008640469,
+          0.804008640469,
+          0.804008640469,
+          0.804008640469,
+          0.804008640469,
+          0.804008640469,
+          0.804008640469,
+          0.804008640469,
+          0.804008640469,
+          0.804008640469,
+          0.804008640469
+        ],
+        [
+          0.790632962483,
+          0.792782638026,
+          0.794004284177,
+          0.794896185617,
+          0.795632120203,
+          0.796071071674,
+          0.796284466346,
+          0.796425003691,
+          0.796475332404,
+          0.796507518583,
+          0.796537671989,
+          0.796552566763
+        ]
+      ],
+      "change": [
+        0,
+        0.021037708146,
+        0.035287053774,
+        0.058385900052,
+        0.067623699373,
+        0.0775258351,
+        0.080781375842,
+        0.08564862727,
+        0.087620764552,
+        0.090972476576,
+        0.092132094313,
+        0.094282653437
+      ],
+      "gain": [
+        0,
+        0.010367401538,
+        0.016522427628,
+        0.027049175935,
+        0.031177440717,
+        0.036078760326,
+        0.038097962581,
+        0.040722366462,
+        0.041936889054,
+        0.043781818022,
+        0.044606509491,
+        0.045815053398
+      ],
+      "totals": [
+        9.459013631999,
+        9.487595549794,
+        9.441664297845,
+        9.448608971663,
+        9.64810368563,
+        9.542801821957
+      ]
+    }
+  ]
+}
+;
+// The observer sees ten reports, one acoustic call and the disclosed
+// positions from earlier nights. Weather, reflection and skill are hidden.
+const seq=n=>Array.from({length:n},(_,i)=>i),nights=seq(12),modes=seq(4),counts=seq(11);
+const names=['西湾','东湾'],letters='ABCDEFGHIJ',rules=['灯塔多数','开局判断','只学散雾','逐夜学习'];
+const priors=[0,.01,.1,1,5,10,25,50,75,90,95,99,100];
+const valid=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b;
+const sum=xs=>xs.reduce((a,b)=>a+b,0);
+const bin=[1,10,45,120,210,252,210,120,45,10,1];
+// Probability that exactly j towers point to the correct bay. The same
+// coefficients apply in both directions by west/east symmetry.
+function distribution(shared,p,f,g){
+ const mass=(x,j)=>bin[j]*x**j*(1-x)**(10-j);
+ const rate=p*(1-f)+f/2;
+ const prob=counts.map(j=>shared?(1-f)*mass(p,j)+f*(mass(g,j)+mass(1-g,j))/2:mass(rate,j));
+ return {p,f,g,rate,prob};
+}
+function hypotheses(shared){
+ const models=[];
+ for(const p of [.7,.8,.9])for(const f of [.2,.4,.6]){
+   for(const g of shared?[.85,.95,1]:[null])models.push(distribution(shared,p,f,g));
+ }
+ return models;
+}
+const families=[hypotheses(false),hypotheses(true)];
+const mix=(a,b,w)=>a*(1-w)+b*w;
+function posterior(w,l,r){
+ return w*r/mix(l,r,w);
+}
+function family(models,weights){
+ const prob=counts.map(j=>sum(models.map((m,i)=>weights[i]*m.prob[j])));
+ const rate=sum(models.map((m,i)=>weights[i]*m.rate));
+ const f=sum(models.map((m,i)=>weights[i]*m.f));
+ return {weights,prob,rate,f};
+}
+function state(r,prior,hits,n,bf,strength){
+ const w=posterior(prior/100,1,bf);
+ const h=(2*strength+hits)/(3*strength+n);
+ return {r,w,n,hits,h,bf,prior,strength,rate:mix(r[0].rate,r[1].rate,w),f:r[1].f};
+}
+function initial(prior,strength=1){
+ if(!priors.includes(prior)||![1,10].includes(strength))throw Error('先验档位有误');
+ return state(families.map(ms=>family(ms,ms.map(()=>1/ms.length))),prior,0,0,1,strength);
+}
+function forecast(s,k,ear,weight=s.w){
+ // k western lights means k correct if west and 10-k correct if east.
+ const audioWest=ear?1-s.h:s.h;
+ const likelihood=s.r.map(x=>[x.prob[k]*audioWest,x.prob[10-k]*(1-audioWest)]);
+ const left=mix(likelihood[0][0],likelihood[1][0],weight);
+ const right=mix(likelihood[0][1],likelihood[1][1],weight);
+ return {p:left/(left+right),mid:posterior(weight,...likelihood.map(sum))};
+}
+function choice(p){
+ const tie=Math.abs(p-.5)<1e-12;
+ return {p,tie,side:tie?0:+(p<.5)};
+}
+function predict(s,v,ear,start){
+ const k=v.filter(x=>x===0).length,a=forecast(s,k,ear);
+ return {v,ear,k,before:s.w,mid:a.mid,h:s.h,rate:s.rate,f:s.f,rows:[
+  {side:+(k<5),tie:k===5,p:null},choice(forecast(start,k,ear).p),
+  choice(forecast(s,k,ear,0).p),choice(a.p)
+ ]};
+}
+// Once the location is known, the audio likelihood is the same in
+// both families. Update from the previous night exactly once.
+function learn(s,j,heard){
+ const prob=s.r.map(x=>x.prob[j]);
+ const r=families.map((ms,z)=>family(ms,ms.map((m,i)=>s.r[z].weights[i]*m.prob[j]/prob[z])));
+ return state(r,s.prior,s.hits+heard,s.n+1,s.bf*prob[1]/prob[0],s.strength);
+}
+const proper=b=>Array.isArray(b)&&b.length===12&&b.every(a=>Array.isArray(a)&&a.length===12&&a.every(v=>valid(v,0,1)));
+function play(prior,b,orders,strength=1){
+ if(!proper(b)||!Array.isArray(orders)||orders.length>12||!orders.every(x=>valid(x,0,1)))throw Error('航海记录有误');
+ const start=initial(prior,strength),log=[],scores=[0,0,0,0];let s=start,own=0;
+ for(const t of nights){
+   const [y,ear,...v]=b[t],a=predict(s,v,ear,start);
+   if(t===orders.length)return {log,scores,own,next:a,state:s};
+   const j=y?10-a.k:a.k,prob=s.r.map(x=>x.prob[j]),chosen=orders[t];
+   s=learn(s,j,+(ear===y));
+   own+=+(chosen===y);modes.forEach(i=>scores[i]+=+(a.rows[i].side===y));
+   log.push({...a,y,chosen,j,prob,after:s.w,nextRate:s.rate,nextH:s.h,nextF:s.f,own,scores:scores.slice()});
+ }
+ return {log,scores,own,next:null,state:s};
+}
+const auto=(prior,b,i,strength=1)=>play(prior,b,nights.map(()=>0),strength).log.map(a=>a.rows[i].side);
+// Same physical setup as study 37. No access to these values from the learner.
+function randomBook(shared,rnd=Math.random){
+ return nights.map(()=>{
+   const y=+(rnd()<.5),ear=y^+(rnd()>=.65);
+   let fog,glint;
+   const v=seq(10).map(i=>{
+     if(!i||!shared){fog=rnd()<.4;glint=+(rnd()<.5)}
+     return (fog?glint:y)^+(rnd()>=(fog?.95:.8));
+   });
+   return [y,ear,...v];
+ });
+}
+
+// Deliberately paired reports. The first night and all reports on
+// night two match. Only the second disclosed location differs at first.
+function story(shared){
+ let x=shared?3831:3877;
+ const b=randomBook(shared,()=>((x=(Math.imul(1664525,x)+1013904223)>>>0)/4294967296));
+ b[0]=[1,1,...seq(10).fill(0)];b[1]=[+shared,1,...seq(10).fill(0)];
+ return b;
+}
+const example=story(true),rare=story(false);
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const titleOf=b=>same(b,example)?'回声局':same(b,rare)?'巧合局':'盲测局';
+
+const goals=[
+ ['留一线可能','回声局。让首夜结算后共雾可信度超过一半。起始信任最低要选哪一档？'],
+ ['识破巧合','巧合局，起始信任 1%。在共雾可信度首次回落到一半以下的那一夜停下。可撤回。'],
+ ['补救一夜','回声局，起始信任 1%，听潮慢更新。第六夜接手，只改一次逐夜学习的建议，十二夜找回十艘。']
+];
+function solved(i,b,prior,strength,game){
+ if(i===0)return same(b,example)&&prior===priors.find(p=>play(p,b,[0]).state.w>.5);
+ if(prior!==1)return false;
+ if(i===1)return same(b,rare)&&game.log.length===play(1,rare,nights.map(()=>0)).log.findIndex(a=>a.after<.5)+1;
+ return i===2&&strength===10&&same(b,example)&&game.log.length===12&&game.own===10&&game.log.filter(a=>a.chosen!==a.rows[3].side).length===1;
+}
+
+// First light in the observatory. The report strip contains only public
+// information. The pilot's journal fills up one row at a time.
+const timber='#76394a',wine='#442840';
+function dawn(w,h){
+ const c=surface(w,h);useCanvas(c);randomState=385;
+ const span=leftSpan(w),mid=span/2,hz=h-71;
+ stripe(0,hz+2,['#332657','#82447e','#d76675','#ff9665','#ffe8a1'],w);
+ for(let j=0;j<150;j++){
+   const x=rnd()*span,y=rnd()*hz*.7;
+   dot(x,y,ivory);
+   if(j%14===0){halo(x,y,8,'#fff6d093');rect(x-2,y,5,1,ivory);rect(x,y-3,1,7,ivory)}
+ }
+ halo(mid,hz-25,53,'#ffa24fdf');
+ for(const [r,col] of [[26,'#ffa64c'],[24,'#ffda76'],[22,'#fffac9']])oval(mid,hz-25,r,r,col);
+ for(let j=0;j<40;j++){
+   const x=rnd()*span,y=9+rnd()*(hz-17);
+   if(Math.abs(x-mid)<44&&y<hz-19)continue;
+   const s=8+35*rnd();
+   rect(x-s/2,y,s,2,'#ffbc9157');rect(x-s/2+3,y+2,s+9,1,'#ffe0af87');
+   rect(x-s/2+6,y-3,s/2,3,'#f6959570');
+ }
+ for(let j=0;j<3;j++)for(const right of [false,true])placeAt(mid,hz,()=>{
+   for(let x=24+j*20;x<mid+18;x+=18){
+     const y=-7-(.5+rnd()*.6)*Math.min(x*.28,48)+7*j;
+     poly([[x-35,1],[x,y],[x+40,1]],['#a3577d','#66426a','#362a52'][j]);
+     poly([[x-29,0],[x,y],[x-3,y+12],[x+5,y+14],[x-11,y+18]],['#e98280','#ad526b','#6f3d60'][j]);
+   }
+ },right);
+ stripe(hz,h,['#ffa669','#d96269','#794575','#403463','#222846'],w);
+ for(let i=0;i<w*4;i++){
+   const x=span*rnd(),z=rnd()*72;
+   rect(x,hz+z,1+10*rnd(),1,Math.abs(x-mid)<10+rnd()*z*.7?pick([ivory,honey,'#ff9866']):pick(['#ffcca665','#242e5956','#ffe19340']));
+ }
+ for(const right of [false,true])placeAt(mid,hz,()=>{
+   for(let x=40;x<=mid;x+=11){
+     const y=rnd()*6;
+     rect(x,-y-6,10,13,ink);rect(x+1,-y-6,8,11,'#a04b49');rect(x+2,-y-4,3,5,honey);
+     poly([[x-2,-y-6],[x+4,-y-14],[x+12,-y-6]],wine);
+     if(rnd()>.69)pine(x+6,3,rnd()*.5+.63);
+     rect(x,4,11,3,wine);rect(x+5,9,3,rnd()*6,'#fbb656');
+   }
+ },right);
+ for(let x=0;x<span;x++){
+   const u=(x-mid)/mid,y=Math.round(3+22*u**6);
+   rect(x,0,1,y+4,ink);rect(x,0,1,y+1,timber);rect(x,y,1,2,brass);
+ }
+ for(const right of [false,true])placeAt(right?span:0,0,()=>{
+   poly([[0,0],[span*.18,0],[26,34],[10,55],[7,100],[0,101]],ink);
+   poly([[0,0],[span*.16,0],[22,34],[5,56],[3,90],[0,91]],'#a73650');
+   poly([[0,0],[span*.1,0],[16,29],[4,46]],'#e4504a');
+   line(0,54,15,41,honey,3);
+   for(let j=0;j<5;j++)dot(12-2*j,49+3*j,brass,2);
+ },right);
+ return c;
+}
+function openBook(x,y,s,t,n){
+ placeAt(x,y,()=>{
+   ctx.scale(s,s);
+   rect(-44,0,89,20,ink);rect(-42,3,85,15,'#ad5443');
+   for(const r of [false,true])placeAt(0,0,()=>{
+     for(let j=0;j<3;j++)poly([[0,4-j*2],[35,-2-j*2],[42,15-j*2],[0,18-j*2]],['#bc783b','#ffd280',cream][j]);
+     for(let i=0;i<4;i++)line(5,2+3*i,30+i,3*i-2,'#c69163');
+     for(let i=0;i<6;i++)if(n>i+(r?6:0))dot(6+i*4,6-i*.5,r?'#0c766a':wine,3);
+   },r);
+   const tx=-17+Math.sin(t*2)*3;
+   line(tx-10,-25,tx,6,ink,5);line(tx-9,-24,tx,4,brass,3);rect(tx-11,-27,6,5,rust);
+ });
+}
+const studio=surface(178,160);
+function desk(w,h,t,n,ear){
+ const d=w-leftSpan(w),dest=ctx;
+ useCanvas(studio);
+ rect(0,0,178,160,ink);rect(3,0,172,160,timber);rect(5,0,168,160,brass);
+ rect(8,0,162,158,wine);rect(10,2,158,156,'#693748');
+ randomState=348;
+ for(let j=0;j<4;j++){
+   for(let i=0;i<26;i++){
+     const x=11+i*6,y=31+32*j,z=11+Math.floor(18*rnd());
+     rect(x,y-z,5,z,pick(['#a04f40','#385575','#1a6971','#b87946','#a64a5a']));
+     rect(x+1,y-z+2,3,1,brass);rect(x,y-4,5,1,honey);
+   }
+   rect(9,32+j*32,160,5,ink);rect(10,32+j*32,158,2,brass);
+ }
+ keeper(99,62+Math.round(Math.sin(t*2)),t);
+ rect(0,130,178,30,ink);rect(2,132,174,15,'#b55c41');rect(2,147,174,3,brass);rect(2,151,174,6,timber);
+ for(let i=0;i<20;i++)rect(6+rnd()*146,133+rnd()*13,3+rnd()*18,1,'#f18a52');
+ openBook(98,130,1,t,n);
+ // Green glass reading lamp, looped receiver wire and call indicator.
+ for(let i=0;i<3;i++)oval(34,138-i*3,16-i*4,4,[ink,coppermine,honey][i]);
+ rect(30,82,8,51,ink);rect(32,82,4,51,brass);rect(32,99,2,29,cream);
+ oval(34,89,24,8,ink);oval(34,88,21,6,honey);oval(34,89,13,4,cream);
+ poly([[10,87],[19,69],[47,69],[58,87]],ink);poly([[14,85],[21,71],[45,71],[54,85]],patina);
+ rect(16,82,36,2,aqua);rect(22,73,12,3,'#66c898');oval(34,68,6,3,honey);
+ halo(34,95,31+Math.sin(t*3)*2,'#ffb951a5');
+ line(142,62,155,99,ink,3);line(155,99,152,120,ink,3);
+ rect(144,116,23,25,ink);rect(146,118,19,20,brass);oval(155,128,8,8,wine);
+ oval(155,128,6,6,beam[ear]);halo(155,128,17,mist[ear]);dot(153,125,cream,3);
+ ctx=dest;
+ ctx.drawImage(studio,w-d,0,d,h);
+}
+function paint(canvas,row,t,n){
+ const w=canvas.width,h=canvas.height,span=leftSpan(w),d=span/10,mid=span/2;
+ if(!horizons.has(w))horizons.set(w,dawn(w,h));
+ if(!shoals.has(w))shoals.set(w,reeds(w,h,10));
+ useCanvas(canvas);ctx.drawImage(horizons.get(w),0,0);
+ for(let i=0;i<7;i++){
+   const x=mid-65+i*8+Math.sin(t*.38)*13,y=h-123+Math.sin(i)*7;
+   for(const j of [-1,1])line(x,y,x+j*3,y+Math.cos(t*4+i)*2,ink);
+ }
+ for(let j=0;j<12;j++)rect(mid+j*Math.sin(t*1.3+j*3),h-70+j*4,4+j*.4,1,ivory);
+ for(let i=0;i<9;i++)oval((i*82+9*t)%(span+110)-52,h-79+Math.sin(i)*13,60,3,'#ffdab634');
+ ctx.drawImage(shoals.get(w),0,0);
+ row.v.forEach((v,i)=>{
+   const x=Math.round((i+.5)*d),y=h-13,s=Math.min(1,d/32),dir=v?1:-1;
+   placeAt(x,y,()=>{
+     ctx.scale(s,s);
+     poly([[0,-47],[dir*31,-65],[dir*31,-43]],mist[v]);
+     fullTower(0,0,v,t);
+     halo(0,-47,14+Math.sin(t*3+i)*3,v?'#44ffe5b9':'#ffbf57bd');
+   });
+ });
+ desk(w,h,t,n,row.ear);
+}
+
+const $=id=>document.getElementById(id),bind=(id,fn)=>$(id).onclick=()=>fn();
+const btn=(id,label,style='')=>`<button id="${id}" class="${style}">${label}</button>`;
+const link=(id,label)=>btn(id,label,'link');
+const actions=(...buttons)=>`<div class="actions">${buttons.join('')}</div>`;
+const fmt=(x,n=2)=>String(Number(x.toFixed(n))),pct=x=>fmt(x*100)+'%';
+const table=(head,rows,mark=-1)=>'<table><thead><tr>'+head.split(' ').map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>'+
+ rows.map((row,i)=>`<tr class="${i===mark?'mark':''}">${row.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')+'</tbody></table>';
+function show(title,body){
+ $('title').textContent=title;$('sheet').innerHTML=body;
+ if(!$('modal').open)$('modal').showModal();
+ $('modal').scrollTop=0;
+}
+function hide(){$('modal').close()}
+
+const key='north-cape-journal-38-v1',short=v=>names[v][0];
+const chance=x=>x===null?'—':x>.99995&&x<1?'&gt;99.99%':x>0&&x<.00005?'&lt;0.01%':pct(x);
+const prob=x=>x>0&&x<.00001?x.toExponential(3):fmt(x,7);
+const round=()=>titleOf(book);
+const following=(a,i)=>a.rows[i].side;
+const decks=['散雾','共雾'];
+const explanations=['十座塔各算一票。','不读旧记录，用开局估计推断。','学习准确率，始终假定各塔独立遇雾。','先估计两类雾况的可能性，再合并预测。'];
+let prior=1,strength=1,book=example,secret=1,mode=3,choices=[],task=-1,done=[false,false,false];
+const tabs=(z,labels)=>'<div class="tabs">'+labels.map((a,i)=>btn('tab'+i,a,i===z?'main':'')).join('')+'</div>';
+let game,row,last=0;
+try{
+ const o=JSON.parse(localStorage.getItem(key));
+ if(o&&priors.includes(o.prior)&&[1,10].includes(o.strength)&&valid(o.secret,0,1)&&proper(o.book)&&valid(o.mode,0,3)&&valid(o.task,-1,2)&&
+   Array.isArray(o.choices)&&o.choices.length<=12&&o.choices.every(i=>valid(i,0,1))&&
+   Array.isArray(o.done)&&o.done.length===3&&o.done.every(i=>typeof i==='boolean')){
+   ({prior,strength,book,secret,mode,choices,task,done}=o);
+ }
+}catch{}
+function save(){
+ try{
+   localStorage.setItem(key,JSON.stringify({prior,strength,book,secret,mode,choices,task,done}));
+   $('save').textContent='已存本机';
+ }catch{$('save').textContent='仅本页'}
+}
+function start(b=book,z=secret,p=prior,u=strength,i=mode,n=0,j=task){
+ hide();book=b;secret=z;prior=p;strength=u;mode=i;task=j;
+ choices=n?auto(p,b,i,u).slice(0,n):[];update();
+}
+function choose(p=prior,u=strength,i=mode){hide();prior=p;strength=u;mode=i;update()}
+function search(v){if(game.next){hide();choices.push(v);update()}}
+function fast(){
+ if(!game.next){lab();return}
+ choices.push(...auto(prior,book,mode,strength).slice(choices.length));update();
+}
+const small=matchMedia('(max-width:600px)'),still=matchMedia('(prefers-reduced-motion:reduce)');
+function scene(t){
+ const w=small.matches?408:700,c=$('sea');
+ if(c.width!==w){c.width=w;c.height=w===408?156:164}
+ paint(c,row,t,choices.length);
+}
+function tick(t){
+ if(still.matches)return;
+ if(t-last>95&&!document.hidden&&!$('modal').open){last=t;scene(t/1000)}
+ requestAnimationFrame(tick);
+}
+function motion(){if(still.matches)scene(0);else requestAnimationFrame(tick)}
+small.onchange=()=>scene(0);still.onchange=motion;
+function init(){
+ useCanvas($('logo'));openBook(24,27,.53,0,5);
+ $('prior').max=priors.length-1;
+ $('prior').oninput=()=>choose(priors[+$('prior').value]);
+ bind('down',()=>choose(priors[priors.indexOf(prior)-1]));
+ bind('up',()=>choose(priors[priors.indexOf(prior)+1]));
+ bind('rapid',()=>choose(prior,1));bind('steady',()=>choose(prior,10));
+ bind('reset',()=>start(example,1,1,1,3,0,-1));bind('restart',()=>start());
+ bind('fresh',()=>{const z=+(Math.random()<.5);start(randomBook(z),z,prior,strength,mode,0,-1)});
+ bind('undo',()=>{choices.pop();update()});bind('fast',fast);
+ bind('next',()=>game.next?search(following(row,mode)):report());
+ for(const j of [0,1])bind('boat'+j,()=>search(j));
+}
+function timeline(){
+ const n=choices.length;
+ let out='<b>搜救规则</b>'+nights.map(j=>j<n?btn('night'+j,j+1,'day'):`<small class="${j===n?'now':''}">${j+1}</small>`).join('')+'<small>'+(game.next?'建议':'末夜')+'</small><small>获</small>';
+ for(const i of [-1,...modes]){
+   out+=i===-1?'<b>我的选择</b>':btn('rule'+i,rules[i]);
+   for(const j of nights){
+     const a=game.log[j];
+     if(!a){out+='<i></i>';continue}
+     const v=i===-1?a.chosen:following(a,i),ok=v===a.y;
+     const help=`第 ${j+1} 夜搜${names[v]}，${ok?'找到':'扑空'}`;
+     out+=`<i title="${help}" aria-label="${help}" class="${ok?'hit':'miss'}">${ok?'✓':'×'}</i>`;
+   }
+   const v=i===-1?game.next?null:row.chosen:following(row,i);
+   out+=v===null?'<b>·</b>':`<b class="side${v}">${short(v)}${i>=0&&row.rows[i].tie?'*':''}</b>`;
+   out+=`<b>${i===-1?game.own:game.scores[i]}</b>`;
+ }
+ $('timeline').innerHTML=out;
+ for(const i of modes){
+   bind('rule'+i,()=>choose(prior,strength,i));$('rule'+i).setAttribute('aria-pressed',mode===i);
+ }
+ seq(n).forEach(j=>bind('night'+j,()=>ledger(j)));
+}
+function update(){
+ game=play(prior,book,choices,strength);row=game.next??game.log.at(-1);
+ const n=choices.length,prev=game.log.at(-1),pick=row.rows[mode];
+ $('clock').textContent=game.next?'第 '+(n+1)+' / 12 夜':'十二夜结束';
+ $('round').textContent=round()+(game.next?'':' · '+decks[secret]);
+ $('score').textContent='找到 '+game.own+' 艘';
+ const cols=`repeat(10,minmax(0,1fr)) var(--station)`;
+ for(const id of ['lamps','areas'])$(id).style.gridTemplateColumns=cols;
+ const signals=[...row.v,row.ear];
+ $('areas').innerHTML=signals.map((_,i)=>btn('area'+i,'')).join('');
+ $('lamps').innerHTML=signals.map((x,i)=>btn('lamp'+i,
+   `${i<10?letters[i]:'听潮站'}<span>${i<10?short(x):'报'+names[x]}</span>`,'s'+x)).join('');
+ signals.forEach((_,i)=>{
+   $('area'+i).setAttribute('aria-label',i===10?'听潮站的报告':'查看 '+letters[i]+' 塔的报告');
+   for(const id of ['area','lamp'])bind(id+i,()=>record(i));
+ });
+ const j=priors.indexOf(prior);
+ $('prior').value=j;$('prior').setAttribute('aria-valuetext',prior+'%');
+ $('initial').textContent=prior+'%';$('down').disabled=j===0;$('up').disabled=j===priors.length-1;
+ $('rapid').setAttribute('aria-pressed',strength===1);$('steady').setAttribute('aria-pressed',strength===10);
+ $('ear').textContent='听潮估计 '+pct(game.state.h)+' ⓘ';
+ $('belief').innerHTML=['听报前','收到报告',game.next?'待揭晓':'已揭晓'].map((s,i)=>
+   `<div><small>${s}</small><b>${i===2&&game.next?'？':chance([row.before,row.mid,game.state.w][i])}</b></div>`).join('');
+ $('track').firstChild.style.width=(game.next?row.mid:game.state.w)*100+'%';
+ for(const i of [0,1]){
+   $('boat'+i).disabled=!game.next;
+   const value=mode===0?(i?10-row.k:row.k)+' 塔':chance(i?1-pick.p:pick.p);
+   $('boat'+i).innerHTML=`<b>${game.next?'搜':''}${names[i]}</b><small>${game.next?value:'出现 '+game.log.filter(x=>x.y===i).length+' 次'}</small>`;
+ }
+ $('next').innerHTML=game.next?`${rules[mode]}<br class="narrow"> 跟搜${names[pick.side]} ›`:'查看战报';
+ $('news').innerHTML=(prev?`第 ${n} 夜在${names[prev.y]}，你${prev.y===prev.chosen?'找到了':'扑空了'}。`:'每夜只搜一湾。点塔或听潮员看依据。')+
+  (game.next?`<b>${row.k} 塔报西，${10-row.k} 塔报东，听潮站报${short(row.ear)}。${pick.tie?'平票搜西。':''}</b>`:'<b>切换条件可复盘。</b>');
+ $('decision').textContent=explanations[mode]+' 调参保留你的选择。';
+ $('undo').disabled=!n;$('fast').textContent=game.next?'跟到终局':'理论对照';
+ $('goal').hidden=task<0;
+ if(task>=0){
+   const ok=solved(task,book,prior,strength,game);
+   if(ok)done[task]=true;
+   const hint=task===0?'结算后 '+chance(play(prior,book,[0],strength).state.w)+'。':
+     task===1?'结算后 '+chance(game.state.w)+'。':'已改 '+game.log.filter(a=>a.chosen!==a.rows[3].side).length+' 夜。';
+   $('goal').innerHTML=`<b class="${ok?'pos':'neg'}">${ok?'已达成':'挑战'} · ${goals[task][0]}</b>　${goals[task][1]} ${hint} ${link('again','重新接手')}　${link('leave','退出挑战')}`;
+   bind('leave',()=>{task=-1;update()});bind('again',()=>take(task));
+ }
+ timeline();scene(last/1000);save();
+}
+
+const countText=a=>`${a.k} 塔报西，${10-a.k} 塔报东，听潮站报${short(a.ear)}`;
+const note=s=>`<p class="note">${s}</p>`;
+const inset=s=>`<div class="inset">${s}</div>`;
+const bar=(s,x)=>`<div class="spread"><span>${s}</span><b>${chance(x)}</b></div><div class="track"><i style="width:${100*x}%"></i></div>`;
+function record(i){
+ const cat=i===10,who=cat?'听潮员阿橘':letters[i]+' 塔',signal=a=>cat?a.ear:a.v[i];
+ const hits=game.log.filter(a=>signal(a)===a.y).length;
+ show(who+' · 报'+names[signal(row)],
+  inset(`已揭晓 ${choices.length} 夜，${who} 报对 ${hits} 夜。听报前，逐夜学习估计${cat?'听潮站':'任意一座塔'}报对的概率为 ${chance(cat?row.h:row.rate)}。`)+
+  (cat?'阿橘听船声，独立于灯塔。听潮估计会随船位揭晓而变化。':'每座塔的条件相同。共雾时，它们可能一起追着同一道反光走。模型用全部灯塔的记录估计单塔表现。')+
+  (choices.length?table('夜 报告 船位 结果',game.log.map((a,j)=>[j+1,names[signal(a)],names[a.y],signal(a)===a.y?'✓':'×'])):'')+
+  actions(btn('more',cat?'听潮估计':'模型笔记'),btn('proof','查看证据'),...(game.next?[btn('follow','跟搜'+names[signal(row)],'main')]:[])));
+ bind('more',cat?ear:models);bind('proof',ledger);
+ if(game.next)bind('follow',()=>search(signal(row)));
+}
+function ledger(j=Math.min(11,choices.length)){
+ const a=game.log[j]??game.next,closed=a.y!==undefined;
+ const info=closed?`船在${names[a.y]}，你搜了${names[a.chosen]}。十塔中有 ${a.j} 座报对。`:'船位尚未揭晓。两湾原本各占一半，先把两种可能都算进去。';
+ const details=closed?`<h3>这次结果有多罕见？</h3>恰好 ${a.j} 塔报对的预测概率，在散雾下为 ${prob(a.prob[0])}，在共雾下为 ${prob(a.prob[1])}。这次结果把听报前共雾与散雾的概率之比乘以 <b>${fmt(a.prob[1]/a.prob[0],5)}</b>。`+
+  note('船位已知时，听潮报对或报错的概率在两类模型中相同，会在比值里约掉。结算从听报前重算，同一份报告只计一次。'):
+  note(`若船在西湾，就有 ${a.k} 塔报对，若在东湾就有 ${10-a.k} 塔报对。逐夜学习分别乘上听潮报出${names[a.ear]}的概率，再按两类模型的权重合并。`);
+ show(`第 ${j+1} 夜 · 证据簿`,
+  `<div class="spread">${j?link('prev','‹ 上一夜'):'<span></span>'} <b>${round()}</b> ${j<Math.min(11,choices.length)?link('later','下一夜 ›'):'<span></span>'}</div>`+
+  inset(countText(a)+'。'+info)+
+  '<div class="bars">'+bar('听报前 · 共雾可信度',a.before)+bar('收到报告',a.mid)+(closed?bar('船位揭晓后',a.after):'')+'</div>'+
+  table('规则 西湾概率 建议 '+(closed?'结果':'跟随'),a.rows.map((r,i)=>[rules[i],chance(r.p),names[r.side]+(r.tie?'*':''),closed?r.side===a.y?'✓':'×':link('use'+i,'选用')]),mode)+
+  details+note(`听潮估计 ${chance(a.h)}${closed?' → '+chance(a.nextH):''}。星号表示平票搜西。`)+
+  actions(btn('review','逐夜复盘'),btn('curve','信任曲线'),btn('sheetClose','回去搜救','main')));
+ if(j)bind('prev',()=>ledger(j-1));
+ if($('later'))bind('later',()=>ledger(j+1));
+ if(!closed)for(const i of modes)bind('use'+i,()=>choose(prior,strength,i));
+ bind('review',historyLog);bind('curve',chart);bind('sheetClose',hide);
+}
+function historyLog(){
+ const log=game.log;
+ show('逐夜复盘 · '+round(),note('点夜数看当时的判断。改过起始信任或听潮更新速度后，四条规则会按新设定重算。')+
+ (log.length?table('夜 报西 听潮 船位 我搜 共雾可信度',log.map((a,j)=>[link('read'+j,j+1),a.k,short(a.ear),short(a.y),short(a.chosen)+(a.chosen===a.y?'✓':'×'),chance(a.after)])):'还没出航。先看看今晚的报告。')+
+ actions(btn('proof','查看证据'),btn('curve','信任曲线'),btn('summary','战报')));
+ log.forEach((_,j)=>bind('read'+j,()=>ledger(j)));
+ bind('proof',ledger);bind('curve',chart);bind('summary',report);
+}
+function report(){
+ const n=choices.length,other=play(prior,book,choices,strength===1?10:1),w=game.state.w;
+ const diff=game.log.filter((a,j)=>a.rows[3].side!==other.log[j].rows[3].side);
+ const label=game.next?'还剩 '+(12-n)+' 夜。':`本局设定为${decks[secret]}。`;
+ const total=[game.own,...game.scores,other.scores[3]];
+ const labels=['你的选择',...rules.slice(0,3),'逐夜学习 · '+(strength===1?'快':'慢'),'逐夜学习 · '+(strength===1?'慢':'快')];
+ show(round()+' · 搜救战报',inset(`${label}已搜 ${n} 夜，找到 ${game.own} 艘。起始信任 ${prior}%，结算后共雾可信度 ${chance(w)}。`)+
+ table('规则 找到 扑空',labels.map((s,i)=>[s,total[i],n-total[i]]),mode+1)+
+ `<h3>快慢两种记录法</h3>同样的听潮记录，有 ${diff.length} 夜给出了不同建议。`+
+ note('两种更新速度不影响船位揭晓后的共雾可信度。单局胜负有偶然性，实验室可以查看同一环境的长期平均表现。')+
+ actions(btn('review','逐夜复盘'),btn('curve','信任曲线'),btn('compare','理论对照','main')));
+ bind('review',historyLog);bind('curve',chart);bind('compare',()=>lab(game.next?1:secret));
+}
+function ear(){
+ const {hits,n}=game.state;
+ show('阿橘的耳朵 · 听潮估计',
+ inset(`已揭晓 ${n} 夜，听对 ${hits} 次。预估下次报对的概率为 ${chance(game.state.h)}。`)+
+ table('记录法 初始对/错 更新后估计',[1,10].map((u,i)=>[i?'慢更新':'快更新',2*u+' / '+u,`${2*u+hits} / ${3*u+n} ≈ ${chance((2*u+hits)/(3*u+n))}`]),+(strength===10))+
+ '<p>两本账开头都给阿橘三分之二的把握。快更新相当于先记两对一错，慢更新先记二十对十错。每揭晓一次船位，添一笔真实记录。</p>'+
+ note('这两种贝塔先验的均值相同。慢更新更看重开局经验，短连胜和短连败的影响都小。若初始估计偏离实际很多，它也会纠正得更慢。')+
+ actions(btn('useQuick','改用快更新'),btn('useSlow','改用慢更新')));
+ bind('useQuick',()=>choose(prior,1));bind('useSlow',()=>choose(prior,10));
+}
+function models(z=1){
+ const s=game.state,r=s.r[z],ms=families[z],weights=r.weights;
+ const ranked=ms.map((m,i)=>({...m,w:weights[i]})).sort((a,b)=>b.w-a.w);
+ const mean=k=>sum(ms.map((m,i)=>m[k]*weights[i]));
+ show('模型笔记 · 已揭晓 '+s.n+' 夜',
+ inset(`共雾可信度 ${chance(s.w)} 衡量整局的十塔是否共用一片天气。假如确实共雾，模型估计每夜起雾的概率为 ${chance(s.f)}。`)+
+ `<p>散雾时各塔独立遇雾。共雾时它们同晴同雾，雾里还会看见同一道反光。两种环境下，反光方向都与船位无关。</p>`+
+ tabs(z,['散雾 · 9 组','共雾 · 27 组'])+
+ `<p>假定是${decks[z]}，单塔报对率估计为 ${chance(r.rate)}。${z?'晴天看准率估计为 '+chance(mean('p'))+'，雾里随光率估计为 '+chance(mean('g'))+'。':'观察只能识别单塔综合准确率，多种晴天看准率与起雾率组合可能给出相同结果。'}</p>`+
+ table('晴天看准 起雾 雾里随光 组内权重',ranked.map(m=>[pct(m.p),pct(m.f),z?pct(m.g):'无影响',chance(m.w)]))+
+ note(`开局时各组在本类内部等权。每夜按已知船位计算报对塔数的概率，乘上旧权重，再归一化。合并两类后，预计单塔报对率为 ${chance(s.rate)}。`)+actions(btn('proof','查看证据')));
+ for(const i of [0,1])bind('tab'+i,()=>models(i));
+ bind('proof',ledger);
+}
+
+function chart(){
+ const n=choices.length;
+ const series=[{w:prior/100,h:2/3},...game.log.map(a=>({w:a.after,h:a.nextH}))];
+ const past=series.findIndex((a,j)=>j>0&&a.w>.5);
+ const back=series.findIndex((a,j)=>past>0&&j>past&&a.w<.5);
+ show('信任曲线 · '+round(),
+  inset((past<0?'还没有一夜结算后共雾可信度超过一半。':'第 '+past+' 夜结算后首次超过一半。')+
+   (back>0?'第 '+back+' 夜又跌到一半以下。':'')+'两条线都只画到已揭晓的夜晚。')+
+  '<canvas id="plot" width="840" height="353" role="img" aria-label="共雾可信度和听潮估计随夜数变化，详细数据见下表。"></canvas>'+
+  table('夜 听报前 收到报告 揭晓后 听潮估计',game.log.map((a,j)=>[link('read'+j,j+1),chance(a.before),chance(a.mid),chance(a.after),chance(a.nextH)]))+
+  note('起点是开局估计。青线估计整局属于共雾的概率，黄线估计听潮站下次报对的概率。点夜数看证据。')+
+  actions(btn('review','逐夜复盘'),btn('bookMenu','两本笔记')));
+ useCanvas($('plot'));rect(0,0,840,353,ink);
+ ctx.font='bold 23px system-ui';ctx.fillStyle=aqua;ctx.fillText('● 共雾可信度',90,39);
+ ctx.fillStyle=honey;ctx.fillText('■ 听潮估计',490,39);
+ const x=j=>88+60*j,y=v=>Math.round(290-218*v);
+ for(const a of [0,.25,.5,.75,1]){
+   rect(88,y(a),720,a===.5?3:1,a===.5?'#a08a96':'#65627d');
+   ctx.fillStyle=cream;ctx.textAlign='right';ctx.fillText(pct(a),76,y(a)+8);
+ }
+ ctx.textAlign='center';
+ for(let j=0;j<=12;j++){
+   ctx.fillStyle=j>n?'#9691ae':cream;ctx.fillText(j||'初',x(j),329);
+ }
+ for(const [k,c] of [['h',honey],['w',aqua]])series.forEach((a,j)=>{
+   if(j)line(x(j-1)-2,y(series[j-1][k])-2,x(j)-2,y(a[k])-2,c,5);
+   if(k==='w')oval(x(j),y(a[k]),8,8,c);
+   else rect(x(j)-7,y(a[k])-7,15,15,c);
+ });
+ game.log.forEach((_,j)=>bind('read'+j,()=>ledger(j)));
+ bind('review',historyLog);bind('bookMenu',cases);
+}
+function cases(){
+ const rows=[0,.01,.1,1].map(p=>{
+   const a=play(p,example,[0]),v=a.next.rows[3];
+   return [link('trial'+priors.indexOf(p),p+'%'),chance(a.state.w),chance(v.p),names[v.side]];
+ });
+ show('两本笔记 · 再听见同一句话',
+  inset('“十塔都报西，我听见船声在东。”<br>阿橘把这句话连写了两夜。第一夜，船在东湾。第二夜，你会换一边搜吗？')+
+  '<h3>两本笔记的前两夜，报告完全相同</h3><p>按 1% 起始信任、快更新，从第二夜接手。你选好海湾后，再看第二夜的船位有何不同。</p>'+
+  actions(btn('echo','接手回声局','main'),btn('odd','接手巧合局','main'))+
+  '<h3>起初肯留多少可能？</h3>'+table('起始信任 首夜结算 次夜船在西 次夜建议',rows,3)+
+  note('点数字可带入回声局第二夜。起始设为 0%，再多证据也无法让被排除的模型回来。起始设为 100% 则会锁在另一端。')+
+  inset('这两局特意安排了开头，用来放大一次改判的后果。在盲测的散雾条件下，十塔全错大约每 8.9 万夜才遇到一次。')+
+  actions(btn('near','跳到巧合局第八夜'),btn('compare','看随机局统计')));
+ bind('echo',()=>start(example,1,1,1,3,1,-1));bind('odd',()=>start(rare,0,1,1,3,1,-1));
+ bind('near',()=>start(rare,0,1,1,3,7,-1));
+ priors.slice(0,4).forEach((p,i)=>bind('trial'+i,()=>start(example,1,p,1,3,1,-1)));
+ bind('compare',lab);
+}
+const percent=x=>fmt(Math.min(1,Math.max(0,x))*100,4)+'%';
+const labTabs=z=>tabs(z,['真实散雾','真实共雾']);
+function lab(z=1,index=priors.indexOf(prior)){
+ const stats=census.population[z],r=stats.priors[index],ever=sum(r.first);
+ const med=nights.find(t=>sum(r.first.slice(0,t+1))>=.5-1e-11);
+ const caption=med===undefined?'十二夜内累计比例未到一半。':'到第 '+(med+1)+' 夜，累计比例已过半。';
+ show('实验室 · 多久才相信共雾？',
+  labTabs(z)+note('随机局，固定真实环境。每夜船位揭晓后，共雾可信度超过 50% 就记为过线。点起始信任档位比较。')+
+  '<div class="rates">'+priors.map((p,i)=>btn('test'+i,p+'%',i===index?'main':'')).join('')+'</div>'+
+  inset(`起始信任 ${r.prior}%。十二夜内有 <b>${percent(ever)}</b> 的局曾超过一半，末夜仍超过一半的有 <b>${percent(r.over.at(-1))}</b>。${caption}`)+
+  actions(btn('means','平均能找到几艘？','main'),btn('adopt','带回 '+r.prior+'%'))+
+  '<h3>首次超过一半时，灯塔多数已扑空几次？</h3>'+
+  table('零次 一次 至少两次 从未过线',[[r.noMiss,r.oneMiss,ever-r.noMiss-r.oneMiss,1-ever].map(percent)])+
+  note('分母是全部随机局。计入过线当夜，平票搜西。起始信任已过半时，仍从第一夜结算起算。')+
+  table('夜 首次超过 累计曾超过 当夜超过',nights.map(t=>[t+1,percent(r.first[t]),percent(sum(r.first.slice(0,t+1))),percent(r.over[t])]),med??-1)+
+  note('枚举 '+census.states.toLocaleString('en-US')+' 组报对塔数的频数记录，按路径数区分首次与再度超过。两类环境的真实参数相同，晴天看准 80%，起雾 40%，雾里随光 95%，听潮报对 65%。'));
+ for(const i of [0,1])bind('tab'+i,()=>lab(i,index));
+ priors.forEach((_,i)=>bind('test'+i,()=>lab(z,i)));
+ bind('means',()=>results(z,index));bind('adopt',()=>choose(r.prior));
+}
+function results(z,index){
+ const r=census.population[z],changed=sum(r.change),saved=sum(r.gain);
+ const labels=[...rules.slice(0,3),'逐夜学习 · 快','已知真实参数','逐夜学习 · 慢'];
+ show('实验室 · 十二夜平均找到几艘？',
+  labTabs(z)+note('本页统一使用 1% 起始信任。只学散雾使用快更新。已知真实参数的规则知道环境与准确率，仍需根据报告猜船位。')+
+  table('规则 平均找到 平均扑空',labels.map((s,i)=>[s,r.totals[i].toFixed(3),(12-r.totals[i]).toFixed(3)]),5)+
+  inset(`相对开局判断，逐夜学习（快）每局平均改判 ${fmt(changed,3)} 次。其中 ${fmt(saved,3)} 次改对，${fmt(changed-saved,3)} 次改错。`)+
+  `<p>只把听潮估计改成慢更新，平均找到 ${fmt(r.totals[5],3)} 艘。开局估计的 66.67% 与实际的 65% 很接近，保留这份经验在这里有利。</p>`+
+  actions(btn('cross','看雾况辨识','main'),btn('about','听潮怎么算'))+
+  '<h3>每一夜找到船的概率</h3>'+
+  table('夜 开局判断 只学散雾 逐夜快 逐夜慢',nights.map(t=>[t+1,...[1,2,3,5].map(i=>pct(r.scores[i][t]))]))+
+  note('每种规则都能看到同样的历史船位。按所有可能的灯塔记录和听潮命中次数加权，数字经四舍五入。'));
+ for(const i of [0,1])bind('tab'+i,()=>results(i,index));
+ bind('cross',()=>lab(z,index));bind('about',ear);
+}
+function take(i){
+ if(i===0)start(example,1,0,1,3,0,0);
+ if(i===1)start(rare,0,1,1,3,0,1);
+ if(i===2)start(example,1,1,10,3,5,2);
+}
+function exam(){
+ show('北岬值班考核 · '+done.filter(Boolean).length+' / 3',
+ goals.map(([s,g],i)=>`<div class="challenge"><div class="spread"><h3>${i+1}　${s}</h3>${btn('take'+i,done[i]?'✓ 再试':'接手','main')}</div><p>${g}</p></div>`).join('')+
+ note('接手会载入指定笔记。已达成的挑战会保留，允许撤回和重来。'));
+ goals.forEach((_,i)=>bind('take'+i,()=>take(i)));
+}
+function help(){
+ show('北岬灯塔 · 玩法',
+  inset('每夜一艘船，西湾和东湾的机会各半。十二夜内只能每夜搜一湾。先试着连点两次中间的跟搜按钮，看看第二夜的建议有什么变化。')+
+  '<p>橙灯报西，青灯报东。阿橘听船声报方向，听潮报告以文字显示。点任意一座塔或阿橘就能查看记录。点两侧自己选湾，中间跟随当前规则。无论搜没搜到，夜末都会揭晓船位。</p>'+
+  table('点击规则 判断依据',rules.map((s,i)=>[s,explanations[i]]),mode)+
+  '<p>下方调节整局属于共雾的起始信任，切换听潮估计的快慢，四种规则会重算，你以前搜过的湾保持不变。点搜救簿上的夜数回看证据，星号表示平票搜西。</p>'+
+  '<p>两本笔记都有特意安排的开头。盲测一局会等概率抽取散雾或共雾，整局不变，终局揭晓。重来沿用同一局，恢复示例会回到初始回声局。</p>'+
+  note('进度尽量保存在本机。存储不可用时只在本页保留。导出的数据包含已揭晓记录和当前报告，海报记录目前成绩。')+
+  actions(btn('bookMenu','两本笔记'),btn('learn','模型笔记'),btn('sheetClose','去搜救','main')));
+ bind('bookMenu',cases);bind('learn',models);bind('sheetClose',hide);
+}
+function download(blob,file){
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function exportJSON(){
+ const data={version:1,round:round(),prior,strength,mode,rules,names,choices,game,
+   environment:game.next?null:decks[secret],
+   note:'0 西，1 东。prior 按百分数，其他概率按小数。strength 为听潮更新强度，1 快，10 慢。v 为十塔报告，ear 为听潮，y 为揭晓的船位，rows.p 为西湾概率，before、mid、after 依次为听报前、收到报告、船位揭晓后的共雾可信度。state.r 顺序为散雾、共雾。game.next 只列当前可见报告及推算。'};
+ download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'journal.json');
+}
+function poster(){
+ const card=surface(1080,1056),bay=surface(700,164),n=choices.length;
+ paint(bay,row,0,n);useCanvas(card);
+ function text(x,y,s,size,c=ink,align='left'){
+   ctx.textAlign=align;ctx.fillStyle=c;ctx.font='bold '+size+'px system-ui';ctx.fillText(s,x,y);
+ }
+ rect(0,0,1080,1056,ink);rect(16,16,1048,1024,honey);rect(20,20,1040,1016,'#fff1d1');
+ text(55,90,'阿橘观雾记',54);text(1020,85,round()+' · '+(strength===1?'快更新':'慢更新'),33,'#8b3928','right');
+ ctx.drawImage(bay,43,117,994,239);
+ rect(43,356,994,62,ink);
+ text(540,397,(game.next?'第 '+(n+1)+' 夜':'末夜')+' · '+countText(row),29,cream,'center');
+ text(55,483,'已过 '+n+' 夜，找到 '+game.own+' 艘',33);
+ text(1020,481,'共雾可信度 '+prior+'% → '+chance(game.state.w).replace('&lt;','<').replace('&gt;','>'),28,'#8b3928','right');
+ const cells=(y,cols,c)=>cols.forEach((s,i)=>text([72,422,685,922][i],y,s,28,c,i?'center':'left'));
+ rect(45,511,990,59,ink);cells(551,['规则','西湾概率','建议','已找到'],ivory);
+ row.rows.forEach((r,i)=>{
+   const y=625+i*61;
+   if(i===mode)rect(45,y-42,990,56,'#b5e4ca');
+   cells(y,[rules[i],i?chance(r.p).replace('&lt;','<').replace('&gt;','>'):'只数票',names[r.side],game.scores[i]],ink);rect(46,y+13,987,2,'#d7ac72');
+ });
+ text(55,884,'我的搜救记录',32);text(1020,880,'青色找到，红色扑空',25,'#893527','right');
+ nights.forEach(j=>{
+   const a=game.log[j],x=56+j*81;
+   rect(x,904,73,56,!a?'#ebd5aa':a.chosen===a.y?'#096964':'#ab4335');
+   text(x+36,942,j+1,26,a?cream:ink,'center');
+ });
+ text(55,1010,'北岬海峡　·　第三十八轮',25,'#854031');
+ text(1020,1010,'听潮员 阿橘',24,'#854031','right');
+ card.toBlob(b=>download(b,'journal.png'));
+}
+init();
+for(const [id,fn] of Object.entries({close:hide,help,case:cases,exam,lab,models,ear,scan:chart,log:historyLog,ledger,json:exportJSON,poster}))bind(id,fn);
+update();motion();document.body.dataset.ready='yes';
+
+</script>
+</body>
+</html>
