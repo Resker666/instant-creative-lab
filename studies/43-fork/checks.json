@@ -1,0 +1,39 @@
+{
+  "routes": 24,
+  "counts": {
+    "prefixes": 17,
+    "rewinds": 72,
+    "flips": 72,
+    "orderedPairs": 552,
+    "rejected": 8
+  },
+  "endings": [
+    {
+      "name": "等下一潮",
+      "count": 6
+    },
+    {
+      "name": "岸上的灯",
+      "count": 6
+    },
+    {
+      "name": "迟到的信",
+      "count": 6
+    },
+    {
+      "name": "满海星光",
+      "count": 6
+    }
+  ],
+  "sample": {
+    "a": "001-3",
+    "b": "011-3",
+    "shots": 16,
+    "frames": 682,
+    "seconds": 56.833,
+    "differenceAt": 248,
+    "rate": 48000,
+    "samples": 2728000,
+    "peak": 0.5367
+  }
+}
