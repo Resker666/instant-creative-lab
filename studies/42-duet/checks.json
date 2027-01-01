@@ -1,0 +1,56 @@
+{
+  "counts": {
+    "games": 100,
+    "reports": 1200,
+    "pending": 530,
+    "edits": 3600,
+    "projections": 2400,
+    "malformed": 8
+  },
+  "examples": [
+    {
+      "target": 1090,
+      "score": 1090,
+      "found": 11,
+      "frames": 942,
+      "shots": 23,
+      "seconds": 78.5,
+      "revealSeconds": 55,
+      "misses": [
+        1
+      ]
+    },
+    {
+      "target": 1000,
+      "score": 995,
+      "found": 10,
+      "frames": 942,
+      "shots": 23,
+      "seconds": 78.5,
+      "revealSeconds": 55,
+      "misses": [
+        2,
+        5
+      ]
+    },
+    {
+      "target": 995,
+      "score": 1000,
+      "found": 10,
+      "frames": 942,
+      "shots": 23,
+      "seconds": 78.5,
+      "revealSeconds": 55,
+      "misses": [
+        2,
+        5
+      ]
+    }
+  ],
+  "audio": {
+    "rate": 48000,
+    "samples": 3768000,
+    "unchangedBeforeReveal": 2640000,
+    "peak": 0.47543
+  }
+}
