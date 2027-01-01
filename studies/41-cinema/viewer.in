@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c111d">
+<title>阿橘的十二夜 · 北岬放映室</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand">
+  <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="20" cy="21" r="17"/><circle cx="20" cy="21" r="2" fill="currentColor"/><circle cx="20" cy="11" r="4"/><circle cx="20" cy="31" r="4"/><circle cx="10" cy="21" r="4"/><circle cx="30" cy="21" r="4"/><path d="M20 38h21"/></svg>
+  <h1>北岬放映室</h1><small>Nº 41</small>
+ </div>
+ <nav>
+  <button id="game"><svg viewBox="0 0 24 24"><path d="M3 18l-2-7 11-4 11 4-2 7M6 9V4h12v5M12 2v2m0 3v10M2 21q2 1 5-1 5 3 10 0 3 2 5 1"/></svg>亲自搜救</button>
+  <button id="import"><svg viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 15V3M7 8l5-5 5 5"/></svg>导入战报</button>
+  <button class="primary" id="export"><svg viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg>导出短片</button>
+ </nav>
+ <input type="file" id="file" accept=".json,application/json" hidden>
+</header>
+<div class="work">
+ <section class="player" id="player" aria-label="短片播放器">
+  <canvas width="960" height="540" id="film" tabindex="0" aria-label="阿橘的十二夜。点击播放或暂停"></canvas>
+  <div class="controls">
+   <input type="range" id="progress" min="0" value="0" aria-label="定位到画格">
+   <div class="bar">
+    <button id="prev" aria-label="上一镜" title="上一镜 ←"><svg viewBox="0 0 24 24"><path d="M5 4v16M19 5 9 12l10 7Z" fill="currentColor"/></svg></button>
+    <button id="toggle" aria-label="播放" title="播放或暂停 · 空格"><svg viewBox="0 0 24 24"><path class="go" d="M6 3 21 12 6 21Z" fill="currentColor"/><path class="halt" d="M7 5v14m10-14v14" stroke-width="5"/></svg></button>
+    <button id="next" aria-label="下一镜" title="下一镜 →"><svg viewBox="0 0 24 24"><path d="M19 4v16M5 5l10 7-10 7Z" fill="currentColor"/></svg></button>
+    <output id="time"></output>
+    <span class="grow"></span>
+    <button id="cc" aria-pressed="true" title="画面字幕">字幕</button>
+    <button id="sound" aria-label="环境声" aria-pressed="true" title="海浪与船机声"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9Z"/><path class="on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
+    <button id="full" aria-label="全屏" title="切换全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+   </div>
+  </div>
+ </section>
+ <aside>
+  <div class="cut">
+   <div class="heading"><h2>剪辑台</h2><span id="count"></span></div>
+   <select id="source" aria-label="选择战报">
+    <option value="0">示范 01　两券局 · 压线</option>
+    <option value="1">示范 02　千分局 · 惜败</option>
+    <option value="2">示范 03　千分局 · 超额</option>
+   </select>
+   <div class="switch"><button id="all" aria-pressed="true">完整航程</button><button id="short" aria-pressed="false">关键精剪</button></div>
+   <label class="pick">主镜头<select id="focus"></select></label>
+  </div>
+  <div class="heading listTitle"><h3>分镜表</h3><small id="position"></small></div>
+  <div id="shots" aria-label="点击分镜跳转"></div>
+ </aside>
+</div>
+<section class="roll">
+ <div class="heading"><h2>逐夜底片</h2><span id="subtitle">选择一夜，跳转到对应镜头</span><i class="grow"></i><small id="stat"></small></div>
+ <div id="strip"></div>
+</section>
+<footer><span>可拖入第 40 轮的 target.json，记录仅在本机处理。</span><span>空格 播放 / 暂停　　← → 切换镜头</span></footer>
+</main>
+<dialog id="panel">
+ <div class="heading"><h2 id="panelTitle"></h2><button id="close" aria-label="关闭">×</button></div>
+ <div id="body"></div>
+</dialog>
+<div role="status" id="notice" hidden></div>
+<script>
+'use strict';
+__CODE__
+</script>
+</body>
+</html>
