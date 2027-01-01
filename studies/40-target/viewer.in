@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阿橘的千分夜 · 北岬灯塔</title>
+<style>
+__STYLE__
+</style>
+<body>
+<main>
+<header>
+ <div class="row brand"><canvas id="logo" width="48" height="48" aria-hidden="true"></canvas><h1>阿橘的千分夜</h1></div>
+ <div class="motto">北岬灯塔　·　十二夜搜救</div>
+ <nav><button id="cases">三局</button><button id="exam">挑战</button><button id="lab">实验室</button><button id="help">玩法</button></nav>
+</header>
+<div id="goal" hidden></div>
+<section class="deck">
+ <div class="spread ribbon"><span id="round"></span><strong id="clock"></strong><span id="score"></span></div>
+ <div class="scene">
+  <canvas id="sea" width="700" height="170" role="img" aria-label="烟花下十座灯塔报告船位。阿橘的计分牌左侧为当前得分，右侧为达标线。"></canvas>
+  <div id="areas"></div>
+ </div>
+ <div id="lamps"></div>
+ <div id="ships"><button id="boat0"></button><button id="listen"></button><button id="boat1"></button></div>
+ <div class="spread bulletin"><div id="news" aria-live="polite"></div><button id="ledger">看分支</button></div>
+</section>
+<div class="lower">
+ <article>
+  <div class="spread"><h2>达标线 <span id="level"></span></h2><button class="link" id="curve">达标率曲线</button></div>
+  <div class="dial"><button id="down" aria-label="降低一分">−</button><input id="limit" type="range" min="0" max="1200" step="1" aria-label="调整达标线"><button id="up" aria-label="提高一分">＋</button></div>
+  <div id="lines"></div>
+  <div id="values"></div>
+  <div class="spread"><span id="decision"></span><button id="sandbox" class="link">试算</button></div>
+ </article>
+ <aside>
+  <div class="spread"><h2>十二夜搜救簿</h2><button class="link" id="log">逐夜复盘</button></div>
+  <div id="timeline"></div>
+  <div class="spread key"><span>下划线为复听　✓ 找到　× 扑空</span><button class="link" id="duel">同局对照</button></div>
+ </aside>
+</div>
+<footer class="spread">
+ <div class="row"><button id="next"></button><button id="fast">跟到终局</button><button id="undo">撤回</button><button id="restart">从头玩</button></div>
+ <div class="row"><span id="save"></span><button id="fresh">盲测一局</button><button id="reset">末夜示例</button><button id="json">导出数据</button><button id="poster">存海报</button></div>
+</footer>
+</main>
+<dialog id="modal" aria-labelledby="title"><div class="spread bar"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div><div id="sheet"></div></dialog>
+<script>
+'use strict';
+__CODE__
+</script>
+</body>
+</html>

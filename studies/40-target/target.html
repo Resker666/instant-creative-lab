@@ -1,0 +1,1396 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阿橘的千分夜 · 北岬灯塔</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#20243b;--sea:#194764;--slate:#183651;--amber:#ffcf70;--teal:#086962;--foam:#93ecd9;--paper:#fff2d0;--red:#a02e30;--line:#daaf75}
+body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(ellipse at 50% 0,#503053,transparent 78%),repeating-linear-gradient(135deg,#18172e 0 4px,#1d1c36 4px 7px);font:16px/1.5 system-ui,"PingFang SC",sans-serif}
+main{width:min(96%,1140px);margin:auto;padding:10px 0 16px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:"Noto Serif CJK SC","Songti SC",serif;font-weight:900}
+h1{font-size:32px;letter-spacing:3px;text-shadow:0 3px #a43436,0 5px #0c192b}
+h2{font-size:21px}
+h3{font-size:18px;margin:15px 0 7px;color:var(--teal)}
+p{margin:8px 0;line-height:1.75}
+button,input{font:inherit;color:inherit;font-weight:700;cursor:pointer;min-width:0}
+button{background:#ffe09a;border:2px solid #432e32;border-radius:7px;padding:7px 12px;box-shadow:inset 0 2px #fff3b4,inset 0 -3px #d8974f,0 2px #41243a}
+button:hover:not(:disabled){filter:brightness(1.07)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.58;cursor:default}
+:focus-visible{outline:3px solid #1681ed;outline-offset:2px}
+.spread,.row,.actions,nav,header,.dial{display:flex;align-items:center;gap:9px}
+.spread,header{justify-content:space-between}
+.actions{flex-wrap:wrap}
+.actions button{flex:auto;padding:8px 10px}
+button.main,button[aria-pressed=true]{color:#fff8df;background:#0a706f;box-shadow:inset 0 2px #43ad98,inset 0 -3px #075051,0 2px var(--ink);border-color:var(--ink)}
+button.link{font-size:14px;color:var(--teal);padding:4px 0;text-decoration:underline;text-underline-offset:3px;border:0;background:none;box-shadow:none}
+canvas{display:block;image-rendering:pixelated}
+header,footer,.deck,.bar{color:var(--paper)}
+header{margin:0 3px 12px}
+.motto{font-weight:700;letter-spacing:1px}
+nav button,.deck button,footer button{font-size:15px;background:#332748;border:1px solid #886178;box-shadow:inset 0 1px #376178,0 2px #09162a;padding:7px 14px}
+nav #help,.deck #round{color:var(--amber)}
+.deck,article,aside,dialog{border:3px solid #0b192a;border-radius:12px;box-shadow:0 4px #0b192a,0 0 0 1px #d28b60}
+.deck{overflow:hidden;background:var(--ink)}
+.ribbon{padding:6px 17px;background:linear-gradient(90deg,#69354f,#302442,#69354f)}
+#clock{letter-spacing:1px;font-variant-numeric:tabular-nums}
+#score{color:var(--foam);font-weight:800}
+.scene{position:relative}
+#sea{width:100%;height:auto}
+.bulletin{font-size:15px;min-height:44px;padding:6px 18px;border-top:1px solid #45617e}
+#news b{color:var(--amber)}
+#ledger{white-space:nowrap;flex:none;color:var(--foam);padding:3px 11px}
+.lower{display:grid;grid-template-columns:43fr 57fr;gap:16px;margin-top:12px}
+article,aside,dialog{background:linear-gradient(105deg,#fff1d4,#fff6df 54%,#ffeac4);box-shadow:inset 0 0 0 2px #da9959,inset 0 0 0 5px #ffe2a1,0 4px #0b1827;padding:12px 16px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:9px}
+footer{margin:16px 3px 0;font-size:13px;color:#a5d7d4}
+footer button{color:var(--paper);font-size:14px;padding:6px 10px}
+dialog:not([open]){display:none}
+dialog{display:block;color:var(--ink);padding:0;width:min(94%,738px);max-height:90dvh;overflow:auto}
+dialog::backdrop{background:#071327bc}
+.bar{position:sticky;top:0;z-index:1;background:#412744;border-bottom:3px solid #c7884e;padding:11px 18px}
+#close{font-size:23px;padding:0 9px;color:var(--ink)}
+#sheet{padding:12px 22px 22px}
+#sheet .actions{margin:14px 0 4px}
+#sheet .actions button{font-size:15px}
+#sheet .challenge{border-bottom:1px solid var(--line);padding:10px 0}
+#sheet .challenge h3{margin:0}
+#sheet .link{padding:0}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin:7px 0 12px}
+td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:center}
+td:first-child,th:first-child{text-align:left;padding-left:8px}
+th{background:#f6d392}
+tr.mark{color:#064942;background:#b2e8ce;font-weight:700}
+.note{font-size:14px;color:#6b4a39}
+.inset,#goal{background:#ffdf9f;border-left:4px solid #b14632;padding:9px 12px;border-radius:5px;margin:8px 0 11px}
+#goal{font-size:15px}
+#goal button{margin-left:8px}
+.pos{color:var(--teal)}.neg{color:var(--red)}
+[hidden]{display:none!important}
+#logo{width:43px}
+#ships{display:grid;grid-template-columns:35fr 30fr 35fr}
+#areas{display:grid;position:absolute;inset:0}
+#areas button{padding:0;background:transparent;box-shadow:none;border:0}
+#areas button:focus-visible{outline-offset:-4px}
+#ships{gap:2px;background:#231e32}
+#ships button{border-radius:0;border:0;box-shadow:inset 0 3px #ffbc49;color:var(--paper);background:#6a4140;padding:7px;font-size:16px;line-height:1.45}
+#ships #boat1{background:#105263;box-shadow:inset 0 3px #34e4d9}
+#ships #listen{color:#412331;background:#ffdc89;box-shadow:inset 0 3px #ffe9b0,inset 0 -3px #d8984a;font-weight:800}
+#ships b{font-size:18px;margin-right:14px}
+#ships small{color:#fbe4c2;font-size:14px}
+#ships button:disabled{opacity:1}
+.dial{width:100%}
+.dial button{padding:0 7px;font-size:19px}
+.dial label{min-width:126px;font-weight:700}
+.dial label b{color:var(--red)}
+.dial input{width:40%;flex:1;min-width:30px;margin:0;accent-color:#ac392d;height:24px}
+#decision{font-size:14px;color:#644032}
+
+#lamps{display:grid;gap:2px;border-top:2px solid #141833;background:#101732}
+#lamps button{border:0;border-radius:0;box-shadow:inset 0 2px #ffffff18;padding:5px 0;font-size:16px;line-height:1.4}
+#lamps button.s0{background:#503c42;color:#ffcd77}
+#lamps button.s1{background:#144559;color:#7dffee}
+#lamps button span{margin-left:6px}
+#lamps button small{display:block;color:#f9e9ce;font-size:13px}
+#round{font-weight:bold}
+.motto{color:#f5dbb1}
+header{margin-bottom:8px}
+#decision{line-height:1.4}
+#timeline{display:grid;grid-template-columns:5.6em repeat(12,minmax(0,1fr)) 2em 3em;gap:4px;align-items:center;text-align:center;font-size:15px}
+#timeline button{font-size:14px;box-shadow:none;border:0;padding:3px 2px;border-radius:4px;background:#efd5a1}
+#timeline button[aria-pressed=true]{background:#12655f}
+#timeline .day,#timeline small{font-size:12px;padding:1px 0;color:#563a34}
+#timeline .now{border-radius:4px;background:#fdaa5c}
+#timeline i{font:700 15px/1.6 system-ui;height:1.6em;border-radius:4px;background:#eedbb3;box-shadow:inset 0 -2px #a5673a35}
+#timeline i.hit{color:white;background:#0b7669}
+#timeline i.miss{color:#8e2b21;background:#ffad81}
+.side0{color:#963d22}.side1{color:#046775}
+.key{font-size:14px;color:#674433}
+.switch{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
+.switch button{padding:6px 3px;font-size:14px}
+#plot{width:100%;height:auto;image-rendering:auto}
+@media(max-width:1030px){
+ article,aside{padding:12px}
+ .lower{gap:10px}
+ #timeline{font-size:14px;gap:3px}
+ #timeline i{font-size:14px}
+ .dial label{min-width:120px}
+}
+@media(max-width:850px){
+ .motto{display:none}
+ main{max-width:720px}
+ h1{font-size:27px}
+ .lower{grid-template-columns:1fr}
+ #lamps button span{margin-left:4px}
+ footer{flex-wrap:wrap;justify-content:center}
+}
+@media(max-width:600px){
+ main{padding:8px 0 15px}
+ header{gap:3px}
+ h1{font-size:20px;letter-spacing:1px}
+ #logo{width:32px}
+ h2{font-size:18px}
+ nav,.row{gap:4px}
+ nav button,footer button,#ledger{padding:6px;font-size:12px}
+ .ribbon{padding:5px 9px;font-size:14px;gap:4px}
+ #clock{letter-spacing:0}
+ #lamps{gap:1px}
+ #lamps button{font-size:12px;padding:3px 0}
+ #lamps button span{display:block;margin:0;font-size:15px}
+ #lamps button small{font-size:11px}
+ #ships button{padding:4px 1px;font-size:14px}
+ #ships b{display:block;font-size:15px;margin:0}
+ #ships small{font-size:12px}
+ #ships #listen{font-size:13px}
+ .bulletin{padding:5px 8px;font-size:13px}
+ .lower{margin-top:10px}
+ article,aside{gap:6px;padding:10px 12px}
+ .dial button{line-height:1.3}
+ #decision,.key,#goal{font-size:13px}
+ #timeline{gap:2px;grid-template-columns:4.8em repeat(12,minmax(0,1fr)) 1.5em 2.8em;font-size:12px}
+ #timeline i,#timeline button{font-size:12px}
+ #timeline small,#timeline .day{font-size:10px}
+ #sheet{padding:8px 12px 16px;font-size:14px}
+ #sheet .note,#sheet .actions button,.switch button{font-size:13px}
+ #sheet .link,td,th,#sheet .diagram small{font-size:12px}
+ td,th{padding:6px 1px}
+ td:first-child,th:first-child{padding-left:3px}
+ .bar{padding:9px 11px}
+ .bar h2{font-size:17px}
+ footer{font-size:12px;gap:7px;margin-top:12px}
+}
+@media(max-width:370px){
+ h1{font-size:17px;letter-spacing:0}
+ #logo{display:none}
+ nav button,footer button{padding:5px 4px}
+ .dial{gap:5px}
+ #timeline{gap:1px;font-size:11px}
+ #timeline button,#timeline i,#sheet .link,td,th,.switch button{font-size:11px}
+ #lamps button span{font-size:13px}
+ .key{gap:2px}
+}
+
+.narrow{display:none}
+@media(max-width:600px){.narrow{display:block}}
+
+:root{--station:26.14%}
+#lamps button{padding:8px 0}
+#lamps button:last-child{box-shadow:inset 3px 0 #f2ba60;font-size:16px}
+#lamps button:last-child span{margin-left:12px}
+.bars{background:#1c2c42;padding:12px 16px;color:#fff0d0;border-radius:7px;margin:12px 0}
+.bars b{font-variant-numeric:tabular-nums}
+.bars .track{height:15px;background:#61647c;margin:6px 0 10px;border-radius:3px;overflow:hidden}
+.track i{display:block;height:100%;background:#53ead1}
+.bars .spread{font-size:15px}
+#plot{border-radius:6px}
+@media(max-width:600px){
+ :root{--station:29.657%}
+ #lamps button:last-child{font-size:13px}
+ #lamps button:last-child span{margin:0;font-size:13px}
+ #lamps button{font-size:11px;padding:4px 0}
+ #lamps button span{font-size:13px}
+ #ships #listen{font-size:12px}
+ .bars{padding:10px}
+ .bars .spread{font-size:13px}
+}
+@media(max-width:360px){
+ #lamps button span{font-size:11px}
+ .bars .spread{font-size:12px}
+}
+
+
+.wallet{border-radius:7px;padding:4px 12px;background:#172f48;color:#ffe299}
+.wallet canvas{width:60%}
+#balance{white-space:nowrap}
+#values{font-variant-numeric:tabular-nums}
+#values div{border-bottom:1px dashed #d4b686;padding:4px}
+#values span{font-size:15px}
+#decision{font-size:14px}
+#curve{white-space:nowrap}
+#timeline i.spent{box-shadow:inset 0 -4px #813c2f}
+#timeline i.hit.spent{box-shadow:inset 0 -4px #ffe263}
+#timeline i{font-style:normal}
+#next{background:#156765;border-color:#64cbc5}
+#ships #listen:disabled{background:#e0d4af}
+#lamps button:last-child{font-size:15px}
+#lamps button:last-child span{margin-left:9px}
+#lamps .second{color:#fff}
+#sheet h3{margin:12px 0 6px}
+#sheet td,#sheet th{font-variant-numeric:tabular-nums}
+#sheet .dial{padding:6px 0}
+#sheet .dial label{min-width:158px}
+#sheet .dial b{float:right;margin-right:6px}
+#sheet .switch{grid-template-columns:repeat(3,1fr)}
+#sheet .switch button{font-size:14px}
+.tabs{display:flex;gap:6px;margin:8px 0}
+.tabs button{flex:1;padding:7px 2px;font-size:14px}
+.band{display:flex;height:25px;background:#a88646;border-radius:4px;overflow:hidden}
+.band div{background:#13776c}
+.band div:last-child{background:#b04b39}
+.chip{font-weight:700;border-radius:3px;display:inline-block;padding:2px 5px;color:#fff}
+.chip.yes{background:#0e7162}
+.chip.no{background:#6a4536}
+#sheet .chart{background:#142940;color:ivory;padding:12px;border-radius:6px}
+#sheet .chart .spread{font-size:14px}
+#sheet .barline{height:10px;margin:4px 0 10px;background:#32485f;border-radius:3px;overflow:hidden}
+#sheet .barline div{height:100%;background:#ffc04f}
+#sheet .barline div.cold{background:#67edcf}
+#ledger{margin-left:auto}
+#sheet .stats td:nth-child(1){white-space:nowrap}
+@media(max-width:600px){
+ h1{font-size:19px;letter-spacing:0}
+ #ships small{display:block}
+ #ships b{margin-right:0}
+ #lamps button:last-child{font-size:11px}
+ #lamps button:last-child span{margin-left:0;font-size:12px}
+ #values span,#decision,#balance{font-size:13px}
+ .wallet{padding:3px 9px}
+ #sheet .dial label{min-width:120px;font-size:13px}
+ .tabs button,#sheet .switch button{font-size:12px}
+ #sheet .dial{gap:4px}
+ #sheet .dial button{padding:0 6px}
+ #sheet .chart .spread{font-size:12px}
+ #next{line-height:1.35}
+ #save{display:none}
+ footer button{padding:6px}
+}
+@media(max-width:380px){
+ h1{font-size:16px}
+ #logo{display:none}
+ #timeline .day{font-size:10px}
+ #timeline b{font-size:10px}
+ footer button{font-size:11px;padding:5px}
+ #score{font-size:12px}
+ #lamps button:last-child span{font-size:11px}
+}
+@media(max-width:355px){
+ h1{font-size:15px}
+ nav button{font-size:11px}
+ .ribbon{font-size:12px}
+ .brand{gap:0}
+ .wallet canvas{width:55%}
+ .dial label{white-space:nowrap}
+ #sheet .dial label{min-width:112px;font-size:12px}
+ #sheet .dial button{font-size:15px}
+}
+
+#ships #listen small{color:#73381c}
+#lines{display:flex;gap:6px}
+#lines button{flex:1;padding:3px 2px;font-size:14px}
+#level{color:#a43436;font-variant-numeric:tabular-nums}
+#values table{margin:3px 0 2px;font-weight:bold}
+#values td:last-child{color:#11675e}
+#values tr:first-child{background:#b7e9d8}
+#decision{font-weight:600}
+#sandbox{flex:none}
+#limit{accent-color:#b83c42}
+#curve{font-size:14px}
+#timeline{font-variant-numeric:tabular-nums}
+#timeline button[aria-pressed=true]{background:#10675f}
+#sheet .pickers{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+#sheet .pickers button{flex:auto;font-size:14px;padding:3px 4px}
+#sheet .dial label{min-width:145px}
+#sheet .chart .spread{gap:5px}
+@media(max-width:600px){
+ #lines{gap:4px}
+ #lines button{font-size:12px}
+ #values td,#values th{font-size:13px}
+ #round{font-size:12px}
+ #decision,#curve{font-size:12px}
+ #sheet .dial label{min-width:115px}
+ #sheet .pickers button{font-size:12px}
+}
+@media(max-width:355px){
+ #round{font-size:11px}
+ #clock{font-size:11px}
+ #sheet .dial label{min-width:105px}
+}
+#plot{cursor:crosshair}
+
+</style>
+<body>
+<main>
+<header>
+ <div class="row brand"><canvas id="logo" width="48" height="48" aria-hidden="true"></canvas><h1>阿橘的千分夜</h1></div>
+ <div class="motto">北岬灯塔　·　十二夜搜救</div>
+ <nav><button id="cases">三局</button><button id="exam">挑战</button><button id="lab">实验室</button><button id="help">玩法</button></nav>
+</header>
+<div id="goal" hidden></div>
+<section class="deck">
+ <div class="spread ribbon"><span id="round"></span><strong id="clock"></strong><span id="score"></span></div>
+ <div class="scene">
+  <canvas id="sea" width="700" height="170" role="img" aria-label="烟花下十座灯塔报告船位。阿橘的计分牌左侧为当前得分，右侧为达标线。"></canvas>
+  <div id="areas"></div>
+ </div>
+ <div id="lamps"></div>
+ <div id="ships"><button id="boat0"></button><button id="listen"></button><button id="boat1"></button></div>
+ <div class="spread bulletin"><div id="news" aria-live="polite"></div><button id="ledger">看分支</button></div>
+</section>
+<div class="lower">
+ <article>
+  <div class="spread"><h2>达标线 <span id="level"></span></h2><button class="link" id="curve">达标率曲线</button></div>
+  <div class="dial"><button id="down" aria-label="降低一分">−</button><input id="limit" type="range" min="0" max="1200" step="1" aria-label="调整达标线"><button id="up" aria-label="提高一分">＋</button></div>
+  <div id="lines"></div>
+  <div id="values"></div>
+  <div class="spread"><span id="decision"></span><button id="sandbox" class="link">试算</button></div>
+ </article>
+ <aside>
+  <div class="spread"><h2>十二夜搜救簿</h2><button class="link" id="log">逐夜复盘</button></div>
+  <div id="timeline"></div>
+  <div class="spread key"><span>下划线为复听　✓ 找到　× 扑空</span><button class="link" id="duel">同局对照</button></div>
+ </aside>
+</div>
+<footer class="spread">
+ <div class="row"><button id="next"></button><button id="fast">跟到终局</button><button id="undo">撤回</button><button id="restart">从头玩</button></div>
+ <div class="row"><span id="save"></span><button id="fresh">盲测一局</button><button id="reset">末夜示例</button><button id="json">导出数据</button><button id="poster">存海报</button></div>
+</footer>
+</main>
+<dialog id="modal" aria-labelledby="title"><div class="spread bar"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div><div id="sheet"></div></dialog>
+<script>
+'use strict';
+// Small integer rasterizer for original pixel art. One grid cell is one source pixel.
+let ctx,randomState=7;
+const TAU=2*Math.PI,atTime=(t,n)=>Math.sin(t*n);
+function rnd(){randomState=(Math.imul(1664525,randomState)+1013904223)>>>0;return randomState/4294967296}
+const pick=a=>a[Math.floor(rnd()*a.length)];
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function dot(x,y,col,w=1){rect(x,y,w,w,col)}
+function line(x,y,u,v,col,w=1){
+ const n=Math.max(1,Math.abs(u-x),Math.abs(v-y));
+ for(let j=0;j<=n;j++)dot(x+(u-x)*j/n,y+(v-y)*j/n,col,w);
+}
+function poly(pts,col){
+ const ys=pts.map(p=>p[1]),lo=Math.min(...ys),hi=Math.max(...ys);
+ for(let y=lo;y<hi;y++){
+   const xs=[];
+   for(let i=0;i<pts.length;i++){
+     const [x1,y1]=pts[i],[x2,y2]=pts[(i+1)%pts.length];
+     if((y1>y)!==(y2>y))xs.push(Math.round(x1+(x2-x1)*(y-y1)/(y2-y1)));
+   }
+   xs.sort((a,b)=>a-b);
+   for(let j=0;j<xs.length;j+=2)rect(xs[j],y,xs[j+1]-xs[j],1,col);
+ }
+}
+function oval(x,y,rx,ry,col){
+ for(let i=-ry;i<=ry;i++){
+   const dx=Math.round(rx*Math.sqrt(1-(i/(ry+.35))**2));
+   rect(x-dx,y+i,2*dx+1,1,col);
+ }
+}
+function placeAt(x,y,fn,flip=false){
+ ctx.save();ctx.translate(Math.round(x),Math.round(y));if(flip)ctx.scale(-1,1);fn();ctx.restore();
+}
+function halo(x,y,r,color){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r);
+ g.addColorStop(0,color);g.addColorStop(1,color.slice(0,7)+'00');rect(x-r,y-r,r*2,r*2,g);
+}
+function stripe(y1,y2,colors,w=500){
+ const g=ctx.createLinearGradient(0,y1,0,y2);
+ colors.forEach((s,i)=>g.addColorStop(i/(colors.length-1),s));rect(0,y1,w,y2-y1,g);
+}
+function surface(w,h){
+ const a=document.createElement('canvas');
+ a.width=w;a.height=h;return a;
+}
+function useCanvas(a){
+ ctx=a.getContext('2d');ctx.imageSmoothingEnabled=false;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,a.width,a.height);
+}
+
+// The islands, beacon, sails and wake are painted on a low-resolution sea chart.
+const seaInk='#15213b',ivory='#fff0c5',honey='#ffc851',aqua='#53ead1',coral='#ff8960';
+const fabric=['#54e6de','#ffa06e','#ffda53'];
+const charts=new Map();
+function shore(x,y,w,h){
+ // Uneven terraces with a light surf line and a shaded retaining wall.
+ const rim=Array.from({length:36},(_,i)=>.91+.17*rnd());
+ function tier(scale,dy,c){
+   poly(rim.map((r,i)=>[x+Math.cos(i*TAU/36)*w*r*scale,y+dy+Math.sin(i*TAU/36)*h*r*scale]),c);
+ }
+ for(const [f,v,c] of [[1.42,6,'#196885'],[1.32,6,'#258e9a'],[1.23,6,'#49b8b1'],
+   [1.13,6,'#b2ead3'],[1.08,6,seaInk],[1.06,4,'#514159'],[1.04,1,'#9a605b'],
+   [1,-2,'#e19760'],[.96,-4,'#ffdf8e'],[.88,-6,'#aab54c'],[.80,-7,'#509756']])tier(f,v,c);
+ for(let i=0;i<w;i++){
+   const k=rnd()*TAU,r=.62*Math.sqrt(rnd());
+   rect(x+r*w*Math.cos(k),y-7+r*h*Math.sin(k),1+rnd()*5,1,pick(['#80c563','#236457','#f5eb88']));
+ }
+ for(let i=0;i<18;i++){
+   const k=rnd()*TAU;
+   rect(x+1.23*w*Math.cos(k),y+6+1.25*h*Math.sin(k),2+rnd()*6,1,ivory);
+ }
+}
+function pine(x,y,s=1){
+ placeAt(x,y,()=>{
+   ctx.scale(s,s);
+   rect(-1,-11,3,12,'#552f3e');
+   oval(0,-1,5,2,'#306454');
+   for(let j=0;j<3;j++){
+     const w=8-j*1.6,b=-4-j*6;
+     poly([[-w,b],[0,b-14],[w,b]],seaInk);
+     poly([[-w+2,b-1],[0,b-12],[w-2,b-1]],j===2?'#289276':'#21655b');
+     poly([[-w+2,b-1],[0,b-12],[0,b-4]],j===2?'#a0dc67':'#57bd69');
+   }
+ });
+}
+function cottage(x,y,c=coral){
+ placeAt(x,y,()=>{
+   rect(-9,-13,20,14,seaInk);rect(-8,-11,18,10,'#d38d61');rect(-8,-11,10,10,ivory);
+   rect(-6,-7,4,7,'#754454');rect(4,-8,4,5,seaInk);rect(5,-7,2,3,honey);
+   rect(5,-21,3,9,seaInk);
+   poly([[-13,-10],[-5,-21],[6,-21],[14,-9]],seaInk);
+   poly([[-11,-11],[-5,-20],[5,-20],[11,-11]],c);
+   line(-5,-19,4,-19,ivory);
+   rect(-11,-12,22,2,'#b34131');
+ });
+}
+
+// A row of full observation towers and lighter copper relays on the pier.
+const ink='#151933',cream='#fff0ca',brass='#f3ac4e',rust='#c34838';
+const beam=['#ffc24d','#43f3e6'],mist=['#ffbd4d60','#45ffec5e'];
+function fullTower(x,y,v,t){
+ placeAt(x,y,()=>{
+   oval(0,1,14,4,ink);
+   poly([[-11,0],[-7,-40],[7,-40],[11,0]],ink);
+   for(let i=0;i<37;i++){
+     const ww=9-Math.floor(i/10),red=Math.floor((i+4)/10)%2;
+     rect(-ww,-i,ww*2+1,1,red?'#d4493b':ivory);rect(ww-4,-i,5,1,red?'#8a3042':'#b99083');
+   }
+   rect(-2,-9,5,10,ink);rect(-1,-8,2,7,'#653642');
+   for(let u=15;u<36;u+=12){rect(-3,-u,4,5,ink);rect(-2,-u,2,3,honey)}
+   rect(-11,-39,23,5,ink);rect(-10,-38,21,1,brass);
+   for(let u=-10;u<=10;u+=5)rect(u,-44,1,6,ink);
+   rect(-11,-44,23,1,ink);
+   rect(-8,-54,17,15,ink);rect(-6,-52,13,11,beam[v]);
+   rect(-2,-51,5,9,ivory);rect(-4,-52,1,11,ink);rect(4,-52,1,11,ink);
+   poly([[-11,-53],[0,-66],[11,-53]],ink);poly([[-8,-54],[0,-63],[8,-54]],rust);
+   rect(-1,-71,2,9,ink);dot(-1,-72,ivory,3);
+   halo(0,-47,18+Math.sin(t*3),mist[v]);
+ });
+}
+
+// The visible sea mist is decorative. Neither the actual weather nor the
+// location of tonight's boat is passed into the renderer.
+const horizons=new Map(),shoals=new Map(),coppermine='#95482e',patina='#176664';
+const leftSpan=w=>Math.round(w*(w>500?.739:.703));
+function coast(w,h){
+ const canvas=surface(w,h);useCanvas(canvas);randomState=3717;
+ const mid=Math.floor(leftSpan(w)/2),edge=h-80;
+ stripe(0,edge+1,['#171f46','#244974','#217b8b','#60b6ae','#ffcca0'],w);
+ for(let j=0;j<4;j++){
+   for(let x=0;x<w;x++){
+     const y=22+j*4+Math.sin(x/60+j*.6)*11+Math.cos(x/29)*6;
+     const opacity=Math.round(28+20*Math.cos(x/44+j)).toString(16).padStart(2,'0');
+     rect(x,y-18-rnd()*16,1,28+rnd()*5,(j<2?'#6efacf':'#a4fff7')+opacity);
+   }
+ }
+ for(let i=0;i<w*.38;i++){
+   const x=rnd()*w,y=rnd()*edge*.7;dot(x,y,ivory);
+   if(i%19===0){halo(x,y,8,'#ffdb9077');line(x-2,y,x+2,y,cream);line(x,y-3,x,y+3,ivory)}
+ }
+ const my=edge-43;
+ halo(mid,my,54,'#ffeb9996');oval(mid,my,20,20,'#ffc35b');oval(mid,my,19,19,'#fff8d0');
+ for(const [x,y,r] of [[-6,9,3],[9,-6,4],[2,-11,2],[-9,4,2]])oval(mid+x,my+y,r,r,'#ffe9b7');
+ for(let j=0;j<3;j++)for(const right of [false,true])placeAt(mid,edge,()=>{
+   for(let x=16+17*j;x<w;x+=22){
+     const y=-(8+Math.min(x/4,38)*(.35+rnd()*.65))+j*5;
+     poly([[x-26,0],[x,y],[x+50,0]],['#478699','#2e5676','#223955'][j]);
+     poly([[x-26,0],[x,y],[x+7,y+6],[x+1,y+5],[x+2,y+13]],['#98cac6','#6b97aa','#41708a'][j]);
+   }
+ },right);
+ stripe(edge,h,['#3d9c9f','#266688','#254370','#192c46','#101b38'],w);
+ for(let i=0;i<w*4;i++){
+   const x=w*rnd(),z=80*rnd();
+   rect(x,edge+z,rnd()*10+1,1,Math.abs(x-mid)<z*.5+rnd()*10?pick(['#ffbd6e','#ffe2a4','#ffeab764']):pick(['#82f6d86b','#cbdcd253','#13203d67']));
+ }
+ for(const right of [false,true])placeAt(mid,edge,()=>{
+   for(let x=47;x<w;x+=10){
+     const dy=rnd()*6;
+     rect(x,dy-6,11,10,'#18253e');rect(x,dy-7,8,8,'#864555');
+     poly([[x-1,dy-7],[x+4,dy-13],[x+10,dy-7]],'#332b44');
+     rect(x+2,dy-5,2,3,ivory);rect(x+6,dy-5,1,4,honey);
+     if(rnd()>.55)pine(x+3,dy+3,.7+rnd()*.5);
+     rect(x,6,10,2,ink);rect(x+2,10,2,rnd()*6,brass);
+   }
+ },right);
+ return canvas;
+}
+function reeds(w,h,n){
+ const c=surface(w,h);useCanvas(c);randomState=3701+n;
+ const d=leftSpan(w)/n;
+ for(let i=0;i<n;i++){
+   const x=d*(i+.5),size=Math.min(44,d*.34);
+   if(size>13)shore(x,h-11,size,9);
+   else{oval(x,h-6,Math.round(size+2),6,ink);oval(x,h-9,Math.round(size),4,'#44847d')}
+   if(size>24){pine(x-18,h-15,.98);pine(x+17,h-16,.8)}
+   if(size>34)cottage(x+24,h-15);
+ }
+ return c;
+}
+// Brass listening horn and a sprung signal meter.
+function horn(x,y,t,side){
+ placeAt(x,y,()=>{
+   line(-2,-8,21,44,ink,8);line(0,-8,23,44,brass,4);
+   poly([[-28,-44],[14,-5],[21,1],[15,17],[-29,16]],ink);
+   poly([[-26,-39],[13,-2],[18,2],[14,13],[-25,13]],coppermine);
+   poly([[-27,-34],[13,-2],[12,7],[-26,-6]],'#f29b41');
+   poly([[-25,-31],[10,-2],[11,0],[-25,-18]],'#ffde77');
+   for(const [r,c] of [[0,ink],[2,honey],[4,'#bc6935'],[6,'#562c35'],[8,'#261f38']])oval(-28,-13,14-r,32-r,c);
+   oval(-25,-12,3,13,patina);oval(-25,-12,2,10,beam[side]);
+   for(let i=0;i<3;i++){
+     const u=-47-Math.floor((i*6+t*8)%18);
+     line(u+3,-21-i*2,u,-13,beam[side],2);line(u,-13,u+3,-5+i*2,beam[side],2);
+   }
+   rect(9,-4,6,19,ink);rect(10,-3,3,17,honey);
+ });
+}
+function dial(x,y,t,side){
+ oval(x,y,22,22,ink);oval(x,y,20,20,coppermine);oval(x,y,18,18,brass);oval(x,y,16,16,cream);
+ for(let j=0;j<11;j++){
+   const a=Math.PI*(1+j/10);line(x+12*Math.cos(a),y+12*Math.sin(a),x+15*Math.cos(a),y+15*Math.sin(a),ink);
+ }
+ const a=(side?-.78:-2.36)+.09*Math.sin(7*t);
+ line(x,y,x+14*Math.cos(a),y+14*Math.sin(a),rust,2);oval(x,y,3,3,ink);
+ rect(x-8,y+7,16,3,patina);
+}
+// The orange tabby wears a waxed coat and padded receivers.
+function keeper(x,y,t){
+ placeAt(x,y,()=>{
+   const fur='#f49a48',stripe='#b34a31';
+   oval(0,48,42,43,ink);oval(0,47,39,39,brass);
+   poly([[-24,21],[22,21],[8,74],[-14,74]],'#a44732');
+   for(let i=0;i<2;i++){oval(0,53+11*i,3,3,ink);dot(-1,52+11*i,honey,2)}
+   oval(0,0,41,39,ink);oval(0,-1,38,35,patina);
+   for(const right of [false,true])placeAt(0,0,()=>{
+     poly([[11,-21],[32,-43],[38,-2]],ink);
+     poly([[14,-20],[30,-37],[35,-4]],fur);poly([[18,-18],[29,-31],[32,-9]],'#f06c56');
+   },right);
+   oval(0,1,37,31,ink);oval(0,1,35,29,fur);
+   for(let i=-1;i<2;i++)poly([[i*9-3,-26+Math.abs(i)*2],[i*9+3,-26+Math.abs(i)*2],[i*7,-12-Math.abs(i)*4]],stripe);
+   oval(-3,14,24,15,cream);
+   for(const right of [false,true])placeAt(-2,0,()=>{
+     poly([[35,2],[22,4],[34,8]],stripe);poly([[32,12],[21,12],[29,17]],stripe);
+     rect(15,11,7,3,'#ff7b5f');
+     if(t%4.7>4.49)rect(8,2,10,2,ink);
+     else{oval(13,2,5,7,ink);rect(10,-3,4,4,ivory);dot(14,5,'#a4ebcf',2)}
+     line(2,16,6,18,ink);line(6,18,10,15,ink);
+     for(let i=0;i<3;i++)line(20,14+i*3,41,11+i*6,cream);
+   },right);
+   poly([[-7,10],[2,10],[-2,15]],ink);line(-2,14,-2,16,ink);
+   line(-4,16,0,16,ink);
+   for(const right of [false,true])placeAt(0,0,()=>{
+     oval(37,1,10,18,ink);oval(38,0,8,15,patina);oval(40,0,6,12,brass);oval(41,0,4,10,coppermine);
+     poly([[5,37],[30,24],[34,34],[10,47]],ink);poly([[9,37],[28,27],[30,34],[12,43]],honey);
+     oval(29,62,12,21,ink);oval(29,62,10,19,brass);
+     oval(23,71,12,9,ink);oval(23,70,10,7,cream);
+     for(let i=0;i<2;i++)rect(20+5*i,70,1,6,'#bf7758');
+   },right);
+ });
+}
+
+// Nightly signal law and fixed random draws from study 39.
+// One labelled night is independent of every other night. Only the
+// number of western towers and the initial call enter the purchase decision.
+const ar=n=>Array.from({length:n},(_,i)=>i),days=ar(12),counts=ar(11),sides=[0,1];
+const sum=a=>a.reduce((s,v)=>s+v,0),valid=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b;
+const names=['西湾','东湾'],letters='ABCDEFGHIJ',rules=['直接搜','多救船','拼均分','冲达标'];
+const bin=[1,10,45,120,210,252,210,120,45,10,1];
+const lampLaw=counts.map(j=>{
+ const term=x=>bin[j]*x**j*(1-x)**(10-j);
+ return .6*term(.8)+.2*term(.95)+.2*term(.05);
+});
+const EPS=1e-10,side=p=>+(p<.5-1e-12);
+function signals(q,k,ear){
+ const west=lampLaw[k]*(ear?.35:.65)/2,east=lampLaw[10-k]*(ear?.65:.35)/2;
+ const p=west/(west+east),x=q.echo/100,r=q.quality/100;
+ // Conditional on the first call, the echo has that direction even
+ // if the actual boat is on the other side.
+ const branches=sides.map(call=>{
+   const copy=ear===call?x:0;
+   const a=p*(copy+(1-x)*(call?1-r:r)),b=(1-p)*(copy+(1-x)*(call?r:1-r));
+   const chance=a+b;
+   const replayChance=chance?copy/chance:null;
+   return {chance,replayChance,p:chance?a/chance:null,side:chance?side(a/chance):null,win:Math.max(a,b)};
+ });
+ const now=100*Math.max(p,1-p),listen=100*sum(branches.map(b=>b.win));
+ const gain=listen-now<EPS?0:listen-now;
+ return {k,ear,weight:west+east,p,side:side(p),branches,now,listen,gain,net:gain-q.cost};
+}
+const zero=()=>({score:0,found:0,uses:0});
+// Boat, first call, ten towers, two hidden percentiles. Fixed percentiles
+// let different policies and price settings face identical opportunities.
+function randomBook(rnd=Math.random){
+ const ticket=()=>Math.floor(100*rnd());
+ return days.map(()=>{
+   const y=+(rnd()<.5),ear=y^+(rnd()>=.65),fog=rnd()<.4,glint=+(rnd()<.5);
+   const v=ar(10).map(()=>(fog?glint:y)^+(rnd()>=(fog?.95:.8)));
+   return [y,ear,...v,ticket(),ticket()];
+ });
+}
+const proper=b=>Array.isArray(b)&&b.length===12&&b.every(d=>Array.isArray(d)&&d.length===14&&d.every((x,i)=>valid(x,0,i<12?1:99)));
+const validOrders=xs=>Array.isArray(xs)&&xs.length<=12&&xs.every(x=>Array.isArray(x)&&x.length===2&&x.every(v=>valid(v,0,1)));
+const result=(q,d)=>d[12]<q.echo?d[1]:d[0]^+(d[13]>=q.quality);
+function seeded(seed){
+ let x=seed;
+ const b=randomBook(()=>((x=(Math.imul(x,1664525)+1013904223)>>>0)/4294967296));
+ return b;
+}
+
+// Freeze the study-39 prices, ticket budget and weather. Only the goal
+// changes. State just before observing the next reports is (t,h,b).
+const q=Object.freeze({tickets:3,cost:5,quality:85,echo:30});
+const signalsList=counts.flatMap(k=>sides.map(ear=>signals(q,k,ear)));
+const points=(h,b)=>100*h-(3-b)*5;
+const terminals=ar(13).flatMap(h=>ar(4).map(b=>points(h,b))).filter(x=>x>=0);
+const cutoff=line=>terminals.find(s=>s>=line);
+const mean=(a,b,p)=>a+(b-a)*p;
+const pair=(a,b,p)=>({pass:mean(a.pass,b.pass,p),score:mean(a.score,b.score,p),found:mean(a.found,b.found,p)});
+const empty=()=>({pass:0,score:0,found:0});
+const code=(h,b)=>4*h+b;
+const cache=new Map();
+function better(i,skip,buy){
+ if(!buy||i===0)return false;
+ if(i===3&&Math.abs(buy.pass-skip.pass)>1e-13)return buy.pass>skip.pass;
+ if(i===1&&Math.abs(buy.found-skip.found)>1e-12)return buy.found>skip.found;
+ return buy.score>skip.score+EPS;
+}
+// All values include terminal score and probability of meeting the line.
+// The next state depends on a hit and on the ticket debit, never on which
+// bay was searched. Use the more likely bay under each possible report.
+function evaluate(i,line){
+ const levels=[ar(52).map(k=>{
+   const found=Math.floor(k/4),score=points(found,k%4);
+   return {score,found,pass:+(score>=line)};
+ })];
+ for(let t=1;t<=12;t++){
+   const prev=levels[t-1];
+   levels[t]=ar((13-t)*4).map(k=>{
+     const state=empty();
+     let mask=0;
+     for(let j=0;j<signalsList.length;j++){
+       const r=signalsList[j],skip=pair(prev[k],prev[k+4],r.now/100);
+       const buy=k%4&&i?pair(prev[k-1],prev[k+3],r.listen/100):null;
+       const take=better(i,skip,buy),u=take?buy:skip;
+       if(take)mask|=1<<j;
+       state.pass+=u.pass*r.weight;state.score+=u.score*r.weight;state.found+=u.found*r.weight;
+     }
+     return {...state,mask};
+   });
+ }
+ return levels;
+}
+function plan(line){
+ if(!valid(line,0,1200))throw Error('分数线须为 0 至 1200 的整数');
+ const key=cutoff(line);
+ if(!cache.has(key))cache.set(key,rules.map((_,i)=>evaluate(i,key)));
+ const levels=cache.get(key);
+ return {line,levels,summary:levels.map(v=>v[12][3])};
+}
+const use=(m,i,t,h,b,k)=>!!(m.levels[i][t][code(h,b)].mask&(1<<k));
+function advice(m,i,t,h,b,k){
+ const a=signalsList[k],prev=m.levels[i][t-1],idx=code(h,b);
+ const skip=pair(prev[idx],prev[idx+4],a.now/100);
+ const buy=b?pair(prev[idx-1],prev[idx+3],a.listen/100):null;
+ return {skip,buy,take:use(m,i,t,h,b,k)};
+}
+// Exact mass of joint final (rescues, unspent tickets) for one policy.
+// Can also start at the player's current desk and force the first action.
+function finish(m,i,t=12,h=0,b=3,first=null,force=false){
+ const mass=new Float64Array(52);
+ mass[code(h,b)]=1;
+ let live=mass;
+ while(t){
+   const next=new Float64Array(52);
+   live.forEach((w,k)=>{
+     if(!w)return;
+     const mask=m.levels[i][t][k].mask;
+     for(let j=0;j<signalsList.length;j++){
+       if(first!==null&&j!==first)continue;
+       const a=signalsList[j],listen=first===null?!!(mask&(1<<j)):force;
+       const chance=(listen?a.listen:a.now)/100,p=w*(first===null?a.weight:1),at=k-(+listen);
+       next[at]+=p*(1-chance);next[at+4]+=p*chance;
+     }
+   });
+   live=next;t--;first=null;
+ }
+ return Array.from(live,(p,k)=>({p,score:points(Math.floor(k/4),k%4),found:Math.floor(k/4),uses:3-k%4})).filter(a=>a.p>0);
+}
+// Couple goal-first and mean-first runs on the very same underlying
+// reports and boats. An unbought signal is never used for that decision.
+function joint(m){
+ let live=new Map([[3*52+3,1]]);
+ for(let t=12;t>=1;t--){
+   const next=new Map();
+   for(const [key,w] of live){
+     const x=Math.floor(key/52),y=key%52,mask=m.levels[3][t][x].mask,other=m.levels[2][t][y].mask;
+     for(let k=0;k<signalsList.length;k++){
+       const r=signalsList[k],a=+(!!(mask&(1<<k))),b=+(!!(other&(1<<k)));
+       for(const branch of r.branches)for(const boat of sides){
+         const sx=(a?branch.side:r.side)===boat,sy=(b?branch.side:r.side)===boat;
+         const pos=(x-a+4*sx)*52+y-b+4*sy;
+         const p=w*r.weight*branch.chance*(boat?1-branch.p:branch.p);
+         next.set(pos,(next.get(pos)||0)+p);
+       }
+     }
+   }
+   live=next;
+ }
+ const win=k=>+(points(Math.floor(k/4),k%4)>=m.line);
+ const mass=[0,0,0,0];
+ for(const [k,p] of live)mass[2*win(Math.floor(k/52))+win(k%52)]+=p;
+ return {neither:mass[0],onlyMean:mass[1],onlyGoal:mass[2],both:mass[3]};
+}
+
+// Recompute the player's path without changing paid calls or chosen bays.
+// The scoreboard policies each start from their own history and balance.
+function view(m,d,t,h,b,bought){
+ const v=d.slice(2,12),k=2*(10-sum(v))+d[1],a=signalsList[k];
+ const call=bought?result(q,d):null,seen=bought?a.branches[call]:a;
+ const opts=rules.map((_,i)=>advice(m,i,t,h,b,k));
+ return {t,h,b,k,a,v,bought,call,p:seen.p,side:seen.side,opts};
+}
+function play(m,book,orders,pending=false){
+ if(!proper(book)||!validOrders(orders)||typeof pending!=='boolean'||pending&&orders.length===12)throw Error('搜救记录有误');
+ const log=[],runs=rules.map(()=>({score:0,uses:0,found:0})),own={score:0,uses:0,found:0};
+ let next=null;
+ for(const j of days){
+   const d=book[j],t=12-j,b=3-own.uses,open=j===orders.length;
+   const [buy,chosen]=open?[+pending,null]:orders[j];
+   if(buy>b)throw Error('没有复听券');
+   const r=view(m,d,t,own.found,b,!!buy);
+   own.uses+=buy;own.score-=buy*q.cost;
+   if(open){next=r;break}
+   const y=d[0],actual=result(q,d);
+   own.found+=+(chosen===y);own.score+=100*(chosen===y);
+   const rows=runs.map((s,i)=>{
+     const listen=use(m,i,t,s.found,3-s.uses,r.k);
+     const go=listen?r.a.branches[actual].side:r.a.side;
+     s.found+=+(go===y);s.uses+=+listen;s.score=points(s.found,3-s.uses);
+     return {...s,go,listen};
+   });
+   log.push({...r,chosen,y,actual,copied:d[12]<q.echo,rows,own:{...own}});
+ }
+ return {log,next,own,runs};
+}
+function auto(m,book,i=3,until=12,orders=[],pending=false){
+ const xs=orders.slice();
+ while(xs.length<until){
+   const r=play(m,book,xs,pending).next;
+   const buy=pending||r.opts[i].take;
+   const go=buy?r.a.branches[result(q,book[xs.length])].side:r.a.side;
+   xs.push([+buy,go]);pending=false;
+ }
+ return xs;
+}
+
+function finale(west){
+ const b=seeded(4018);
+ // Locked history: 9 hits, 0 tickets spent. Two hand-built final reports.
+ b[11]=[1,1,...ar(10).map(j=>+(j>=west)),62,35];
+ return b;
+}
+const example=finale(10),reverse=finale(9),marathon=seeded(4205);
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const titleOf=b=>same(b,example)?'千分局':same(b,reverse)?'逆流局':same(b,marathon)?'两券局':'盲测局';
+const goals=[
+ ['一分之差','千分局。调整分数线，找出冲达标仍建议复听的最高整数分数线。'],
+ ['亏分也要听','逆流局，目标 995 分。复听一次，跟随新建议出航并达标。'],
+ ['留下一张','两券局，目标 1090 分。十二夜恰好花两张券，找回十一艘。']
+];
+function solved(task,m,b,g){
+ if(task===0)return same(b,example)&&g.next?.t===1&&!g.next.bought&&m.line===points(g.next.h+1,g.next.b-1);
+ if(g.log.length!==12)return false;
+ if(task===1){
+   const r=g.log.at(-1);
+   return same(b,reverse)&&m.line===995&&r.bought&&r.side===r.chosen&&g.own.score>=995;
+ }
+ return task===2&&same(b,marathon)&&m.line===1090&&g.own.found===11&&g.own.uses===2;
+}
+
+// Fireworks over the harbour. The sky is independent of the boat.
+const berry='#872f4e',silk='#d64447',sugar='#ffd07b';
+function festival(w,h){
+ const c=surface(w,h);useCanvas(c);randomState=4902;
+ const span=leftSpan(w),mid=span/2,hz=h-69;
+ stripe(0,hz+1,['#141133','#372963','#79337e','#c35885','#ff925a'],w);
+ for(let i=0;i<span*.48;i++){
+   const x=rnd()*span,y=rnd()*(hz-10);
+   dot(x,y,pick([ivory,'#cf9bff','#9cdbff']));
+   if(i%17===0){halo(x,y,8,'#ef98ff86');rect(x-1,y,3,1,ivory);rect(x,y-2,1,5,ivory)}
+ }
+ const moon=hz-50;
+ halo(mid,moon,52,'#ffb05ba3');
+ oval(mid,moon,22,22,'#ffad58');oval(mid,moon,21,21,'#ffe6a3');oval(mid,moon,19,19,'#fff0c1');
+ for(const [x,y,r] of [[-9,-6,3],[-7,-9,4],[8,6,5],[11,1,2],[-3,12,2]])oval(mid+x,moon+y,r,r,'#ffd88b');
+ for(let i=0;i<18;i++){
+   const x=rnd()*span,y=hz-8-rnd()*29;
+   rect(x,y,12+41*rnd(),1,'#e290b57a');rect(x-6,y+2,6+42*rnd(),1,'#ffbca77a');
+ }
+ for(const right of [false,true])placeAt(mid,hz,()=>{
+   for(let j=0;j<2;j++)for(let x=16+j*12;x<mid+32;x+=17){
+     const y=-7-Math.min(x*.23,31)*(.45+rnd()*.65)+j*6;
+     poly([[x-27,0],[x,y],[x+33,0]],j?'#29204c':'#5b3074');
+     poly([[x-24,0],[x,y],[x+4,y+12],[x,y+8]],j?'#47204c':'#8d4681');
+   }
+ },right);
+ stripe(hz,h,['#e96570','#9a406c','#51305c','#2f244d','#171939'],w);
+ for(let i=0;i<w*5;i++){
+   const x=rnd()*span,z=rnd()*68;
+   rect(x,hz+z,1+rnd()*10,1,Math.abs(x-mid)<z*.35+rnd()*9?pick([honey,ivory,'#fff6b888']):pick(['#ffbf9957','#d866bb9b','#4a264f91','#96b1ed84']));
+ }
+ for(const right of [false,true])placeAt(mid,hz,()=>{
+   for(let x=33;x<mid;x+=13){
+     const y=rnd()*9;
+     rect(x-1,-y-3,14,10,ink);rect(x,-y-3,11,8,'#803845');
+     poly([[x-2,-y-2],[x+6,-y-10],[x+13,-y-2]],ink);
+     line(x-2,-y-3,x+5,-y-11,silk,2);
+     rect(x+2,-y,2,3,honey);rect(x+7,-y,2,3,ivory);
+     rect(x-1,6,14,2,ink);rect(x+4,8,2,rnd()*6,'#ffc86aab');
+     if(x>50&&rnd()<.21)pine(x,3,1);
+   }
+ },right);
+ return c;
+}
+function burst(x,y,r,s,t,color){
+ const age=(t*.26+s)%1,u=Math.min(1,age/.72),radius=r*(.46+.56*Math.sin(u*1.53));
+ const alpha=1-.74*Math.sin(u*1.57)**4;
+ ctx.save();ctx.globalAlpha=alpha;
+ halo(x,y,r,color+'55');
+ for(let i=0;i<29;i++){
+   const a=TAU*i/29+2.3*s,z=radius*(.81+.16*Math.cos(i*7));
+   for(let j=0;j<8;j++){
+     const d=z*(.47+j*.075),dx=Math.cos(a)*d,dy=Math.sin(a)*d+u*u*j*.95;
+     if((i+j)%3!==0)dot(x+dx,y+dy,j===7?ivory:color,j===7?2:1);
+   }
+   const f=radius*.39;
+   dot(x+f*Math.cos(a),y+f*Math.sin(a),honey);
+ }
+ oval(x,y,2,2,ivory);ctx.restore();
+}
+function star(x,y,r,c){
+ poly(ar(10).map(i=>{
+   const z=i%2?r*.48:r,a=TAU*i/10-Math.PI/2;
+   return [x+Math.cos(a)*z,y+Math.sin(a)*z];
+ }),c);
+}
+function lamp(x,y,t){
+ const dy=Math.round(2*Math.sin(t+x));
+ rect(x,0,1,y,brass);rect(x-1,y+8+dy,3,10,honey);
+ oval(x,y+dy,10,12,ink);oval(x,y+dy,8,10,silk);oval(x,y+dy,5,10,'#ff833c');
+ rect(x-2,y-8+dy,4,16,sugar);rect(x-5,y-12+dy,11,2,brass);rect(x-5,y+10+dy,11,2,brass);
+ halo(x,y+dy,19,'#ff66184d');
+}
+// Tiny seven-segment display. Left is current score, right is the target.
+function digits(x,y,value,color){
+ const marks=['abcdef','bc','abdeg','abcdg','bcfg','acdfg','acdefg','abc','abcdefg','abcdfg'];
+ const rows=[[1,0,8,2],[9,1,2,8],[9,11,2,8],[1,18,8,2],[0,11,2,8],[0,1,2,8],[1,9,8,2]];
+ const text=String(value).padStart(4,' ');
+ for(let j=0;j<4;j++){
+   const u=x+j*15;
+   rect(u-2,y-2,15,24,'#242239');
+   const pattern=text[j]==='-'?'g':text[j]===' '?'':marks[+text[j]];
+   rows.forEach(([a,b,w,h],i)=>rect(u+a,y+b,w===2?3:w,h===2?3:h,pattern.includes('abcdefg'[i])?color:'#34314a'));
+ }
+}
+const booth=surface(180,170);
+function cabin(x,w,h,t,score,limit,call){
+ const dest=ctx;useCanvas(booth);
+ rect(0,0,180,170,ink);rect(3,0,174,170,brass);rect(5,0,170,170,berry);
+ for(let j=0;j<11;j++){
+   rect(8+15*j,0,12,127,'#612542');rect(9+15*j,0,2,127,'#a34650');
+ }
+ rect(18,11,144,103,ink);rect(20,13,140,100,'#2d2045');
+ for(let j=0;j<8;j++)rect(20,14+13*j,140,2,'#65304b');
+ for(const j of [24,156])lamp(j,36,t);
+ keeper(90,55+Math.sin(t*2)*1.3,t);
+ poly([[57,78],[88,90],[122,78],[123,86],[89,100],[57,86]],berry);
+ poly([[57,76],[88,87],[122,76],[122,83],[89,96],[57,83]],silk);
+ star(90,92,9,ink);star(90,92,7,honey);
+ for(const j of [18,150]){
+   rect(j,79,12,32,ink);
+   for(let v=0;v<5;v++)rect(j+2,104-5*v,8,3,v<3+Math.sin(t*5)&&call===+(j===150)?beam[call]:'#62364d');
+ }
+ rect(5,111,170,59,ink);rect(7,113,166,53,'#ae4746');rect(9,115,162,49,'#f1ab5c');
+ rect(11,117,158,45,ink);
+ digits(20,129,score,aqua);digits(105,129,limit,honey);
+ star(90,139,9,score>=limit?aqua:silk);
+ for(let j=0;j<6;j++)for(const y of [120,156])rect(18+j*25,y,18,2,(j+Math.floor(t*3))%3===0?ivory:berry);
+ ctx=dest;ctx.drawImage(booth,x,0,w-x,h);
+}
+function paint(canvas,row,t,score,limit){
+ const w=canvas.width,h=canvas.height,span=leftSpan(w),d=span/10;
+ if(!horizons.has(w))horizons.set(w,festival(w,h));
+ if(!shoals.has(w))shoals.set(w,reeds(w,h,10));
+ useCanvas(canvas);ctx.drawImage(horizons.get(w),0,0);
+ burst(span*.21,h-126,43,.21,t,'#ffad44');
+ burst(span*.76,h-129,46,.36,t,'#58ffda');
+ burst(span*.89,h-111,24,.18,t,'#ff7eae');
+ burst(span*.33,h-104,21,.42,t,'#ff8bca');
+ for(let j=0;j<10;j++)rect(span/2+j*1.3*Math.sin(t*1.3+j*.7),h-67+j*4,4+j*.4,1,ivory);
+ ctx.drawImage(shoals.get(w),0,0);
+ row.v.forEach((v,i)=>{
+   const x=Math.round((i+.5)*d),y=h-13,s=Math.min(1,d/32),dir=v?1:-1;
+   placeAt(x,y,()=>{
+     ctx.scale(s,s);
+     poly([[0,-47],[dir*28,-62],[dir*28,-42]],mist[v]);
+     fullTower(0,0,v,t);
+     halo(0,-47,13+Math.sin(t*3+i)*3,v?'#44ffe5b9':'#ffbf57bd');
+   });
+ });
+ cabin(span,w,h,t,score,limit,row.call??row.a.ear);
+}
+
+const $=id=>document.getElementById(id),bind=(id,fn)=>$(id).onclick=()=>fn();
+const btn=(id,label,style='')=>`<button id="${id}" class="${style}">${label}</button>`;
+const link=(id,label)=>btn(id,label,'link');
+const actions=(...buttons)=>`<div class="actions">${buttons.join('')}</div>`;
+const fmt=(x,n=2)=>String(Number(x.toFixed(n))),pct=x=>fmt(x*100)+'%';
+const table=(head,rows,mark=-1)=>'<table><thead><tr>'+head.split(' ').map(x=>`<th>${x}</th>`).join('')+'</tr></thead><tbody>'+
+ rows.map((row,i)=>`<tr class="${i===mark?'mark':''}">${row.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')+'</tbody></table>';
+function show(title,body){
+ $('title').textContent=title;$('sheet').innerHTML=body;
+ if(!$('modal').open)$('modal').showModal();
+ $('modal').scrollTop=0;
+}
+function hide(){$('modal').close()}
+
+const key='north-cape-target-40-v1',short=v=>names[v][0];
+const note=s=>`<p class="note">${s}</p>`,inset=s=>`<div class="inset">${s}</div>`;
+const signed=x=>(x>=.005?'+':'')+fmt(x);
+const tabs=(z,labels)=>'<div class="tabs">'+labels.map((s,i)=>btn('tab'+i,s,i===z?'main':'')).join('')+'</div>';
+const countText=a=>a.k===0||a.k===10?'十塔全报'+(a.k?'西':'东')+'，初听报'+short(a.ear):`${a.k} 塔报西，${10-a.k} 塔报东，初听报${short(a.ear)}`;
+const rulesHelp=['不复听，直接搜更可能的一湾。','让平均找回的船数最多。','让扣完电费的平均总分最高。','让总分达到分数线的概率最大。'];
+let limit=1000,book=example,mode=3,orders=auto(plan(1000),example,0,11),pending=false,task=-1,done=[false,false,false];
+let m,game,row,last=0;
+try{
+ const o=JSON.parse(localStorage.getItem(key));
+ if(o&&valid(o.limit,0,1200)&&valid(o.mode,0,3)&&valid(o.task,-1,2)&&Array.isArray(o.done)&&
+   o.done.length===3&&o.done.every(x=>typeof x==='boolean')){
+   play(plan(o.limit),o.book,o.orders,o.pending);
+   ({limit,book,mode,orders,pending,task,done}=o);
+ }
+}catch{}
+function save(){
+ try{
+   localStorage.setItem(key,JSON.stringify({limit,book,mode,orders,pending,task,done}));
+   $('save').textContent='已存本机';
+ }catch{$('save').textContent='仅本页'}
+}
+function start(b=book,c=limit,n=0,i=mode,j=-1){
+ hide();book=b;limit=c;mode=i;task=j;pending=false;
+ orders=n?auto(plan(limit),b,0,n):[];update();
+}
+function listen(){
+ if(!game.next||pending||!row.b)return;
+ hide();pending=true;update();
+}
+function search(v){
+ if(!game.next)return;
+ hide();orders.push([+pending,v]);pending=false;update();
+}
+function undo(){
+ if(pending)pending=false;
+ else if(orders.length)pending=!!orders.pop()[0];
+ update();
+}
+function next(){
+ if(!game.next){report();return}
+ if(!pending&&row.opts[mode].take)listen();
+ else search(row.side);
+}
+function fast(){
+ if(!game.next){lab();return}
+ orders=auto(m,book,mode,12,orders,pending);pending=false;update();
+}
+const small=matchMedia('(max-width:600px)'),still=matchMedia('(prefers-reduced-motion:reduce)');
+function scene(t){
+ const w=small.matches?408:700,c=$('sea');
+ if(c.width!==w){c.width=w;c.height=w===408?156:170}
+ paint(c,row,t,game.own.score,limit);
+}
+function tick(t){
+ if(still.matches)return;
+ if(t-last>95&&!document.hidden&&!$('modal').open){last=t;scene(t/1000)}
+ requestAnimationFrame(tick);
+}
+function motion(){if(still.matches)scene(0);else requestAnimationFrame(tick)}
+small.onchange=()=>scene(0);still.onchange=motion;
+function timeline(){
+ const n=orders.length;
+ let out='<b>点选规则</b>'+days.map(j=>j<n?btn('night'+j,j+1,'day'):`<small class="${j===n?'now':''}">${j+1}</small>`).join('')+'<small>获</small><small>分</small>';
+ for(const i of [-1,0,1,2,3]){
+   out+=i===-1?'<b>我的选择</b>':btn('rule'+i,rules[i]);
+   for(const j of days){
+     const r=game.log[j];
+     if(!r){out+='<i></i>';continue}
+     const go=i<0?r.chosen:r.rows[i].go,spent=i<0?r.bought:r.rows[i].listen,hit=go===r.y;
+     const s=`第 ${j+1} 夜${spent?'复听后':'直接'}搜${names[go]}，${hit?'找到':'扑空'}`;
+     out+=`<i title="${s}" aria-label="${s}" class="${hit?'hit':'miss'} ${spent?'spent':''}">${hit?'✓':'×'}</i>`;
+   }
+   const stats=i<0?game.own:game.runs[i];
+   out+=`<b>${stats.found}</b><b class="${game.next?'':stats.score>=limit?'pos':'neg'}">${stats.score}</b>`;
+ }
+ $('timeline').innerHTML=out;
+ rules.forEach((_,i)=>{
+   bind('rule'+i,()=>{mode=i;update()});$('rule'+i).setAttribute('aria-pressed',mode===i);
+ });
+ ar(n).forEach(j=>bind('night'+j,()=>ledger(j)));
+}
+
+const presets=[985,990,995,996,1000,1090];
+function setLine(v){
+ if(!valid(v,0,1200))return;
+ limit=v;update();
+}
+const label=opt=>opt.take?'复听':'直搜';
+const chance=p=>p>0&&p<.00005?'&lt;0.01%':p<1-1e-13&&p>.99995?'&gt;99.99%':pct(p);
+function compare(opts){
+ return table('听前目标 直接搜 花券复听 建议',[3,2].map(i=>{
+   const a=opts[i],value=x=>i===3?chance(x.pass):fmt(x.score)+' 分';
+   return [rules[i],value(a.skip),a.buy?value(a.buy):'无券',label(a)];
+ }));
+}
+function goalPanel(){
+ $('level').textContent=limit+' 分';$('limit').value=limit;
+ $('down').disabled=limit===0;$('up').disabled=limit===1200;
+ $('lines').innerHTML=presets.map(v=>btn('level'+v,v,limit===v?'main':'')).join('');
+ presets.forEach(v=>bind('level'+v,()=>setLine(v)));
+ $('values').innerHTML=compare(row.opts);
+ const s=game.own.score,room=s+100*(12-orders.length);
+ $('decision').textContent=!game.next?`${s>=limit?'已达标':'差 '+(limit-s)+' 分'} · 表中为末夜听前估计`:
+  s>=limit?'当前已达标，复听还会扣分。':room<limit?`即使全对也只有 ${room} 分。`:
+  pending?'已扣电费。表中为听前估计。':
+  row.b&&room-5<limit?`复听后最多 ${room-5} 分，差 ${limit-room+5} 分。`:
+  row.opts[3].take!==row.opts[2].take?'两个目标给出了不同建议。':'调线只重算规则，保留你的选择。';
+}
+function update(){
+ m=plan(limit);game=play(m,book,orders,pending);row=game.next??game.log.at(-1);
+ const n=orders.length,prev=game.log.at(-1),a=row.a;
+ $('clock').textContent=game.next?'第 '+(n+1)+' / 12 夜':'十二夜结束';
+ $('round').textContent=titleOf(book)+' · '+(3-game.own.uses)+' 券';
+ $('score').textContent=`${game.own.found} 艘 · ${game.own.score} 分`;
+ for(const id of ['lamps','areas'])$(id).style.gridTemplateColumns='repeat(10,minmax(0,1fr)) var(--station)';
+ const signals=[...row.v,a.ear];
+ $('areas').innerHTML=signals.map((_,i)=>btn('area'+i,'')).join('');
+ $('lamps').innerHTML=signals.map((x,i)=>btn('lamp'+i,
+   i<10?letters[i]+'<span>'+short(x)+'</span>':`初听报${short(x)}<span class="second">复听${row.bought?'报'+short(row.call):'未用'}</span>`,'s'+x)).join('');
+ signals.forEach((x,i)=>{
+   $('area'+i).setAttribute('aria-label',i===10?'听潮员阿橘':letters[i]+' 塔报'+names[x]);
+   for(const id of ['area','lamp'])bind(id+i,()=>record(i));
+ });
+ for(const i of sides){
+   $('boat'+i).disabled=!game.next;
+   $('boat'+i).innerHTML=`<b>${game.next?'搜':''}${names[i]}</b><small>${game.next?pct(i?1-row.p:row.p):'出现 '+game.log.filter(r=>r.y===i).length+' 次'}</small>`;
+ }
+ $('listen').disabled=!!game.next&&(pending||!row.b);
+ $('listen').innerHTML=!game.next?'查看战报':pending?`<b>已复听</b><small>报${names[row.call]}</small>`:
+   !row.b?'复听券已用完':`<b>复听一次</b><small>1 券 · ${q.cost} 分</small>`;
+ const advice=!pending&&row.opts[mode].take?'复听':'搜'+names[row.side];
+ $('next').textContent=game.next?rules[mode]+' · '+advice+' ›':'查看战报';
+ $('news').innerHTML=!game.next?`目标 ${limit} 分，${game.own.score>=limit?'已达标':'还差 '+(limit-game.own.score)+' 分'}。<b>点夜数回看两种选择。</b>`:
+   pending?`<b>阿橘第二次报${names[row.call]}。</b>${row.side===a.side?'建议不变':'搜救建议已改变'}，请选择海湾。`:
+   (n===11?`最后一夜，${limit>game.own.score?"还差 "+(limit-game.own.score)+" 分":"目前已达标"}。`:prev?`第 ${n} 夜在${names[prev.y]}，你${prev.chosen===prev.y?'找到了':'扑空了'}。`:'每夜搜一湾，找到得 100 分。')+`<b>${countText(a)}。</b>`;
+ $('undo').disabled=(task===0||task===1?n<=11:!n)&&!pending;$('fast').textContent=game.next?'跟到终局':'理论对照';
+ $('goal').hidden=task<0;
+ if(task>=0){
+   const ok=solved(task,m,book,game);
+   if(ok)done[task]=true;
+   $('goal').innerHTML=`<b class="${ok?'pos':'neg'}">${ok?'已达成':'挑战'} · ${goals[task][0]}</b>　${goals[task][1]} ${link('again','重新接手')}　${link('leave','退出挑战')}`;
+   bind('leave',()=>{task=-1;update()});bind('again',()=>take(task));
+ }
+ goalPanel();timeline();scene(last/1000);save();
+}
+
+function record(i){
+ const cat=i===10,who=cat?'听潮员阿橘':letters[i]+' 塔',call=r=>cat?r.a.ear:r.v[i];
+ const hits=game.log.filter(r=>call(r)===r.y).length;
+ show(who+' · '+(cat?'初听':'')+'报'+names[call(row)],
+  inset(`已揭晓 ${orders.length} 夜，${who} 报对 ${hits} 夜。`)+
+  (cat?`阿橘初听有 65% 的概率报对。复听时，${q.echo}% 的机会听见原声回放，方向与初听相同。若听到独立的新声，报对率为 ${q.quality}%。`:
+   '晴夜各塔有 80% 的机会看对。40% 的夜晚起雾，十座塔同时看见一道与船位无关的反光，各自以 95% 的概率跟随它。单塔平均报对率为 68%。')+
+  (orders.length?table('夜 报告 船位 结果',game.log.map((r,j)=>[j+1,names[call(r)],names[r.y],call(r)===r.y?'✓':'×'])):'')+
+  actions(btn('proof','看复听分支'),...(game.next?[btn('follow','搜'+names[call(row)],'main')]:[])));
+ bind('proof',ledger);
+ if(game.next)bind('follow',()=>search(call(row)));
+}
+const bar=(s,x,tag,cold=false)=>`<div class="spread"><span>${s}</span><b>${tag}</b></div><div class="barline"><div class="${cold?'cold':''}" style="width:${x}%"></div></div>`;
+function branches(a,actual){
+ return table('复听报 出现概率 回声概率 船在西湾 建议',a.branches.map((s,i)=>[names[i],pct(s.chance),
+   s.chance?pct(s.replayChance):'—',s.chance?pct(s.p):'—',s.chance?names[s.side]:'—']),actual);
+}
+
+const verdict=(score,L=limit)=>score>=L?'<b class="pos">达标</b>':'<span class="neg">差 '+(L-score)+'</span>';
+function decisionNote(r,L,opts){
+ const pre=points(r.h,r.b),max=pre+100*r.t,goal=opts[3],avg=opts[2];
+ if(!r.b)return '复听券已用完，只能直接搜。';
+ if(max<L)return `即使接下来全搜对也只有 ${max} 分。达标机会相同，冲达标改选期望总分更高的一项。`;
+ if(max-5<L)return `如果复听，即使接下来全对，终局也只有 ${max-5} 分。直接搜仍能拿到 ${max} 分。`;
+ const delta=100*(goal.buy.pass-goal.skip.pass);
+ if(Math.abs(delta)<1e-10)return '两种做法的达标机会相同，冲达标会比较期望总分。';
+ return `复听令达标率${delta>0?'提高':'降低'} ${fmt(Math.abs(delta),3)} 个百分点。如果只追求均分，复听让期望总分变化 ${signed(avg.buy.score-avg.skip.score)} 分。`;
+}
+function ledger(j=Math.min(11,orders.length)){
+ const r=game.log[j]??game.next,a=r.a,closed=r.y!==undefined,s=points(r.h,r.b);
+ const actual=closed?r.actual:r.call;
+ const outcome=closed?inset(`船在${names[r.y]}，你${r.bought?'复听后':'直接'}搜了${names[r.chosen]}，当夜结算后 ${r.own.score} 分。${r.bought?'复听':'如果有券并复听，会'}报${names[r.actual]}，来自${r.copied?'旧声回放':'新声'}。`):
+  r.bought?inset(`已付 5 分。复听报${names[r.call]}，建议搜${names[r.side]}。`):'';
+ show(`第 ${j+1} 夜 · 两种选择`,
+  `<div class="spread">${j?link('prev','‹ 上一夜'):'<span></span>'}<b>听前 ${s} 分 · ${r.b} 券</b>${j<Math.min(11,orders.length)?link('later','下一夜 ›'):'<span></span>'}</div>`+
+  `<p>${countText(a)}。船在西湾的概率为 ${pct(a.p)}，直接搜${names[a.side]}更有把握。</p>`+
+  '<h3>按目标 '+limit+' 分比较</h3>'+compare(r.opts)+
+  inset(decisionNote(r,limit,r.opts))+
+  note('每行先指定今晚的选择，之后继续沿用这一行的目标。上行显示最终达标的概率，下行显示预计总分。')+
+  (r.t===1?table('出航方式 找到时得分 扑空时得分',[['直接搜',s+100,s],...(r.b?[['复听后搜',s+95,s-5]]:[])]):'')+
+  '<h3>如果先听一次</h3>'+branches(a,actual)+
+  note(`直接搜的成功率为 ${pct(a.now/100)}，先听后搜为 ${pct(a.listen/100)}。仅算今夜，扣电费后预计相差 ${signed(a.net)} 分。`)+outcome+
+  actions(btn('test','换条件试算'),btn('paths','看终局分布'),btn('sheetClose','返回','main')));
+ if(j)bind('prev',()=>ledger(j-1));
+ if($('later'))bind('later',()=>ledger(j+1));
+ bind('test',()=>sandbox(r));bind('paths',()=>paths(r));bind('sheetClose',hide);
+}
+function paths(r,i=3){
+ const first=finish(m,i,r.t,r.h,r.b,r.k,false),second=r.b?finish(m,i,r.t,r.h,r.b,r.k,true):[];
+ const scores=[...new Set([...first,...second].map(v=>v.score))].sort((a,b)=>b-a);
+ const mass=(xs,s)=>xs.find(v=>v.score===s)?.p??0,pass=xs=>sum(xs.filter(v=>v.score>=limit).map(v=>v.p));
+ show(`第 ${13-r.t} 夜 · 终局分布`,
+  tabs(i-2,rules.slice(2))+note('从你的听前状态开始，分别指定今晚直接搜或复听，明晚起始终使用上面选中的规则。每种报告下都搜更可能的一湾。')+
+  inset(`目标 ${limit} 分。今晚直接搜，最终达标率 ${chance(pass(first))}。${r.b?'复听后再搜，最终达标率 '+chance(pass(second))+'。':'没有可用券。'}`)+
+  table('总分 直接搜 复听后搜 结果',scores.map(s=>[s,chance(mass(first,s)),r.b?chance(mass(second,s)):'—',verdict(s)]))+
+  actions(btn('back','返回两种选择'),btn('sheetClose','回到搜救')));
+ sides.forEach(k=>bind('tab'+k,()=>paths(r,k+2)));
+ bind('back',()=>ledger(12-r.t));bind('sheetClose',hide);
+}
+function historyLog(){
+ const log=game.log;
+ show('逐夜复盘 · '+titleOf(book),note('点夜数看听前的两条分支，和船位揭晓后这次复听实际能多得几分。括号内为没用券时的潜在报告。')+
+ (log.length?table('夜 西塔 初听 复听 我搜 船位 总分',log.map((r,j)=>[link('read'+j,j+1),r.a.k,short(r.a.ear),r.bought?short(r.actual):'('+short(r.actual)+')',short(r.chosen),short(r.y),r.own.score])):'尚未出航。先看看今晚的报告。')+
+ actions(btn('proof','看分支'),btn('summary','战报'),btn('pair','同局对照')));
+ log.forEach((_,j)=>bind('read'+j,()=>ledger(j)));
+ bind('proof',ledger);bind('summary',report);bind('pair',match);
+}
+function report(){
+ const stats=[game.own,...game.runs],labels=['我的选择',...rules];
+ const log=game.log.filter(r=>r.bought);
+ show(titleOf(book)+' · 搜救战报',inset(`目标 ${limit} 分，已过 ${orders.length} 夜。找到 ${game.own.found} 艘，付电费 ${q.cost*game.own.uses} 分，共 ${game.own.score} 分。${pending?'已计入今夜电费。':''}`)+
+ table('规则 找到 用券 总分 '+(game.next?'进度':'终局'),stats.map((s,i)=>[labels[i],s.found,s.uses,s.score,verdict(s.score)]),0)+
+ '<h3>花掉的券，有几张改变了方向？</h3>'+
+ (log.length?table('夜 听前建议 听后建议 船位 得分差',log.map(r=>[13-r.t,short(r.a.side),short(r.side),short(r.y),signed(100*(+(r.side===r.y)-+(r.a.side===r.y))-q.cost)])):'已出航的夜晚都没有复听。')+
+ note('得分差比较听前和听后都按建议出航的结果，已扣除电费。表中各规则独立用券，面对同一组船位、报告和复听机会。')+
+ actions(btn('review','逐夜复盘'),btn('pair','同局对照'),btn('compare','理论均值','main')));
+ bind('review',historyLog);bind('pair',match);bind('compare',lab);
+}
+function slider(k,label,v,lo,hi,step=1){
+ return `<div class="dial"><label for="${k}">${label} <b id="num${k}">${v}</b></label>${btn(k+'Down','−')}<input type="range" id="${k}" value="${v}" min="${lo}" max="${hi}" step="${step}">${btn(k+'Up','＋')}</div>`;
+}
+function controls(keys,render){
+ const update=()=>{
+   const data={};
+   for(const k of keys){
+     const s=$(k),v=+s.value;
+     data[k]=v;$('num'+k).textContent=v;
+     $(k+'Down').disabled=v<=+s.min;$(k+'Up').disabled=v>=+s.max;
+   }
+   render(data);
+ };
+ for(const k of keys){
+   const s=$(k);s.oninput=update;
+   for(const d of ['Up','Down']){
+     $(k+d).setAttribute('aria-label',(d==='Up'?'增加':'减少')+s.labels[0].firstChild.textContent.trim());
+     bind(k+d,()=>{s['step'+d]();update()});
+   }
+ }
+ update();
+}
+
+function sandbox(r=row){
+ let ear=r.a.ear;
+ show('试算台 · 同样的报告，换个目标',
+  note('试算只读听前记录。改变剩余夜数时，已找回的船数和剩余券数会限制在可行范围内。')+
+  slider('goalTry','达标线',limit,0,1200)+slider('left','剩余夜数',r.t,1,12)+
+  slider('caught','已找到',r.h,0,12-r.t)+slider('tickets','剩余券',r.b,Math.max(0,r.t-9),3)+
+  slider('west','报西塔数',r.a.k,0,10)+
+  '<div id="ears"></div><div id="tryout"></div>'+
+  actions(btn('back','返回原记录'),btn('sheetClose','回到搜救')));
+ function sync(){
+   const n=12-Number($('left').value);
+   $('caught').max=n;$('tickets').min=Math.max(0,3-n);
+ }
+ $('left').addEventListener('input',sync);
+ controls(['goalTry','left','caught','tickets','west'],x=>{
+   const L=x.goalTry,model=plan(L),k=x.west*2+ear,t=x.left;
+   const h=Math.min(12-t,x.caught),b=Math.max(x.tickets,t-9);
+   const opts=rules.map((_,i)=>advice(model,i,t,h,b,k));
+   $('ears').innerHTML=tabs(ear,['初听报西','初听报东']);
+   sides.forEach(i=>bind('tab'+i,()=>{ear=i;$('west').oninput()}));
+   $('tryout').innerHTML=inset(`当前 ${points(h,b)} 分，含今晚还剩 ${t} 夜。${decisionNote({h,b,t},L,opts)}`)+
+    compare(opts)+branches(signalsList[k],null);
+ });
+ for(const name of ['Up','Down'])bind('left'+name,()=>{
+   $('left')['step'+name]();sync();$('left').oninput();
+ });
+ bind('back',()=>ledger(12-r.t));bind('sheetClose',hide);
+}
+const rangeText=L=>{
+ const j=terminals.indexOf(cutoff(L)),end=terminals[j],start=j?terminals[j-1]+1:0;
+ return start===end?String(start):start+'–'+end;
+};
+const quick=L=>'<div class="pickers">'+[900,...presets,1100,1200].map(v=>btn('point'+v,v,v===L?'main':'')).join('')+'</div>';
+const hooks=fn=>[900,...presets,1100,1200].forEach(v=>bind('point'+v,()=>fn(v)));
+function lab(L=limit){
+ const model=plan(L),u=model.summary,d=100*(u[3].pass-u[2].pass);
+ show('实验室 · 同一分数线，四种目标',
+  note('从第一夜开始，十二夜、三张券，每次复听扣 5 分。下方是所有随机局的加权结果。切换分数线仅作试算。')+quick(L)+
+  table('规则 平均找到 平均用券 平均分 达标率',u.map((s,i)=>[rules[i],fmt(s.found,3),fmt((s.found*100-s.score)/5,3),fmt(s.score),chance(s.pass)]),3)+
+  inset(`目标 ${L} 分。与拼均分相比，冲达标把达标率提高 <b>${fmt(Math.max(0,d))} 个百分点</b>，平均总分少 ${fmt(Math.max(0,u[2].score-u[3].score))} 分。`)+
+  '<div class="chart">'+[2,3].map(i=>bar(rules[i]+' · 达标率',100*u[i].pass,chance(u[i].pass),i===3)).join('')+'</div>'+
+  actions(btn('trend','达标率曲线'),btn('pair','同局对照'),btn('adopt','带回 '+L+' 分','main'))+
+  '<h3>找到几艘才够？</h3>'+
+  table('用券 电费 最少需找到 该船数得分',ar(4).map(x=>{
+    const h=Math.ceil((L+5*x)/100);
+    return [x,5*x,h>12?'无法达标':h+' 艘',h>12?'—':100*h-5*x];
+  }))+note('重算时允许策略根据已找回的船数和剩余券数调整决定。冲达标在两种选择的达标率相同时比较均分。'));
+ hooks(lab);bind('trend',()=>curve(L));bind('pair',()=>match(L));bind('adopt',()=>{hide();setLine(L)});
+}
+function match(L=limit){
+ const d=joint(plan(L));
+ show('同局对照 · 谁能过线？',
+  note('两条规则面对同一组船位、报告和潜在复听结果。双方各有三张券，独立决定何时复听。')+quick(L)+
+  inset(`目标 ${L} 分。冲达标单独过线的机会是 <b>${chance(d.onlyGoal)}</b>，拼均分单独过线的机会是 <b>${chance(d.onlyMean)}</b>。`)+
+  '<div class="chart">'+[d.both,d.onlyGoal,d.onlyMean,d.neither].map((p,i)=>bar(['都达标','只有冲达标','只有拼均分','都没达标'][i],100*p,chance(p),i<2)).join('')+'</div>'+
+  note('只有一方达标时，才会影响双方达标率之差。即便某条规则达标率更高，另一条仍可能在个别对局中独自过线。')+
+  actions(btn('mean','策略均值'),btn('trend','达标率曲线'),btn('sheetClose','返回','main')));
+ hooks(match);bind('mean',()=>lab(L));bind('trend',()=>curve(L));bind('sheetClose',hide);
+}
+function curve(L=limit,all=false){
+ const data=terminals.map(line=>plan(line).summary);
+ const diff=v=>(v[3].pass-v[2].pass)*100;
+ const top=data.reduce((a,b)=>diff(a)>diff(b)?a:b);
+ const peak=terminals[data.indexOf(top)],n=terminals.indexOf(cutoff(L));
+ const lo=all?0:Math.max(0,Math.min(1140,Math.round(L/10)*10-30)),hi=all?1200:lo+60;
+ const included=ar(data.length).filter(j=>terminals[j]>=lo&&(!j||terminals[j-1]<hi)).reverse();
+ show('达标率曲线 · 一分之差',
+  inset(`在全部整数分数线里，两条规则的达标率相差最大的是 <b>${rangeText(peak)} 分</b>，相差 ${fmt(diff(top),3)} 个百分点。`)+
+  '<canvas id="plot" width="840" height="340" role="img" aria-label="拼均分和冲达标的达标概率，见下表"></canvas>'+
+  note(`得分只能是 100 × 找到的船数 − 5 × 用券数。终局分数落不到的间隔里，移动门槛不会改变达标条件。当前试算 ${L} 分，所属区间 ${rangeText(L)} 分。`)+
+  actions(btn('zoom',all?'放大附近':'全部区间','main'),btn('mean','策略均值'),btn('pair','同局对照'),btn('sheetClose','返回'))+
+  '<h3>分数线与过线机会</h3>'+note('点图切换门槛，点表中区间可按上界查看策略均值。')+
+  table('门槛区间 拼均分 冲达标 差值¹',included.map(j=>[link('step'+j,rangeText(terminals[j])),chance(data[j][2].pass),chance(data[j][3].pass),fmt(Math.max(0,diff(data[j])),3)]),included.indexOf(n))+
+  note('¹ 差值单位为百分点，显示数值经过四舍五入。'));
+ useCanvas($('plot'));rect(0,0,840,340,ink);
+ ctx.font='bold 23px system-ui';ctx.fillStyle=honey;ctx.fillText('● 拼均分',98,39);
+ ctx.fillStyle=aqua;ctx.fillText('■ 冲达标',310,39);ctx.fillStyle=ivory;ctx.fillText('门槛 '+L+' 分',581,39);
+ const x=k=>Math.round(86+(k-lo)*720/(hi-lo)),y=p=>Math.round(286-212*p);
+ for(const p of [0,.25,.5,.75,1]){
+   rect(86,y(p),721,1,'#60647e');ctx.textAlign='right';ctx.fillStyle=cream;ctx.fillText(pct(p),75,y(p)+7);
+ }
+ ctx.textAlign='center';rect(x(L),62,2,230,'#ff9b91');
+ for(const a of ar(7).map(i=>lo+i*(hi-lo)/6))ctx.fillText(a,x(a),322);
+ for(const [i,color] of [[3,aqua],[2,honey]]){
+   let b=y(plan(lo).summary[i].pass);
+   for(let a=lo+1;a<=hi;a++){
+     const d=y(plan(a).summary[i].pass),mid=Math.round((x(a-1)+x(a))/2);
+     rect(x(a-1),b,mid-x(a-1)+2,3,color);
+     rect(mid,Math.min(b,d),3,Math.abs(d-b)+3,color);
+     rect(mid,d,x(a)-mid+2,3,color);b=d;
+   }
+   const v=y(data[n][i].pass);
+   if(i===3)rect(x(L)-6,v-6,13,13,color);else oval(x(L),v,5,5,color);
+ }
+ included.forEach(j=>bind('step'+j,()=>lab(terminals[j])));
+ bind('zoom',()=>curve(L,!all));
+ $('plot').onclick=e=>{
+   const u=840*e.offsetX/$('plot').clientWidth;
+   if(u>=86&&u<=806)curve(lo+Math.round((u-86)*(hi-lo)/720),all);
+ };
+ bind('mean',()=>lab(L));bind('pair',()=>match(L));bind('sheetClose',hide);
+}
+
+function cases(){
+ show('三局对照 · 差五分的三种结局',
+  inset('前两局从第十二夜接手，前十一夜直接搜，拿到 900 分，手里还有三张券。可以调整门槛，随时撤回。')+
+  '<h3>千分局 · 值钱却不能买</h3><p>十塔报西，阿橘报东。把达标线从 995 分提高到 996 分，观察两条建议。</p>'+
+  actions(btn('one','目标 1000 分','main'),btn('oneLow','目标 995 分'))+
+  '<h3>逆流局 · 亏分也愿意买</h3><p>只把一座塔的意见换成东湾，初听依旧报东。目标 995 分时，为什么两条规则又选得不一样？</p>'+
+  actions(btn('two','逆流局 · 末夜接手'))+
+  '<h3>两券局 · 同样找到十一艘</h3><p>目标 1090 分。回到第一夜，看看第三张券什么时候花出去，又影响了谁的结局。</p>'+
+  actions(btn('three','两券局 · 从头玩'))+
+  note('千分局和逆流局用相同的历史，特意安排末夜。两券局从随机种子中选出。实验室另算随机局的理论分布。'));
+ bind('one',()=>start(example,1000,11,3));bind('oneLow',()=>start(example,995,11,3));
+ bind('two',()=>start(reverse,995,11,3));bind('three',()=>start(marathon,1090,0,3));
+}
+function take(i){
+ if(i===0)start(example,1000,11,3,i);
+ if(i===1)start(reverse,995,11,3,i);
+ if(i===2)start(marathon,1090,0,3,i);
+}
+function exam(){
+ show('值班挑战 · '+done.filter(Boolean).length+' / 3',
+ goals.map(([s,g],i)=>`<div class="challenge"><div class="spread"><h3>${i+1}　${s}</h3>${btn('take'+i,done[i]?'✓ 再试':'接手','main')}</div><p>${g}</p></div>`).join('')+
+ note('接手会载入指定夜晚。可以撤回或重新接手，已完成的挑战会保留。'));
+ goals.forEach((_,i)=>bind('take'+i,()=>take(i)));
+}
+function help(){
+ show('千分夜 · 玩法',
+  inset('你在最后一夜接班。已有 900 分，十座塔都报西，阿橘听见东湾有船声。先把达标线切到 995，再按一次加号。点「从头玩」可以接手全部十二夜。')+
+  '<p>每夜搜一湾，找到得 100 分，扑空得零分。左边搜西湾，右边搜东湾。中间只买一次复听，扣 5 分和一张券，听完还要选湾。每局共三张券，不用也能出航。以最后一夜结算后的总分判定达标。</p>'+
+  '<p>左边的青色数字是你的得分，右边金色数字是达标线。表格显示复听前的两种估计。冲达标比较最终过线概率，拼均分比较预计总分。改变门槛会重算四条规则，保留你搜过的海湾和用过的券。</p>'+
+  table('跟随规则 目标',rules.map((s,i)=>[s,rulesHelp[i]]),mode)+
+  '<p>点搜救簿里的规则，再点左下角走一步，或跟到终局。各条规则在自己的记录上独立计分，跟随按钮根据你实际剩下的券和得分决定下一步。达标率或船数相同时再比较均分，仍相同则省券。</p>'+
+  '<p>每夜船位独立，东西各半。十塔会在雾里追随同一道反光。初听有 65% 的机会报对。复听有 30% 的机会照搬初听，否则独立听一次，准确率为 85%。点塔或阿橘可以查看报告。</p>'+
+  note('「撤回」一次退一步。出航后再次撤回才退当晚的券。「从头玩」沿用原始记录，「盲测一局」重新抽取。游戏尽量保存在本机，存储不可用时只在当前页面保留。')+
+  actions(btn('examples','三局对照'),btn('sheetClose','去搜救','main')));
+ bind('examples',cases);bind('sheetClose',hide);
+}
+function exportJSON(){
+ const data={version:1,round:titleOf(book),q,limit,mode,rules,names,orders,pending,game,
+  averages:m.summary.map(({pass,score,found})=>({pass,score,found})),paired:joint(m),
+  note:'0 西，1 东。limit 是达标线。orders 依次为是否复听、所搜海湾。log 内有已结算的船位 y、复听签 actual 与回声标记 copied。next 只有已知信息。a.p 是听前西湾概率，branches 是两个可能分支，call 为本人取得的复听报告。opts 为按四种规则续玩时的听前比较，skip 直搜，buy 复听，pass 终局达标率，score 期望总分。paired 为冲达标和拼均分的同局理论结果。'};
+ download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'target.json');
+}
+function download(blob,file){
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function poster(){
+ const card=surface(1080,1060),bay=surface(700,170),n=orders.length;
+ paint(bay,row,0,game.own.score,limit);useCanvas(card);
+ function text(x,y,s,size,c=ink,align='left'){
+   ctx.textAlign=align;ctx.fillStyle=c;ctx.font='bold '+size+'px system-ui';ctx.fillText(s,x,y);
+ }
+ rect(0,0,1080,1060,ink);rect(16,16,1048,1028,honey);rect(20,20,1040,1020,'#fff1d1');
+ text(55,90,'阿橘的千分夜',54);text(1020,85,titleOf(book)+' · 已过 '+n+' 夜',32,'#8b3928','right');
+ ctx.drawImage(bay,43,117,994,241);
+ rect(43,358,994,62,ink);text(540,399,'达标线 '+limit+' 分　·　'+(game.next?'搜救中':game.own.score>=limit?'已达标':'还差 '+(limit-game.own.score)+' 分'),28,cream,'center');
+ text(55,480,'找到 '+game.own.found+' 艘，复听 '+game.own.uses+' 次',33);
+ text(1020,481,game.own.score+' 分',40,'#8b3928','right');
+ const cells=(y,cols,c)=>cols.forEach((s,i)=>text([72,422,685,922][i],y,s,28,c,i?'center':'left'));
+ rect(45,511,990,59,ink);cells(551,['规则','找到','用券','总分'],ivory);
+ game.runs.forEach((r,i)=>{
+   const y=625+i*61;
+   if(i===mode)rect(45,y-42,990,56,'#b5e4ca');
+   cells(y,[rules[i],r.found,r.uses,r.score],ink);rect(46,y+13,987,2,'#d7ac72');
+ });
+ text(55,884,'我的搜救记录',32);text(1020,880,'青色找到，红色扑空，黄线复听',25,'#893527','right');
+ days.forEach(j=>{
+   const a=game.log[j],x=56+j*81;
+   rect(x,904,73,56,!a?'#ebd5aa':a.chosen===a.y?'#096964':'#ab4335');
+   if(a?.bought||pending&&j===n)rect(x,953,73,7,honey);
+   text(x+36,942,j+1,26,a?cream:ink,'center');
+ });
+ text(55,1010,'北岬海峡　·　第四十轮',25,'#854031');
+ text(1020,1010,'听潮员 阿橘',24,'#854031','right');
+ card.toBlob(b=>download(b,'target.png'));
+}
+useCanvas($('logo'));star(24,24,23,honey);star(24,24,13,brass);
+for(const [id,fn] of Object.entries({
+ close:hide,help,cases,exam,lab,sandbox,curve,log:historyLog,duel:match,ledger,json:exportJSON,poster,
+ boat0:()=>search(0),boat1:()=>search(1),listen:()=>game.next?listen():report(),
+ next,fast,undo,restart:()=>start(),down:()=>setLine(limit-1),up:()=>setLine(limit+1),
+ fresh:()=>start(randomBook()),reset:()=>start(example,1000,11,3)
+}))bind(id,fn);
+$('limit').oninput=()=>setLine(+$('limit').value);
+update();motion();document.body.dataset.ready='yes';
+
+</script>
+</body>
+</html>
