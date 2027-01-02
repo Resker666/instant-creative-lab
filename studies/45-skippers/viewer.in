@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111321">
+<title>两位船长 · 北岬观测站</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand">
+  <svg viewBox="0 0 48 44" aria-hidden="true"><path d="M24 4v26M20 7 5 26h15ZM28 11l12 15H28ZM4 30h39l-7 7H12Z"/><path d="M2 41q6 4 11 0t11 0 11 0 11 0" stroke="#69dfde"/></svg>
+  <h1>北岬观测站</h1><small>VOL. 45</small>
+ </div>
+ <nav>
+  <button id="guide" aria-label="玩法说明"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .5-1 2M12 17h.01"/></svg><span>玩法</span></button>
+  <button id="archive"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 4v16m8-16v16M4 9h4M4 15h4m8-6h4m-4 6h4M8 12h8"/></svg>航行方案</button>
+  <button id="export"><svg viewBox="0 0 24 24"><path d="M4 15v5h16v-5M12 3v12m-5-5 5 5 5-5"/></svg>导出短片</button>
+ </nav>
+</header>
+<div class="studio">
+ <div id="screen">
+ <section class="player" id="player" aria-label="短片播放器">
+  <canvas width="960" height="540" id="film" tabindex="0" aria-label="两位船长。点击播放或暂停"></canvas>
+  <div class="controls">
+   <input type="range" id="progress" min="0" value="0" aria-label="定位到画格">
+   <div class="bar">
+    <button id="prev" aria-label="上一镜" title="上一镜 ←"><svg viewBox="0 0 24 24"><path d="M5 4v16M19 5 9 12l10 7Z" fill="currentColor"/></svg></button>
+    <button id="toggle" aria-label="播放" title="播放或暂停 · 空格"><svg viewBox="0 0 24 24"><path class="go" d="M6 3 21 12 6 21Z" fill="currentColor"/><path class="halt" d="M7 5v14m10-14v14" stroke-width="5"/></svg></button>
+    <button id="next" aria-label="下一镜" title="下一镜 →"><svg viewBox="0 0 24 24"><path d="M19 4v16M5 5l10 7-10 7Z" fill="currentColor"/></svg></button>
+    <output id="time"></output>
+    <span class="grow"></span>
+    <button id="cc" aria-pressed="true" title="画面字幕">字幕</button>
+    <button id="sound" aria-label="环境声" aria-pressed="true" title="海浪与船机声"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9Z"/><path class="on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
+    <button id="full" aria-label="全屏" title="切换全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+   </div>
+  </div>
+ </section>
+ <section id="actions" aria-live="polite"></section>
+ <div id="rail" aria-label="跳到指定潮次"></div>
+ </div>
+ <aside>
+  <div class="heading"><h2>船长电台</h2><button id="radio" aria-pressed="true" title="切换整夜的船间通信"></button></div>
+  <div id="people"></div>
+  <div id="broadcast">
+   <div class="heading"><h3 id="tide"></h3><small id="weather"></small></div>
+   <p id="calls"></p>
+   <div class="flags"><button id="west">建议收信</button><button id="none">旁观</button><button id="east">建议接人</button></div>
+  </div>
+  <div class="heading" id="chartRow"><label for="scenario">今夜潮表</label><select id="scenario"></select></div>
+  <div id="totals"></div>
+  <button class="wide" id="compare">对照通话与静默 <span>↗</span></button>
+ </aside>
+</div>
+<footer><span id="hint">点船长看决策依据。改变某一潮的建议，之后的航行跟着重算。</span><span>空格 播放　·　← → 切镜</span></footer>
+</main>
+<input id="file" type="file" hidden accept="application/json,.json">
+<dialog id="panel">
+ <div class="heading"><h2 id="panelTitle"></h2><button id="close" aria-label="关闭">×</button></div>
+ <div id="body"></div>
+</dialog>
+<div role="status" id="notice" hidden></div>
+<script>
+'use strict';
+__CODE__
+</script>
+</body>
+</html>

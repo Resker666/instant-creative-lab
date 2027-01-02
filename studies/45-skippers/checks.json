@@ -1,0 +1,255 @@
+{
+  "broadcastPairsPerChart": 6561,
+  "memoryConditionsPerMode": 81,
+  "counts": {
+    "voyages": 39852,
+    "tides": 318816,
+    "help": 17859,
+    "decline": 4699,
+    "yield": 28987,
+    "escort": 58022
+  },
+  "experiments": [
+    {
+      "name": "风过石拱",
+      "better": 6237,
+      "same": 324,
+      "worse": 0,
+      "best": 10,
+      "worst": 8,
+      "calls": [
+        6,
+        6
+      ],
+      "unprompted": [
+        {
+          "radio": true,
+          "served": [
+            5,
+            5
+          ],
+          "lost": [
+            1,
+            1
+          ],
+          "actions": [
+            "-E",
+            "EE",
+            "WW",
+            "E-",
+            "-E",
+            "W-",
+            "WE",
+            "-W"
+          ],
+          "kinds": [
+            "yield",
+            "help",
+            "free",
+            "free",
+            "free",
+            "decline",
+            "yield",
+            "free"
+          ]
+        },
+        {
+          "radio": false,
+          "served": [
+            4,
+            3
+          ],
+          "lost": [
+            2,
+            3
+          ],
+          "actions": [
+            "EE",
+            "WE",
+            "EE",
+            "--",
+            "WE",
+            "WE",
+            "--",
+            "WE"
+          ],
+          "kinds": [
+            "silent",
+            "silent",
+            "silent",
+            "silent",
+            "silent",
+            "silent",
+            "silent",
+            "silent"
+          ]
+        }
+      ],
+      "bestFlags": "--------",
+      "changedByMemory": 103
+    },
+    {
+      "name": "雾里来信",
+      "better": 4077,
+      "same": 2484,
+      "worse": 0,
+      "best": 11,
+      "worst": 9,
+      "calls": [
+        6,
+        5
+      ],
+      "unprompted": [
+        {
+          "radio": true,
+          "served": [
+            6,
+            3
+          ],
+          "lost": [
+            0,
+            2
+          ],
+          "actions": [
+            "WW",
+            "WW",
+            "--",
+            "EE",
+            "WE",
+            "WW",
+            "--",
+            "WE"
+          ],
+          "kinds": [
+            "free",
+            "free",
+            "free",
+            "free",
+            "free",
+            "free",
+            "free",
+            "free"
+          ]
+        },
+        {
+          "radio": false,
+          "served": [
+            6,
+            3
+          ],
+          "lost": [
+            0,
+            2
+          ],
+          "actions": [
+            "WW",
+            "WW",
+            "--",
+            "EE",
+            "WE",
+            "WW",
+            "--",
+            "WE"
+          ],
+          "kinds": [
+            "silent",
+            "silent",
+            "silent",
+            "silent",
+            "silent",
+            "silent",
+            "silent",
+            "silent"
+          ]
+        }
+      ],
+      "bestFlags": "--E-----",
+      "changedByMemory": 142
+    },
+    {
+      "name": "末班渡轮",
+      "better": 4617,
+      "same": 1458,
+      "worse": 486,
+      "best": 10,
+      "worst": 9,
+      "calls": [
+        5,
+        7
+      ],
+      "unprompted": [
+        {
+          "radio": true,
+          "served": [
+            3,
+            6
+          ],
+          "lost": [
+            2,
+            1
+          ],
+          "actions": [
+            "W-",
+            "WE",
+            "EE",
+            "--",
+            "WW",
+            "EE",
+            "-E",
+            "E-"
+          ],
+          "kinds": [
+            "yield",
+            "free",
+            "help",
+            "free",
+            "free",
+            "free",
+            "free",
+            "free"
+          ]
+        },
+        {
+          "radio": false,
+          "served": [
+            3,
+            7
+          ],
+          "lost": [
+            2,
+            0
+          ],
+          "actions": [
+            "WW",
+            "WE",
+            "--",
+            "WE",
+            "WE",
+            "EE",
+            "--",
+            "EE"
+          ],
+          "kinds": [
+            "silent",
+            "silent",
+            "silent",
+            "silent",
+            "silent",
+            "silent",
+            "silent",
+            "silent"
+          ]
+        }
+      ],
+      "bestFlags": "---W----",
+      "changedByMemory": 98
+    }
+  ],
+  "sample": {
+    "frames": 936,
+    "shots": 18,
+    "fps": 12,
+    "seconds": 78,
+    "pcmSamples": 3744000
+  }
+}
